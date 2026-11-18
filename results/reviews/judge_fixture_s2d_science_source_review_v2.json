@@ -1,0 +1,344 @@
+{
+  "T1b_checkpoint": {
+    "paused_for_priority_S2d": true,
+    "policy_readback": "results/reviews/t9_cpu_t1b_policy_serializer_science_readback_v1.json",
+    "reference_plan": "results/reviews/t9_cpu_t1b_g4_reference_plan_checkpoint_v1.json"
+  },
+  "blockers": [
+    {
+      "correction": "Replace digit counting through str() with exact integer comparisons (e.g. abs(n)<10**78) or the stronger existing accepted ref byte bound, then represent unsafe diagnostic refs as null without throwing. Ensure independent actual-input/ref admission still runs and retains input_integrity_error. Do not broaden caps or modify v4 schema. Add only this combined malformed-checker diagnostic regression plus ordinary valid negative/positive diagnostic controls.",
+      "expected_after_fix": "input_integrity_error/invalid_proof; checker_call_started=true,checker=null,checker_state=null,selection=null; no second solver/checker invocation; bounded diagnostic may omit unrepresentable refs without fabricated values.",
+      "file": "src/cmt_rl/fixture_adapter.py",
+      "id": "S2D-SCI-V2-P3",
+      "issue": "Diagnostic retention can throw before explicit checker integrity admission; huge exact integer conversion masks a wrong input identity as operational failure.",
+      "line": 780,
+      "reproduction": "Return typed CheckResult(state=allocation_unavailable,input_sha256=f*64,packet_refs=(PacketRef(summary,10**5000,0*64),),failure=None,execution=ExecutionEvidence((),0.0)) after a bounded captured solver delivery. _capture_checker_return calls str(abs(reference.bytes)) under default Python integer-string digit limit; ValueError escapes to generic exception handler. Actual result is allocation_unavailable/internal_error although foreign input and ref mismatch are concrete integrity defects. Original small invalid-input probe fails integrity as required.",
+      "severity": "medium",
+      "source_sha256": "23751170257d8074ec745c2ecedea67003432265657d7286c568a5360e75fcb1"
+    }
+  ],
+  "created_utc": "2026-11-18T13:13:19.506843+00:00",
+  "history": "V1 source review/negative probes/source snapshots/wheel/env untouched. V2 exact reviewed source+tests copied under separate science-owned prefix. V4 normative packets, policies and mathematical goldens remain unchanged.",
+  "independent_probes": [
+    {
+      "cases": 8,
+      "output": "artifacts/judge-fixtures/s2d/science-source-audit-v2/probes.json",
+      "output_sha256": "bbdeed1c4b4095de0e2c1018c0538979d03a125f397abee7c3d3a00e42abc169",
+      "script": "results/reviews/audit_s2d_source_science_v2.py",
+      "script_sha256": "56b730c1d11372c6eb71df243122df3e6ad34e896847fd46ab2ac966b3cb237d"
+    },
+    {
+      "cases": 1,
+      "output": "artifacts/judge-fixtures/s2d/science-source-audit-v2/combined-diagnostic-probe.json",
+      "output_sha256": "fdd120a3f8d012429793eea419a60a51cd075a20e9140e81f3bd485de744a5c6",
+      "script": "results/reviews/audit_s2d_checker_diagnostic_science_v2.py",
+      "script_sha256": "3229ca4a5a8de316b7085fb636cf4f29323821e50c8693c47a761e2ee8c821b0"
+    }
+  ],
+  "probe_authority_limit": "Private registry state injected solely to isolate routing after seven mocked authority-check positions, not a genuine prepared authority. All source solver/checker entrypoints are replaced by fixed mocks. No fake state is interpreted as proof of live authority or actual semantic work.",
+  "protocol": "fixture-s2d-science-source-review-v2",
+  "resolved_findings": [
+    {
+      "evidence": "Repeated bounded wrong-domain packet6 and bounded wrong-domain prefix+aggregate overflow both produce input_integrity_error, solver=null, checker not called. Valid overcount still allocation_unavailable with incomplete capture. Fixed first5/8MiB inspection does not hash unbounded suffix.",
+      "id": "S2D-SCI-P1",
+      "state": "resolved"
+    },
+    {
+      "evidence": "Foreign checker input/EarlyFailure/ref each produces input_integrity_error with checker_call_started=true, checker=null, outcome checker_state=null. Safe raw diagnostic is retained separately. Valid returned integrity-checker result remains nonnull/admitted and rejects proof.",
+      "id": "S2D-SCI-P2",
+      "state": "resolved"
+    }
+  ],
+  "reviewed_snapshot": {
+    "path": "artifacts/judge-fixtures/s2d/implementation-v2/source-review-v2.json",
+    "sha256": "24c8e14435212ec872e58cd1380d262dfa20257e9e4685802f125a4de6f33b5a"
+  },
+  "reviewed_source_and_tests_sha256": {
+    "src/cmt_rl/fixture_adapter.py": "23751170257d8074ec745c2ecedea67003432265657d7286c568a5360e75fcb1",
+    "src/cmt_rl/fixture_adapter_contracts.py": "0a9cd472905d2451fbcc9f0a53689eae86b102359b01ff64a8516a654fc6b059",
+    "tests/test_fixture_adapter.py": "a1784365f30468c3be2606bf60eb607e1273cc9faeb34a1416585e5fdec02a77",
+    "tests/test_fixture_adapter_contracts.py": "4ca4603d9448fff680cfcbcbc97430feb56ba6418070d505a86759c871e54f98"
+  },
+  "schema_version": 1,
+  "scope": "Read-only source delta plus pure white-box routing mocks in v2 installed environment. No fixture rebuilding, genuine truth certification, catalog construction/validation, actual semantic solver/checker, workers, production rows, SQL, native/model/GPU/provider calls. Final packaging acceptance remains separate.",
+  "source_installed_pin_checks": {
+    "all68_match": true,
+    "all_snapshot_input_pins_match": true,
+    "baseline66_unchanged": true,
+    "detail": {
+      "src/cmt_rl/__init__.py": {
+        "installed_sha256": "9a2aeb23ad8eb39ca02f18e4459cc653ddf830106682d099497a7a272190c0f0",
+        "source_sha256": "9a2aeb23ad8eb39ca02f18e4459cc653ddf830106682d099497a7a272190c0f0"
+      },
+      "src/cmt_rl/_private_truth_worker_entry.py": {
+        "installed_sha256": "ed10aae4433df0ea71a5cdb99488824d984c71be3d78afba7830be7f52b6038b",
+        "source_sha256": "ed10aae4433df0ea71a5cdb99488824d984c71be3d78afba7830be7f52b6038b"
+      },
+      "src/cmt_rl/config.py": {
+        "installed_sha256": "20267c5f0e6d8e605f3a2910d8f205aa834e8576c9bfb7dbb7df5a47525451d9",
+        "source_sha256": "20267c5f0e6d8e605f3a2910d8f205aa834e8576c9bfb7dbb7df5a47525451d9"
+      },
+      "src/cmt_rl/dataset_build.py": {
+        "installed_sha256": "94f9698c1d4367211e12abb49dcfda239bfad07259ef20f2a26f533af3d22cb0",
+        "source_sha256": "94f9698c1d4367211e12abb49dcfda239bfad07259ef20f2a26f533af3d22cb0"
+      },
+      "src/cmt_rl/dataset_exclusions.py": {
+        "installed_sha256": "0273fc52ad19eee8bc84619339312e813c017e1cb5bf011068fcdb98390dbd71",
+        "source_sha256": "0273fc52ad19eee8bc84619339312e813c017e1cb5bf011068fcdb98390dbd71"
+      },
+      "src/cmt_rl/dataset_identity.py": {
+        "installed_sha256": "90ea6abd11d2fbf92268e278bf82c930c245e02e8d669bd32e0f2738ea466228",
+        "source_sha256": "90ea6abd11d2fbf92268e278bf82c930c245e02e8d669bd32e0f2738ea466228"
+      },
+      "src/cmt_rl/dataset_io.py": {
+        "installed_sha256": "a435775605c82448e4989425f9b6779a02ffb34f61bab9cb568d5deaf28c8f2d",
+        "source_sha256": "a435775605c82448e4989425f9b6779a02ffb34f61bab9cb568d5deaf28c8f2d"
+      },
+      "src/cmt_rl/dataset_keys.py": {
+        "installed_sha256": "f4914abc2e70281b4011b9f8bb60262669e542b3d2918c1e202c497af093ce51",
+        "source_sha256": "f4914abc2e70281b4011b9f8bb60262669e542b3d2918c1e202c497af093ce51"
+      },
+      "src/cmt_rl/dataset_pool.py": {
+        "installed_sha256": "e85668f665815db7884a979f5b361ac38d8d42f428a368ee4a1b2e59e327101c",
+        "source_sha256": "e85668f665815db7884a979f5b361ac38d8d42f428a368ee4a1b2e59e327101c"
+      },
+      "src/cmt_rl/dataset_protocol.py": {
+        "installed_sha256": "753db4159d496407190b62181fce0b0ab2d572f12896290a0c85723a2bcf96b1",
+        "source_sha256": "753db4159d496407190b62181fce0b0ab2d572f12896290a0c85723a2bcf96b1"
+      },
+      "src/cmt_rl/dataset_sealed.py": {
+        "installed_sha256": "e1003bcb2fd239bcf8f8f72da93cf9acca0540fa383660448672e5fff538afdc",
+        "source_sha256": "e1003bcb2fd239bcf8f8f72da93cf9acca0540fa383660448672e5fff538afdc"
+      },
+      "src/cmt_rl/dataset_sealed_freeze.py": {
+        "installed_sha256": "2834c0fa25ef41f43b6cf32df5bd6218e9306c8695911eef876b556e1a544df6",
+        "source_sha256": "2834c0fa25ef41f43b6cf32df5bd6218e9306c8695911eef876b556e1a544df6"
+      },
+      "src/cmt_rl/dataset_sealed_protocol.py": {
+        "installed_sha256": "a32af65164118abc83c1c55465efaedd49e51b67f95d15c48ea943f2f3d79517",
+        "source_sha256": "a32af65164118abc83c1c55465efaedd49e51b67f95d15c48ea943f2f3d79517"
+      },
+      "src/cmt_rl/dataset_stage_a.py": {
+        "installed_sha256": "5f28e5c8cf7b8c2c4c6585a27354d3d2171519078ae796172cc71812568eab60",
+        "source_sha256": "5f28e5c8cf7b8c2c4c6585a27354d3d2171519078ae796172cc71812568eab60"
+      },
+      "src/cmt_rl/dataset_stage_b.py": {
+        "installed_sha256": "6fb1791a99f66fe18e856c7c1cd343187e5e746edf765bd9635b5ff7e5e8d154",
+        "source_sha256": "6fb1791a99f66fe18e856c7c1cd343187e5e746edf765bd9635b5ff7e5e8d154"
+      },
+      "src/cmt_rl/fixture_adapter.py": {
+        "installed_sha256": "23751170257d8074ec745c2ecedea67003432265657d7286c568a5360e75fcb1",
+        "source_sha256": "23751170257d8074ec745c2ecedea67003432265657d7286c568a5360e75fcb1"
+      },
+      "src/cmt_rl/fixture_adapter_contracts.py": {
+        "installed_sha256": "0a9cd472905d2451fbcc9f0a53689eae86b102359b01ff64a8516a654fc6b059",
+        "source_sha256": "0a9cd472905d2451fbcc9f0a53689eae86b102359b01ff64a8516a654fc6b059"
+      },
+      "src/cmt_rl/fixture_catalog.py": {
+        "installed_sha256": "38a5fae984664ee2c8c67463015683b97bbcd5db064e7377552daed9871bd7f2",
+        "source_sha256": "38a5fae984664ee2c8c67463015683b97bbcd5db064e7377552daed9871bd7f2"
+      },
+      "src/cmt_rl/fixture_catalog_construct.py": {
+        "installed_sha256": "74baa810abff267101a15b0568ca7784b78f0e8fdc88006e039a9b147de3a299",
+        "source_sha256": "74baa810abff267101a15b0568ca7784b78f0e8fdc88006e039a9b147de3a299"
+      },
+      "src/cmt_rl/fixture_catalog_contracts.py": {
+        "installed_sha256": "4718c4546903389932b38f0cb1324efedba0387a46de382a85c53ac1d982714b",
+        "source_sha256": "4718c4546903389932b38f0cb1324efedba0387a46de382a85c53ac1d982714b"
+      },
+      "src/cmt_rl/fixture_catalog_spec.py": {
+        "installed_sha256": "f99db2a8056d4ab2ce09375db5f920fc65c9a9b14f2864c2f46f00b7954f6008",
+        "source_sha256": "f99db2a8056d4ab2ce09375db5f920fc65c9a9b14f2864c2f46f00b7954f6008"
+      },
+      "src/cmt_rl/fixture_plan.py": {
+        "installed_sha256": "b92821e5850abf957985de63664f5b2352eb0e1aab6287bf836257f1b96bbac0",
+        "source_sha256": "b92821e5850abf957985de63664f5b2352eb0e1aab6287bf836257f1b96bbac0"
+      },
+      "src/cmt_rl/fixture_plan_contracts.py": {
+        "installed_sha256": "70ce46c5bf2d2c96ab1ddd5dc7778b4ab9f768fce349b884713d3212e714bb71",
+        "source_sha256": "70ce46c5bf2d2c96ab1ddd5dc7778b4ab9f768fce349b884713d3212e714bb71"
+      },
+      "src/cmt_rl/fixture_solver.py": {
+        "installed_sha256": "21ccb9d103d76abd1c02fdd0172cb32cd9d52bdb975c223f3c4387a995d338a5",
+        "source_sha256": "21ccb9d103d76abd1c02fdd0172cb32cd9d52bdb975c223f3c4387a995d338a5"
+      },
+      "src/cmt_rl/fixture_solver_contracts.py": {
+        "installed_sha256": "0b347049700ef5ad761bd764fe064061bc5b36a600c127217b4aeabf5a7baa36",
+        "source_sha256": "0b347049700ef5ad761bd764fe064061bc5b36a600c127217b4aeabf5a7baa36"
+      },
+      "src/cmt_rl/judge_backend.py": {
+        "installed_sha256": "5fee509953778a5fb335093b1b6dcaa4abc913a234b55ed42ef6bc95cc5af03c",
+        "source_sha256": "5fee509953778a5fb335093b1b6dcaa4abc913a234b55ed42ef6bc95cc5af03c"
+      },
+      "src/cmt_rl/judge_binding.py": {
+        "installed_sha256": "f67c6a207eeb8a7ce247ed34a9a4997cdc3973c842ba687b0670bcbb3ba6bdef",
+        "source_sha256": "f67c6a207eeb8a7ce247ed34a9a4997cdc3973c842ba687b0670bcbb3ba6bdef"
+      },
+      "src/cmt_rl/judge_cache.py": {
+        "installed_sha256": "dc927ba2279c980dc9f051b60515d1b98c3a8f2cf9852c0df40f5a8d0a643639",
+        "source_sha256": "dc927ba2279c980dc9f051b60515d1b98c3a8f2cf9852c0df40f5a8d0a643639"
+      },
+      "src/cmt_rl/judge_cache_contracts.py": {
+        "installed_sha256": "87ca46286b9f1639150423fb6d015983007a03766150a8df341e9d44721ea3b9",
+        "source_sha256": "87ca46286b9f1639150423fb6d015983007a03766150a8df341e9d44721ea3b9"
+      },
+      "src/cmt_rl/judge_contracts.py": {
+        "installed_sha256": "52a8459c483787a17ceddfab3fad9496da4a8c9f6a0dc49da059006d184ba58b",
+        "source_sha256": "52a8459c483787a17ceddfab3fad9496da4a8c9f6a0dc49da059006d184ba58b"
+      },
+      "src/cmt_rl/judge_observation_contracts.py": {
+        "installed_sha256": "03e0ef5e75472bfaad9894c47172ca4e84473774409674361a266dc999a14c3b",
+        "source_sha256": "03e0ef5e75472bfaad9894c47172ca4e84473774409674361a266dc999a14c3b"
+      },
+      "src/cmt_rl/judge_observation_store.py": {
+        "installed_sha256": "69ae8f4afe76410b16f9633a519dca7a266c68b873dfdaf9c888d3c9c1382431",
+        "source_sha256": "69ae8f4afe76410b16f9633a519dca7a266c68b873dfdaf9c888d3c9c1382431"
+      },
+      "src/cmt_rl/judge_observations.py": {
+        "installed_sha256": "efb913e1a813e9c1812297c85ad3e69581177c3f9e751b217e2ea0725ab03476",
+        "source_sha256": "efb913e1a813e9c1812297c85ad3e69581177c3f9e751b217e2ea0725ab03476"
+      },
+      "src/cmt_rl/judge_request.py": {
+        "installed_sha256": "cc2fac3abfe591ea0e00b82d21982da831cc857b93bdba7fc838327b4f504d1f",
+        "source_sha256": "cc2fac3abfe591ea0e00b82d21982da831cc857b93bdba7fc838327b4f504d1f"
+      },
+      "src/cmt_rl/judge_rubric.py": {
+        "installed_sha256": "4cca44ad9b08b57c283d092ecc445a8ca500bfa5900f333e0b917ba11df64dea",
+        "source_sha256": "4cca44ad9b08b57c283d092ecc445a8ca500bfa5900f333e0b917ba11df64dea"
+      },
+      "src/cmt_rl/judge_scores.py": {
+        "installed_sha256": "1cc140cf807fb48d5d72a9bf4c752de54b516c544c5a93bc51e27854cda7ff72",
+        "source_sha256": "1cc140cf807fb48d5d72a9bf4c752de54b516c544c5a93bc51e27854cda7ff72"
+      },
+      "src/cmt_rl/judge_store.py": {
+        "installed_sha256": "d8777d9666606faea914889fbfd0634cf5f0e2762b038dc5834938e93041b7e8",
+        "source_sha256": "d8777d9666606faea914889fbfd0634cf5f0e2762b038dc5834938e93041b7e8"
+      },
+      "src/cmt_rl/judge_transport.py": {
+        "installed_sha256": "6aa156401c2cf27f53736503d6dcd72c67c50e38088f8c31a079d27c8fbfad9f",
+        "source_sha256": "6aa156401c2cf27f53736503d6dcd72c67c50e38088f8c31a079d27c8fbfad9f"
+      },
+      "src/cmt_rl/operator_development.py": {
+        "installed_sha256": "cc8d58510719e251b7e56da6597581cf3f10a94dd33d502c47baa05f7eb67140",
+        "source_sha256": "cc8d58510719e251b7e56da6597581cf3f10a94dd33d502c47baa05f7eb67140"
+      },
+      "src/cmt_rl/p1_development.py": {
+        "installed_sha256": "9176ce775936e730a0ef253c031b7b651812f160dfb4cb296d2aafc67b4f0f29",
+        "source_sha256": "9176ce775936e730a0ef253c031b7b651812f160dfb4cb296d2aafc67b4f0f29"
+      },
+      "src/cmt_rl/private_fixture_transforms.py": {
+        "installed_sha256": "be6d2ec519651db277e93889eeff8850f55a4225bd8e4cb4f14ba48108570469",
+        "source_sha256": "be6d2ec519651db277e93889eeff8850f55a4225bd8e4cb4f14ba48108570469"
+      },
+      "src/cmt_rl/private_rubric.py": {
+        "installed_sha256": "6bf8324235e60715d0848fd33e4c9bbab49b7b16f02f7b8c56f8468f36e3e4e3",
+        "source_sha256": "6bf8324235e60715d0848fd33e4c9bbab49b7b16f02f7b8c56f8468f36e3e4e3"
+      },
+      "src/cmt_rl/private_rubric_contracts.py": {
+        "installed_sha256": "6844b2f49460c71bb1865c6965e5f5830d978efb3a0a0ccb225609be3dfdaabc",
+        "source_sha256": "6844b2f49460c71bb1865c6965e5f5830d978efb3a0a0ccb225609be3dfdaabc"
+      },
+      "src/cmt_rl/private_truth_worker.py": {
+        "installed_sha256": "98381d4e03cb1879c9d91f93f22a0636ea0681ec8370f4788061661f49698376",
+        "source_sha256": "98381d4e03cb1879c9d91f93f22a0636ea0681ec8370f4788061661f49698376"
+      },
+      "src/cmt_rl/public_tasks.py": {
+        "installed_sha256": "be7563d02807deda7f0f6a6fdfe4319b94a4126c9e710a8ae8cde408598344bc",
+        "source_sha256": "be7563d02807deda7f0f6a6fdfe4319b94a4126c9e710a8ae8cde408598344bc"
+      },
+      "src/cmt_rl/reward_ledger.py": {
+        "installed_sha256": "8fec20ae0514f49a449af22737874cfdecb892fa945a27442b160b3685388b6a",
+        "source_sha256": "8fec20ae0514f49a449af22737874cfdecb892fa945a27442b160b3685388b6a"
+      },
+      "src/cmt_rl/reward_ledger_contracts.py": {
+        "installed_sha256": "8c248f16bbc4914fefcc0085593b360bcdf30ebf4b9b3ff32bc46e2fba8c4e2c",
+        "source_sha256": "8c248f16bbc4914fefcc0085593b360bcdf30ebf4b9b3ff32bc46e2fba8c4e2c"
+      },
+      "src/cmt_rl/reward_ledger_store.py": {
+        "installed_sha256": "03613af7b947dcb9a0217ade7d32e5bf1e548641115cd5a556c709cd06a8dfe9",
+        "source_sha256": "03613af7b947dcb9a0217ade7d32e5bf1e548641115cd5a556c709cd06a8dfe9"
+      },
+      "src/cmt_rl/rewards.py": {
+        "installed_sha256": "133370293f9d82d29bb5907955ad62d128a4107230192603ba077fa6aaf3640e",
+        "source_sha256": "133370293f9d82d29bb5907955ad62d128a4107230192603ba077fa6aaf3640e"
+      },
+      "src/cmt_rl/sw_development.py": {
+        "installed_sha256": "ff3494fe09009047691bf7652d2f1f55fbec2aa8d9c53874e289800162fa97e0",
+        "source_sha256": "ff3494fe09009047691bf7652d2f1f55fbec2aa8d9c53874e289800162fa97e0"
+      },
+      "src/cmt_verifier/__init__.py": {
+        "installed_sha256": "a9fc162a30bc4eb5b16935902cb957a724fed9753e3db02fb9a563ea315cff10",
+        "source_sha256": "a9fc162a30bc4eb5b16935902cb957a724fed9753e3db02fb9a563ea315cff10"
+      },
+      "src/cmt_verifier/_format_worker_entry.py": {
+        "installed_sha256": "b48d96394727c99115f66c14054deab471b781f0bc82bb3c553e5b4ea22b1e21",
+        "source_sha256": "b48d96394727c99115f66c14054deab471b781f0bc82bb3c553e5b4ea22b1e21"
+      },
+      "src/cmt_verifier/_worker_entry.py": {
+        "installed_sha256": "c541a19f0c905ef9a86ee7e5b3ac96a2f1dd2d051ee797ca883b80b1b80613d1",
+        "source_sha256": "c541a19f0c905ef9a86ee7e5b3ac96a2f1dd2d051ee797ca883b80b1b80613d1"
+      },
+      "src/cmt_verifier/contracts.py": {
+        "installed_sha256": "fb731bc1013395593160407f5d605705bdd9ccc85e1ac6dbdce302fd37a03fa6",
+        "source_sha256": "fb731bc1013395593160407f5d605705bdd9ccc85e1ac6dbdce302fd37a03fa6"
+      },
+      "src/cmt_verifier/format_contracts.py": {
+        "installed_sha256": "2fdf42b2d2642bea711af0dbefffc39b8abca73bd5fb1a1310e03b730ad8e778",
+        "source_sha256": "2fdf42b2d2642bea711af0dbefffc39b8abca73bd5fb1a1310e03b730ad8e778"
+      },
+      "src/cmt_verifier/format_parse.py": {
+        "installed_sha256": "005cc80c60aa90d4a22c32d0c23fde068a5abd5931fbd42c8d4bb9a93edfb354",
+        "source_sha256": "005cc80c60aa90d4a22c32d0c23fde068a5abd5931fbd42c8d4bb9a93edfb354"
+      },
+      "src/cmt_verifier/format_worker.py": {
+        "installed_sha256": "0f03405f4cf74182a57aeea24bcdc95262a6d67e8b25c150474fb279582ea467",
+        "source_sha256": "0f03405f4cf74182a57aeea24bcdc95262a6d67e8b25c150474fb279582ea467"
+      },
+      "src/cmt_verifier/operator_contracts.py": {
+        "installed_sha256": "a387287c89855346462f3f20a4e8729e90a6760e881da5d10ed21be4d94dbf29",
+        "source_sha256": "a387287c89855346462f3f20a4e8729e90a6760e881da5d10ed21be4d94dbf29"
+      },
+      "src/cmt_verifier/operator_oracle.py": {
+        "installed_sha256": "8ec0d7fc9f8d1d60062ff65d7317771070ba4de079fcbd64485b8a9c34a3135c",
+        "source_sha256": "8ec0d7fc9f8d1d60062ff65d7317771070ba4de079fcbd64485b8a9c34a3135c"
+      },
+      "src/cmt_verifier/operators.py": {
+        "installed_sha256": "1c584526fcb4a502a17d82c4eb7a7866454e3b06cb125e37fd5ca9eec3f2abdb",
+        "source_sha256": "1c584526fcb4a502a17d82c4eb7a7866454e3b06cb125e37fd5ca9eec3f2abdb"
+      },
+      "src/cmt_verifier/p1_contracts.py": {
+        "installed_sha256": "d7b0b80043adafa3aec00590cd8e90353d29f4b557a58ac6762b28d3e75dc326",
+        "source_sha256": "d7b0b80043adafa3aec00590cd8e90353d29f4b557a58ac6762b28d3e75dc326"
+      },
+      "src/cmt_verifier/p1_oracle.py": {
+        "installed_sha256": "7b3702bcfecff417c73de455fcffd158027f8fbf1e5c76bb26dc190204418943",
+        "source_sha256": "7b3702bcfecff417c73de455fcffd158027f8fbf1e5c76bb26dc190204418943"
+      },
+      "src/cmt_verifier/perturbation.py": {
+        "installed_sha256": "48d6d108afa414568a66801cf17b3b3995124a439d7dcfa7948ecf01f17e9f2d",
+        "source_sha256": "48d6d108afa414568a66801cf17b3b3995124a439d7dcfa7948ecf01f17e9f2d"
+      },
+      "src/cmt_verifier/rational.py": {
+        "installed_sha256": "3f0ab7e3666a191d185e0853b050de6e3fc3a475fe92a84ab551cc08f74e3dc0",
+        "source_sha256": "3f0ab7e3666a191d185e0853b050de6e3fc3a475fe92a84ab551cc08f74e3dc0"
+      },
+      "src/cmt_verifier/schrieffer_wolff.py": {
+        "installed_sha256": "f5a63dca05072b3e39bc5f5956f63de25c6f1a85c9a2c2f35710b180e0fb7840",
+        "source_sha256": "f5a63dca05072b3e39bc5f5956f63de25c6f1a85c9a2c2f35710b180e0fb7840"
+      },
+      "src/cmt_verifier/sw_contracts.py": {
+        "installed_sha256": "7454690c7d54d611ad2c8e232ad3670d704775d0bcea230a05c5749ee9e8d5d4",
+        "source_sha256": "7454690c7d54d611ad2c8e232ad3670d704775d0bcea230a05c5749ee9e8d5d4"
+      },
+      "src/cmt_verifier/sw_oracle.py": {
+        "installed_sha256": "cc8670a5bde21d41065a0d682dc3e04faa4b6baaf7214858e4017aa1178ead72",
+        "source_sha256": "cc8670a5bde21d41065a0d682dc3e04faa4b6baaf7214858e4017aa1178ead72"
+      },
+      "src/cmt_verifier/worker.py": {
+        "installed_sha256": "1ce5242d750ed29d773bc76d8380e3a348cbcd68815d235ffc9aa0b8c2fa7f12",
+        "source_sha256": "1ce5242d750ed29d773bc76d8380e3a348cbcd68815d235ffc9aa0b8c2fa7f12"
+      }
+    }
+  },
+  "status": "P1_P2_resolved_one_narrow_remaining_diagnostic_integrity_blocker"
+}

@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "decision": "revise_two_contract_gaps_before_implementation",
+  "design_version": "t8a2-offline-judge-design-v1",
+  "design_sha256": "3fdffa7e689a06f419dd1956e29f24b7a6f5ad6ea1cd5e363788fa1e4266fe67",
+  "scope": "Offline generic mocks/cache/observation/barrier design only; no endpoint/provider implementation or real judge acceptance.",
+  "blocking_findings": [
+    {
+      "id": "B1",
+      "severity": "high",
+      "blocking": true,
+      "area": "reward_resolution / judge_request / backend contract",
+      "issue": "Original-completion/receipt binding is named but not specified as an enforceable API across all statuses. A caller-constructed FormatValidation can be coherent yet carry a different same-length final or a format-invalid receipt belonging to another slot; checking only shape, status or stored digest fields is insufficient.",
+      "correction": "Require original CompletionInput plus expected FormatRequest/slot identity and typed PublicTask at backend boundary. Revalidate task and contract derivation, match all four IDs and task problem ID, request/answer-contract versions and digests, raw length/truncation and recomputed admitted completion_digest. For valid receipts require final_json == original raw[start:end] plus accepted span bounds. For format_invalid, verify the same identity/raw binding before zero; handle raw_limit explicitly (length>32768, no completion digest, bound to original slot snapshot). Safest path is invoke accepted validate_format on the immutable snapshot within backend rather than accepting an untrusted supplied validation. Bind stored completion identity separately from content-based judge cache key.",
+      "acceptance_cases": [
+        "Swap format-valid receipts between different raw prefixes with identical finals: judge cache may be shared, receipts/slots may not.",
+        "Swap task/kind/eta contract, IDs, truncation flag or same-length final bytes: reject before transport/cache/ready-zero.",
+        "Attach another slot invalid/raw_limit receipt to a valid completion: must not produce zero.",
+        "Corrupt persisted receipt/request binding on replay: no ready slot/vector."
+      ]
+    },
+    {
+      "id": "B2",
+      "severity": "medium",
+      "blocking": true,
+      "area": "SQLite claim/attempt transitions, retry policy and acceptance A4/A7/A10",
+      "issue": "Claiming expired work is specified independently of durable attempt-budget/uncertain-execution checks. A4 permits B submission after A expires while default policy forbids automatic ambiguous duplicates. Current commit rule checks lease expiry but does not explicitly reject a response after its attempt deadline while the longer lease is still active.",
+      "correction": "In one BEGIN IMMEDIATE transaction, classify prior attempt intent/execution uncertainty, enforce default no-ambiguous-resubmission policy, reserve remaining per-session/observation attempt budget and allocate fence/attempt before any send. Claim expiry alone is not permission to call. Explicitly freeze an opt-in ambiguous-retry policy for the A4 race fixture; preserve default no-duplicate behavior in its own test. Successful commit must also verify attempt deadline/transport completion validity, not only unexpired claim lease; late responses remain append-only evidence. One-attempt observations recovered after uncertain intent become immutable unavailable terminals without a replacement call.",
+      "acceptance_cases": [
+        "Crash after durable intent or expire active A; default policy and calibration send zero replacement calls even if claim is reclaimable.",
+        "Explicit opted-in race A4 retains both outcomes and immutable B winner.",
+        "Two resolvers racing for last budget slot cannot exceed the persistent budget.",
+        "Reply after attempt deadline but before lease expiry is logged, unavailable and absent from cache/ready slots."
+      ]
+    }
+  ],
+  "nonblocking_corrections": [
+    {
+      "severity": "low",
+      "area": "inputs_sha256.cmt_rl_project_plan.md",
+      "issue": "Recorded plan hash differs from current PM-owned plan.",
+      "correction": "Refresh the design input pin or reference an archived exact plan snapshot before freezing implementation inputs. Other seven input pins currently match."
+    }
+  ],
+  "accepted_design_elements": [
+    "Exact Decimal numeric lexeme validation and integer-tick storage; all five anchors accepted globally without rounding/clipping",
+    "Literal public rubric equals pinned public_rubric_spec; system-template SHA256 matches; no private review examples included",
+    "Full runtime/model/template/messages/wire/settings fingerprint with distinct mock namespace and preserved original final bytes",
+    "WAL/FULL SQLite, immutable successes/outcomes, fencing and late-outcome retention; unknown usage remains unknown",
+    "Fresh calibration observations isolated from training cache; cache-only zero calls/claims; immutable failed observations retained",
+    "Whole immutable rollout snapshot, duplicate-request versus slot distinction, no partial consumable vector, exact policy/batch replay",
+    "No live HTTP implementation or dependency on running endpoint; frozen T6/T8a1 modules and environments preserved"
+  ],
+  "local_judge_context": "V1 operational probe passed but rubric feasibility failed on the secondary-error case; local model is not approved for calibrated reward use. Does not block offline generic implementation once these design gaps close.",
+  "activity": {
+    "production_views_opened": false,
+    "inference_or_network_calls": false,
+    "new_physics_groups": 0,
+    "worker_or_probe_source_edits": false
+  }
+}

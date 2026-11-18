@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-18T05:25:25.369298+00:00",
+  "decision": "source_changes_required_before_C0_execution_clearance; actionable findings sent while remaining gate audit continues",
+  "reviewed_source_sha256": {
+    "results/reviews/probe_t9_cpu_native_layouts.py": "31dc5746ec98fa36ec14dda7337c6dfea9ac05015dfa0b1cc2f44c9325261e4e",
+    "results/reviews/run_t9_cpu_native_layouts.py": "3fa0fa3e3cf0c456fe11377d9e78617cef77250b08bc65e76d371e640e8b96ad"
+  },
+  "reviewed_source_snapshot": "artifacts/t9-cpu-recovery/c0-worker-source-v1",
+  "findings": [
+    {
+      "id": "C0-W1",
+      "severity": "medium",
+      "source": "results/reviews/probe_t9_cpu_native_layouts.py",
+      "lines": [
+        67,
+        68,
+        406,
+        410,
+        418
+      ],
+      "finding": "Preflight rejection can modify an output directory not created by this invocation. If OUTPUT already exists and has no failure.json, the freshness assertion raises, but the module-level exception handler sees OUTPUT.is_dir() and calls save(failure.json). It appends a new artifact to a prior completed/partial original, with WRITTEN reset0.",
+      "basis": "Static control-flow reproduction only; no script function or native code executed.",
+      "correction": "Track explicit output_created_by_this_child/ownership, set only AFTER this invocation successfully mkdir(exist_ok=False). Write child failure evidence only when that ownership flag is true; preflight failures before ownership leave existing OUTPUT byte-for-byte/file-set unchanged and are recorded by supervisor. Do not loosen freshness or one-attempt rules.",
+      "regression": "Harmless stub/std-source test: preexisting output with sentinel/report but no failure.json; fail preflight and require no directory/content change. Fresh owned-output failure must still retain failure/partial evidence."
+    },
+    {
+      "id": "C0-W2",
+      "severity": "medium",
+      "source": "results/reviews/probe_t9_cpu_native_layouts.py",
+      "lines": [
+        251,
+        263,
+        282,
+        293,
+        305,
+        311,
+        339,
+        378,
+        409,
+        418
+      ],
+      "finding": "Unexpected native keysets are asserted before they enter persistent failure evidence. native_keys is appended only AFTER normalization, tensor writes and S1b validation, and written only in final successful report. A failing group/scheduler/moment keyset assertion retains only a generic assertion traceback/partial file names; the observed keyset that caused the single-original interoperability failure is lost.",
+      "correction": "Before each native shape/keyset check or normalization, snapshot bounded primitive diagnostics: capture step, expected/observed group/scheduler and per-parameter moment keysets, parameter identities/names and relevant dtype/device/shape metadata. Persist them before risky checks or include a maintained bounded diagnostic_context in the owned-output failure record. Do not serialize arbitrary native objects, coerce/strip fields, rerun, or adapt parsers.",
+      "regression": "Harmless mock/stub capture paths with extra/missing group, scheduler and moment keys must halt and retain exact observed keysets in bounded immutable failure evidence. Keep overall16MiB bound."
+    },
+    {
+      "id": "C0-W3",
+      "severity": "medium",
+      "source": "results/reviews/probe_t9_cpu_native_layouts.py",
+      "lines": [
+        183,
+        184,
+        364,
+        382
+      ],
+      "finding": "torch.equal(p,frozen[n]) checks numerical element equality, not byte identity, while the design/report claim bitwise-unchanged frozen parameters. IEEE +0.0 and -0.0 compare numerically equal despite different FP32 bits. Current native roundtrip torch.equal is likewise numerical equality (dtype/shape are separately checked).",
+      "basis": "Static semantic inference from installed Torch equal documentation (torch/_torch_docs.py:4064-4084); no Torch demonstration executed.",
+      "correction": "For the promised frozen bitwise check, compare detached contiguous CPU FP32 byte views against independently cloned snapshots (e.g. uint8 views with exact shape/dtype checks), or compare canonical raw tensor bytes. Keep ordinary finite checks. Use the same byte check for roundtrip if claiming bitwise serialization. Do not change fixed model/optimizer schedule or widen C0 scope.",
+      "regression": "Use harmless byte-comparison helper/stubs now if desired; eventual explicitly authorized native probe must enforce actual bytes. Do not execute native signed-zero tests under this audit authorization."
+    }
+  ],
+  "source_edits_performed": false,
+  "positive_source_checks": {
+    "native_optimizer_group_keys": [
+      "amsgrad",
+      "betas",
+      "capturable",
+      "decoupled_weight_decay",
+      "differentiable",
+      "eps",
+      "foreach",
+      "fused",
+      "initial_lr",
+      "lr",
+      "maximize",
+      "params",
+      "weight_decay"
+    ],
+    "native_moment_keys": [
+      "exp_avg",
+      "exp_avg_sq",
+      "step"
+    ],
+    "native_StepLR_keys": [
+      "_get_lr_called_within_step",
+      "_is_initial",
+      "_last_lr",
+      "_step_count",
+      "base_lrs",
+      "gamma",
+      "last_epoch",
+      "step_size"
+    ],
+    "keyset_basis": "Read actual pinned Adam/AdamW/StepLR sources; checked prototype guards and unchanged S1b expectations. Static source compatibility, NOT native execution proof.",
+    "runtime_source_pins": {
+      "trl/trainer/grpo_trainer.py": {
+        "expected": "bb6905182acf2ec426f1dc9ffc37e5210d58ee47d2764f7cf12dbb90a4a28954",
+        "actual": "bb6905182acf2ec426f1dc9ffc37e5210d58ee47d2764f7cf12dbb90a4a28954",
+        "matches": true
+      },
+      "transformers/trainer.py": {
+        "expected": "c3eac8fa28bda6330fd4dee131e7fe7d9bdc0fa35d9de944fce52cb97b379bab",
+        "actual": "c3eac8fa28bda6330fd4dee131e7fe7d9bdc0fa35d9de944fce52cb97b379bab",
+        "matches": true
+      },
+      "torch/optim/adamw.py": {
+        "expected": "3112d8799ef9ab608b855a5708087d5576971463923c41d4a6a227006871f551",
+        "actual": "3112d8799ef9ab608b855a5708087d5576971463923c41d4a6a227006871f551",
+        "matches": true
+      },
+      "torch/optim/adam.py": {
+        "expected": "b099132d262d6cb16eefa48ab4bae789a0655cafb8571e421ef4fe3d2ff7c34c",
+        "actual": "b099132d262d6cb16eefa48ab4bae789a0655cafb8571e421ef4fe3d2ff7c34c",
+        "matches": true
+      },
+      "torch/optim/lr_scheduler.py": {
+        "expected": "f0ab0a6ec222e2b9352628c7f68b743d9092a8c007d07eb90e46a0f2322be3ed",
+        "actual": "f0ab0a6ec222e2b9352628c7f68b743d9092a8c007d07eb90e46a0f2322be3ed",
+        "matches": true
+      }
+    },
+    "Qwen_source_pins": {
+      "transformers/models/qwen3/modeling_qwen3.py": {
+        "expected": "4b95c371fd26d40c69083dab36ac1eafd8cf82b415a0bb827275097c5ad2305b",
+        "actual": "4b95c371fd26d40c69083dab36ac1eafd8cf82b415a0bb827275097c5ad2305b",
+        "matches": true
+      },
+      "transformers/models/qwen3/configuration_qwen3.py": {
+        "expected": "27863e9718fdbc899f2d0e567621e4d3d36d8dc500c1d54b49dba4242d08d2bd",
+        "actual": "27863e9718fdbc899f2d0e567621e4d3d36d8dc500c1d54b49dba4242d08d2bd",
+        "matches": true
+      }
+    },
+    "other_conditions": "CPU/offline/thread env before numeric imports; CPU Torch/device/dtype checks; three fixed CE-only steps and frozen seeds; explicit finite gradient/loss checks; supervisor original180s deadline and bounded32KiBlog/16MiB output arithmetic inspected. No RL/Trainer/generation/production/restore claims."
+  },
+  "remaining_review": "Inspect newly supplied c0-execution-candidate-v1.json exact pin set and harmless supervisor fault-test evidence read-only; final supplementary audit can reference this immutable initial record. Future actual execution approval is intentionally absent and is not itself a source finding.",
+  "activity": {
+    "native_imports": 0,
+    "probe_or_supervisor_execution": 0,
+    "native_model_Torch_NumPy_safetensors_execution": 0,
+    "production_rows": 0,
+    "GPU_network": 0,
+    "source_changes": 0
+  }
+}

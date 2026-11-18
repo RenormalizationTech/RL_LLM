@@ -1,0 +1,75 @@
+{
+  "blockers_to_direction": [],
+  "created_utc": "2026-11-18T12:52:01.243479+00:00",
+  "decision": "clear_operational_direction_and_exact_helper_reuse_only_not_final_source_or_execution_clearance",
+  "independent_static_checks": {
+    "18_declarations_AST_equal_after_only_two_distinct_namespace_literal_reversals": {
+      "Owned": true,
+      "capture": true,
+      "cleanup_owned": true,
+      "decode": true,
+      "discover_owned": true,
+      "encode": true,
+      "identity": true,
+      "pid_namespace_identity": true,
+      "proc_info": true,
+      "read": true,
+      "read_fd": true,
+      "reconcile_owned": true,
+      "ref": true,
+      "refresh_owned": true,
+      "require": true,
+      "sha": true,
+      "tracker_accounting": true,
+      "tracking_observation": true
+    },
+    "constants": {
+      "CAP": 16777216,
+      "LOG_CAP": 1048576,
+      "RESERVE": 65536,
+      "STATUS_CAP": 65536,
+      "WALL_NS": 180000000000
+    },
+    "namespace_replacement_occurrences": 3,
+    "no_helper_top_level_launch": true,
+    "proposal_input_pins_match": {
+      "artifacts/judge-fixtures/s2d/actual-independent-reference-v3/manifest.json": true,
+      "results/reviews/judge_fixture_s2c_operational_acceptance.json": true,
+      "results/reviews/judge_fixture_s2d_exact_packet_addendum_v4.json": true,
+      "results/reviews/judge_fixture_s2d_source_implementation_approval_v1.json": true
+    }
+  },
+  "required_before_future_launch_source_freeze": [
+    {
+      "correction": "Freeze combined helper output cap16MiB (CAP=16777216), including reserves/audit+child outputs; proposal32MiB is only an outer ceiling and cannot supersede exact stricter helper. Freeze exact tree depth3/entries256 and bounded expected output layout before launch. No post-failure cap relaxation.",
+      "id": "INT-F1"
+    },
+    {
+      "correction": "Disambiguate fresh_catalog_constructions=49 as DIRECT supplied catalog construction only. Accepted validate_pool calls build_software_catalog internally once per49 successful validations: complete successful path has49 direct+49 rebuild=98 constructor invocations,49 validate_pool and7 certifications. Freeze actual code-object counter meanings and other nested verifier/format worker bounds from exact harness source, not inferred from49 public calls.",
+      "id": "INT-F2"
+    },
+    {
+      "correction": "Final harness/grant must bind corrected v2 source/wheel/env acceptance and all68 installed hashes, replacing reliance on original v1 source approval alone. Keep v1 negative source/wheel/env evidence historical; no current semantic solve/check while its blockers remain.",
+      "id": "INT-F3"
+    },
+    {
+      "correction": "Freeze child/bootstrap/output and independent final receipt consumer with trusted output identity, settled exact raw inventory, original absolute180s wholeparent clock including proof/evidence/finalization/cleanup, actual outer exit0 and matching complete receipt. Existing capture returns measured observations only; neither child success JSON nor provisional outcome alone is acceptance. CPU120/AS512MiB/FSIZE16MiB must be effective readback, per-process/inherited not aggregate containment.",
+      "id": "INT-F4"
+    }
+  ],
+  "reviewed_sha256": {
+    "results/reviews/audit_c1_native_original_pm_v4.py": "f0209e82b999aaa7aa5bc39756815594d84db70838f72898cdc03c9b413a982f",
+    "results/reviews/judge_fixture_s2d_actual_integration_protocol_proposal_v1.json": "882c92296687c601b17eba63c6537c42f24ebaa19297e60fa81cc492b2b31a09",
+    "results/reviews/judge_fixture_s2d_outer_mechanism_reuse_pm_v1.json": "6dbb392fa3423757f6402517eb6ae44eff5078bfe4dff8ea4b871e3750b275a4",
+    "results/reviews/s2d_outer_mechanism_pm_v1.py": "71f61794b9a1152f1e462d38005b112050faf042ab504c9eb43aaac03c439a2a"
+  },
+  "schema_version": 1,
+  "scope": "Future one-shot seven-existing-anchor actual software integration direction; not mathematical golden authority, production calibration, judge quality, ML training or execution grant.",
+  "source_review_notes": [
+    "One Popen per capture; original monotonic anchor supplied externally and never reset. Reused method has no import-time launch and no core/model imports.",
+    "Missing-only process retirement and controlled samePID/startticks inherited-to-self session transition remain exact accepted code; no lifetime32reinterpretation or complete launch-history claim.",
+    "Owned FD/nofollow tree reads, no-overwrite capture, failure cleanup/identity errors and bounded raw stdout/stderr semantics match accepted mechanism. Final wrapper must retain original exceptions and preserve failure evidence even if result/evidence settlement fails.",
+    "Freeze both outcome branches: genuinely checked quota_infeasible is acceptable integration evidence, not a reason to refill/renominate. Operational unavailable is preserved failed/limited integration evidence, not accepted infeasibility.",
+    "No new fixtures/launches/core calls/solver calls/checker calls/processes performed for this review; AST and raw source reads only."
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "decision": "authorize T9CPU S0 contracts and opaque artifact storage ONLY",
+  "inputs_sha256": {
+    "results/reviews/t9a_cpu_compatibility_recovery_design_v2.json": "fdc2849e608ffff7db9d415535cf51743c238cd5c1fafc2e9fea2d2f963154f2",
+    "results/reviews/t9a_cpu_design_pm_review.json": "1358b767853267cd5b38185f71caf140de72376b9944fc17043ad0449ea06667",
+    "results/reviews/t9_cpu_recovery_pm_requirements.json": "7a31c5e812e263f9bd1f861848587825a40277f3ff55bc94657f02d8e58d4d72",
+    "results/reviews/judge_fixture_s1_acceptance.json": "69d058b16d492f727d0f6a0cfb98efa9800902b614540d90d823d8eafcb12cb0"
+  },
+  "new_sources": [
+    "tools/__init__.py",
+    "tools/t9_cpu_recovery/__init__.py",
+    "tools/t9_cpu_recovery/contracts.py",
+    "tools/t9_cpu_recovery/artifacts.py"
+  ],
+  "new_tests": [
+    "tests/test_t9_cpu_recovery_contracts.py",
+    "tests/test_t9_cpu_recovery_artifacts.py"
+  ],
+  "scope": "Stdlib-only JSON contracts, explicit acyclic object references, bounded opaque-file storage, immutable atomic bundle publication/chain inspection and pure synthetic bytes tests. No Torch/tensor decoding, model/generation, training loop, GPU, network, production rows, G4mutation or actualcheckpointclaims.",
+  "bounds": "Designv2 finite bounds apply; byte caps exact/oneover, duplicate/nonfinite/type/extra/purpose/whitelist and badhash/ref tests. Commit chain must fail closed on conflicts; no arbitrarynewest selection.",
+  "deferred": "Generationkwargs addendum, tensor layout/load validation, tiny/harness/runner modules, sourceexecutionreview and actualCPUmodel/recoverycampaign gate. S0 success alone is not T9aortransactionaltraining recovery acceptance.",
+  "frozen": "All58acceptedcoremodules/tests/envs plusstage49tool preserved. NewCPUrecoveryenvprepared separately only."
+}

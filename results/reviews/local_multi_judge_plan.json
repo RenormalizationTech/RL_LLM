@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "plan": "cmt-local-multi-judge-planning-v1",
+  "status": "CPU-only scientific planning; no execution, downloads or data-view access authorized by this artifact",
+  "recommendation": "Compare installed models on development evidence, then freeze ONE scored judge for the initial RLAIF condition. Use the other only for declared development diagnostics. A two-model fusion is an optional separately frozen condition, not an automatic fallback.",
+  "source_pins": {
+    "artifacts/local-judge/tags-discovery.json": "4013bae5656906c4f50c3a2bcfcc0f4d70b073c2edbdc8ef13aa201d42f6a80b",
+    "results/reviews/local_judge_feasibility_science_review.json": "669b7477842a7a2def6f74dffa6736da9c3670a370b7479100416708418d66a2",
+    "results/reviews/judge_calibration_blueprint.json": "f39cfdd45fcae5c3b481edee6e88a94e9417e18c1b5d769e78a03f16bc770315",
+    "results/reviews/judge_calibration_blueprint_pm_review.json": "c88ac200899146e7d44ecc39fbb5030f34ca7225ef5fe4dc90223a88f56cde4a",
+    "artifacts/local-judge/cpu-feasibility-v2-thinking/USER_PAUSED.json": "5e1ecd485509527502345ac90e8ee418ede131b6326eeb6811ef615ac068b527"
+  },
+  "candidates": [
+    {
+      "catalog_name": "gemma4:31b",
+      "manifest_digest": "6316f0629137b426c9d9b853ffc4c8209589f30ee39aebede6285096c0ff47e7",
+      "catalog_family": "gemma4",
+      "catalog_parameters": "31.3B",
+      "quantization": "Q4_K_M",
+      "catalog_size_bytes": 19868981791,
+      "provenance": "Existing PM-verified isolated manifest/blobs/runtime; revalidate exact pins for any later condition. Different declared family from Qwen3 policy, not proof of independent errors/pretraining.",
+      "existing_evidence": "No-thinking software probe scores1,0,1 against1,0,.75: operational pass, rubric failure. Thinking v2 USER_PAUSED with uncertain first attempt, no completed outcomes in pause record."
+    },
+    {
+      "catalog_name": "qwen3.8:latest",
+      "manifest_digest": "22130167c4c20e20c7b71454612966ca8e8171e9b3cc8ab6ce8aa6cbfec79643",
+      "catalog_parent": "qwen3.8:27b-q4_K_M",
+      "catalog_family": "qwen35",
+      "catalog_parameters": "27.3B",
+      "quantization": "Q4_K_M",
+      "catalog_size_bytes": 17741872154,
+      "provenance": "Catalog digest is a candidate pin, not sufficient proof of official upstream provenance. Before use verify installed exact manifest/blob hashes, upstream lineage/license, Modelfile/system/template/tokenizer and runtime compatibility from provenance metadata. Avoid all custom uncensored aliases.",
+      "independence": "Separate larger checkpoint, not the policy itself or its adapter, but Qwen lineage may correlate errors with Qwen3 policy; disclose this limitation relative to Gemma."
+    }
+  ],
+  "nonnegotiable_boundaries": [
+    "GPU-dependent RL_LLM remains paused; both GPUs belong to other work. Future probes CPU-only with explicit CPU placement, four-thread resource bound and one request at a time; no server startup/model load in this planning task.",
+    "No paid provider, policy self-judge, verifier substitution, reference-based AIF reward or hidden cross-check fallback.",
+    "Judge sees frozen public rubric/problem plus exact format-valid final only. Private independent physics truth/component annotations are evaluation-only.",
+    "No production parameter/structural-test rows; untouched50 judge_acceptance groups reserved for one final frozen condition."
+  ],
+  "prospective_sequence": [
+    {
+      "gate": "M0 metadata",
+      "action": "Freeze both exact model/runtime/template/tokenizer/quantization identities and native mode support; verify all installed blobs without downloading. Pin observation budgets before calls. No custom aliases with uncertain provenance."
+    },
+    {
+      "gate": "M1 software feasibility",
+      "action": "Use same three already-excluded nonzero_cubic software finals and private expectations1,0,.75. Apply exact Decimal final parsing, native render/token counts, CPU placement and finite request/overall deadlines. Each new configuration has its own namespace, explicit setting differences and one attempt/case. Reuse prior completed evidence only as historical reuse. Do not rerun paused v2 as if no attempt occurred.",
+      "comparison": "Prespecify comparable context/output budgets and supported native modes before either new condition. If architecture templates/modes differ, record model-specific rendering and compare deployed configurations, not isolated model-family effects. Freeze maximum two prospective configurations per model before a new software campaign; no open-ended search."
+    },
+    {
+      "gate": "M2 tuning role only",
+      "action": "After operational screens, build independently annotated fixtures on all50 judge_rubric_tuning groups (20P1,20SW,10normal) under accepted blueprint. Same fixture finals for both models; no model-specific easy subsets. Blueprint260 observations per frozen candidate configuration, including40 fresh repeats; two single configurations imply520 observations, not an execution authorization. Freeze actual CPU-time/request budgets using observed latency before launching."
+    },
+    {
+      "gate": "M3 select and freeze",
+      "action": "Select at most one operationally viable condition using only tuning metrics under the rule below; freeze weights/runtime/rubric/template/decoding/score schema and all cache/retry settings. Keep every attempted model/configuration and failure in the report."
+    },
+    {
+      "gate": "M4 untouched acceptance",
+      "action": "Evaluate only the selected frozen scored condition on all50 untouched judge_acceptance groups under the full blueprint gates. No selecting the better model on acceptance, no swapping to runner-up after failure. A revised condition requires genuinely fresh disjoint acceptance groups, not more mutations of the same50. Calibration launch remains a separate recorded PM/science gate within existing authorization."
+    }
+  ],
+  "selection_rule": {
+    "preregister_before_tuning_calls": true,
+    "eligible": "Operational completeness and all blueprint binary/critical-zero/graded/equivalence/stability gates met on tuning. This screen is not independent acceptance. No model is eligible merely through agreement with the other.",
+    "ranking": "Among eligible configurations: higher minimum family binary agreement, then higher graded-panel exact agreement, then lower unique-case anchor MAE, then lower measured latency; exact tie uses fixed model-order Gemma then Qwen. Statistical differences on50 groups are uncertain, not proof of superiority.",
+    "if_none": "Do not launch primary RLAIF or silently lower gates. Consider bounded prospective rubric/runtime revision using tuning only, or the download criteria below. Preserve failures and acceptance isolation."
+  },
+  "separate_measurements": {
+    "per_model": "Privately evaluate score==1 binary classification by class/family; exact critical-zero; anchor confusion/MAE; equivalence, fresh-repeat variability and unavailable/latency rates. Apply exact Decimal anchors before float conversion. Report group-level uncertainty per blueprint.",
+    "cross_model": "On identical planned cases report all-outcome availability table, exact anchor agreement, binary agreement/disagreement, signed/absolute anchor differences, family/anchor breakdown and privately adjudicated correct-correct/correct-wrong/wrong-correct/wrong-wrong cases. Agreement may be shared error; disagreement is not evidence either model is right. Denominators include unavailable outcomes; do not report complete-pair agreement alone without coverage.",
+    "uncertainty": "Multiple variants/repeats of one group are correlated. Use paired/group-level comparisons; two models do not provide independent ground truth or a majority."
+  },
+  "optional_ensemble": {
+    "default": "Not recommended for initial main run: two members increase CPU cost and disagreement-induced stalls; neither agreement nor model count establishes truth.",
+    "allowed_example": "If prospectively selected using tuning, a strict consensus condition emits anchor a only when BOTH independently obtained valid member scores equal exact anchor a. Unequal anchors or any unavailable member produce unavailable with no numerical reward. Two unequal votes are a tie, never a majority.",
+    "forbidden": "No disagreement->0, averaging/rounding into a new anchor, accuracy-weight selection using acceptance labels, verifier tie-break, repair prompts, best-of resampling or dynamic stronger-model fallback.",
+    "coverage": "Log both member outcomes and disagreement. No dropping disagreeing slots; all-or-nothing reward barrier stays pending. Disagreement is terminal unavailable under default no-retry policy, not a cue to poll models again. If disagreement prevents operational completeness, ensemble condition is infeasible.",
+    "calibration": "Fusion policy must be frozen before untouched calls and satisfy full independent graded/availability gates as a scored system. Both members receive their own fresh scheduled observations. It may be chosen INSTEAD of a single judge before acceptance, not added after inspecting acceptance results."
+  },
+  "identity_and_recovery": {
+    "member_cache": "Fingerprint each member exact manifest/blob/runtime/template/tokenizer/quantization, resolved settings/seed/mode/schema, exact messages/wire/final bytes. Model aliases alone are not identity. Mock namespaces cannot satisfy real caches.",
+    "ensemble_cache": "Fingerprint ordered member-spec digests, exact member request fingerprints, aggregation version/rules, agreement/availability policy and output schema. Store immutable member provenance and fused success; disagreement is not cached zero.",
+    "slots": "Original completion/contract/four-ID/policy/slot binding remains separate from shared content cache. Duplicate finals may share member successes, never lose original slots/cardinality.",
+    "retry": "No implicit retries on unavailable/disagreement. Per-request/observation and total campaign budgets persist; uncertainty/lease expiry does not imply nonexecution. Any allowed future retry policy is frozen and counted without message/settings changes.",
+    "freshness": "Calibration replicates bypass training success cache and execute genuinely fresh member observations with identical visible requests. Cache hits/resume are historical reuse, not additional measurements.",
+    "paused_v2": "Preserve USER_PAUSED and original first-attempt intent/raw evidence. Treat execution as uncertain unless a complete outcome is independently reconciled; never auto-retry or count it as a fresh observation. CPU planning resumption does not resume that inference campaign. A later new software campaign needs explicit version/prespecified observation accounting and cannot erase this uncertain attempt."
+  },
+  "download_criteria": {
+    "timing": "Only after installed provenance-pinned candidates have been compared on bounded software/tuning evidence; no downloads now.",
+    "trigger": "Neither installed condition meets required graded/critical/reliability gates, or measured CPU/context/throughput is demonstrably infeasible under frozen resource budget. Failure of one correlated software case alone is insufficient to claim a universally better replacement is needed.",
+    "candidate_evidence": "Identify official upstream provenance/license, immutable revision and complete integrity metadata; plausible mathematical/instruction-following capability, separation from actor weights, CPU-supported architecture/quantization, storage/RAM/context footprint and attainable throughput. Metadata/benchmarks guide candidacy, not calibration success.",
+    "bounded_scope": "Prespecify one replacement candidate and evaluation budget before downloading; disclose all unsuccessful conditions. User permits downloads when needed, so routine authorized retrieval needs no invented new permission step; PM/science implementation/resource gates still apply.",
+    "acceptance": "Use software/tuning only for selecting replacement. Preserve untouched50 for final condition; consumed acceptance groups cannot be restored by a download."
+  },
+  "activity": {
+    "inference_or_api_calls": false,
+    "downloads": false,
+    "server_startup_or_model_loading": false,
+    "GPU_use": false,
+    "production_views_opened": false,
+    "new_physics_groups": 0,
+    "source_implementation": false
+  }
+}

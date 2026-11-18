@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "decision": "accept27 fixed software predicate traces only",
+  "science_review_sha256": "dd98ba93d9f51368bdacb1d72b2729d30ebcc8ed9cc3cfe8023403a3f28b21f1",
+  "audit_sha256": "b7f1594380ce58e5cc2a00febdee64b813844cfdf7af50ac452e24b7e5dc9276",
+  "scope": "Private exact Fraction-vector decision-rule audit outside runtime package",
+  "not_validated": [
+    "arbitrary-expression parser",
+    "general truth certifier or private grader",
+    "production fixture builder",
+    "RLAIF reward backend"
+  ],
+  "production_rows_opened": false,
+  "physics_groups_generated": 0,
+  "future_independence": "Worker constructor/scorer must be independently implemented and cannot copy this auditor as its own grading oracle."
+}

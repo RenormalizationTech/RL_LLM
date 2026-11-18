@@ -1,0 +1,52 @@
+{
+  "blockers": [],
+  "decision": "preliminary_source_clear_no_actionable_blockers",
+  "findings": {
+    "admission": "Accepted S1 grade_private only, original bounded raw and admitted spans bound to full original annotation; complete-map equality checked. Format rejection has no grade0. Duplicate detection is catalog-local and precedes target checks, including prior wrong-target graded rows.",
+    "authority": "Original process-local unchanged S1 authority required before grader. Exact7allowlist case/purpose/problem/proposed bytes and expected spec pin bound; new rubric instances revalidated. Hashes/copies/model_construct do not grant authority.",
+    "construction": "Full literal tables, ranked selectors, reduced Fraction arithmetic, SW mirrored assignments, partial core k=1 / floor(m/3)+1 and source/alternative spellings match independent1183goldens. All rejected/inactive/duplicate semantic alternatives retained. No derivation, grader or oracle import in pure constructor.",
+    "hashes": "Exact whitelisted semantic row/annotation/trace excludes fresh certificate derivative; separate full execution projection binds actual certificate. Domains/projections match reviewed v2spec and existingliteral hashvectors.",
+    "tier": "Active tier determined over full completed control inventory, partial then noncritical0 then criticalfallback. Inactive lower tiers retained. Unavailable pool never claims complete/infeasible and reserves every remaining descriptor position.",
+    "validation": "validate_pool verifies original authority and full annotation binding, reconstructs EVERY descriptor/candidate/rejection/tier, including excluded positions. Catalog schema/hash validation alone remains metadata, never certification."
+  },
+  "history": "Two advisor audit-harness failures (wrong PM script filename; assuming Pydantic constructor on capability dataclass) are retained under artifacts/judge-fixtures/s2b/science-review with source hashes. Both corrected; neither was a product finding.",
+  "independent_checks": {
+    "accepted_old_modules_unchanged": 60,
+    "all_packaged_modules_build_wheel_installed": 64,
+    "declared_paths_primary": 152,
+    "internal_abort_mock_retains_raw_and_reserved_tail": true,
+    "malformed_unregistered_authority_stops_before_grader": true,
+    "native_imports": false,
+    "new_oracle_calls": 0,
+    "pure_nomination_positions": 1183,
+    "raw_bytes_and_complete_maps": 234,
+    "supplementary_packaging_paths": 5,
+    "total_declared_paths_checked": 157,
+    "typing_markers": 2,
+    "wheel_entries": 71
+  },
+  "reviewed_runtime_source_lines": {
+    "fixture_catalog.py": "47-397",
+    "fixture_catalog_construct.py": "31-364",
+    "fixture_catalog_contracts.py": "60-697",
+    "fixture_catalog_spec.py": "Embedded constants checked by exact bytes; runtime freeze/functions1409-1441 read."
+  },
+  "reviewed_sha256": {
+    "artifacts/judge-fixtures/s2/s2b-catalog-addendum-v2.json": "7af8fc4e6dee1f6713c89d4f6ffb85192b64ae478a7fdebb8c618487f02bc188",
+    "artifacts/judge-fixtures/s2b/implementation/handoff.json": "536130ffb357574a5a07cf8f22e71fba982904ef7626c2cbd351e2aab43f904f",
+    "results/reviews/audit_judge_fixture_s2b_pm.py": "183a908d648b1c853d2d4dfd0469c062745b721f04f08881d6823b455a68e515",
+    "results/reviews/audit_s2b_science_source.py": "a2868ecc0ea84fc7f59980996171ce0e22c2bdef14741436018856d3d0ddc4b1",
+    "results/reviews/judge_fixture_s2b_candidate_reference.json": "03552e24d6c4cf41dfe4f49234b60cf0361a2097e1a4162557bc642513b39cba",
+    "results/reviews/judge_fixture_s2b_pm_audit.json": "95e12a7c2bd13283a068baf056d272f4d284d4c8b77fe0b8f3d8b69bd5e446cb",
+    "results/reviews/judge_fixture_s2b_pm_pin_audit.json": "5a4288a41f5cbd1044c32f7208fea1b1ec265e87432cab08cc83cc5f7c91f68c",
+    "results/reviews/judge_fixture_s2b_software_bindings.json": "216e03b89a17b7279bc0d7f4e614c6fe746266de6a6500affd998f5263199ddf",
+    "src/cmt_rl/fixture_catalog.py": "38a5fae984664ee2c8c67463015683b97bbcd5db064e7377552daed9871bd7f2",
+    "src/cmt_rl/fixture_catalog_construct.py": "74baa810abff267101a15b0568ca7784b78f0e8fdc88006e039a9b147de3a299",
+    "src/cmt_rl/fixture_catalog_contracts.py": "4718c4546903389932b38f0cb1324efedba0387a46de382a85c53ac1d982714b",
+    "src/cmt_rl/fixture_catalog_spec.py": "f99db2a8056d4ab2ce09375db5f920fc65c9a9b14f2864c2f46f00b7954f6008",
+    "tests/test_fixture_catalog.py": "79140a52f9e29545dc2905d90f694ed44bd24cfe3a96f744f95649c54e6ac0fa",
+    "tests/test_fixture_catalog_construct.py": "bbb2064720837f9996196ed44718c67b69bbc94ceebb951b4231799d1c1c9519",
+    "tests/test_fixture_catalog_spec.py": "c2b767efe57de5ff06c2fbe6b3af747895ab935770e99ce7fc83cf9cac4105bb"
+  },
+  "schema_version": 1
+}

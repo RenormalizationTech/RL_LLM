@@ -1,0 +1,7 @@
+{
+  "status": "passed_consumerV3_only_removes_three_invented_CandidateRef_fields",
+  "inverse_AST_equals_V2": true,
+  "source_sha256": "7e847c5632e9c0971034665783c1814c9c9f61c817f459880e55f16e106beb7f",
+  "accepted_schema_source": "src/cmt_rl/fixture_solver_contracts.py:CandidateRef declares only catalog_id,position",
+  "new_semantic_calls": 0
+}

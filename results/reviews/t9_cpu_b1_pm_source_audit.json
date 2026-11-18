@@ -1,0 +1,42 @@
+{
+  "decision": "independent_PM_literal_profile_and_frozen_pin_audit_passed",
+  "handoff_sha256": "be1057352da46b9cf60bab6806aa62ea452025d19aebda9c58d05baf29d21a83",
+  "native_imports": false,
+  "pin_counts": {
+    "evidence_sha256": 21,
+    "input_sha256": 31,
+    "runtime_source_sha256": 19,
+    "source_sha256": 4,
+    "source_snapshot_sha256": 4
+  },
+  "profile_source_literal_bytes_equal_four_independent_SCI_references": [
+    {
+      "K": 1,
+      "bytes": 5074,
+      "mode": "scripted",
+      "sha256": "47231697fe64cf9d7cbb10714ce58b0a898653400f2546720580ba21ee559b59"
+    },
+    {
+      "K": 2,
+      "bytes": 5074,
+      "mode": "scripted",
+      "sha256": "bb7866ec2beb107a67343be179f5b3678e548fd41fd6839f31fcdf57552d65ac"
+    },
+    {
+      "K": 1,
+      "bytes": 5069,
+      "mode": "sampled",
+      "sha256": "cd7a5c0d4b66d45dc4261d603b3845cceecd871755630e98e07bd6e88abb6bbb"
+    },
+    {
+      "K": 2,
+      "bytes": 5069,
+      "mode": "sampled",
+      "sha256": "415c929d4cff7c2583c72c0cb15a255dd24fbe52a862c9d319d0678c2841e240"
+    }
+  ],
+  "review_harness_history": "Initial literal unpack expected3 fields; source tuple includes a fourth declared hash. Corrected auditor to check all4; no product/source change or native run.",
+  "schema_version": 1,
+  "scope": "Source/goldens audit only; source acceptance awaits SCI closure. No native training/graph/restore authority.",
+  "token_reference_readback": "results/reviews/t9_cpu_b1_reference_pm_readback.json"
+}

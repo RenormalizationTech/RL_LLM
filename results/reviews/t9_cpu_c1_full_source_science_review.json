@@ -1,0 +1,128 @@
+{
+  "activity": {
+    "GPU": false,
+    "harmless_stdlib_probes": true,
+    "native_execution": false,
+    "native_imports": false,
+    "network": false,
+    "production_rows": false,
+    "worker_files_edited": false
+  },
+  "created_utc": "2026-11-18T08:21:00.701288+00:00",
+  "decision": "source_gate_blocked_pending_three_narrow_corrections",
+  "execution_authorized": false,
+  "findings": [
+    {
+      "correction": "Remove HOME reassignment. Preserve secret exclusion and CPU/offline settings; use task-specific cache/output variables if required. Add a regression asserting no project HOME override.",
+      "finding": "launch_environment repurposes HOME as WORKSPACE, contrary to the explicit developer instruction.",
+      "id": "C1-PM-S1",
+      "line": 274,
+      "severity": "high",
+      "source": "tools/t9_cpu_recovery/run_c1_trainer_probe.py",
+      "source_sha256": "798dc65299b7527b124864901c3f4114834dd0fd602f9b5e61d066c6a35c89a1",
+      "status": "confirmed_mandatory_source_correction"
+    },
+    {
+      "correction": "Carry one original parent start/deadline through supervision and finalization without resetting it; check remaining budget before bounded hashing/publication stages and after settled publication. Freeze an external completion consumer requiring actual parent exit 0, measured whole-parent elapsed <=180 seconds and exact matching evidence/marker receipt. Treat locally published markers as provisional absent that external qualification; preserve late publication bytes/failure evidence. Do not claim hard real-time fsync cancellation. Add a harmless delayed-finalization/publication regression.",
+      "finding": "The original wall clock covers child supervision but not complete parent finalization. supervision elapsed is captured before its own fsync; _native_verdict performs settled hashing, evidence and COMPLETE publication without reading the original deadline. A late finalizer can return passed and leave COMPLETE.",
+      "id": "C1-SCI-S1",
+      "lines": [
+        121,
+        218,
+        278,
+        462
+      ],
+      "pm_question": "C1-PM-Q1",
+      "reproduction": {
+        "COMPLETE_exists": true,
+        "clock_reads": 0,
+        "current_clock": 181.0,
+        "supervised_elapsed_seconds": 179.9,
+        "verdict": "passed"
+      },
+      "severity": "medium",
+      "source": "tools/t9_cpu_recovery/run_c1_trainer_probe.py",
+      "source_sha256": "798dc65299b7527b124864901c3f4114834dd0fd602f9b5e61d066c6a35c89a1",
+      "status": "confirmed_source_gate_blocker"
+    },
+    {
+      "correction": "Use encode(normalize(actual)) == encode(normalize(expected)) for both guards, or equally strict typed canonical comparison. Add nested bool/int mismatch regressions. No change to any frozen real generation option; no claim that the actual runtime options are currently mismatched.",
+      "finding": "Normalized Python dict equality collapses bool and int, so prepared and full67 guards do not enforce identical typed configuration fields.",
+      "id": "C1-PM-S2",
+      "lines": [
+        1446,
+        1931
+      ],
+      "reproduction": {
+        "canonical_encoded_equality": false,
+        "normalized_python_equality": true
+      },
+      "severity": "medium",
+      "source": "tools/t9_cpu_recovery/c1_trainer_probe.py",
+      "source_sha256": "22eea98d239d548a438e10924a081cb4ae9f2d71255d20c9feff35dfe479156b",
+      "status": "independently_reproduced_source_gate_blocker"
+    }
+  ],
+  "handoff": {
+    "path": "artifacts/t9-cpu-recovery/c1-worker-implementation/handoff-v2.json",
+    "sha256": "7a90fa5b1e3e56e122f40a6a6e6f1c0fd92fcf624eb7c4cba104009eb3015e28"
+  },
+  "independent_evidence": {
+    "artifacts/t9-cpu-recovery/c1-worker-implementation/science-full-source-v2-probes.json": "68d19b4009a18f036fd2706b3b940dba3b14b722c1da35ba457c69266d461216",
+    "results/reviews/audit_c1_full_source_science.py": "dae79480da2696ecd9306e2524ddd487cd52fd6e92011624624bafa0310d7ca3",
+    "results/reviews/t9_cpu_c1_pm_source_pre_review.json": "6da211ebc09db39a713e8e7829f39a97f4afe4e2678838229485c36054ac351d",
+    "results/reviews/t9_cpu_c1_pm_source_pre_review_v2.json": "eea05440b4677d8cc9f246af7f2d213aa16b4f61ccdf28e8982a965b72cbd6a0"
+  },
+  "limitations": [
+    "Static source review and narrow metadata probes do not establish actual native compatibility, CPU timing/memory, trainer success or recovery.",
+    "All negative source/evidence history remains preserved. Revised source must receive exact-pin fix review before a separate prospective execution gate."
+  ],
+  "reported_tests": {
+    "independent_broad_rerun": false,
+    "result": "passed_as_pinned_worker_evidence",
+    "tests": 30
+  },
+  "schema_version": 1,
+  "scope": "Frozen full C1 source review only; no native integration qualification or execution clearance.",
+  "source_review_observations": [
+    "Native imports/model construction remain behind independent execution approval and child reservation checks; this review did not enter those gates.",
+    "Generation delegates once to native model.generate with full 1618 prompt IDs; sole MinLength processor is delegated once and compared bitwise, original PAD/UNK/first-EOS exposure is retained without retokenization.",
+    "Full four original token/raw/RNG packets are saved before format or G4 reward work. Native reward callback binds all original slots, requests complete sealed vectors only and propagates exceptions; no reference fallback or manufactured varied rewards observed.",
+    "Constant groups legitimately use G4 format-policy zeros. Native no-grad disabled-adapter reference route and native shuffle remain delegated. No nonzero policy-gradient or adapter-change requirement is imposed.",
+    "Both native constructor seed sites are preserved; RepeatSampler shuffleFalse has no invented generator. Loader handles are observed at on_train_begin without fetching an extra batch.",
+    "Optimizer/gradient observations use native callback order; scheduler/global-step snapshots occur on_step_end. Observed-state manifests explicitly deny restore, committed graph and accepted 1024-profile qualification.",
+    "Partial-v2 exact-container/owned-process-group/output-directory identity protections remain present. No additional concrete scientific blocker found in the reviewed rollout/G4/observer paths beyond the three listed corrections."
+  ],
+  "source_sha256": {
+    "tests/test_t9_cpu_c1_metadata.py": "f3aac328c39a4ff1b410725509f1920553cf0d8929499cf5b242102401bfa30a",
+    "tests/test_t9_cpu_c1_supervision.py": "88130eb3eca9e08a09fde204686ab6fa3c850bb0ee9fe552e9757257f8106dde",
+    "tools/t9_cpu_recovery/c1_trainer_probe.py": "22eea98d239d548a438e10924a081cb4ae9f2d71255d20c9feff35dfe479156b",
+    "tools/t9_cpu_recovery/run_c1_trainer_probe.py": "798dc65299b7527b124864901c3f4114834dd0fd602f9b5e61d066c6a35c89a1"
+  },
+  "verified_pin_counts": {
+    "baseline_existing_file_pins": {
+      "count": 132,
+      "mismatches": []
+    },
+    "evidence_sha256": {
+      "count": 34,
+      "mismatches": []
+    },
+    "input_sha256": {
+      "count": 73,
+      "mismatches": []
+    },
+    "runtime_source_sha256": {
+      "count": 19,
+      "mismatches": []
+    },
+    "source_sha256": {
+      "count": 4,
+      "mismatches": []
+    },
+    "source_snapshot_sha256": {
+      "count": 4,
+      "mismatches": []
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "blockers": [],
+  "decision": "accept_C0_native_layout_interoperability_evidence_only",
+  "frozen_literal_byte_matches": [
+    "probe-optimizer-step0.json",
+    "probe-scheduler-step0.json",
+    "probe-cursor-step0.json",
+    "probe-optimizer-step1.json",
+    "probe-scheduler-step1.json",
+    "probe-optimizer-step3.json",
+    "probe-scheduler-step3.json"
+  ],
+  "history": {
+    "audit_harness_correction": "Initial audit confused 26-file output total with full-artifact total. Original script and failure explanation retained in artifacts/t9-cpu-recovery/c0-science-review; not a product failure.",
+    "preserved": true
+  },
+  "independent_byte_audit": {
+    "adapter_changes_each_step": true,
+    "child_seconds": 4.571979911997914,
+    "complete_artifact_bytes": 292515,
+    "gate_sha256": "0a69183b62106310b6780a3b9776b5d0c5e466077b896b01d26b9f3971478347",
+    "input_pins": 86,
+    "native_imports": false,
+    "output_bytes": 288760,
+    "raw_tensor_semantics_independently_recomputed": true,
+    "report_sha256": "0a6601e4434e7e8daf5541a45a4d5a57aa0b4ce931e13febfba056db3eec53e2",
+    "state_files": 16,
+    "status": "passed",
+    "supervision_sha256": "82da51a3a47093eb125cb33702f37b3014537c93b42bae4821d62586cf5788da",
+    "supervisor_seconds": 5.36156385904178,
+    "tensor_files": 9,
+    "total_files": 26
+  },
+  "reviewed_sha256": {
+    "artifacts/t9-cpu-recovery/c0-invocation-v1.json": "9a84510ea79ed8580d4d46d6d299c3e572acbe58e26cd5364cf464032c8c28ae",
+    "artifacts/t9-cpu-recovery/c0-supervision-v1.json": "82da51a3a47093eb125cb33702f37b3014537c93b42bae4821d62586cf5788da",
+    "artifacts/t9-cpu-recovery/native-layouts-v1/report.json": "0a6601e4434e7e8daf5541a45a4d5a57aa0b4ce931e13febfba056db3eec53e2",
+    "results/reviews/audit_t9_cpu_c0_science.py": "888549f6a82d3558da519bf0deb69160b419f726a2e4e59891dc108f142480a1",
+    "results/reviews/probe_t9_cpu_native_layouts_v3.py": "c037b4d56f1a10a173ca043a2c5b78e57cdf355575108aaf0dcb14ee9e0ead34",
+    "results/reviews/run_t9_cpu_native_layouts_v3.py": "92866b5c365d99f568756e1669fdd658a6ddd858862d0afa60993b8ba7b604a2",
+    "results/reviews/t9_cpu_c0_execution_approval.json": "0a69183b62106310b6780a3b9776b5d0c5e466077b896b01d26b9f3971478347",
+    "results/reviews/t9_cpu_c0_native_layout_design_science_review.json": "8e60a4095f9ecf78c87d6e8683eac8061a162de02990f23f2c8c0fc3a7be847a",
+    "results/reviews/t9_cpu_c0_worker_source_closure_v3.json": "79c52c6b0fd25325565a0f93a926eb2e41ffe236fedd9991b286465f51e74588",
+    "results/reviews/t9_cpu_state_reference.json": "af658bfbdac894c7e0783c8672c7adc78c1799949de2149324860a12451cd245"
+  },
+  "schema_version": 1,
+  "scope_limits": [
+    "Random tiny Qwen3/LoRA CPU-only native save/load and closed byte-schema interoperability with three ordinary CE/AdamW steps.",
+    "No recovery, checkpoint restoration, Trainer/GRPO/G4, original rollout, real model quality, policy training, GPU, native RNG restoration or transactional exactly-once claim.",
+    "CE losses are recorded finite observations, not independently recomputed from exported activations.",
+    "No native/model rerun or import was used for this review; only stdlib and previously accepted pure byte validators."
+  ],
+  "source_review": {
+    "frozen_base": "Pinned probe compares every frozen parameter bitwise after each CE step; tied base weights independently equal in retained base bytes. Intermediate frozen parameter snapshots are not separately exported, so all-step frozen status relies on source assertions and recorded completion.",
+    "native_metadata": "Recorded exact optimizer/scheduler/parameter keysets, identity order, CPU F32 shapes and scalar moment steps agree with closed normalized schemas. Native save/load byte comparisons occur in pinned source; report metadata matches independently decoded file headers.",
+    "preflight": "All 86 gate inputs, approved probe/supervisor, candidate, prepared primary runtime sources and both Qwen source files match. CPU/offline/thread environment and network audit guard precede native imports; random construction only.",
+    "resource_and_cleanup": "One exclusive durable invocation, no retries. Child exited 0 and was reaped. 5.361563859s supervised / 4.571979912s child <180s; complete artifacts 292515B <16MiB; retained log113B. Separate fault-test evidence remains pinned; this success does not itself test kill paths.",
+    "rng": "5056-byte native CPU/sampler state arrays pass closed schema. Identical snapshots across deterministic dropout-zero CE are expected; no restoration, future-sequence or RNG-advance test."
+  }
+}

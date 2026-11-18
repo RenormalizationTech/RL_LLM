@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "audit_status": "passed",
+  "feasibility": "failed",
+  "observations": [
+    {
+      "case": 1,
+      "status": "scored",
+      "score": "1",
+      "expected": "1",
+      "matches_expected": true,
+      "validation_error": null,
+      "wall_seconds": 328.2092825998552,
+      "output_tokens": 382,
+      "thinking_bytes": 939,
+      "raw_sha256": "b7eae17fbd290826651f2494930132b37e0af3571eae358f27945b7cb8297856"
+    },
+    {
+      "case": 2,
+      "status": "scored",
+      "score": "0",
+      "expected": "0",
+      "matches_expected": true,
+      "validation_error": null,
+      "wall_seconds": 453.22311592195183,
+      "output_tokens": 507,
+      "thinking_bytes": 1326,
+      "raw_sha256": "1e5c0eaee9556005e429974d5961d16c350af5c426a02a46c7641cc02ef8a00d"
+    },
+    {
+      "case": 3,
+      "status": "unavailable",
+      "score": null,
+      "expected": "0.75",
+      "matches_expected": null,
+      "validation_error": "AssertionError: ",
+      "wall_seconds": 491.89532597595826,
+      "output_tokens": 768,
+      "thinking_bytes": 1614,
+      "raw_sha256": "40f0445ad2ce6703fc774b1325a6d298a502f641b6825396e392724e91626fc5"
+    }
+  ],
+  "scored": 2,
+  "unavailable": 1,
+  "valid_score_mismatches": 0,
+  "mean_wall_seconds": 424.44257483258843,
+  "campaign_elapsed_at_audit_seconds": 1654.7605222440325,
+  "calls": {
+    "inference": 3,
+    "render": 3,
+    "tokenize": 6,
+    "controls": 3,
+    "metadata": 24
+  },
+  "GPU_calls": 0,
+  "training_judge_qualified": false,
+  "limits": "Three known variants of one excluded software problem. A feasibility pass is not calibration, untouched acceptance, accuracy or training readiness. No replacements or thought salvage.",
+  "pins": {
+    "results/reviews/local_qwen_thinking768_protocol.json": "eca5e8a065e718d07ecfabcd90e0a91dfc1b55d6a4a9c0f2db25a81495b45b88",
+    "/home/angkunwu/Documents/RL_LLM/results/reviews/audit_local_qwen_thinking768.py": "196a0de8010daa55eea42f78ea2c594c442427dbd0f8e04fb3525226e1a4aa30",
+    "artifacts/local-judge/qwen-thinking-768-v1/execution-pins.json": "a6c2e4e1f2f2b2b3bf9d5823760bb05e52abc7a7bedf91ec770be12ad62d0a10",
+    "artifacts/local-judge/qwen-thinking-768-v1/render-gate.json": "24e661d707233830cb60d315911a1643935a3bb6ecd19fa347bf4735375355e4",
+    "artifacts/local-judge/qwen-thinking-768-v1/observations.json": "f035b9b7ac83b33e71c23d914d24bc4ee68a778c623be14869c0a7fd9fec78e1"
+  }
+}

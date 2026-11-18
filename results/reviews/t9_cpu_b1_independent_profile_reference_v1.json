@@ -1,0 +1,86 @@
+{
+  "expected_profiles": [
+    {
+      "B": 4,
+      "K": 1,
+      "cap": 256,
+      "dummy-config": {
+        "bytes": 5270,
+        "path": "artifacts/t9-cpu-recovery/b1-independent-profile-reference-v1/scripted-K1-dummy-config.json",
+        "sha256": "bf951580ba7409300ef9e2143f6f8d96705b6def3a85021182e719f5268effc9"
+      },
+      "mode": "scripted",
+      "profile": {
+        "bytes": 5074,
+        "path": "artifacts/t9-cpu-recovery/b1-independent-profile-reference-v1/scripted-K1-profile.json",
+        "sha256": "47231697fe64cf9d7cbb10714ce58b0a898653400f2546720580ba21ee559b59"
+      },
+      "tokenizer_sha256": "acac15c7e57106884668337b24cd91cec232a54b3656f7dbd083adc7b7261447"
+    },
+    {
+      "B": 8,
+      "K": 2,
+      "cap": 256,
+      "dummy-config": {
+        "bytes": 5270,
+        "path": "artifacts/t9-cpu-recovery/b1-independent-profile-reference-v1/scripted-K2-dummy-config.json",
+        "sha256": "b5e50c7c2264f8c8e5a20f6dda46f73f151bf295f1c777cc16ab189536ac8a88"
+      },
+      "mode": "scripted",
+      "profile": {
+        "bytes": 5074,
+        "path": "artifacts/t9-cpu-recovery/b1-independent-profile-reference-v1/scripted-K2-profile.json",
+        "sha256": "bb7866ec2beb107a67343be179f5b3678e548fd41fd6839f31fcdf57552d65ac"
+      },
+      "tokenizer_sha256": "acac15c7e57106884668337b24cd91cec232a54b3656f7dbd083adc7b7261447"
+    },
+    {
+      "B": 4,
+      "K": 1,
+      "cap": 8,
+      "dummy-config": {
+        "bytes": 5265,
+        "path": "artifacts/t9-cpu-recovery/b1-independent-profile-reference-v1/sampled-K1-dummy-config.json",
+        "sha256": "ed0891fa6343fd28e0471e3cd1af401e0c50475abc5958f29df89b1b89891a66"
+      },
+      "mode": "sampled",
+      "profile": {
+        "bytes": 5069,
+        "path": "artifacts/t9-cpu-recovery/b1-independent-profile-reference-v1/sampled-K1-profile.json",
+        "sha256": "cd7a5c0d4b66d45dc4261d603b3845cceecd871755630e98e07bd6e88abb6bbb"
+      },
+      "tokenizer_sha256": "acac15c7e57106884668337b24cd91cec232a54b3656f7dbd083adc7b7261447"
+    },
+    {
+      "B": 8,
+      "K": 2,
+      "cap": 8,
+      "dummy-config": {
+        "bytes": 5265,
+        "path": "artifacts/t9-cpu-recovery/b1-independent-profile-reference-v1/sampled-K2-dummy-config.json",
+        "sha256": "dacb597bfc2a67fc5542f357e40b0324d0bf2a2ca7784978ed0df1e09ae14fe9"
+      },
+      "mode": "sampled",
+      "profile": {
+        "bytes": 5069,
+        "path": "artifacts/t9-cpu-recovery/b1-independent-profile-reference-v1/sampled-K2-profile.json",
+        "sha256": "415c929d4cff7c2583c72c0cb15a255dd24fbe52a862c9d319d0678c2841e240"
+      },
+      "tokenizer_sha256": "acac15c7e57106884668337b24cd91cec232a54b3656f7dbd083adc7b7261447"
+    }
+  ],
+  "inputs_sha256": {
+    "artifacts/t9-cpu-recovery/config-reference-v1/profile.canonical.json": "8b1109cdcea58dbdaf7dfc92f55e88ead9673b5b394a42eb07f6374d77409a46",
+    "results/reviews/t9_cpu_c1_trainer_design_v4.json": "5c115ed8d7bd22e59199836afcc4c401a528138a688fe5a7751dc2dcc69a5ded",
+    "results/reviews/t9_cpu_c2_c3_extension_design_v2.json": "5470e39c04517567d02f3f5b958d8aed899888575e3412fca4e2e5ce15a4314d"
+  },
+  "method": "copy frozen old4023 normative primitives; replace only declared2048/mode/K/caps/RNG-role/version fields; replace partial old generation with pinned C1full67 fields using finite float.hex; compare target primitive types/bytes/hashes only after freezing expected bytes",
+  "native_or_core_imports": false,
+  "old1024_qualification": false,
+  "product_catalog_sha256": "34dd3eb7e7ac5149442f2a997ab021979ef3b6ed663a8e2e1b10e1a59a09370b",
+  "product_function_calls": false,
+  "schema_version": 1,
+  "scope": "Literal metadata/config bytes only; dummy provenance claims not actual runtime attestation; context-digest/API/source acceptance remains later frozen source review.",
+  "script_sha256": "fc16cb7affc579df4a717f3c55d616a38a5e95a95daf773b2ff8d7c8936ab61c",
+  "status": "four_independently_reconstructed_profiles_and_configs_match"
+}

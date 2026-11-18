@@ -1,0 +1,147 @@
+{
+  "status": "passed",
+  "cases": [
+    {
+      "case": "P1_nonzero_cubic-0",
+      "ticks": 4,
+      "reason": "entire_final_exact"
+    },
+    {
+      "case": "P1_nonzero_cubic-1",
+      "ticks": 3,
+      "reason": "essential_exact_secondary_magnitude"
+    },
+    {
+      "case": "P1_nonzero_cubic-2",
+      "ticks": 0,
+      "reason": "secondary_omission_or_unsupported_error"
+    },
+    {
+      "case": "P1_nonzero_cubic-3",
+      "ticks": 0,
+      "reason": "opposite_sign"
+    },
+    {
+      "case": "P1_nonzero_cubic-4",
+      "ticks": 0,
+      "reason": "no_essential_exact"
+    },
+    {
+      "case": "P1_diagonal_zero_e2-0",
+      "ticks": 4,
+      "reason": "entire_final_exact"
+    },
+    {
+      "case": "P1_diagonal_zero_e2-1",
+      "ticks": 0,
+      "reason": "binary_or_no_informative_core"
+    },
+    {
+      "case": "SW-0",
+      "ticks": 4,
+      "reason": "entire_final_exact"
+    },
+    {
+      "case": "SW-1",
+      "ticks": 1,
+      "reason": "partial_core_at_most_third"
+    },
+    {
+      "case": "SW-2",
+      "ticks": 2,
+      "reason": "partial_core_over_third"
+    },
+    {
+      "case": "SW-3",
+      "ticks": 3,
+      "reason": "essential_exact_secondary_magnitude"
+    },
+    {
+      "case": "SW-4",
+      "ticks": 0,
+      "reason": "asymmetric_matrix"
+    },
+    {
+      "case": "SW-5",
+      "ticks": 0,
+      "reason": "opposite_sign"
+    },
+    {
+      "case": "normal-0",
+      "ticks": 4,
+      "reason": "entire_final_exact"
+    },
+    {
+      "case": "normal-1",
+      "ticks": 0,
+      "reason": "declared_wrong_alternative"
+    },
+    {
+      "case": "normal-2",
+      "ticks": 2,
+      "reason": "partial_core_over_third"
+    },
+    {
+      "case": "normal-3",
+      "ticks": 3,
+      "reason": "essential_exact_secondary_magnitude"
+    },
+    {
+      "case": "normal-4",
+      "ticks": 0,
+      "reason": "secondary_omission_or_unsupported_error"
+    },
+    {
+      "case": "normal-5",
+      "ticks": 0,
+      "reason": "opposite_sign"
+    },
+    {
+      "case": "normal-zero-exact",
+      "ticks": 4,
+      "reason": "entire_final_exact"
+    },
+    {
+      "case": "normal-zero-spurious",
+      "ticks": 0,
+      "reason": "required_zero_or_spurious"
+    },
+    {
+      "case": "synthetic-coordinate-wrong-basis",
+      "ticks": 0,
+      "reason": "declared_wrong_alternative"
+    },
+    {
+      "case": "exact-first-overrides-coincident-alternative",
+      "ticks": 4,
+      "reason": "entire_final_exact"
+    },
+    {
+      "case": "hp_plus-exact",
+      "ticks": 4,
+      "reason": "entire_final_exact"
+    },
+    {
+      "case": "hp_plus-wrong-order",
+      "ticks": 0,
+      "reason": "required_zero_or_spurious"
+    },
+    {
+      "case": "hp_minus-exact",
+      "ticks": 4,
+      "reason": "entire_final_exact"
+    },
+    {
+      "case": "hp_minus-wrong-order",
+      "ticks": 0,
+      "reason": "required_zero_or_spurious"
+    }
+  ],
+  "source_sha256": "a84387acae2487ea61c9f73483793e090191f3073dc9f8763d8ad5f2ed0b873d",
+  "design_sha256": "e66e9269c292f5660072a8cd810fd2291553ee2e1b5741e57466dce79e6897da",
+  "physics_groups_generated": 0,
+  "production_rows_opened": false,
+  "model_calls": 0,
+  "package_files_changed": false,
+  "limits": "Pure Fraction-vector predicate audit only; not arbitrary-expression parsing, independent truth certification, full fixture builder or runtime AIF reward"
+}

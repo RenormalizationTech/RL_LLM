@@ -1,0 +1,1100 @@
+{
+  "accepted_sources_and_67_13_21_reference_files_modified": false,
+  "actual_calls": {
+    "SQL": 0,
+    "core_imports": 0,
+    "format_workers": 0,
+    "native_models": 0,
+    "proofs": 0
+  },
+  "case_summary": [
+    {
+      "case_id": "TB00_genesis",
+      "formats_consume": 0,
+      "formats_resolve": 0,
+      "ordered_indexes": [],
+      "permit": true,
+      "profile": "sampled-K1",
+      "reason": "GENESIS_ONLY",
+      "status": "RESTORE_COMMITTED"
+    },
+    {
+      "case_id": "TB01_intent_only",
+      "formats_consume": 0,
+      "formats_resolve": 0,
+      "ordered_indexes": [],
+      "permit": false,
+      "profile": "sampled-K1",
+      "reason": "NO_COMPLETE_CORE",
+      "status": "STOP_INCOMPLETE_GENERATION"
+    },
+    {
+      "case_id": "TB02_partial_after_commit",
+      "formats_consume": 0,
+      "formats_resolve": 0,
+      "ordered_indexes": [],
+      "permit": false,
+      "profile": "sampled-K1",
+      "reason": "NO_COMPLETE_CORE",
+      "status": "STOP_INCOMPLETE_GENERATION"
+    },
+    {
+      "case_id": "TB03_core_without_preparation",
+      "formats_consume": 0,
+      "formats_resolve": 0,
+      "ordered_indexes": [],
+      "permit": false,
+      "profile": "sampled-K1",
+      "reason": "CURRENT_PREPARATION_MISSING",
+      "status": "NEEDS_G4_PREPARATION"
+    },
+    {
+      "case_id": "TB04_forged_opaque_preparation",
+      "formats_consume": 0,
+      "formats_resolve": 0,
+      "ordered_indexes": [],
+      "permit": false,
+      "profile": "sampled-K1",
+      "reason": "CANONICAL_MISMATCH",
+      "status": "INTEGRITY_ERROR"
+    },
+    {
+      "case_id": "TB05_absent_managed_ledger",
+      "formats_consume": 0,
+      "formats_resolve": 0,
+      "ordered_indexes": [
+        1
+      ],
+      "permit": false,
+      "profile": "sampled-K1",
+      "reason": "CURRENT_LEDGER_MISSING",
+      "status": "NEEDS_G4_PREPARATION"
+    },
+    {
+      "case_id": "TB06_absent_update_existing_ledger",
+      "formats_consume": 0,
+      "formats_resolve": 0,
+      "ordered_indexes": [
+        1
+      ],
+      "permit": false,
+      "profile": "sampled-K1",
+      "reason": "CURRENT_UPDATE_MISSING",
+      "status": "NEEDS_G4_PREPARATION"
+    },
+    {
+      "case_id": "TB07_unsealed_current",
+      "formats_consume": 0,
+      "formats_resolve": 0,
+      "ordered_indexes": [
+        1
+      ],
+      "permit": false,
+      "profile": "sampled-K1",
+      "reason": "READONLY_UNSEALED",
+      "status": "WAIT_PROOF"
+    },
+    {
+      "case_id": "TB08_sealed_format_zeros",
+      "formats_consume": 4,
+      "formats_resolve": 4,
+      "ordered_indexes": [
+        1
+      ],
+      "permit": true,
+      "profile": "sampled-K1",
+      "reason": "ALL_REQUIRED_PROOFS",
+      "status": "REPLAY_SAVED_ORIGINALS"
+    },
+    {
+      "case_id": "TB09_sealed_scripted_cache_K2",
+      "formats_consume": 32,
+      "formats_resolve": 32,
+      "ordered_indexes": [
+        1
+      ],
+      "permit": true,
+      "profile": "scripted-K2",
+      "reason": "ALL_REQUIRED_PROOFS",
+      "status": "REPLAY_SAVED_ORIGINALS"
+    },
+    {
+      "case_id": "TB10_all3_ancestral_seals",
+      "formats_consume": 0,
+      "formats_resolve": 12,
+      "ordered_indexes": [
+        1,
+        2,
+        3
+      ],
+      "permit": false,
+      "profile": "sampled-K1",
+      "reason": "ALL_REQUIRED_PROOFS",
+      "status": "TERMINAL"
+    },
+    {
+      "case_id": "TB11_forged_earlier_vector_valid_final",
+      "formats_consume": 0,
+      "formats_resolve": 4,
+      "ordered_indexes": [
+        1,
+        2,
+        3
+      ],
+      "permit": false,
+      "profile": "sampled-K1",
+      "reason": "PROOF_INTEGRITY",
+      "status": "INTEGRITY_ERROR"
+    },
+    {
+      "case_id": "TB12_corrupt_sealed_cardinality",
+      "formats_consume": 0,
+      "formats_resolve": 0,
+      "ordered_indexes": [
+        1
+      ],
+      "permit": false,
+      "profile": "sampled-K1",
+      "reason": "PROOF_INTEGRITY",
+      "status": "INTEGRITY_ERROR"
+    },
+    {
+      "case_id": "TB13_last_slot_format_unavailable_K2",
+      "formats_consume": 0,
+      "formats_resolve": 8,
+      "ordered_indexes": [
+        1
+      ],
+      "permit": false,
+      "profile": "sampled-K2",
+      "reason": "PROOF_UNAVAILABLE",
+      "status": "WAIT_PROOF"
+    },
+    {
+      "case_id": "TB14_corrupt_cached_winning_proof",
+      "formats_consume": 0,
+      "formats_resolve": 4,
+      "ordered_indexes": [
+        1
+      ],
+      "permit": false,
+      "profile": "scripted-K1",
+      "reason": "PROOF_INTEGRITY",
+      "status": "INTEGRITY_ERROR"
+    },
+    {
+      "case_id": "TB15_uncertain_unsealed_no_retry",
+      "formats_consume": 0,
+      "formats_resolve": 0,
+      "ordered_indexes": [
+        1
+      ],
+      "permit": false,
+      "profile": "scripted-K1",
+      "reason": "READONLY_UNSEALED",
+      "status": "WAIT_PROOF"
+    },
+    {
+      "case_id": "TS00_TB08_without_step_intent",
+      "formats_consume": 0,
+      "formats_resolve": 4,
+      "ordered_indexes": [
+        1
+      ],
+      "permit": false,
+      "profile": "sampled-K1",
+      "reason": "STEP_INTENT_MISSING",
+      "status": "NEEDS_STEP_INTENT"
+    },
+    {
+      "case_id": "TS01_TB08_stable1_no_active",
+      "formats_consume": 4,
+      "formats_resolve": 4,
+      "ordered_indexes": [
+        1
+      ],
+      "permit": true,
+      "profile": "sampled-K1",
+      "reason": "ALL_REQUIRED_PROOFS",
+      "status": "RESTORE_COMMITTED"
+    },
+    {
+      "case_id": "TS02_TB08_uncommitted_post",
+      "formats_consume": 4,
+      "formats_resolve": 4,
+      "ordered_indexes": [
+        1
+      ],
+      "permit": true,
+      "profile": "sampled-K1",
+      "reason": "ALL_REQUIRED_PROOFS",
+      "status": "REPLAY_SAVED_ORIGINALS"
+    }
+  ],
+  "checks_summary": {
+    "checks": 159,
+    "failures": [],
+    "negative_controls": [
+      57,
+      10
+    ],
+    "selectors": {
+      "FixtureRef": 291,
+      "PacketDigestRef": 7,
+      "StageBinding": 35
+    }
+  },
+  "exact_finite_selector_translation": [
+    {
+      "SCI_role": "checkpoint.C0.leaf_bytes",
+      "base_rule": "preserve exact template base_id; reject unknown/foreign base or role",
+      "binding_kind": "binder_only_aggregate",
+      "op": "expand_exact_owned_leaves",
+      "output": "exact sorted tuple OwnedLeaf(name, raw_ref=len/SHA256(actual raw), raw_hex=actual raw.hex()); cardinality exact8 checkpoint or6 core; compare owner manifest file table and template exact leaf names",
+      "sources": [
+        {
+          "artifact_role": "checkpoint.adapter.safetensors",
+          "op": "raw_bytes",
+          "update_index": 0
+        },
+        {
+          "artifact_role": "checkpoint.base.safetensors",
+          "op": "raw_bytes",
+          "update_index": 0
+        },
+        {
+          "artifact_role": "checkpoint.config.json",
+          "op": "raw_bytes",
+          "update_index": 0
+        },
+        {
+          "artifact_role": "checkpoint.cursor.json",
+          "op": "raw_bytes",
+          "update_index": 0
+        },
+        {
+          "artifact_role": "checkpoint.optimizer.json",
+          "op": "raw_bytes",
+          "update_index": 0
+        },
+        {
+          "artifact_role": "checkpoint.optimizer.safetensors",
+          "op": "raw_bytes",
+          "update_index": 0
+        },
+        {
+          "artifact_role": "checkpoint.rng.json",
+          "op": "raw_bytes",
+          "update_index": 0
+        },
+        {
+          "artifact_role": "checkpoint.scheduler.json",
+          "op": "raw_bytes",
+          "update_index": 0
+        }
+      ],
+      "update_index": 0
+    },
+    {
+      "SCI_role": "checkpoint.C0.object_ref",
+      "artifact_role": "checkpoint.manifest",
+      "base_rule": "preserve exact template base_id; reject unknown/foreign base or role",
+      "binding_kind": "single_artifact",
+      "op": "object_ref",
+      "update_index": 0
+    },
+    {
+      "SCI_role": "checkpoint.C1.leaf_bytes",
+      "base_rule": "preserve exact template base_id; reject unknown/foreign base or role",
+      "binding_kind": "binder_only_aggregate",
+      "op": "expand_exact_owned_leaves",
+      "output": "exact sorted tuple OwnedLeaf(name, raw_ref=len/SHA256(actual raw), raw_hex=actual raw.hex()); cardinality exact8 checkpoint or6 core; compare owner manifest file table and template exact leaf names",
+      "sources": [
+        {
+          "artifact_role": "checkpoint.adapter.safetensors",
+          "op": "raw_bytes",
+          "update_index": 1
+        },
+        {
+          "artifact_role": "checkpoint.base.safetensors",
+          "op": "raw_bytes",
+          "update_index": 1
+        },
+        {
+          "artifact_role": "checkpoint.config.json",
+          "op": "raw_bytes",
+          "update_index": 1
+        },
+        {
+          "artifact_role": "checkpoint.cursor.json",
+          "op": "raw_bytes",
+          "update_index": 1
+        },
+        {
+          "artifact_role": "checkpoint.optimizer.json",
+          "op": "raw_bytes",
+          "update_index": 1
+        },
+        {
+          "artifact_role": "checkpoint.optimizer.safetensors",
+          "op": "raw_bytes",
+          "update_index": 1
+        },
+        {
+          "artifact_role": "checkpoint.rng.json",
+          "op": "raw_bytes",
+          "update_index": 1
+        },
+        {
+          "artifact_role": "checkpoint.scheduler.json",
+          "op": "raw_bytes",
+          "update_index": 1
+        }
+      ],
+      "update_index": 1
+    },
+    {
+      "SCI_role": "checkpoint.C1.object_ref",
+      "artifact_role": "checkpoint.manifest",
+      "base_rule": "preserve exact template base_id; reject unknown/foreign base or role",
+      "binding_kind": "single_artifact",
+      "op": "object_ref",
+      "update_index": 1
+    },
+    {
+      "SCI_role": "checkpoint.C2.leaf_bytes",
+      "base_rule": "preserve exact template base_id; reject unknown/foreign base or role",
+      "binding_kind": "binder_only_aggregate",
+      "op": "expand_exact_owned_leaves",
+      "output": "exact sorted tuple OwnedLeaf(name, raw_ref=len/SHA256(actual raw), raw_hex=actual raw.hex()); cardinality exact8 checkpoint or6 core; compare owner manifest file table and template exact leaf names",
+      "sources": [
+        {
+          "artifact_role": "checkpoint.adapter.safetensors",
+          "op": "raw_bytes",
+          "update_index": 2
+        },
+        {
+          "artifact_role": "checkpoint.base.safetensors",
+          "op": "raw_bytes",
+          "update_index": 2
+        },
+        {
+          "artifact_role": "checkpoint.config.json",
+          "op": "raw_bytes",
+          "update_index": 2
+        },
+        {
+          "artifact_role": "checkpoint.cursor.json",
+          "op": "raw_bytes",
+          "update_index": 2
+        },
+        {
+          "artifact_role": "checkpoint.optimizer.json",
+          "op": "raw_bytes",
+          "update_index": 2
+        },
+        {
+          "artifact_role": "checkpoint.optimizer.safetensors",
+          "op": "raw_bytes",
+          "update_index": 2
+        },
+        {
+          "artifact_role": "checkpoint.rng.json",
+          "op": "raw_bytes",
+          "update_index": 2
+        },
+        {
+          "artifact_role": "checkpoint.scheduler.json",
+          "op": "raw_bytes",
+          "update_index": 2
+        }
+      ],
+      "update_index": 2
+    },
+    {
+      "SCI_role": "checkpoint.C2.object_ref",
+      "artifact_role": "checkpoint.manifest",
+      "base_rule": "preserve exact template base_id; reject unknown/foreign base or role",
+      "binding_kind": "single_artifact",
+      "op": "object_ref",
+      "update_index": 2
+    },
+    {
+      "SCI_role": "checkpoint.C3.leaf_bytes",
+      "base_rule": "preserve exact template base_id; reject unknown/foreign base or role",
+      "binding_kind": "binder_only_aggregate",
+      "op": "expand_exact_owned_leaves",
+      "output": "exact sorted tuple OwnedLeaf(name, raw_ref=len/SHA256(actual raw), raw_hex=actual raw.hex()); cardinality exact8 checkpoint or6 core; compare owner manifest file table and template exact leaf names",
+      "sources": [
+        {
+          "artifact_role": "checkpoint.adapter.safetensors",
+          "op": "raw_bytes",
+          "update_index": 3
+        },
+        {
+          "artifact_role": "checkpoint.base.safetensors",
+          "op": "raw_bytes",
+          "update_index": 3
+        },
+        {
+          "artifact_role": "checkpoint.config.json",
+          "op": "raw_bytes",
+          "update_index": 3
+        },
+        {
+          "artifact_role": "checkpoint.cursor.json",
+          "op": "raw_bytes",
+          "update_index": 3
+        },
+        {
+          "artifact_role": "checkpoint.optimizer.json",
+          "op": "raw_bytes",
+          "update_index": 3
+        },
+        {
+          "artifact_role": "checkpoint.optimizer.safetensors",
+          "op": "raw_bytes",
+          "update_index": 3
+        },
+        {
+          "artifact_role": "checkpoint.rng.json",
+          "op": "raw_bytes",
+          "update_index": 3
+        },
+        {
+          "artifact_role": "checkpoint.scheduler.json",
+          "op": "raw_bytes",
+          "update_index": 3
+        }
+      ],
+      "update_index": 3
+    },
+    {
+      "SCI_role": "checkpoint.C3.object_ref",
+      "artifact_role": "checkpoint.manifest",
+      "base_rule": "preserve exact template base_id; reject unknown/foreign base or role",
+      "binding_kind": "single_artifact",
+      "op": "object_ref",
+      "update_index": 3
+    },
+    {
+      "SCI_role": "commit.M1.object_ref",
+      "artifact_role": "commit.manifest",
+      "base_rule": "preserve exact template base_id; reject unknown/foreign base or role",
+      "binding_kind": "single_artifact",
+      "op": "object_ref",
+      "update_index": 1
+    },
+    {
+      "SCI_role": "commit.M2.object_ref",
+      "artifact_role": "commit.manifest",
+      "base_rule": "preserve exact template base_id; reject unknown/foreign base or role",
+      "binding_kind": "single_artifact",
+      "op": "object_ref",
+      "update_index": 2
+    },
+    {
+      "SCI_role": "commit.M3.object_ref",
+      "artifact_role": "commit.manifest",
+      "base_rule": "preserve exact template base_id; reject unknown/foreign base or role",
+      "binding_kind": "single_artifact",
+      "op": "object_ref",
+      "update_index": 3
+    },
+    {
+      "SCI_role": "core.R1.leaf_bytes",
+      "base_rule": "preserve exact template base_id; reject unknown/foreign base or role",
+      "binding_kind": "binder_only_aggregate",
+      "op": "expand_exact_owned_leaves",
+      "output": "exact sorted tuple OwnedLeaf(name, raw_ref=len/SHA256(actual raw), raw_hex=actual raw.hex()); cardinality exact8 checkpoint or6 core; compare owner manifest file table and template exact leaf names",
+      "sources": [
+        {
+          "artifact_role": "rollout_core.completions.json",
+          "op": "raw_bytes",
+          "update_index": 1
+        },
+        {
+          "artifact_role": "rollout_core.rng-boundaries.json",
+          "op": "raw_bytes",
+          "update_index": 1
+        },
+        {
+          "artifact_role": "rollout_core.sampler-boundaries.json",
+          "op": "raw_bytes",
+          "update_index": 1
+        },
+        {
+          "artifact_role": "rollout_core.stats.safetensors",
+          "op": "raw_bytes",
+          "update_index": 1
+        },
+        {
+          "artifact_role": "rollout_core.tasks.json",
+          "op": "raw_bytes",
+          "update_index": 1
+        },
+        {
+          "artifact_role": "rollout_core.tokens.safetensors",
+          "op": "raw_bytes",
+          "update_index": 1
+        }
+      ],
+      "update_index": 1
+    },
+    {
+      "SCI_role": "core.R1.object_ref",
+      "artifact_role": "rollout_core.manifest",
+      "base_rule": "preserve exact template base_id; reject unknown/foreign base or role",
+      "binding_kind": "single_artifact",
+      "op": "object_ref",
+      "update_index": 1
+    },
+    {
+      "SCI_role": "core.R2.leaf_bytes",
+      "base_rule": "preserve exact template base_id; reject unknown/foreign base or role",
+      "binding_kind": "binder_only_aggregate",
+      "op": "expand_exact_owned_leaves",
+      "output": "exact sorted tuple OwnedLeaf(name, raw_ref=len/SHA256(actual raw), raw_hex=actual raw.hex()); cardinality exact8 checkpoint or6 core; compare owner manifest file table and template exact leaf names",
+      "sources": [
+        {
+          "artifact_role": "rollout_core.completions.json",
+          "op": "raw_bytes",
+          "update_index": 2
+        },
+        {
+          "artifact_role": "rollout_core.rng-boundaries.json",
+          "op": "raw_bytes",
+          "update_index": 2
+        },
+        {
+          "artifact_role": "rollout_core.sampler-boundaries.json",
+          "op": "raw_bytes",
+          "update_index": 2
+        },
+        {
+          "artifact_role": "rollout_core.stats.safetensors",
+          "op": "raw_bytes",
+          "update_index": 2
+        },
+        {
+          "artifact_role": "rollout_core.tasks.json",
+          "op": "raw_bytes",
+          "update_index": 2
+        },
+        {
+          "artifact_role": "rollout_core.tokens.safetensors",
+          "op": "raw_bytes",
+          "update_index": 2
+        }
+      ],
+      "update_index": 2
+    },
+    {
+      "SCI_role": "core.R2.object_ref",
+      "artifact_role": "rollout_core.manifest",
+      "base_rule": "preserve exact template base_id; reject unknown/foreign base or role",
+      "binding_kind": "single_artifact",
+      "op": "object_ref",
+      "update_index": 2
+    },
+    {
+      "SCI_role": "core.R3.leaf_bytes",
+      "base_rule": "preserve exact template base_id; reject unknown/foreign base or role",
+      "binding_kind": "binder_only_aggregate",
+      "op": "expand_exact_owned_leaves",
+      "output": "exact sorted tuple OwnedLeaf(name, raw_ref=len/SHA256(actual raw), raw_hex=actual raw.hex()); cardinality exact8 checkpoint or6 core; compare owner manifest file table and template exact leaf names",
+      "sources": [
+        {
+          "artifact_role": "rollout_core.completions.json",
+          "op": "raw_bytes",
+          "update_index": 3
+        },
+        {
+          "artifact_role": "rollout_core.rng-boundaries.json",
+          "op": "raw_bytes",
+          "update_index": 3
+        },
+        {
+          "artifact_role": "rollout_core.sampler-boundaries.json",
+          "op": "raw_bytes",
+          "update_index": 3
+        },
+        {
+          "artifact_role": "rollout_core.stats.safetensors",
+          "op": "raw_bytes",
+          "update_index": 3
+        },
+        {
+          "artifact_role": "rollout_core.tasks.json",
+          "op": "raw_bytes",
+          "update_index": 3
+        },
+        {
+          "artifact_role": "rollout_core.tokens.safetensors",
+          "op": "raw_bytes",
+          "update_index": 3
+        }
+      ],
+      "update_index": 3
+    },
+    {
+      "SCI_role": "core.R3.object_ref",
+      "artifact_role": "rollout_core.manifest",
+      "base_rule": "preserve exact template base_id; reject unknown/foreign base or role",
+      "binding_kind": "single_artifact",
+      "op": "object_ref",
+      "update_index": 3
+    },
+    {
+      "SCI_role": "expectation.1.raw_ref",
+      "artifact_role": "prepared_update.g4-expectation.json",
+      "base_rule": "preserve exact template base_id; reject unknown/foreign base or role",
+      "binding_kind": "single_artifact",
+      "op": "raw_ref",
+      "update_index": 1
+    },
+    {
+      "SCI_role": "expectation.2.raw_ref",
+      "artifact_role": "prepared_update.g4-expectation.json",
+      "base_rule": "preserve exact template base_id; reject unknown/foreign base or role",
+      "binding_kind": "single_artifact",
+      "op": "raw_ref",
+      "update_index": 2
+    },
+    {
+      "SCI_role": "expectation.3.raw_ref",
+      "artifact_role": "prepared_update.g4-expectation.json",
+      "base_rule": "preserve exact template base_id; reject unknown/foreign base or role",
+      "binding_kind": "single_artifact",
+      "op": "raw_ref",
+      "update_index": 3
+    },
+    {
+      "SCI_role": "intent.I1.object_ref",
+      "artifact_role": "step_intent.manifest",
+      "base_rule": "preserve exact template base_id; reject unknown/foreign base or role",
+      "binding_kind": "single_artifact",
+      "op": "object_ref",
+      "update_index": 1
+    },
+    {
+      "SCI_role": "intent.I2.object_ref",
+      "artifact_role": "step_intent.manifest",
+      "base_rule": "preserve exact template base_id; reject unknown/foreign base or role",
+      "binding_kind": "single_artifact",
+      "op": "object_ref",
+      "update_index": 2
+    },
+    {
+      "SCI_role": "intent.I3.object_ref",
+      "artifact_role": "step_intent.manifest",
+      "base_rule": "preserve exact template base_id; reject unknown/foreign base or role",
+      "binding_kind": "single_artifact",
+      "op": "object_ref",
+      "update_index": 3
+    },
+    {
+      "SCI_role": "inventory.TB00_genesis.sha256",
+      "base_rule": "preserve exact template base_id; reject unknown/foreign base or role",
+      "binding_kind": "binder_only_case_inventory",
+      "case_id": "TB00_genesis",
+      "gap": "Freeze typed case-enrollment node/attempt raw bundle + bounded recipe/binder source before StageC/D. No actual API callback/JSONPath interpreter; this review recipe_source is descriptive fixed artifact location.",
+      "op": "derive_exact_case_inventory_sha256",
+      "output": "Accepted T1a inventory domain over independently assembled exact case inventory projection from selected raw nodes+intent+partials; includes all published nodes for case, no focus subset. This is derived case data, never single raw artifact or core proof.",
+      "recipe_source": "artifacts/t9-cpu-recovery/t1b-semantic-case-templates-v1/TB00_genesis.json#/source_recipe/DAG"
+    },
+    {
+      "SCI_role": "inventory.TB01_intent_only.sha256",
+      "base_rule": "preserve exact template base_id; reject unknown/foreign base or role",
+      "binding_kind": "binder_only_case_inventory",
+      "case_id": "TB01_intent_only",
+      "gap": "Freeze typed case-enrollment node/attempt raw bundle + bounded recipe/binder source before StageC/D. No actual API callback/JSONPath interpreter; this review recipe_source is descriptive fixed artifact location.",
+      "op": "derive_exact_case_inventory_sha256",
+      "output": "Accepted T1a inventory domain over independently assembled exact case inventory projection from selected raw nodes+intent+partials; includes all published nodes for case, no focus subset. This is derived case data, never single raw artifact or core proof.",
+      "recipe_source": "artifacts/t9-cpu-recovery/t1b-semantic-case-templates-v1/TB01_intent_only.json#/source_recipe/DAG"
+    },
+    {
+      "SCI_role": "inventory.TB02_partial_after_commit.sha256",
+      "base_rule": "preserve exact template base_id; reject unknown/foreign base or role",
+      "binding_kind": "binder_only_case_inventory",
+      "case_id": "TB02_partial_after_commit",
+      "gap": "Freeze typed case-enrollment node/attempt raw bundle + bounded recipe/binder source before StageC/D. No actual API callback/JSONPath interpreter; this review recipe_source is descriptive fixed artifact location.",
+      "op": "derive_exact_case_inventory_sha256",
+      "output": "Accepted T1a inventory domain over independently assembled exact case inventory projection from selected raw nodes+intent+partials; includes all published nodes for case, no focus subset. This is derived case data, never single raw artifact or core proof.",
+      "recipe_source": "artifacts/t9-cpu-recovery/t1b-semantic-case-templates-v1/TB02_partial_after_commit.json#/source_recipe/DAG"
+    },
+    {
+      "SCI_role": "inventory.TB03_core_without_preparation.sha256",
+      "base_rule": "preserve exact template base_id; reject unknown/foreign base or role",
+      "binding_kind": "binder_only_case_inventory",
+      "case_id": "TB03_core_without_preparation",
+      "gap": "Freeze typed case-enrollment node/attempt raw bundle + bounded recipe/binder source before StageC/D. No actual API callback/JSONPath interpreter; this review recipe_source is descriptive fixed artifact location.",
+      "op": "derive_exact_case_inventory_sha256",
+      "output": "Accepted T1a inventory domain over independently assembled exact case inventory projection from selected raw nodes+intent+partials; includes all published nodes for case, no focus subset. This is derived case data, never single raw artifact or core proof.",
+      "recipe_source": "artifacts/t9-cpu-recovery/t1b-semantic-case-templates-v1/TB03_core_without_preparation.json#/source_recipe/DAG"
+    },
+    {
+      "SCI_role": "inventory.TB04_forged_opaque_preparation.sha256",
+      "base_rule": "preserve exact template base_id; reject unknown/foreign base or role",
+      "binding_kind": "binder_only_case_inventory",
+      "case_id": "TB04_forged_opaque_preparation",
+      "gap": "Freeze typed case-enrollment node/attempt raw bundle + bounded recipe/binder source before StageC/D. No actual API callback/JSONPath interpreter; this review recipe_source is descriptive fixed artifact location.",
+      "op": "derive_exact_case_inventory_sha256",
+      "output": "Accepted T1a inventory domain over independently assembled exact case inventory projection from selected raw nodes+intent+partials; includes all published nodes for case, no focus subset. This is derived case data, never single raw artifact or core proof.",
+      "recipe_source": "artifacts/t9-cpu-recovery/t1b-semantic-case-templates-v1/TB04_forged_opaque_preparation.json#/source_recipe/DAG"
+    },
+    {
+      "SCI_role": "inventory.TB05_absent_managed_ledger.sha256",
+      "base_rule": "preserve exact template base_id; reject unknown/foreign base or role",
+      "binding_kind": "binder_only_case_inventory",
+      "case_id": "TB05_absent_managed_ledger",
+      "gap": "Freeze typed case-enrollment node/attempt raw bundle + bounded recipe/binder source before StageC/D. No actual API callback/JSONPath interpreter; this review recipe_source is descriptive fixed artifact location.",
+      "op": "derive_exact_case_inventory_sha256",
+      "output": "Accepted T1a inventory domain over independently assembled exact case inventory projection from selected raw nodes+intent+partials; includes all published nodes for case, no focus subset. This is derived case data, never single raw artifact or core proof.",
+      "recipe_source": "artifacts/t9-cpu-recovery/t1b-semantic-case-templates-v1/TB05_absent_managed_ledger.json#/source_recipe/DAG"
+    },
+    {
+      "SCI_role": "inventory.TB06_absent_update_existing_ledger.sha256",
+      "base_rule": "preserve exact template base_id; reject unknown/foreign base or role",
+      "binding_kind": "binder_only_case_inventory",
+      "case_id": "TB06_absent_update_existing_ledger",
+      "gap": "Freeze typed case-enrollment node/attempt raw bundle + bounded recipe/binder source before StageC/D. No actual API callback/JSONPath interpreter; this review recipe_source is descriptive fixed artifact location.",
+      "op": "derive_exact_case_inventory_sha256",
+      "output": "Accepted T1a inventory domain over independently assembled exact case inventory projection from selected raw nodes+intent+partials; includes all published nodes for case, no focus subset. This is derived case data, never single raw artifact or core proof.",
+      "recipe_source": "artifacts/t9-cpu-recovery/t1b-semantic-case-templates-v1/TB06_absent_update_existing_ledger.json#/source_recipe/DAG"
+    },
+    {
+      "SCI_role": "inventory.TB07_unsealed_current.sha256",
+      "base_rule": "preserve exact template base_id; reject unknown/foreign base or role",
+      "binding_kind": "binder_only_case_inventory",
+      "case_id": "TB07_unsealed_current",
+      "gap": "Freeze typed case-enrollment node/attempt raw bundle + bounded recipe/binder source before StageC/D. No actual API callback/JSONPath interpreter; this review recipe_source is descriptive fixed artifact location.",
+      "op": "derive_exact_case_inventory_sha256",
+      "output": "Accepted T1a inventory domain over independently assembled exact case inventory projection from selected raw nodes+intent+partials; includes all published nodes for case, no focus subset. This is derived case data, never single raw artifact or core proof.",
+      "recipe_source": "artifacts/t9-cpu-recovery/t1b-semantic-case-templates-v1/TB07_unsealed_current.json#/source_recipe/DAG"
+    },
+    {
+      "SCI_role": "inventory.TB08_sealed_format_zeros.sha256",
+      "base_rule": "preserve exact template base_id; reject unknown/foreign base or role",
+      "binding_kind": "binder_only_case_inventory",
+      "case_id": "TB08_sealed_format_zeros",
+      "gap": "Freeze typed case-enrollment node/attempt raw bundle + bounded recipe/binder source before StageC/D. No actual API callback/JSONPath interpreter; this review recipe_source is descriptive fixed artifact location.",
+      "op": "derive_exact_case_inventory_sha256",
+      "output": "Accepted T1a inventory domain over independently assembled exact case inventory projection from selected raw nodes+intent+partials; includes all published nodes for case, no focus subset. This is derived case data, never single raw artifact or core proof.",
+      "recipe_source": "artifacts/t9-cpu-recovery/t1b-semantic-case-templates-v1/TB08_sealed_format_zeros.json#/source_recipe/DAG"
+    },
+    {
+      "SCI_role": "inventory.TB09_sealed_scripted_cache_K2.sha256",
+      "base_rule": "preserve exact template base_id; reject unknown/foreign base or role",
+      "binding_kind": "binder_only_case_inventory",
+      "case_id": "TB09_sealed_scripted_cache_K2",
+      "gap": "Freeze typed case-enrollment node/attempt raw bundle + bounded recipe/binder source before StageC/D. No actual API callback/JSONPath interpreter; this review recipe_source is descriptive fixed artifact location.",
+      "op": "derive_exact_case_inventory_sha256",
+      "output": "Accepted T1a inventory domain over independently assembled exact case inventory projection from selected raw nodes+intent+partials; includes all published nodes for case, no focus subset. This is derived case data, never single raw artifact or core proof.",
+      "recipe_source": "artifacts/t9-cpu-recovery/t1b-semantic-case-templates-v1/TB09_sealed_scripted_cache_K2.json#/source_recipe/DAG"
+    },
+    {
+      "SCI_role": "inventory.TB10_all3_ancestral_seals.sha256",
+      "base_rule": "preserve exact template base_id; reject unknown/foreign base or role",
+      "binding_kind": "binder_only_case_inventory",
+      "case_id": "TB10_all3_ancestral_seals",
+      "gap": "Freeze typed case-enrollment node/attempt raw bundle + bounded recipe/binder source before StageC/D. No actual API callback/JSONPath interpreter; this review recipe_source is descriptive fixed artifact location.",
+      "op": "derive_exact_case_inventory_sha256",
+      "output": "Accepted T1a inventory domain over independently assembled exact case inventory projection from selected raw nodes+intent+partials; includes all published nodes for case, no focus subset. This is derived case data, never single raw artifact or core proof.",
+      "recipe_source": "artifacts/t9-cpu-recovery/t1b-semantic-case-templates-v1/TB10_all3_ancestral_seals.json#/source_recipe/DAG"
+    },
+    {
+      "SCI_role": "inventory.TB11_forged_earlier_vector_valid_final.sha256",
+      "base_rule": "preserve exact template base_id; reject unknown/foreign base or role",
+      "binding_kind": "binder_only_case_inventory",
+      "case_id": "TB11_forged_earlier_vector_valid_final",
+      "gap": "Freeze typed case-enrollment node/attempt raw bundle + bounded recipe/binder source before StageC/D. No actual API callback/JSONPath interpreter; this review recipe_source is descriptive fixed artifact location.",
+      "op": "derive_exact_case_inventory_sha256",
+      "output": "Accepted T1a inventory domain over independently assembled exact case inventory projection from selected raw nodes+intent+partials; includes all published nodes for case, no focus subset. This is derived case data, never single raw artifact or core proof.",
+      "recipe_source": "artifacts/t9-cpu-recovery/t1b-semantic-case-templates-v1/TB11_forged_earlier_vector_valid_final.json#/source_recipe/DAG"
+    },
+    {
+      "SCI_role": "inventory.TB12_corrupt_sealed_cardinality.sha256",
+      "base_rule": "preserve exact template base_id; reject unknown/foreign base or role",
+      "binding_kind": "binder_only_case_inventory",
+      "case_id": "TB12_corrupt_sealed_cardinality",
+      "gap": "Freeze typed case-enrollment node/attempt raw bundle + bounded recipe/binder source before StageC/D. No actual API callback/JSONPath interpreter; this review recipe_source is descriptive fixed artifact location.",
+      "op": "derive_exact_case_inventory_sha256",
+      "output": "Accepted T1a inventory domain over independently assembled exact case inventory projection from selected raw nodes+intent+partials; includes all published nodes for case, no focus subset. This is derived case data, never single raw artifact or core proof.",
+      "recipe_source": "artifacts/t9-cpu-recovery/t1b-semantic-case-templates-v1/TB12_corrupt_sealed_cardinality.json#/source_recipe/DAG"
+    },
+    {
+      "SCI_role": "inventory.TB13_last_slot_format_unavailable_K2.sha256",
+      "base_rule": "preserve exact template base_id; reject unknown/foreign base or role",
+      "binding_kind": "binder_only_case_inventory",
+      "case_id": "TB13_last_slot_format_unavailable_K2",
+      "gap": "Freeze typed case-enrollment node/attempt raw bundle + bounded recipe/binder source before StageC/D. No actual API callback/JSONPath interpreter; this review recipe_source is descriptive fixed artifact location.",
+      "op": "derive_exact_case_inventory_sha256",
+      "output": "Accepted T1a inventory domain over independently assembled exact case inventory projection from selected raw nodes+intent+partials; includes all published nodes for case, no focus subset. This is derived case data, never single raw artifact or core proof.",
+      "recipe_source": "artifacts/t9-cpu-recovery/t1b-semantic-case-templates-v1/TB13_last_slot_format_unavailable_K2.json#/source_recipe/DAG"
+    },
+    {
+      "SCI_role": "inventory.TB14_corrupt_cached_winning_proof.sha256",
+      "base_rule": "preserve exact template base_id; reject unknown/foreign base or role",
+      "binding_kind": "binder_only_case_inventory",
+      "case_id": "TB14_corrupt_cached_winning_proof",
+      "gap": "Freeze typed case-enrollment node/attempt raw bundle + bounded recipe/binder source before StageC/D. No actual API callback/JSONPath interpreter; this review recipe_source is descriptive fixed artifact location.",
+      "op": "derive_exact_case_inventory_sha256",
+      "output": "Accepted T1a inventory domain over independently assembled exact case inventory projection from selected raw nodes+intent+partials; includes all published nodes for case, no focus subset. This is derived case data, never single raw artifact or core proof.",
+      "recipe_source": "artifacts/t9-cpu-recovery/t1b-semantic-case-templates-v1/TB14_corrupt_cached_winning_proof.json#/source_recipe/DAG"
+    },
+    {
+      "SCI_role": "inventory.TB15_uncertain_unsealed_no_retry.sha256",
+      "base_rule": "preserve exact template base_id; reject unknown/foreign base or role",
+      "binding_kind": "binder_only_case_inventory",
+      "case_id": "TB15_uncertain_unsealed_no_retry",
+      "gap": "Freeze typed case-enrollment node/attempt raw bundle + bounded recipe/binder source before StageC/D. No actual API callback/JSONPath interpreter; this review recipe_source is descriptive fixed artifact location.",
+      "op": "derive_exact_case_inventory_sha256",
+      "output": "Accepted T1a inventory domain over independently assembled exact case inventory projection from selected raw nodes+intent+partials; includes all published nodes for case, no focus subset. This is derived case data, never single raw artifact or core proof.",
+      "recipe_source": "artifacts/t9-cpu-recovery/t1b-semantic-case-templates-v1/TB15_uncertain_unsealed_no_retry.json#/source_recipe/DAG"
+    },
+    {
+      "SCI_role": "inventory.TS00_TB08_without_step_intent.sha256",
+      "base_rule": "preserve exact template base_id; reject unknown/foreign base or role",
+      "binding_kind": "binder_only_case_inventory",
+      "case_id": "TS00_TB08_without_step_intent",
+      "gap": "Freeze typed case-enrollment node/attempt raw bundle + bounded recipe/binder source before StageC/D. No actual API callback/JSONPath interpreter; this review recipe_source is descriptive fixed artifact location.",
+      "op": "derive_exact_case_inventory_sha256",
+      "output": "Accepted T1a inventory domain over independently assembled exact case inventory projection from selected raw nodes+intent+partials; includes all published nodes for case, no focus subset. This is derived case data, never single raw artifact or core proof.",
+      "recipe_source": "artifacts/t9-cpu-recovery/t1b-semantic-case-templates-v1/TS00_TB08_without_step_intent.json#/source_recipe/DAG"
+    },
+    {
+      "SCI_role": "inventory.TS01_TB08_stable1_no_active.sha256",
+      "base_rule": "preserve exact template base_id; reject unknown/foreign base or role",
+      "binding_kind": "binder_only_case_inventory",
+      "case_id": "TS01_TB08_stable1_no_active",
+      "gap": "Freeze typed case-enrollment node/attempt raw bundle + bounded recipe/binder source before StageC/D. No actual API callback/JSONPath interpreter; this review recipe_source is descriptive fixed artifact location.",
+      "op": "derive_exact_case_inventory_sha256",
+      "output": "Accepted T1a inventory domain over independently assembled exact case inventory projection from selected raw nodes+intent+partials; includes all published nodes for case, no focus subset. This is derived case data, never single raw artifact or core proof.",
+      "recipe_source": "artifacts/t9-cpu-recovery/t1b-semantic-case-templates-v1/TS01_TB08_stable1_no_active.json#/source_recipe/DAG"
+    },
+    {
+      "SCI_role": "inventory.TS02_TB08_uncommitted_post.sha256",
+      "base_rule": "preserve exact template base_id; reject unknown/foreign base or role",
+      "binding_kind": "binder_only_case_inventory",
+      "case_id": "TS02_TB08_uncommitted_post",
+      "gap": "Freeze typed case-enrollment node/attempt raw bundle + bounded recipe/binder source before StageC/D. No actual API callback/JSONPath interpreter; this review recipe_source is descriptive fixed artifact location.",
+      "op": "derive_exact_case_inventory_sha256",
+      "output": "Accepted T1a inventory domain over independently assembled exact case inventory projection from selected raw nodes+intent+partials; includes all published nodes for case, no focus subset. This is derived case data, never single raw artifact or core proof.",
+      "recipe_source": "artifacts/t9-cpu-recovery/t1b-semantic-case-templates-v1/TS02_TB08_uncommitted_post.json#/source_recipe/DAG"
+    },
+    {
+      "SCI_role": "prepared.P1.object_ref",
+      "artifact_role": "prepared_update.manifest",
+      "base_rule": "preserve exact template base_id; reject unknown/foreign base or role",
+      "binding_kind": "single_artifact",
+      "op": "object_ref",
+      "update_index": 1
+    },
+    {
+      "SCI_role": "prepared.P2.object_ref",
+      "artifact_role": "prepared_update.manifest",
+      "base_rule": "preserve exact template base_id; reject unknown/foreign base or role",
+      "binding_kind": "single_artifact",
+      "op": "object_ref",
+      "update_index": 2
+    },
+    {
+      "SCI_role": "prepared.P3.object_ref",
+      "artifact_role": "prepared_update.manifest",
+      "base_rule": "preserve exact template base_id; reject unknown/foreign base or role",
+      "binding_kind": "single_artifact",
+      "op": "object_ref",
+      "update_index": 3
+    },
+    {
+      "SCI_role": "snapshot.1.raw_ref",
+      "artifact_role": "prepared_update.g4-snapshot.json",
+      "base_rule": "preserve exact template base_id; reject unknown/foreign base or role",
+      "binding_kind": "single_artifact",
+      "op": "raw_ref",
+      "update_index": 1
+    },
+    {
+      "SCI_role": "snapshot.2.raw_ref",
+      "artifact_role": "prepared_update.g4-snapshot.json",
+      "base_rule": "preserve exact template base_id; reject unknown/foreign base or role",
+      "binding_kind": "single_artifact",
+      "op": "raw_ref",
+      "update_index": 2
+    },
+    {
+      "SCI_role": "snapshot.3.raw_ref",
+      "artifact_role": "prepared_update.g4-snapshot.json",
+      "base_rule": "preserve exact template base_id; reject unknown/foreign base or role",
+      "binding_kind": "single_artifact",
+      "op": "raw_ref",
+      "update_index": 3
+    },
+    {
+      "SCI_role": "vector.actual.1.raw_bytes",
+      "artifact_role": "accepted_seal.reward-vector.json",
+      "base_rule": "preserve exact template base_id; reject unknown/foreign base or role",
+      "binding_kind": "single_artifact",
+      "op": "raw_bytes",
+      "update_index": 1
+    },
+    {
+      "SCI_role": "vector.actual.1.raw_ref",
+      "artifact_role": "accepted_seal.reward-vector.json",
+      "base_rule": "preserve exact template base_id; reject unknown/foreign base or role",
+      "binding_kind": "single_artifact",
+      "op": "raw_ref",
+      "update_index": 1
+    },
+    {
+      "SCI_role": "vector.actual.2.raw_bytes",
+      "artifact_role": "accepted_seal.reward-vector.json",
+      "base_rule": "preserve exact template base_id; reject unknown/foreign base or role",
+      "binding_kind": "single_artifact",
+      "op": "raw_bytes",
+      "update_index": 2
+    },
+    {
+      "SCI_role": "vector.actual.2.raw_ref",
+      "artifact_role": "accepted_seal.reward-vector.json",
+      "base_rule": "preserve exact template base_id; reject unknown/foreign base or role",
+      "binding_kind": "single_artifact",
+      "op": "raw_ref",
+      "update_index": 2
+    },
+    {
+      "SCI_role": "vector.actual.3.raw_bytes",
+      "artifact_role": "accepted_seal.reward-vector.json",
+      "base_rule": "preserve exact template base_id; reject unknown/foreign base or role",
+      "binding_kind": "single_artifact",
+      "op": "raw_bytes",
+      "update_index": 3
+    },
+    {
+      "SCI_role": "vector.actual.3.raw_ref",
+      "artifact_role": "accepted_seal.reward-vector.json",
+      "base_rule": "preserve exact template base_id; reject unknown/foreign base or role",
+      "binding_kind": "single_artifact",
+      "op": "raw_ref",
+      "update_index": 3
+    },
+    {
+      "SCI_role": "vector.declared.1.raw_ref",
+      "artifact_role": "step_intent.reward-vector.json",
+      "base_rule": "preserve exact template base_id; reject unknown/foreign base or role",
+      "binding_kind": "single_artifact",
+      "op": "raw_ref",
+      "update_index": 1
+    },
+    {
+      "SCI_role": "vector.declared.2.raw_ref",
+      "artifact_role": "step_intent.reward-vector.json",
+      "base_rule": "preserve exact template base_id; reject unknown/foreign base or role",
+      "binding_kind": "single_artifact",
+      "op": "raw_ref",
+      "update_index": 2
+    },
+    {
+      "SCI_role": "vector.declared.3.raw_ref",
+      "artifact_role": "step_intent.reward-vector.json",
+      "base_rule": "preserve exact template base_id; reject unknown/foreign base or role",
+      "binding_kind": "single_artifact",
+      "op": "raw_ref",
+      "update_index": 3
+    }
+  ],
+  "future_gates_not_source_blockers": [
+    "Aggregate and case-inventory translations above are binder-only operations absent from original six raw selector op registry; admit this fixed extension in future binder design, not product validators.",
+    "Freeze exact typed setup observation/enrollment carrier and 6base setup/copy/corruption source, capture provenance, bindings and raw byte records before StageC actual grant. No fabricated UUID/inode.",
+    "StageB actual17/tool+58core runtime claims after source freeze; StageC sealer vectors capture random UUID-dependent bytes from initial accepted sealer return; StageD independent binder then produces full exact19 packet goldens without new resolver oracle or extra resume.",
+    "Keep323format/13Mock setup and443overall prospective; no silent extra validation, retry or capture proof phases.",
+    "Old P10 post tensors are fixed software syntax controls only; no claimed native GRPO/restore qualification."
+  ],
+  "inputs": {
+    "results/reviews/t9_cpu_t1b_SG4_fixedcase_count_checkpoint_v1.json": {
+      "bytes": 10537,
+      "sha256": "7cc45bda94d74ca426fc05db000ea471795840a34d687c27d6667d0dbf0d0c6d"
+    },
+    "results/reviews/t9_cpu_t1b_api_lifecycle_negative_vectors_proposal_v2.json": {
+      "bytes": 65485,
+      "sha256": "fd7d1ba2e6f946cb3b6a4c21c68021f6d7f1876301d6b46c9632189e5f417e55"
+    },
+    "results/reviews/t9_cpu_t1b_controller_reference_v1.json": {
+      "bytes": 5060,
+      "sha256": "be051325f78b360248b614a49fc3d55f5cab6a3d4a5c10020aa02e6d9e7ebf64"
+    },
+    "results/reviews/t9_cpu_t1b_exact_packet_correction_v2.json": {
+      "bytes": 15516,
+      "sha256": "cdaa3f0c09e6c7cf7a43199a0ff29189a691378c5b6ed5c379512f65fba9f575"
+    },
+    "results/reviews/t9_cpu_t1b_exact_packet_proposal_v1.json": {
+      "bytes": 37971,
+      "sha256": "396484ac42482dbd576df934e741604d75f5afa3ca1b4611bcbc1906df5c0aaf"
+    },
+    "results/reviews/t9_cpu_t1b_finite_semantic_templates_v1.json": {
+      "bytes": 4377,
+      "sha256": "0216c89a34e2b95d04eb0e63daf4cea8ed87cd93faed33339af9fd74683e5d19"
+    },
+    "results/reviews/t9_cpu_t1b_fixture_binding_selector_design_v1.json": {
+      "bytes": 22897,
+      "sha256": "70b79dee8fa8e6562dd6d58c2db917978674d3b704213f189cbee4a816805e7a"
+    },
+    "results/reviews/t9_cpu_t1b_g4_stage_a_reference_v1.json": {
+      "bytes": 20844,
+      "sha256": "85deefb2ced9ae57ea88fba3a14274a5d4d2fc80d59162dffa79b4728906ae9f"
+    },
+    "results/reviews/t9_cpu_t1b_g4_stage_a_serializer_science_closure_v1.json": {
+      "bytes": 5248,
+      "sha256": "5ce8f3bd7ea0832d3c07b4d56d54e11058e772cfeaf8871c897a2240672899e0"
+    },
+    "results/reviews/t9_cpu_t1b_semantic_templates_PM_readback_v1.json": {
+      "bytes": 3200,
+      "sha256": "b9ea2d6185d0dfc22ca4a86baf84026c521a3551fb20d392dd201024648d521e"
+    }
+  },
+  "nonfixture_template_nodes": {
+    "PacketDigestRef": "7occurrences: packet_id exact case_id+.resolve_receipt only; compute independently compiled full resolve receipt canonical bytes then accepted correctionv2 receipt domain SHA. No receipt/view self-cycle.",
+    "StageBinding": "35occurrences: exact runtime_context_sha256 from independently externally pinned StageB RuntimePinContext actual17tool+58core+8dependency+executable/wheel/handoff/lock context. Reject other roles/stages."
+  },
+  "preserved_verified_artifacts": {
+    "controller_reference_v1": 13,
+    "g4_stage_a_reference_v1": 67,
+    "semantic_templates": 21
+  },
+  "private_plan_projection_translation": {
+    "IR_metadata_not_actual_fields": [
+      "checkpoint_exact_leaf_names",
+      "original_exact_leaf_names",
+      "reward_vector_raw_ref (cross-check to raw bytes before lowering)"
+    ],
+    "field_map": {
+      "action": "copy fixed semantic action",
+      "checkpoint_leaf_bytes": "expand exact8 OwnedLeaf",
+      "checkpoint_ref": "parent_checkpoint_ref",
+      "consume_receipt": "proof_receipt; must observation_phase=consume; actual resolve receipt is never reused unchanged",
+      "original_leaf_bytes": "expand exact6 OwnedLeaf for replay; null semantic marker lowers to empty actual tuple for restore",
+      "prepared_update_ref": "same field",
+      "reward_vector_raw_bytes": "reward_vector_hex = verified actual seal raw bytes.hex() for replay; null for restore",
+      "rollout_core_ref": "same field",
+      "step_intent_ref": "same field"
+    },
+    "insert_only_from_trusted_bindings": {
+      "controller_sha256": "exact case/controller",
+      "inventory_sha256": "independent case-inventory projection",
+      "protocol": "t9cpu-t1b-private-byte-plan2048-v1",
+      "runtime_sha256": "StageB actual context hash",
+      "schema_version": 1
+    },
+    "rule": "No new actual packet fields/protocols. Reject unresolved selectors and omitted required fields before literal full packet publication. Raw ref cross-check is not proof authority.",
+    "status": "Binder-only explicit IR lowering; selected_private_byte_plan_template intentionally is not valid actual PrivateBytePlan"
+  },
+  "schema_version": 1,
+  "scope": "Read-only independent semantic-template engineering review; no implementation/runtime/capture binding",
+  "source_gate_assessment": {
+    "blockers": [],
+    "engineering_conclusion": "No additional status/API/selection/count contradiction identified. These19 semantic expectations plus accepted APIv2 can guide the three-new-module source/mock tests after explicit PM grant. Template binding is outside product API; product never accepts FixtureRef/StageBinding/PacketDigestRef.",
+    "scoped_mock_limit": "Unpatched positive genuine proof authority remains later actual integration; mocks test classification and call boundaries only. No live core/SQLite/worker setup included in source grant."
+  },
+  "status": "clear_for_explicitly_scoped_source_and_mock_tests_subject_to_PM_grant"
+}

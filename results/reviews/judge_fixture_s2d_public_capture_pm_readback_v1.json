@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "actual_exit_code": 0,
+  "files": 21,
+  "bytes": 13951,
+  "original_bodies_preserved_except_top_level_public_ID": true,
+  "manifest_sha256": "3f9feb623014183ecd37afab9b7e44a318fb620fca69b0cab83539317843b08d"
+}

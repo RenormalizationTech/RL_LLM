@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "decision": "clear_three_fixed_v2_cpu_only_inference_attempts_within_existing_budget",
+  "unresolved_blockers": [],
+  "scope": "Software-only tuning; no calibration/training acceptance. Preserve failed v1.",
+  "pins": {
+    "results/reviews/probe_local_judge_v2.py": "ea7c4ad16540515e8b48bc77eaff1616085971c1b478ef77aeee53c65144c8b8",
+    "results/reviews/probe_local_judge.py": "76bd1431fbae7f4c5935d54da1e920ed677aa960e7911b3a7db76ee3aba5cbbb",
+    "results/reviews/local_judge_feasibility_v2_protocol.json": "44d7b36838cf7c17d8b99fab52dc67303e6f67dd49ed75ca445caa53921d326b",
+    "artifacts/local-judge/cpu-feasibility-v2-thinking/execution-pins.json": "fe40096bf888cc86ec8e10d455623c164b488a3b13550dcd38f1cb88617a43d1",
+    "artifacts/local-judge/cpu-feasibility-v2-thinking/render-gate.json": "bbda315e2e234abc01607657ed928b9f0aafdc8def15582e2fa9e5ee302f4aca",
+    "artifacts/local-judge/cpu-feasibility-v2-thinking/probe-budget.json": "8c561be30abc9b0ce224794f3a7158326f8c29be2594c857917b60ef8df707b7",
+    "artifacts/local-judge/ollama-source/llm_llama_server.go": "2ab9b14c525ef31bdd8ada548326330b3cba096c8ccda863a895bc836cf117f9",
+    "artifacts/local-judge/ollama-source/server_routes.go": "fe40523b0a35b03c12bb8d530d3478e9d08a32e4723366ccaed0148ac8705e5a"
+  },
+  "checks": {
+    "runtime_files_matched": 36,
+    "gate_evidence_files_matched": 44,
+    "only_request_changes": [
+      "think:false->true",
+      "num_predict:128->512"
+    ],
+    "exact_public_messages_schema_labels_preserved": true,
+    "rendered_ASCII_bytes": [
+      1504,
+      1503,
+      1504
+    ],
+    "native_token_counts": [
+      [
+        387,
+        388
+      ],
+      [
+        386,
+        387
+      ],
+      [
+        387,
+        388
+      ]
+    ],
+    "context_rule": "max(counts)+512 generation+128 safety<=4096",
+    "native_mode": "Pinned llamaServerChatTemplateKwargs maps Think.Bool to enable_thinking; ApplyChatTemplate and Chat use the same native request mapping. Actual v2 renders insert <|think|> into system turn and omit v1 empty thought-channel continuation. This establishes template mode change, not guaranteed emitted/internal reasoning.",
+    "generation_budget": "Native Chat bounds NumPredict and sends one n_predict512. Content and reasoning_content are channels of that same generation stream. EvalCount=timings.predicted_n;512 is shared backend generated-token allowance, not512 after thinking. Length termination is unavailable even if a score appears.",
+    "zero_generation_debug_responses": true,
+    "cpu_placement": "Exact model digest; all recorded size_vram0, owned loopback runner -ngl0 with four threads.",
+    "score": "Exact Decimal validation before float conversion; only whole final-content JSON parsed, separate own thinking preserved in raw response.",
+    "deadline_no_retry": "Read-only pinned helper covers HTTP200/body bounds and absolute600s request capped by original persisted2100s v2 deadline; exclusive attempt files, no retries.",
+    "remaining_overall_seconds_at_review": 1978,
+    "no_inference_attempt_markers_at_review": true
+  },
+  "conditions": [
+    "Only original three prepared requests in order, no retries or replacement",
+    "Revalidate pins and per-request CPU/memory placement; original overall deadline cannot be reset",
+    "Retain separate thinking and strict final without salvage; reject truncation/length termination",
+    "Private expected comparisons1,0,.75 remain unchanged",
+    "Two setting changes cannot isolate thinking versus token-budget effects; no accuracy/generalization claims"
+  ],
+  "limitations": [
+    "Model blob hashes rely on prior full PM verification; advisor rechecked manifest, exact symlink targets and sizes without loading weights."
+  ],
+  "activity": {
+    "inference_or_network_calls": false,
+    "production_views_opened": false,
+    "new_physics_groups": 0,
+    "original_source_or_evidence_edited": false
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "status": "passed",
+  "core_lock_sha256": "156f5715e891379a9ef4a73e2e0426e8c38a1e0481c60747d713799be3ed0b82",
+  "additional_core_wheels": {
+    "pydantic": {
+      "source": "/home/angkunwu/.cache/pip/http-v2/c/f/0/0/6/cf006e746e218c241ed2ccd8c862eed41f9ece31785a7e22f9e77c8e.body",
+      "filename": "pydantic-2.14.3-py3-none-any.whl",
+      "sha256": "3f7b347782ab7e4cf4c798496ae3a82787d9f21ec12676a9c564355eeef8daa8",
+      "bytes": 494071
+    },
+    "typing-inspection": {
+      "source": "/home/angkunwu/.cache/pip/http-v2/5/7/d/0/d/57d0d8617233bca4a09827edb3489d76d18331de139b5523a2c3ee84.body",
+      "filename": "typing_inspection-0.4.5-py3-none-any.whl",
+      "sha256": "bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39",
+      "bytes": 14874
+    },
+    "annotated-types": {
+      "source": "/home/angkunwu/.cache/pip/http-v2/2/c/6/6/7/2c667a763e0bc93c709e83228dd85ed16ae24e13705712670c4e4e72.body",
+      "filename": "annotated_types-0.8.0-py3-none-any.whl",
+      "sha256": "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0",
+      "bytes": 13427
+    },
+    "pydantic-core": {
+      "source": "/home/angkunwu/.cache/pip/http-v2/e/e/4/f/2/ee4f2692ab853d4c9bbff43aef0c90a582e9623db08db91f8de151d4.body",
+      "filename": "pydantic_core-2.50.4-cp313-cp313-manylinux2014_x86_64.whl",
+      "sha256": "fb2bb5b557080da398b866408117d98fe9731a12334afd0cdff221b458cdc5dc",
+      "bytes": 2260946
+    }
+  },
+  "count": 4,
+  "CPU_training_wheels": 49,
+  "total_distinct_dependency_wheels": 53,
+  "network_calls": 0,
+  "model_or_GPU_calls": 0,
+  "note": "Native wheel filename uses first verified WHEEL tag; exact unchanged bytes match pinnedcorelock SHA. Needed core Pydantic dependencies absent from49CPUtrainerstack."
+}

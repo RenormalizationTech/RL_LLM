@@ -1,0 +1,33 @@
+{
+  "decision": "approve_C1_serializer_observation_revision_source_only",
+  "evidence_sha256": {
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/transformers/configuration_utils.py": "08a3889c1b8a73d340a37c93f72346ee0e385e339b7a72a03b5c026d4943baf7",
+    "results/reviews/t9_cpu_c1_v2_failure_pm.json": "7661edae5e23ed403d596cf1c77a85162da9b58cbc6a72fa4c78fcb5d660608a",
+    "results/reviews/t9_cpu_c1_v2_failure_science_review.json": "98ac60256d6840985f75d603191ca20f3ea49a5e5506be8c2a36b6e22c62b7de"
+  },
+  "future_paths": {
+    "gate": "results/reviews/t9_cpu_c1_execution_approval_v3.json",
+    "native": "artifacts/t9-cpu-recovery/c1-native-trainer-v3",
+    "outer": "artifacts/t9-cpu-recovery/c1-native-original-pm-v3",
+    "root_capture": "artifacts/t9-cpu-recovery/c1-native-root-capture-v3"
+  },
+  "native_execution_authorized": false,
+  "ownership": "Worker after freezing B1 handoff; four C1 source/test scope remains; preserve h4/v2 source snapshot, outputs, wrapper, capture and grant. New h5 and v3 namespaces.",
+  "proposed_fix": "Specialized copied model-configuration diagnostic projection: require exact default integer-key id2label map with exact key/value types; represent original integers losslessly via explicit typed entry list. Never stringify arbitrary keys or mutate base.config.",
+  "requirements": [
+    "Add model_config_observation on a deep-owned diagnostic copy only. Require exact default id2label length2, exact int keys0/1 (never bool/float), exact string labels, and exact typed label2id inverse. Python dict equality alone is insufficient.",
+    "Represent only this known diagnostic field losslessly with a frozen encoding tag and sorted typed entries, e.g {encoding:integer-label-entries-v1,entries:[[0,LABEL_0],[1,LABEL_1]]}. Define inverse roundtrip and version diagnostic profile/canonical bytes accordingly.",
+    "Leave base.config and all actual constructor options unchanged. Do not stringify arbitrary keys, serialize via native JSON to erase key types, drop the field, alter model labels or relax generic string-map validation.",
+    "Give unsupported leaves bounded stable path diagnostics (root/string field/list index/key type), without arbitrary __str__/repr callbacks. Unknown integer maps elsewhere remain errors.",
+    "Stdlib literal native default map+inverse roundtrip, canonical byte determinism, input/output copy isolation and untouched source/native config assertions.",
+    "Negatives: bool/float keys, mixed integer0/string0, missing/extra keys, wrong label values/inverse, unknown mappings/unsupported values in every other actual-config component.",
+    "One shared observation factory must assemble/own the complete actual model, PEFT, GRPO, tokenizer, generation, source/runtime and mock-spec packet. Exercise all component shapes in literal source-derived fixtures and exact path errors before source acceptance; label these as fixtures, not an observed native dump.",
+    "At a separately granted future original, serialize the ACTUAL completed constructor packet once before train and reuse those exact owned bytes for config/policy identity. No fresh model construction retries/reseeding or option/cap rescue. Actual native config-class imports, if desired as a preflight, require their own explicit gate; none were done here.",
+    "Retain installed58 mock spec/RewardPolicy streamFalse preflight, whose successful scope is narrower than full native observation serialization."
+  ],
+  "safety_of_copy": "Do not invoke deepcopy/str/repr/custom serialization on unknown objects. Own only strictly supported exact container/value types; reject unsupported with bounded stable paths.",
+  "schema_version": 1,
+  "scope": "Diagnostic serialization only; preserve every native model/seed/generation/optimizer/gradient/cadence option and generic normalize string-key restriction.",
+  "status": "approve_narrow_source_revision_only",
+  "validation": "Stdlib literal default-map golden, bool/mixed/string-key/unknown mapping rejection, input copy isolation and unchanged generic map rejection. Add path-bounded unsupported metadata diagnostics and validate all actual config components before full serialization."
+}

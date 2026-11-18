@@ -1,0 +1,9 @@
+{
+  "status": "passed_child_handoff_metadata_readback",
+  "handoff_sha256": "b357b0d9f660cc52a62aadc3dce74da4101672e7eca6adfa0d5a9a334ad7159f",
+  "verified_maps": {
+    "evidence": 7,
+    "inputs": 11
+  },
+  "actual_core_launches": 0
+}

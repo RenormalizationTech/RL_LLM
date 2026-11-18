@@ -1,0 +1,79 @@
+{
+  "activity": {
+    "core_imports": false,
+    "execution_grant": false,
+    "model_GPU": false,
+    "native_imports": false,
+    "new_data": false,
+    "production_rows": false,
+    "source_implementation": false
+  },
+  "blockers": [],
+  "closed_schema_assessment": [
+    "State context fields protocol/phase/logical_step/profile_context/expected_cursor are sufficient for this B2 scope; exact owned types and full phase/profile/expected-cursor digest must be enforced.",
+    "RNGv3 closed fields and exact fixed-indexed selection/null state/empty explicit_generators match B1. Retain actual Python/NumPy/globalTorch encodings; no unused sampler or loader state fabricated.",
+    "Optimizer/scheduler schema2 remains pinned at parent logical step s in either phase. No half-step state or replay authority is inferred.",
+    "Checkpoint2048 owns the new config/profile and state contexts and requires stable phase only. Same opaque S0 manifest/eight leaves and unchanged policy domain can bind new configSHA without a cycle. Static byte acceptance remains graph/runtime/restore/training unassessed or false."
+  ],
+  "created_utc": "2026-11-18T09:45:38.212336+00:00",
+  "decision": "clear_B2_two_phase_static_state_design",
+  "minimum_independent_goldens_before_source_acceptance": [
+    "Stable s0..3 and reserved s0..2 for both modes and K1/K2; literal counts and exact context/config/RNG/cursor digests. No new physics/model generation needed.",
+    "Wrong phase/count combinations, reserved step3, wrong provider counts, foreign B1 mode/K/source/runtime contexts, old mandatory sampler stream, missing-vs-null/extra stream, bool/float step and mutable nested context attacks.",
+    "A structurally valid reserved state with completely rehashed leaves/manifest must still fail checkpoint validation.",
+    "A single wrong actual leaf hash traps all actual semantic decoders; preserve pending/counter/stable distinctions without widening old1024/S1 schemas."
+  ],
+  "phase_decision": {
+    "meaning": "The reserved count is a retained logical original event, not next-data fetch or training advancement. Pre-generation uses stable parent state; pending resume uses reserved/post-rollout state. Pre/post RNG may legitimately differ in C3.",
+    "rollout_reserved": "parent s0..2: one COMPLETE original batch already published, rollout_calls=s+1; provider_calls=s+1 only scripted else0. All selection/update/global/private/optimizer/scheduler counters and committed token total remain at s.",
+    "stable": "s0..3: all logical selection/update/global/private/optimizer/scheduler counters=s; rollout_calls=s; provider_calls=s only scripted else0."
+  },
+  "related_accepted_B1_review": {
+    "path": "results/reviews/t9_cpu_b1_source_science_review.json",
+    "sha256": "f242bf1bf7c4b62cdb9705d12eeebeabb4b5e88c92e8aea7cfeed85f7b214797"
+  },
+  "required_source_gate_details": [
+    {
+      "id": "B2-PHASE-1",
+      "requirement": "Strictly validate phase string and integer step in constructor AND every consumption; stable s<=3, reserved s<=2. Validate all phase-dependent cursor counts even when expected_cursor is supplied by a caller. Missing/null/extra/oldv2 cursor and boolean/float counts reject."
+    },
+    {
+      "id": "B2-PHASE-2",
+      "requirement": "Define rollout_calls/scripted_provider_calls as logical complete B-slot batch events once per update, including K2/B8, not per-slot/per-group or physical retry count. Reserved applies only after the full original bundle is durable; incomplete generation prefixes never acquire this phase."
+    },
+    {
+      "id": "B2-PHASE-3",
+      "requirement": "At stable step3, next_update_index=selection_cursor=3 is terminal, with no fourth fetch/reservation. Reserved at3 always rejects. Genesis stable0 has no committed tokens/events."
+    },
+    {
+      "id": "B2-TOKENS",
+      "requirement": "Freeze num_input_tokens_seen meaning: committed sum over original batches of active prompt-mask plus active completion-mask token positions, including EOS and active generated PAD/UNK, excluding post-EOS and left prompt padding. Pending reserved keeps parent committed total; logical commit adds current batch once. Never count raw text bytes or replayed physical work. Later T1 derives the exact total from verified masks; B2 validates strict exact externally expected cursor bytes and phase equations, not provenance."
+    },
+    {
+      "id": "B2-CONTEXT",
+      "requirement": "Privately reconstruct the exact accepted B1 profile context, including mode/K and external source/runtime claims, not just normative profileSHA. New checkpoint config-context and state-profile context must match the full canonical owned identity as well as step, and state.phase must be stable. Context digest binds the complete canonical expected cursor and phase; equal RNG bytes across phases are allowed but phase contexts remain distinct."
+    },
+    {
+      "id": "B2-HASH",
+      "requirement": "Snapshot exact8 immutable actual leaf byte values and verify ALL8 actual rawrefs before any actual leaf decode/scan. Trusted expected-context ownership/validation is distinct from decoding actual leaves. Keep hash-first resource bounds and no IO/native imports. Source/context pin assertions are not runtime/source attestation."
+    },
+    {
+      "id": "B2-RNG",
+      "requirement": "Post-rollout C3 Torch RNG consumption is legitimate; do not require equality with pre-generation. Pending work must preserve the reserved POST-rollout state with no extra training RNG. Byte-valid5056 states are not proven restorable native states; do not grant restore capability for syntactically valid arbitrary bytes."
+    },
+    {
+      "id": "B2-SCOPE",
+      "requirement": "Two phases suffice for static committed/pending boundaries. Do not label pre-backward-with-private-counter-advanced, half-optimizer or half-scheduler states as stable/reserved. Later crash recovery conservatively reconstructs parent+originals; intermediate diagnostic observations are not checkpoints."
+    }
+  ],
+  "reviewed_proposal": {
+    "path": "results/reviews/t9_cpu_b2_state_phase_proposal_v1.json",
+    "sha256": "27370512a64291c48e2e6e93b1892149abf6ead99d2aa308e36d98d775aa0474"
+  },
+  "schema_version": 1,
+  "source_gate_scope": "Design clearance only. PM may issue separately pinned B2 source-only approval after exact schemas/projections/goldens are frozen; this record does not implement B2 or authorize native work.",
+  "verified_input_sha256": {
+    "results/reviews/t9_cpu_c2_c3_extension_design_science_review_v2.json": "c8fd0fa1f835b38e0d040c6cf1b2e9e52dd74857dbe68348b34a14798b9cb6b8",
+    "results/reviews/t9_cpu_c2_c3_extension_design_v2.json": "5470e39c04517567d02f3f5b958d8aed899888575e3412fca4e2e5ce15a4314d"
+  }
+}

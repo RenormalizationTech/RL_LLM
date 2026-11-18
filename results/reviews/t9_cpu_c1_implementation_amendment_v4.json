@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "decision": "approve_C1_source_v4_observer_amendment_only",
+  "input_sha256": {
+    "results/reviews/t9_cpu_c1_implementation_approval.json": "11ca3d16c459b907c4e4c8aa759a4768c727f64bcb3e9be8a006ff9ad422a232",
+    "results/reviews/t9_cpu_c1_trainer_design_v4.json": "5c115ed8d7bd22e59199836afcc4c401a528138a688fe5a7751dc2dcc69a5ded",
+    "results/reviews/t9_cpu_c1_min_length_science_review.json": "6756f2ed66609cb51ae31bcbf5360fc7e121d36206e408b42cd567a06ccd32b2",
+    "results/reviews/t9_cpu_c1_partial_v2_acceptance.json": "3d9febae3d47f1c0c45f119e5a8b13707077601c7ee771b14e3155ea5bcebdeb"
+  },
+  "source_scope_unchanged": "Same four new C1 source/test files; all accepted core and recovery validators remain frozen.",
+  "conditions": "All mandatory source/runtime guards in min_length_science_review apply, including actual logits_process module origin and exact source SHA, unchanged 67constructoroptions, original nativeprocessor delegated once, CPUfloat32 bitwise scoreclone equivalence and no extra RNG/generation calls.",
+  "additional_runtime_pin": {
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/transformers/generation/logits_process.py": "6481506629ff6f021157e893fc64c4e7b5b06a72072771809d679387cb54a4b1"
+  },
+  "native_execution_authorized": false,
+  "remaining": "Independent complete source audit then separate one-original CPU execution gate"
+}

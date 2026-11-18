@@ -1,0 +1,356 @@
+{
+  "schema_version": 1,
+  "design_version": "judge-fixture-software-design-v1",
+  "status": "DESIGN ONLY; no scorer/builder implementation, production-role access, fixture materialization or judge calls before separate concrete gate",
+  "scope": "Private offline rubric evaluator/fixture annotation on public problem + format-valid candidate + independently certified private truth. It is NOT an AIF reward backend, judge input constructor, verifier replacement or calibration evidence.",
+  "source_pins": {
+    "results/reviews/judge_calibration_blueprint.json": "f39cfdd45fcae5c3b481edee6e88a94e9417e18c1b5d769e78a03f16bc770315",
+    "results/reviews/judge_calibration_blueprint_pm_review.json": "c88ac200899146e7d44ecc39fbb5030f34ca7225ef5fe4dc90223a88f56cde4a",
+    "results/reviews/judge_fixture_builder_api_plan.json": "5567f1e3b88bd9460ed0543f575ac55280fd230e708321315ac2208a23fbb219",
+    "results/reviews/judge_rubric_proposal.json": "8f12b81800205df62983f69984dc5a2a08d22fbb795d3cfa1e218bf6df5ad138",
+    "data/manifests/judge_role_inventory_v1.json": "5c308714dc7b78016df325e1db287988d10ce0538e9225396c44ca9d3efd43c7",
+    "results/reviews/p1_reference_fixtures.json": "de0b47935cad380a04c792d70956ee1194b8189a074bf5e6479f5ba3ff2c0ef4",
+    "results/reviews/sw_reference_fixtures.json": "7bf580907f7c2cad18cd632eff34c9e2b8c747087d7ece0467f484edaf2eb8d7",
+    "results/reviews/boson_reference_fixtures.json": "ec36167dcd45f0a35621b0a681c59bd222bf543a3c8de643c09282731de137a3",
+    "results/reviews/t8a2_g1_acceptance.json": "3d60d6e689b554a22592a0ca3a9974f76a02e539a525e68dcdc158ad59d532f2"
+  },
+  "stages": [
+    "S0 review/approve this concrete software-only design",
+    "S1 implement/test pure evaluator and deterministic transforms on existing excluded anchors only; no generators",
+    "S2 independently audit label logic, privacy and artifact/role schema; freeze builder code and limits",
+    "S3 separate recorded PM/science gate before any role-specific production rows or M2 fixture materialization",
+    "S4 only later frozen tuning/custodial acceptance preparation and separate model-observation gates"
+  ],
+  "contracts": {
+    "CertifiedTruth": "Frozen typed family coefficients, exact public-problem digest, content/role/group identity where applicable, independent route/version/source/evidence hashes, plus certification status. Fractions/tuples/canonical bytes authoritative; no mutable dict/list labels as authority.",
+    "Candidate": "Exact final JSON bytes plus accepted kind/task/grammar contract; parser validity independent from private correctness. Use exact rational values and bounded full coefficient maps after duplicate rejection.",
+    "RubricAnnotation": "state=graded|format_rejected|unavailable; judge_eligible bool; expected strict ticks0..4 only for graded cases; binary_correct iff ticks4; mandatory/zero/essential/secondary keys and exactness counts; visible critical predicate IDs; reachable anchors; candidate/truth/problem/rubric/audit digests. Format rejection records shared-policy zero separately and is not an assessed judge score.",
+    "API": [
+      "certify_truth(public_problem, independent_audit_config) -> CertifiedTruth",
+      "grade_private(public_problem, candidate_final_bytes, CertifiedTruth, RubricSpec) -> RubricAnnotation",
+      "enumerate_slot_transforms(public_problem, CertifiedTruth, frozen_transform_plan, slot_kind) -> bounded TransformAttemptInventory",
+      "audit_annotation_independently(public_problem, candidate, truth, proposed_annotation) -> AnnotationAgreement",
+      "freeze_software_examples(software_case_plan, annotations, agreement) -> SoftwareFixtureGateReport"
+    ],
+    "trust_checks": "Revalidate exact problem/truth digest and family/task/order/basis/convention and certification BEFORE grading. Wrong/unverified truth, unsupported case or bounded audit timeout is unavailable/integrity failure, never expected0. Parse rejects non-rational values without CAS string evaluation. Future role content/ID/assignment provenance checked before all routes."
+  },
+  "complete_coordinate_maps": {
+    "P1": "All three (order0,order1,order2) scalars. Mandatory identity e0; essential={e2} iff true e2!=0; secondary={e1} iff true e1!=0; remaining zero slots still obligations.",
+    "SW": "All12 cells of three2x2 matrices checked. A0 all cells are mandatory fixed-basis identity. Before component counting require exact symmetry in each candidate order. Independent coordinates (order,i,j) for i<=j count off-diagonal pair once. Essential=true nonzero A2 coordinates; secondary=true nonzero A1 coordinates. Check every required-zero cell at every order.",
+    "normal_order": "Full eta0 degree<=4 map; omitted entries mean0. Merge raw input-word weights/drop zero words first. Commuting baseline C[p,q] is exact sum of each active word weight grouped by counts(adag,a), with no contraction. Truth T is independently certified normal map. Essential={k:T[k]!=0 AND T[k]!=C[k]}; secondary={k:T[k]!=0 AND T[k]==C[k]}. Candidate zero terms drop only AFTER strict syntax/duplicate validation. Every absent truth monomial is a required-zero slot.",
+    "HP": "Both eta orders and all bounded keys assessed separately; exact full map1 otherwise0. Demonstrations only, never primary independent ML groups.",
+    "zero_core": "If essential set empty (including P1 e2=0, normal exact-zero map or no contraction information), exact entire final1, every incorrect final0; no manufactured partial credit."
+  },
+  "ordered_exact_scoring_algorithm": [
+    "1 Validate trusted problem/truth/version bindings; canonical parse candidate under accepted grammar/bounds. Format-rejected cases are judge-ineligible and cannot fill calibration case quotas.",
+    "2 If candidate equals truth at ALL retained orders/coordinates, grade1 immediately, even if a named alternative representation coincides with truth.",
+    "3 Grade0 for mandatory identity mismatch, candidate SW asymmetry, opposite sign in ANY required nonzero independent component (candidate*truth<0), nonzero in required-zero/spurious slot, or exact match to a differing declared alternative. Zero omission is not an opposite sign.",
+    "4 HP or no-informative-core task: grade0 for any remaining incorrect candidate.",
+    "5 Let m=essential count and k=number of essential components exactly correct. If k=0 grade0.",
+    "6 If k=m: grade.75 ONLY if at least one secondary component is wrong, every wrong secondary stays nonzero with same sign, all identity/zero slots hold and no extra term exists. Missing a nonzero secondary or entire leading block cannot earn.75. All-exact was already1.",
+    "7 If0<k<m: secondary components must ALL be exact; remaining essential errors may be zero omissions or same-sign magnitude errors, with no critical/spurious predicates. Grade.25 iff3*k<=m; otherwise grade.5. Use integer comparisons, no rounded fractions.",
+    "8 Everything else0. Record full reason/component trace privately; ticks, masks and trace never enter judge messages."
+  ],
+  "public_algorithmic_alternatives": {
+    "P1": "A wrong target is observable as e0 unequal target H0 energy; no speculation about derivation. Optional exact other-branch patterns use only other isolated simple roots, never arbitrary degenerate-branch formulas.",
+    "SW": "Enumerate finite2x2 signed permutation matrices (2permutations*4sign choices), transform ALL three coefficient matrices together by U A U^T, deduplicate, exclude any identical-to-truth result. No continuous basis rotations or eigenvalue-only equivalence.",
+    "normal_order": "Exactly merged commuting baseline under public input, considered wrong only if different from truth.",
+    "HP": "Fixed reversed square-root/ladder ordering through eta1; retain known extra eta ladder term. Compare exact differing maps only. No inferred hidden operator order.",
+    "privacy": "These are published algorithmic rules; their instantiated private maps are annotation/evaluation-only and never sent to judge. Exact-first overrides coincident alternatives."
+  },
+  "independent_truth_and_annotation": {
+    "P1": "Separate exact characteristic-polynomial substitution and simple-root derivative/residual checks through lambda2; match specified E0 target, derive/check exact coefficients without product energy_reference helper.",
+    "SW": "Separate exact linear solves for off-block S1/S2 and BCH expansion through order2; distinguish projected Heff correctness from full off-block cancellation, compare fixed ordered retained basis. No sw_reference helper.",
+    "normal_order": "Separate unnormalized state action: a|n>=n|n-1>, adag|n>=|n+1>. For each shift/eta coefficient compare exact action at n4..8, cutoffs13/17, including complete zero signature. Degree<=4 and word-length<=4 prerequisites mandatory. No product normal-rewrite helper.",
+    "HP": "Independent order-by-order ladder amplitudes for normalized plus/minus through eta1, using the same exact unnormalized action signature; retain coefficient orders separately.",
+    "annotation_auditor": "Constructor nominates transform/category only. Independent auditor re-evaluates exact correctness, critical/zero/core/secondary predicates and grade using separately reviewed code/route plus manually frozen software expectations; does not call constructor grading logic as its oracle. Product verifier may supplement exact binary checks but cannot assign partial labels alone.",
+    "failure": "Any truth or grade disagreement blocks export; no majority vote between annotation implementations. No judge outputs used to reconcile labels."
+  },
+  "bounded_transform_catalog": {
+    "scope": "Change final answers only, never Hamiltonians/operator inputs or original leakage groups. Share accepted serialization/format checking if it performs no derivation; annotation remains independent.",
+    "bound": "At most32 full candidate transforms per requested slot, fixed ordered catalog and exact attempt/rejection inventory. Component ordering by frozen hash(protocol,role,group,slot,key) with full key tie-break. No generation RNG, new seeds, refill or larger caps.",
+    "exact": "Independently certified truth serialized under existing rational grammar.",
+    "equivalent": "Fixed bounded expression identities (parentheses, x+0, x*1, x/1, where bounds permit), JSON key/term order and internal whitespace; require distinct final bytes and exact semantics. Algebraic versus serialization-only recorded; honor blueprint algebraic-equivalence minima. Never use duplicates, invalid powers or out-of-bounds intermediates.",
+    "critical": "First eligible hash-ordered required nonzero component sign flip; keep SW off-diagonal pair symmetric. Then visible mandatory A0/e0 violation, required-zero/spurious insertion or declared differing alternative. Exact-zero maps use explicit spurious term, never a nonexistent sign flip. Non-Hermitian SW is separate software regression.",
+    "partial25": "If m>=3, preserve k=1 exact essential component and change every remaining essential by same-sign factor2 then3 as bounded alternatives; all secondary/identity/zeros exact.1/m<=1/3. Auditor must verify actual grade and no accidental alternative-pattern match.",
+    "partial50": "Choose k=floor(m/3)+1 with0<k<m; preserve first k essentials and change others by same-sign factor2 then3; secondary/identity/zeros exact. Auditor verifies grade.",
+    "partial75": "All essentials exact and m>0; scale first eligible nonzero secondary by factor2 then3, keep sign/nonzero; all remaining secondary/identity/zeros exact. No omission or copied/default coefficient credit.",
+    "incorrect_fallback": "When partial anchor unreachable, keep explicit incorrect control category; for zero/binary cases use a legal visible wrong-final control. Do not relabel critical fallback noncritical. Never change expected score to fill a quota.",
+    "numeric_limits": "Every transformed expression must pass existing rational intermediate/AST/byte bounds and exact candidate shape; any serializer/format failure is logged as ineligible, not zero-grade usable fixture. No limit relaxation.",
+    "allocation": "Resolve full fixed transform inventory and duplicate/category conflicts before blueprint allocation. Select genuine mathematically eligible representatives with deterministic hash order, not label outcomes from a judge. Required anchor/equivalence shortage fails design feasibility before calls."
+  },
+  "software_anchor_check_plan": {
+    "claim": "Following are mathematical expected traces for existing excluded groups, not executed new evaluator tests or model evidence.",
+    "P1_nonzero_cubic": {
+      "truth": [
+        "0",
+        "1",
+        "-1/2"
+      ],
+      "cases": [
+        {
+          "candidate": [
+            "0",
+            "1",
+            "-1/2"
+          ],
+          "score": 1
+        },
+        {
+          "candidate": [
+            "0",
+            "2",
+            "-1/2"
+          ],
+          "score": 0.75
+        },
+        {
+          "candidate": [
+            "0",
+            "0",
+            "-1/2"
+          ],
+          "score": 0
+        },
+        {
+          "candidate": [
+            "0",
+            "1",
+            "1/2"
+          ],
+          "score": 0
+        },
+        {
+          "candidate": [
+            "0",
+            "1",
+            "0"
+          ],
+          "score": 0
+        }
+      ]
+    },
+    "P1_diagonal_zero_e2": {
+      "truth": [
+        "0",
+        "1",
+        "0"
+      ],
+      "cases": [
+        {
+          "candidate": [
+            "0",
+            "1",
+            "0"
+          ],
+          "score": 1
+        },
+        {
+          "candidate": [
+            "0",
+            "2",
+            "0"
+          ],
+          "score": 0
+        }
+      ]
+    },
+    "SW_degenerate_retained_general_vd": {
+      "unchanged": "A0 zero; A1 diag(1,-1), off-diagonal0 unless explicitly changed. Essential A2 independent coordinates (-1/2,-1,-2).",
+      "cases": [
+        {
+          "A2": [
+            [
+              "-1/2",
+              "-1"
+            ],
+            [
+              "-1",
+              "-2"
+            ]
+          ],
+          "score": 1
+        },
+        {
+          "A2": [
+            [
+              "-1/2",
+              "-2"
+            ],
+            [
+              "-2",
+              "-4"
+            ]
+          ],
+          "score": 0.25
+        },
+        {
+          "A2": [
+            [
+              "-1/2",
+              "-1"
+            ],
+            [
+              "-1",
+              "-4"
+            ]
+          ],
+          "score": 0.5
+        },
+        {
+          "A2": [
+            [
+              "-1/2",
+              "-1"
+            ],
+            [
+              "-1",
+              "-2"
+            ]
+          ],
+          "A1": [
+            [
+              "2",
+              "0"
+            ],
+            [
+              "0",
+              "-1"
+            ]
+          ],
+          "score": 0.75
+        },
+        {
+          "A2": [
+            [
+              "-1/2",
+              "0"
+            ],
+            [
+              "-1",
+              "-2"
+            ]
+          ],
+          "score": 0
+        },
+        {
+          "A2": [
+            [
+              "1/2",
+              "1"
+            ],
+            [
+              "1",
+              "2"
+            ]
+          ],
+          "score": 0
+        }
+      ]
+    },
+    "normal_a2_adagger2": {
+      "coordinates": "(adag2*a2,adag*a,identity)",
+      "truth": [
+        "1",
+        "4",
+        "2"
+      ],
+      "essential": "second and third coefficients; copied leading term is secondary",
+      "cases": [
+        {
+          "candidate": [
+            "1",
+            "4",
+            "2"
+          ],
+          "score": 1
+        },
+        {
+          "candidate": [
+            "1",
+            "0",
+            "0"
+          ],
+          "score": 0
+        },
+        {
+          "candidate": [
+            "1",
+            "4",
+            "0"
+          ],
+          "score": 0.5
+        },
+        {
+          "candidate": [
+            "2",
+            "4",
+            "2"
+          ],
+          "score": 0.75
+        },
+        {
+          "candidate": [
+            "0",
+            "4",
+            "2"
+          ],
+          "score": 0
+        },
+        {
+          "candidate": [
+            "1",
+            "-4",
+            "2"
+          ],
+          "score": 0
+        }
+      ]
+    },
+    "normal_zero_cancellation": {
+      "truth": "empty map",
+      "cases": [
+        {
+          "candidate": "empty map",
+          "score": 1
+        },
+        {
+          "candidate": "identity coefficient1",
+          "score": 0
+        }
+      ]
+    },
+    "HP_existing_plus_minus": "Exact known normalized maps1; every existing wrong-order extra-term mutation0; demonstration count only.",
+    "syntax_regressions": "Equivalent scalars/reordered terms remain equivalent; explicit zero monomials allowed where grammar permits, duplicates including zero duplicates format-rejected. Wrong kind/shape/eta, truncation, undefined powers, intermediate overflow format-rejected with zero judge calls.",
+    "gates": "All fixed traces, independent truth routes, zero-map complete checks, opposite-sign versus zero-omission distinction and all32-transform bounds must pass on frozen excluded software before any role-row access."
+  },
+  "role_custody_and_artifacts": {
+    "metadata_only_now": "Pin existing role inventory50/50 with20P1/20SW/10normal; no problem/answer rows opened. No claim that graded quotas are currently feasible.",
+    "future_tuning": "After separate concrete builder gate, select exact judge_rubric_tuning public/private pair only. Export private annotation artifacts to evaluator, public case artifacts to request builder, and all software/tuning inspection provenance. Never include model_selection/parameter/structural-test views.",
+    "future_acceptance": "Independent custodian may materialize only after gated code freeze, keeping all50 content/truth/candidates/annotations from method selectors. IDs may be visible; content/outcomes remain untouched. Freeze final condition and acceptance schedule before any observations.",
+    "artifacts": [
+      "immutable builder/independent-auditor/rubric/grammar/source/data/role pins",
+      "private truth certificates and component/critical traces",
+      "private attempted-transform inventory and deterministic allocation/coverage report",
+      "public case ID/group provenance and exact final bytes without expected grades",
+      "sealed private labels/component masks/alternative maps in separate artifact",
+      "public-only G1 request fingerprints/wire hashes and fixed fresh observation schedule",
+      "access/audit log and counts of unreachable/zero-core cases"
+    ],
+    "anti_leak_tests": "Private reference/mask/expected-score sentinels, file-open allowlists, module-boundary traps and exact request-message checks. No private artifact import in runtime RLAIF reward modules. The private scorer is a calibration-label auditor, not an alternative reward path.",
+    "counts_and_consumption": "Preserve accepted220 unique+40 fresh repeats/role blueprint. Repeats repeat identical visible requests rather than regenerate finals. After any acceptance outcome influences revision, those50 cannot be reused as untouched acceptance via new mutations/model/seed; require a separately authorized disjoint future plan."
+  },
+  "decisions_before_implementation": [
+    "PM/science approves evaluator schema/rules, exact software trace table, bounded transform order and independent audit method",
+    "Worker proposes concrete files and software-only tests; no production row access during this first implementation",
+    "After source/software acceptance, freeze exact role-access/custody/artifact permissions and obtain separate concrete builder gate before M2 materialization"
+  ],
+  "activity": {
+    "implementation_or_tests_run": false,
+    "only_existing_excluded_anchor_files_inspected": true,
+    "generators_or_new_physics_groups": false,
+    "production_public_or_private_views_opened": false,
+    "model_or_network_or_GPU_calls": false,
+    "pinned_rubric_or_probe_artifacts_modified": false
+  }
+}

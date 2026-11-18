@@ -1,0 +1,56 @@
+{
+  "blockers": [],
+  "decision": "clear_exact_C1_final_execution_source_v4",
+  "final_metadata_evidence_sha256": {
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/final-metadata/missing-grant.stderr": "d32545a3be524a7012a7635677f0076b0a4db2c1d7efb79944589c98787ea204",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/final-metadata/missing-grant.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/final-metadata/verification.json": "985d2ce1aefe14f4edf4d63ba35a76e14d6974d0f23bdd708f308906ba5701a8"
+  },
+  "remaining_conditions": [
+    "PM exact outer and worker metadata preflight against the prospective closed grant.",
+    "Grant must pin final wrapper, capture, proposal, h6 handoff/science, this review and all required exact source/input claims.",
+    "Any successful original requires actual exit/wall/identity/full evidence qualification; provisional files alone do not qualify."
+  ],
+  "retained_limitations": [
+    "No complete child-launch-history claim, atomic signal identity guarantee, hard filesystem real-time guarantee or parent-death containment.",
+    "Prior three failed originals remain failed and retained."
+  ],
+  "reviewed_sha256": {
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/mechanism-reviewed-candidate.py": "bd657b7699d7e83a7263bce3eda0c4dd24c67b27b6c930997a736e8810786705",
+    "artifacts/t9-cpu-recovery/c1-worker-implementation/handoff-v6.json": "18d092c590cab98b80fde100a72e55fa6db93429218171d80db5fa36293b10a6",
+    "results/reviews/audit_c1_native_original_pm_v4.py": "f0209e82b999aaa7aa5bc39756815594d84db70838f72898cdc03c9b413a982f",
+    "results/reviews/capture_c1_native_v3_pm.py": "8ce3801216b0d1eb00b8640f1f53132d307cd69eb65dda54cef96f05a4011388",
+    "results/reviews/capture_c1_native_v4_pm.py": "c100d35a338bb6687d8de72795a427191ac56a3b64de13a18cba836658500cf1",
+    "results/reviews/t9_cpu_c1_namespace_source_science_review_v6.json": "63b25971fc67f44cfd7206df2935de14a5fec1503d78e3c2655520703ab495d4",
+    "results/reviews/t9_cpu_c1_outer_audit_proposal_v4.json": "4ae88ceea4cd6b8816fc1ed6b998b034746f4c143dd553dcf225ec2f8e67947f",
+    "results/reviews/t9_cpu_c1_process_tracker_source_science_review_v4.json": "1eb46f0b9268e69e6da7ce6e71e931e1904e06c3bdbeb9f88ed8af6aa22d5941",
+    "results/reviews/t9_cpu_c1_tracker_mechanism_proposal_v4.json": "dc6c0944863824ec3eca0b9e73308da9ae6268c52251311646727cbc4ce4b055"
+  },
+  "reviewed_utc": "2026-11-18T10:36:39.976292+00:00",
+  "schema_version": 1,
+  "scope": "Final wrapper/capture/proposal source only; separate grant and exact metadata preflight required before one prospective CPU original. No execution authorization or native training/recovery acceptance.",
+  "verification": {
+    "Ruff": "reported passed in pinned final metadata; not rerun",
+    "capture_function_AST_identical": true,
+    "capture_only_four_doc_or_path_literals_changed": true,
+    "exact_h6_science_decision_and_hash_bound": true,
+    "failure_only_overflow_identity_reserve": 1,
+    "h6_sources_runtime_inputs_evidence_rechecked": true,
+    "missing_grant_evidence": "expected failure retained; outputs and grant currently absent",
+    "normal_outstanding_identity_limit": 32,
+    "old_cumulative_v3_limit_not_reinterpreted": true,
+    "old_mechanism_results": "historical evidence verified, not newly rerun",
+    "proposal_has_no_self_hash_cycle": true,
+    "reviewer_native_core_imports_or_launches": false,
+    "source_compile": "passed without execution",
+    "unchanged_original_wall_ns": 180000000000,
+    "unchanged_single_original_launch_limit": 1,
+    "wrapper_all_function_class_AST_identical": true,
+    "wrapper_only_two_global_hash_placeholders_changed": true
+  },
+  "verified_evidence_counts": {
+    "h6_rechecked_pin_entries": 239,
+    "historical_capture_evidence": 63,
+    "mechanism_evidence": 77
+  }
+}

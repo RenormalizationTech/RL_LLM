@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "status": "preliminary_G2_P1_open_P2_reported_fixed_pending_exact_boundary_retest",
+  "scope": "Read-only review of active source plus two independent temporary SQLite reproductions using existing excluded public task and scripted mocks. Final acceptance waits frozen handoff/wheel.",
+  "source_sha256": {
+    "src/cmt_rl/judge_store.py": "2cb247cb8ef17a586ded346505e25a2b57e436e5418082e168c8dd896ea35d0c",
+    "src/cmt_rl/judge_cache_contracts.py": "87ca46286b9f1639150423fb6d015983007a03766150a8df341e9d44721ea3b9",
+    "src/cmt_rl/judge_cache.py": "86909fdcb3cf379306e15c37bf6dc14c923778fd59b9eb737d05102c1dfe18b0"
+  },
+  "design_pin": {
+    "path": "artifacts/t8a2/g2/design.json",
+    "sha256": "3a6cece1cccce1d2543d9f071a51a64f183310a7c5268142900d37736dc26823"
+  },
+  "findings": [
+    {
+      "id": "G2-P1",
+      "severity": "high",
+      "blocking_for_G2_acceptance": true,
+      "path": "src/cmt_rl/judge_cache.py",
+      "line": 507,
+      "source_sha256": "86909fdcb3cf379306e15c37bf6dc14c923778fd59b9eb737d05102c1dfe18b0",
+      "issue": "Oversized serialized TransportOutcome falls back to record_bytes={} but can still be classified score_valid, committed as immutable cache success and returned ready. Its next lookup necessarily fails replay.",
+      "reproduction": "from pathlib import Path\nfrom tempfile import TemporaryDirectory\nfrom tests.g1_helpers import tasks, original, snapshot, spec\nfrom tests.test_judge_cache_g2 import FakeClock\nfrom cmt_rl.judge_store import JudgeStore\nfrom cmt_rl.judge_cache import JudgeCache\nfrom cmt_rl.judge_cache_contracts import ParentBinding, RetryPolicy\nfrom cmt_rl.judge_contracts import sha256, freeze_json\nfrom cmt_rl.judge_transport import MockReply, ScriptedMockTransport\nx = original(tasks()[0])  # existing excluded software artifact only\n# Inside TemporaryDirectory():\ns = JudgeStore.create(Path(tempdir) / 'cache.sqlite', clock=FakeClock())\nc = JudgeCache(s)\np = c.register_parent(ParentBinding(lineage_id='audit', parent_checkpoint_sha256=sha256(b'cp'), expected_next_step=1, policy_snapshot_sha256=x.identity.policy_snapshot_sha256, batch_snapshot_sha256=x.identity.batch_sha256, execution_config_sha256=sha256(b'cfg')), RetryPolicy(), 1)\nreply = MockReply(usage_json=freeze_json({'padding': 'x' * 200000}))\nr = c.resolve(x, snapshot(x), spec(), p, mode='execute', transport=ScriptedMockTransport((reply,)))\nprint(r.state, r.score_ticks)\nprint(tuple(s.execute('SELECT length(record_bytes),validation_class,score_ticks FROM outcomes').fetchone()))\nc.lookup(x, snapshot(x), spec())\n",
+      "actual": "ready4; stored outcome(length(record_bytes)=2, validation_class=score_valid, score_ticks=4); lookup raises CacheIntegrityError: Invalid immutable cached success proof.",
+      "correction": "Treat missing/oversized/nonserializable replay envelope as unavailable/invalid_contract with no ticks and no cache_success, while preserving bounded raw/capture/usage diagnostic evidence. Success must require a complete bounded internally validated replayable envelope, not merely a valid in-memory score. Add fresh-resolution and reopen/lookup regressions for valid score plus large allowed usage metadata. Keep G1 frozen; enforce G2 envelope admission locally.",
+      "current_status": "open_confirmed_by_PM; complete bounded replay-envelope gate/regressions in progress"
+    },
+    {
+      "id": "G2-P2",
+      "severity": "medium",
+      "blocking_for_G2_acceptance": true,
+      "path": "src/cmt_rl/judge_cache.py",
+      "line": 950,
+      "source_sha256": "86909fdcb3cf379306e15c37bf6dc14c923778fd59b9eb737d05102c1dfe18b0",
+      "issue": "read_attempt hex-encodes permitted raw/envelope BLOBs then passes them through the256KiB configuration serializer. A valid bounded unavailable outcome cannot be retrieved through diagnostic API.",
+      "reproduction": "from pathlib import Path\nfrom tempfile import TemporaryDirectory\nfrom tests.g1_helpers import tasks, original, snapshot, spec\nfrom tests.test_judge_cache_g2 import FakeClock\nfrom cmt_rl.judge_store import JudgeStore\nfrom cmt_rl.judge_cache import JudgeCache\nfrom cmt_rl.judge_cache_contracts import ParentBinding, RetryPolicy\nfrom cmt_rl.judge_contracts import sha256, freeze_json\nfrom cmt_rl.judge_transport import MockReply, ScriptedMockTransport\nx = original(tasks()[0])  # existing excluded software artifact only\n# Inside TemporaryDirectory():\ns = JudgeStore.create(Path(tempdir) / 'cache.sqlite', clock=FakeClock())\nc = JudgeCache(s)\np = c.register_parent(ParentBinding(lineage_id='audit', parent_checkpoint_sha256=sha256(b'cp'), expected_next_step=1, policy_snapshot_sha256=x.identity.policy_snapshot_sha256, batch_snapshot_sha256=x.identity.batch_sha256, execution_config_sha256=sha256(b'cfg')), RetryPolicy(), 1)\nr = c.resolve(x, snapshot(x), spec(), p, mode='execute', transport=ScriptedMockTransport((MockReply(raw_response=b'x'*60000),)))\nrow = s.execute('SELECT attempt_id,length(record_bytes),length(raw_bytes) FROM outcomes').fetchone()\nprint(r.state, tuple(row)[1:])\nc.read_attempt(row['attempt_id'])\n",
+      "actual": "Resolution unavailable, stored record161330bytes/raw60000bytes; read_attempt raises ValueError: JSON configuration byte limit.",
+      "correction": "Use a dedicated bounded evidence codec/type that accounts for worst-case raw+record+usage encoding expansion, rather than the small configuration limit. Preserve exact stored bytes/hash scope. Add boundary diagnostics/reopen tests at60000/65536 raw bytes and large bounded envelope/usage; do not truncate raw evidence to fit configuration serialization.",
+      "current_status": "reported_fixed_pending_exact_byte_and_65536_boundary_verification",
+      "historical_reproduction_only": true,
+      "unfixed_current_source_claim": false,
+      "followup": {
+        "source_sha256_seen_after_PM_report": "5ad66feb3afbae747c17641d17a1146e0418809f5d08453bfded49cfbd8038a0",
+        "PM_evidence": "PM current-source60000-byte raw and large-usage diagnostic reads succeed after source changed from original reviewed hash.",
+        "remaining_checks": [
+          "Allowed65536-byte raw diagnostic returns exact raw bytes and hash scope after decode",
+          "Bounded serialized envelope plus large allowed usage diagnostic returns exact bytes, not truncated/sanitized evidence mislabeled complete",
+          "Read diagnostics after close/reopen and verify immutable stored bytes/digests unchanged"
+        ],
+        "gate": "Do not count P2 as an unfixed current-source finding. Final closure awaits these boundary/exact-byte checks on frozen source/wheel."
+      }
+    }
+  ],
+  "known_worker_deadline_failures": {
+    "status": "Already reported and under worker fix; not counted as new findings.",
+    "initial_evidence": "artifacts/t8a2/g2/pytest-initial.txt",
+    "tests": "test_attempt_deadline_before_unexpired_lease_rejects[False/True]",
+    "observation": "Initial harness advanced61s despite actual operation-clamped deadline30s/lease35s. Current test source advances actual attempt deadline+1s. Await worker passing rerun; no duplicate implementation finding asserted."
+  },
+  "other_review_notes": [
+    "BEGIN IMMEDIATE covers request/parent charge totals, prior uncertainty/policy, fence/token/context and intent allocation; no separate unlocked counter reservation found.",
+    "Default unknown lookup examines shared fingerprint across parents; explicit bounded duplicate tracks root descendant count and all prior owner policies. Unknown lease expiry alone does not authorize send.",
+    "Fresh prepared validation/scoring/format worker calls appear outside write transactions. Inside writes use immutable packet/association/policy/clock/fence/SQL checks; final concurrency/fault evidence still pending.",
+    "CacheReady score0 hit uses explicit None checks, not truthiness. Shared resolution binding excludes raw/slot identity while original per-call binding remains separate.",
+    "Cache-only routes use lookup without registration/recovery/claims or writes. No G1 source changes requested.",
+    "No independent broad race-suite rerun claimed; existing worker tests remain active. These reproduced envelope/diagnostic bounds are additional to the known deadline fixture fixes."
+  ],
+  "activity": {
+    "temp_SQLite_databases": 2,
+    "production_views_opened": false,
+    "new_Hamiltonians_or_operator_inputs": false,
+    "physics_generator_runs": false,
+    "model_or_network_or_GPU_calls": false,
+    "worker_files_or_existing_artifacts_edited": false
+  },
+  "followup_scope": "Status update only; no new tests, SQLite, model calls or source edits. Original reproduction hashes and outputs retained."
+}

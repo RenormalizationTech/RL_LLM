@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "decision": "approve_narrow_S2d_source_corrections_v2_for_SCI_P1_P2",
+  "created_utc": "2026-11-18T12:50:39.097346+00:00",
+  "inputs_sha256": {
+    "results/reviews/judge_fixture_s2d_source_implementation_approval_v1.json": "3edb0214f3acd6afcabdc6c17c9c07c66f30a2dcf024b9699a6c2fe236afc1e7",
+    "results/reviews/judge_fixture_s2d_science_source_review_v1.json": "376f01a0b04ff605bd06efd676e43acae6236245a1dfaf08a770a0d93ff0f251",
+    "artifacts/judge-fixtures/s2d/implementation-v1/source-review-v1.json": "bdf368728096cd0a50263ffcd43107a1d21cab78d9f80b53398cd6c47f546fbe",
+    "results/reviews/judge_fixture_s2d_PM_package_audit_v1.json": "9b8c445cd04f2dba5bdbc5ca812c8cf67e3f7e5e2a77ba0c6864c25de9ea1ed5",
+    "artifacts/judge-fixtures/s2d/pm-installed-audit-v1/report.json": "6e6bfbfb239ee882f97fd656b80255a0ef63bd320502ff2dd2adcb10f32aa72c"
+  },
+  "scope": [
+    "src/cmt_rl/fixture_adapter.py",
+    "src/cmt_rl/fixture_adapter_contracts.py",
+    "tests/test_fixture_adapter.py",
+    "tests/test_fixture_adapter_contracts.py"
+  ],
+  "changes": [
+    "P1: validate exact bounded inspected/retained prefix identities before operational overcap disposition. Wrong domain/type/kind/length in that bounded prefix is integrity. Never hash/iterate unbounded remainder. Resource excess without established violation stays unavailable with incomplete capture.",
+    "P2: stage checker metadata locally; publish only after result/input/failure/ref/shape admission. Malformed checker return keeps started=true/checker=null/checker_state=null, raw safe invalid return evidence separate, no fake counters/wall. Genuine validated checker integrity result stays admitted metadata and fails proof.",
+    "Add exact P1combined overcount/aggregate and P2wrong-input/wrong-EarlyFailure/wrong-ref observation-null regressions. Normative v4 and actual input/projection goldens unchanged."
+  ],
+  "preserve": [
+    "Finish/freeze v1 handoff and all original snapshots/logs/wheel/.venv-judge-fixture-s2d-core-v1 and all prior audits. Do not overwrite them.",
+    "Use artifacts/judge-fixtures/s2d/implementation-v2 and separate .venv-judge-fixture-s2d-core-v2. New handoff/source/wheel records; all66 oldcore/T1 files unchanged.",
+    "No actual semantic solve/check. Same approved7manual CPU fixtures and mocked routing only. Focused tests/Ruff/mypy/installed checks, preserve every failure."
+  ],
+  "PM_positive_v1_evidence": "All68 source/wheel/installed bytes matched; independent real7cert49directconstruct49reconstruct/validate prep matched full joint/plan/input and101newRecordFileRefs resolved in116blobs. This remains historical v1 preparation evidence only, not consumer acceptance."
+}

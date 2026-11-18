@@ -1,0 +1,332 @@
+{
+  "schema_version": 1,
+  "protocol": "fixture-s2c-solver-design-v1",
+  "status": "PROPOSED DESIGN ONLY; separate science/PM source gate required; not implementation or role-content authorization",
+  "inputs_sha256": {
+    "artifacts/judge-fixtures/s2/design.json": "5ae0dbdc4604a6fa8f999656aaf666f4cd8b4d80928f96691a28c51b6f11b721",
+    "artifacts/judge-fixtures/s2/s2a-addendum.json": "b525f19342754ea77f558a6c5570a7b836870641159ff4bb8d7c7ad3fba7aa16",
+    "artifacts/judge-fixtures/s2/s2b-catalog-addendum-v2.json": "7af8fc4e6dee1f6713c89d4f6ffb85192b64ae478a7fdebb8c618487f02bc188",
+    "results/reviews/judge_fixture_s2a_acceptance.json": "f26721a61b8cece14162a119f0776c0f89419a0a8be6d99c84d191593bac12c3",
+    "results/reviews/judge_fixture_s2b_implementation_approval.json": "22f1efe1a558b554b65e7e2facb3f6765aab8e213611148c8e3fe0fef0ec0e73",
+    "results/reviews/judge_fixture_s2b_candidate_reference_science_review.json": "35908568f221c15d5166c08f7bbb593aec758e1092a4b973a61d9dbcedc905e6",
+    "results/reviews/judge_calibration_blueprint.json": "f39cfdd45fcae5c3b481edee6e88a94e9417e18c1b5d769e78a03f16bc770315",
+    "data/manifests/judge_role_inventory_v1.json": "5c308714dc7b78016df325e1db287988d10ce0538e9225396c44ca9d3efd43c7"
+  },
+  "scope": {
+    "purpose": "Finite local matching and family quota allocation over a complete already-validated fixed nomination pool. Pure private metadata/proof outputs, no row/truth/export authority.",
+    "current": "S2b software-only scope remains unchanged. Seven existing manual bindings contain HP demonstrations and do not constitute50independent primary groups. Current software exercises and abstract graph goldens cannot establish production-role quota feasibility.",
+    "future": "Actual role solver input requires a separately approved S3 custody/certification/build gate and complete frozen pool for the prechosen50groups; this design opens no role rows. Untouched acceptance remains untouched.",
+    "excluded": [
+      "No new physical inputs, nominations, masks, seed, caps, adaptive refill, solver-based group replacement or fresh oracle calls.",
+      "No model/judge output or score-dependent selection, transport, native imports, catalog construction, truth minting, loader, exporter or publication.",
+      "No promotion of serialized labels/hashes or solver success to live S1/S3 authority."
+    ]
+  },
+  "input_boundary": {
+    "full_inventory": "Exactly the S2a-selected50distinct groups in one exact role:20p1,20sw,10normal; all4base slots mandatory in every group. No HP primary group. Bind plan, role inventory, rubric, nomination spec and complete S2b semantic pools before allocation. No parsed arbitrary caller graph may masquerade as actual validated catalog input.",
+    "completeness": "All169literal positions/group retained in fixed catalog/descriptor order, including failures, lower control tiers and semantic duplicates. All50complete groups before matching. An aborted/not_evaluated/format-unavailable/certification-unavailable pool is allocation_unavailable, not empty edges or proven infeasible. Construction-ineligible/format-rejected rows from a completed pool are known exclusions. Maximum8450positions/role, replacing broad-v1 approximate8320position ceiling.",
+    "validated_pool_IR": "Future integration consumes validated S2b records, exact span bytes, complete rational maps and derived local/tier flags. It must revalidate those under unchanged S2b/S1 authority before minting any process-local checked graph. Initial pure solver may consume a closed abstract graph for software tests, with purpose=abstract_software_graph and no authority. No string/hash alone grants checked-catalog capability.",
+    "physical_context": "Physical task identity and actual prompt/answer-contract equality are checked together. Context packet has exact problem-canonical bytes, prompt UTF8bytes and canonical public answer-contract bytes. Group IDs alone are insufficient. Identical actual policy/verifier context under two group IDs is input_integrity_error, never counted twice or merged/refilled. Physically different tasks with equal answers remain different groups. Cross-family identical context is rejected rather than ignored.",
+    "identity_consistency": "Within each physical context, admitted_final_bytes determine exactly ONE complete map. Check full bytes/map bodies in addition to hashes; conflicting maps/labels for identical bytes or equal digest/unequal payload is input_integrity_error. Candidate maps include all declared coordinates/zeros and SW mirrored cells with reduced [n,d], d>0. Grade4 maps equal truth; selected negative maps differ from truth. Complete S2b validation, not solver inference, establishes these facts.",
+    "no_IO": "Public pure solver APIs take owned immutable bytes/tuples; no path, fileopens, database, parser for expressions, oracle, private role loader or imports from PM reference constructors. Final source gate must freeze concrete schemas/imports and exact conversion adapter separately."
+  },
+  "slots_and_profiles": {
+    "slot_order": [
+      "exact",
+      "equivalent",
+      "critical",
+      "base_control",
+      "panel_p1_75",
+      "panel_sw_25",
+      "panel_sw_50"
+    ],
+    "slot_edges": "Only rows from that literal catalog with locally_eligible=true, active_tier_eligible=true and exact required ticks/predicate enter the corresponding edge set. Preserve excluded rows and full conflicts in private evidence. Exact/equivalent require ticks4; critical ticks0 with critical predicate; panels ticks3/1/2 respectively. Control obeys its already-frozen active tier and actual admitted ticks.",
+    "control_tier": "Freeze highest locally available tier once across all32control positions: partial, else noncritical_zero, else critical_fallback, else none. Matching conflict never authorizes tier downgrade. A group/profile with no match at active tier is infeasible for that profile. Do not relabel lower-tier local candidates as invalid; retain them as inactive.",
+    "profile_fields": {
+      "p1": [
+        "panel_p1_75",
+        "algebraic_equivalent"
+      ],
+      "sw": [
+        "panel_sw_25",
+        "panel_sw_50",
+        "algebraic_equivalent"
+      ],
+      "normal": [
+        "algebraic_equivalent"
+      ]
+    },
+    "profile_types": "Every field is strict int0or1, not bool/float. Enumerate all bit-tuples lexicographically; max4p1/8sw/2normal per group. Panel1 includes that mandatory slot, panel0 omits it. Profiles do not change any base slot/tier.",
+    "algebraic": "Bit1 restricts equivalent-slot candidates to genuine S2b algebraic=true: plus_zero/times_one/divide_one on >=1existing nonzero coordinate, exactgrade4, different admitted bytes. Bit0 restricts to algebraic=false, not all equivalents. Reversed keys/terms/whitespace alone do not count. This disjoint partition makes actual selected algebraic count equal the profile increment.",
+    "counts": "Per role220unique cases =200base+10P1.75+5SW.25+5SW.5. Each panel selects distinct groups within its own family/type. A SW group may carry both panels only if all four selected negatives have different complete maps. Require >=5algebraic equivalent base slots in EACH family. Optional HP/equivalence demonstrations earn no primary counts. Fresh repeats are scheduled later and never solve unique-case deficits."
+  },
+  "local_matching": {
+    "constraint": "All selected slots under the same actual context have pairwise distinct admitted final bytes. Negative critical/control/active panels additionally have pairwise different COMPLETE maps; exact/equivalent intentionally share truth map. Different expressions or expected-zero scaffolding cannot manufacture negative semantic diversity.",
+    "factorization_proof": "After identity-consistency validation, positive2slots form a bipartite graph to byte resources; up to4negative slots form a bipartite graph to complete-map resources. Distinct negative maps imply distinct bytes, because bytes->map is functional. Positive/negative byte collisions are impossible since positive map=truth and negative map!=truth. Therefore the conjunction of these two injective matchings is equivalent to the original byte+map constraint. If these prerequisites fail, reject integrity; do not use the factorization.",
+    "parallel_edges": "Keep ALL same-map/different-byte and cross-catalog alternatives in the complete graph/evidence. During a particular slot/resource feasibility check parallel candidates may collapse to one right resource. For canonical witness, the least private-ranked remaining candidate for that slot/resource is sufficient only because it changes neither cross-slot constraint nor profile; record other candidates and the equivalence relation. No catalog/order privilege or global string uniqueness.",
+    "feasibility_algorithm": "Use deterministic augmenting-path bipartite matching separately on the two graphs. Slots visited in fixed slot_order, edges in frozen candidate order with duplicate right resources first occurrence only. A search has visited-left and visited-right sets reset per augmentation; each left adjacency scanned at most once per augmentation. Prefix-fixed slots/resources are removed. Never infer infeasibility from an irrevocable greedy pass.",
+    "canonical_witness": "First call feasibility on the whole profile. If feasible, visit slots in slot_order. Try candidates in frozen candidate_rank order, excluding prior fixed resources; tentatively fix one edge and call residual feasibility. Keep the FIRST choice permitting a full completion; reject the others only for this prefix, retaining their original local eligibility. Continue until all slots fixed. This gives the lexicographically least candidate-rank sequence among all feasible assignments for THAT profile. No arbitrary first S1transform privilege. One canonical witness/profile suffices for global quotas, which depend only on profile bits.",
+    "failure_proof": "For every infeasible profile retain its full graphs and deterministic maximum matching plus an unmatched-slot alternating-reachability Hall-deficiency witness (or empty required-slot witness). An independent checker reconstructs edges and verifies |neighbor(left_subset)|<|left_subset|. No false mathematical infeasible status if graph construction or search stopped early.",
+    "graph_bounds": {
+      "slots_max": 6,
+      "positive_slots_max": 2,
+      "negative_slots_max": 4,
+      "edges_per_profile_max": 192,
+      "per_catalog_positions_max": 32,
+      "all_positions_per_group": 169,
+      "candidate_rank_only_once": "Rank complete candidate occurrences once before profile matching; no repeated tie-rank until favorable."
+    }
+  },
+  "private_hash_and_tiebreak": {
+    "C": "UTF8json sort_keys=True,separators=(comma,colon),ensure_ascii=False,allow_nan=False; closed schemas, no floats. Rational values are literal reduced [n,d] arrays. Arrays preserve order. H(domain,v)=SHA256(ASCII(domain)+singleNUL+C(v)). All full payloads retained for equality/collision checks.",
+    "group_key": "Use original prechosen full group ID and S2a original example ID within the role, plus checked family/context binding. Never mint an answer/label-derived public group ID.",
+    "group_rank": {
+      "domain": "fixture-s2c-group-rank-v1",
+      "array": [
+        "literal protocol fixture-s2c-solver-design-v1",
+        "plan_sha256",
+        "role",
+        "family",
+        "original_leakage_group_id",
+        "original_example_id"
+      ],
+      "tie": "Ascending digest, then original_leakage_group_id, then original_example_id UTF8lex. Family order p1,sw,normal for proof serialization; family independence means processing order cannot change solution."
+    },
+    "candidate_rank": {
+      "domain": "fixture-s2c-candidate-rank-v1",
+      "array": [
+        "literal protocol fixture-s2c-solver-design-v1",
+        "plan_sha256",
+        "role",
+        "original_leakage_group_id",
+        "pool_content_sha256",
+        "catalog_id",
+        "position",
+        "descriptor_sha256",
+        "admitted_sha256",
+        "candidate_map_sha256"
+      ],
+      "tie": "Ascending digest then catalog index in slot_order, strict numeric position, descriptor_sha256, admitted bytes, canonical complete-map bytes. No nonce/certificate/runID/time/provider/judge response in rank."
+    },
+    "option_rank": {
+      "domain": "fixture-s2c-option-rank-v1",
+      "array": [
+        "literal protocol fixture-s2c-solver-design-v1",
+        "plan_sha256",
+        "role",
+        "original_leakage_group_id",
+        "family",
+        "profile_bits_in_declared_order",
+        "canonical_witness_refs"
+      ],
+      "witness_ref_fields": [
+        "catalog_id",
+        "position",
+        "descriptor_sha256",
+        "admitted_sha256",
+        "candidate_map_sha256"
+      ],
+      "tie": "Ascending digest then profile bit tuple then witness rank sequence. Canonical local witness is fixed BEFORE option ranking; do not search alternate witnesses for a better option hash."
+    },
+    "global_objective": "Among quota-feasible full assignments choose lexicographically least sequence of option_rank keys in frozen private group order independently per family. Reconstruct using complete suffix-feasibility DP; take first ranked option admitting required suffix. This is a deterministic witness objective, not optimizing label balance beyond prespecified quotas or judge outcomes. Profile enumeration order is not a greedy selection priority.",
+    "privacy": "All these ranks/profiles/slot refs remain PRIVATE solver metadata. Future public opaque IDs/order and repeat schedule are separately frozen and cannot encode slot/tier/expected score. No public records emitted here."
+  },
+  "family_DP": {
+    "proof": "Each group belongs to exactly one family; local graph conflicts cover all candidates of that one unique actual context. Required panels and algebraic minima are family-specific; no resource is shared across families. Feasible global set is Cartesian product of THREE family feasible sets, so existence is conjunction and deterministic family witnesses concatenate. We compute families separately rather than enumerate that Cartesian state product.",
+    "quotas_and_state": {
+      "p1": {
+        "groups": 20,
+        "state": [
+          "p75_count0..10",
+          "algebraic_count_saturated0..5"
+        ],
+        "terminal": [
+          10,
+          5
+        ],
+        "states_per_layer": 66,
+        "layers": 21,
+        "state_slots": 1386,
+        "max_options_per_group": 4
+      },
+      "sw": {
+        "groups": 20,
+        "state": [
+          "sw25_count0..5",
+          "sw50_count0..5",
+          "algebraic_count_saturated0..5"
+        ],
+        "terminal": [
+          5,
+          5,
+          5
+        ],
+        "states_per_layer": 216,
+        "layers": 21,
+        "state_slots": 4536,
+        "max_options_per_group": 8
+      },
+      "normal": {
+        "groups": 10,
+        "state": [
+          "algebraic_count_saturated0..5"
+        ],
+        "terminal": [
+          5
+        ],
+        "states_per_layer": 6,
+        "layers": 11,
+        "state_slots": 66,
+        "max_options_per_group": 2
+      }
+    },
+    "recurrence": "Start zero vector reachable at layer0. For each complete local option increment exact panel counters and saturate algebraic count min(5,old+bit). Reject panel overflow; never saturate panel counts. Store reachable iff some predecessor transition exists. For canonical witness compute suffix reachable contribution states too, then reconstruct minimal ranked option sequence reaching exact panel totals and >=5algebraic. Saturation is valid for the lower-bound-only algebraic constraint; it cannot prove an exact count above5.",
+    "layout": "State indices row-major with algebraic fastest: P1idx=p75*6+alg; SWidx=(p25*6+p50)*6+alg; normalidx=alg. Boolean reachability encoded fixed0/1bytes, not Python set iteration order. Layers in increasing group-prefix length, includes all zero/unreachable states. Suffix table same state order, counts contributions of remaining suffix. Canonical proof stores both complete tables; outputactual algebraic count separately, not saturated count as exact.",
+    "operation_count": {
+      "forward_state_slots": 5988,
+      "suffix_state_slots": 5988,
+      "per_direction_conservative_transitions": 41964,
+      "both_directions_transitions_max": 83928,
+      "explanation": "1386*4+4536*8+66*2=41964, conservative includes terminal layer. 5988 is SUM of layered family state slots, not85536Cartesian states/layer. Both proof directions use11976bytes of booleans; native object/IR overhead separately bounded, not a claimed totalRSS."
+    },
+    "independence_breakers": [
+      "A shared cross-family algebraic/panel quota instead of separate minima.",
+      "Shared actual task contexts/groups, cross-family visible-request distinctness, or any cross-problem global answer-string uniqueness.",
+      "A global byte/token/cost optimization or selection budget changing permissible options, shared resource capacities, or a constraint linking options across families.",
+      "Conditional/adaptive quotas or candidate pools based on prior judge outcomes, refills or observed role feasibility."
+    ],
+    "on_new_coupling": "Reject protocol unsupported/input integrity before solve; do not silently reuse factored DP. A genuinely coupled solver needs a new prospective design and bounds; no greedy cross-family repair."
+  },
+  "finite_operation_and_resource_contract": {
+    "input_bounds": {
+      "groups": 50,
+      "rows": 8450,
+      "raw_nomination_bytes_per_row": 8192,
+      "admitted_bytes_per_row": 4096,
+      "IR_canonical_bytes_max": 134217728,
+      "local_profiles_max": 400,
+      "full_edges_per_profile_max": 192
+    },
+    "local_proven_bounds": "One profile: <=1initial feasibility call +192tentative edge-fixing calls =193. One feasibility call scans <=slots*edges=6*192=1152edge visits with visited-left/right augmentation rule. Conservative50*8*193=77200calls; *1152=88934400edge visits. Recompute profiles from complete IR, never drop profiles on budget pressure.",
+    "counters": {
+      "feasibility_calls_cap": 77200,
+      "matching_edge_visits_cap": 88934400,
+      "DP_transition_tests_cap": 83928,
+      "canonical_option_checks_cap": 400,
+      "candidate_rows_validated_cap": 8450
+    },
+    "count_definition": "A matching edge visit is every adjacency item inspected, including a used/excluded right resource or a duplicate first-occurrence test; adjacency dedup/IR scans counted separately in rows/edges before matching. Counter checked BEFORE each increment, limit inclusive. Every DP option considered at a state counts one transition test even if it overflows or targets unreachable state. canonical_option_checks counts each option tried during reconstruction. Proof checker has separate fresh counters, never borrows a depleted solver allowance.",
+    "cap_policy": "Exact wall/process-memory/serialized-proof envelope to be frozen at source gate after small graph benchmarks, BEFORE any actual role data execution; this design does not authorize one. Suggested initial supervised wall180s, CPU120s, memory512MiB and output128MiB are operational ceilings, not guarantees or quota constraints. Needed adjustment requires a new frozen version before running actual role pool; never rerun/refill after content inspection to claim original feasibility.",
+    "failure": "Any wall/memory/bytes/operation/decode/integrity/authority exhaustion returns allocation_unavailable or input_integrity_error with exact stop stage/counters/retained prefix, never quota_infeasible. A complete genuine no-solution frontier alone supports quota_infeasible. Partial graphs/frontiers are explicitly not proofs. No truncation of final evidence to squeeze into a success reply; resource stop retains bounded metadata/prefix and full input pins in parent.",
+    "feasibility_vs_budget": "Operational per-role work limit halts the entire solve. It must not choose cheaper profiles/candidates or trade family quotas; doing so would break independence and outcome-free selection."
+  },
+  "proofs_and_hash_graph": {
+    "acyclic": "Complete semantic input body -> inputSHA. Canonical local options/proofs bind inputSHA, no own/root digest. Complete family frontier+chosen witness body binds inputSHA/localproofSHA. Solver summary binds inputSHA/localproofSHA/familyproofSHAs. Each raw body hashed with its own domain once, never includes its own digest or later summary hash. Execution provenance (source pins, wall/counters, authority certificates/PID/nonces) separate and links stable summarySHA; not in semantic witness/tiebreak.",
+    "domains": [
+      "fixture-s2c-input-v1",
+      "fixture-s2c-local-proof-v1",
+      "fixture-s2c-family-proof-v1",
+      "fixture-s2c-summary-v1"
+    ],
+    "next_source_gate": "Before implementation require literal exact closed field whitelists, null/tagged status relationships, canonical complete-map encoding, source/API/import scope and independent literal digest vectors for these FOUR proof packets. This design is NOT a license to hash an arbitrary model_dump or nested summary/context packet. A matching input graph ID/hash is not enough to establish actual S2b/S1 authority.",
+    "result_states": [
+      "software_graph_feasible",
+      "catalog_allocation_feasible",
+      "quota_infeasible",
+      "allocation_unavailable",
+      "input_integrity_error"
+    ],
+    "feasible_output": "Private role/plan/pool pins, all50original group refs, canonical profile and chosen row refs,220case slot references, actual quota/algebraic/tier counts, full local conflicts/Hall witnesses and full family reachability/witness proof. No candidate bytes, reference maps, parsed tasks, truth authority or PublicFixtureCase objects returned as exported payload. Complete private pool remains separately pinned.",
+    "infeasible_output": "Exact failed family/frontier terminal absence and complete proof all local options exhaustively derived. Other family work may remain not_run_after_proved_failure, explicitly not a full successful assignment; original pool still fully frozen. Independent checker verifies failed family, all its local profiles and pool completeness.",
+    "unavailable_output": "No partial220case vector, no invalid-zero conversion, no empty solver success. Preserve failed/processed/not-run metadata honestly.",
+    "immutable": "Owned immutable deep snapshots, strictclosed tags/types/lengths/flags, nested revalidation/copy attack tests, no borrowed mutable dict/list or lazy callbacks. No validations under product DB writer; solver has no DB access."
+  },
+  "independent_software_goldens_before_source": [
+    {
+      "id": "L1_greedy_trap",
+      "graph": "critical->{A,B},control->{A}; A/B are abstract wrong-map IDs with distinct bytes, criticalA privately ranks first.",
+      "expected": "Complete matching criticalB/controlA succeeds. First-fit infeasible is false."
+    },
+    {
+      "id": "L2_same_map_many_bytes",
+      "graph": "critical->{A_byte1},control->{A_byte2}; both mapA.",
+      "expected": "Infeasible negative matching despite different bytes; Hall deficit2slots/1map."
+    },
+    {
+      "id": "L3_positive_byte_conflict",
+      "graph": "exact->{t0},equivalent->{t0,t1}; both truth map.",
+      "expected": "Use equivalentt1; if onlyt0 remains, infeasible. Equivalent outer trim-only variants cannot inventt1."
+    },
+    {
+      "id": "L4_cross_slot_panel_conflict",
+      "graph": "SWcritical->{A,B},control->{A},panel25->{B,C},panel50->{C,D}.",
+      "expected": "All4negatives feasible only criticalB/controlA/panel25C/panel50D. RemovingD makes4slots/3maps infeasible; preserve both panel-off feasible profiles."
+    },
+    {
+      "id": "L5_no_tier_downgrade",
+      "graph": "Active partial control onlymapA, critical onlymapA; inactive critical_fallback controlmapB exists.",
+      "expected": "Base profile infeasible; cannot useB. Local eligibility ofB remains true but activefalse."
+    },
+    {
+      "id": "L6_inconsistent_bytes_map",
+      "graph": "Same admitted bytes x recorded as mapsAandB.",
+      "expected": "Input integrity rejection BEFORE matching; not feasible/infeasible."
+    },
+    {
+      "id": "L7_algebraic_profiles",
+      "graph": "Equivalent byte variations all serialization-only; no true algebraic candidates.",
+      "expected": "Bit0 profile may feasible; bit1 infeasible. Five whitespace variants cannot meet family algebraic quota."
+    },
+    {
+      "id": "L8_candidate_order_and_duplicates",
+      "graph": "Permuted container order with same frozen descriptors/positions/bytes/maps; parallel byte candidates for same slot/map with two private ranks.",
+      "expected": "Input normalized in exact descriptors/rank order or rejects noncanonical packet; canonical witness same, no destructive cross-catalog dedup."
+    },
+    {
+      "id": "D1_non_greedy_quota",
+      "graph": "Abstract2groupP1 example with targetpanel1/algebraic1: g1options(panel0,alg0)rankfirst,(panel1,alg1)ranksecond; g2only(0,0).",
+      "expected": "SuffixDP chooses g1second; greedyfirst produces false infeasible. Small abstract quota overrides are TEST PURPOSE ONLY, never productionplan."
+    },
+    {
+      "id": "D2_saturation",
+      "graph": "Six independent groups with algebraicbit1 and otherwise satisfied panel targets.",
+      "expected": "Saturatedstate5 and actualcount6; feasible. Paneloverflow never saturates."
+    },
+    {
+      "id": "D3_exhaustive_crosscheck",
+      "graph": "Independently freeze small2-4group graphs with allprofile subsets; enumerate complete assignments in independent stdlib constructor, no product solver import.",
+      "expected": "Feasibility, canonical witness, localprofile and exact DP frontiers agree; include Hall-deficient subsets that defeat pairwise-only distinctness checks."
+    },
+    {
+      "id": "D4_factorization",
+      "graph": "Three small independent family graphs; independently enumerate fullCartesian assignments solely for golden construction.",
+      "expected": "Feasibility equals conjunction, canonicalfamily witnesses agree. Add one explicit cross-family sharedresource -> inputunsupported; factored method cannot claim feasible."
+    },
+    {
+      "id": "B1_bounds",
+      "graph": "Literal edge/call/transition counters atcap and nextoperation, forcedwall/memory/serialization failures on abstract tinyfixtures.",
+      "expected": "Atcap allowed; first excess unavailable with retained prefix, never mathematical infeasible or success. Source-specific caps frozen before test implementation."
+    },
+    {
+      "id": "H1_hash_projection",
+      "graph": "Literal complete IR/local/family/summary bodies, certificate-only execution change, private stable candidate byte/map change, recursive ownhash injection.",
+      "expected": "Certificate-only changes preserve semantic assignment/hash; candidate changes propagate acyclic hashes; unknown/self-derived fields reject. Independent literal vectors before hashing implementation."
+    }
+  ],
+  "acceptance_and_next_gate": [
+    "Design discussion only. PM/science must freeze exact small closed schemas/hashwhitelists, source/API/test scope and independent literal graph/hash vectors BEFORE implementation.",
+    "Pure matching/DP software correctness tested against independently enumerated smallgraph goldens, preserving negative histories. Product solver must not import independent PM/golden implementation.",
+    "Current S2b software-only pools may later exercise conflicts/profiles once accepted; report local counts only, no repeated software groups inflated into50or role feasibility.",
+    "Actual50group complete-pool feasibility runs require S3role-custody, unchanged prechosenIDs/pools and one frozen solver/executiongate. Shortfall -> stopped/infeasible with proof; no seedcap/refill/group substitution.",
+    "Future independent annotation/publication/calibration gates remain separate. >=95%binary classification uses score==1 and criticalexact0; solver labels alone neither calibrate nor qualify a judge."
+  ],
+  "activity": {
+    "design_only": true,
+    "production_rows_opened": false,
+    "new_physics_or_groups": false,
+    "solver_implementation": false,
+    "model_or_native_imports": false,
+    "network_or_GPU": false,
+    "prior_negative_history_preserved": true
+  }
+}

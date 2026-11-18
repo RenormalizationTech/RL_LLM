@@ -1,0 +1,419 @@
+{
+  "schema_version": 1,
+  "protocol": "t9cpu-c1-token-authority-reference-v1",
+  "scope": "Literal metadata edge cases only; not native tokenizer/generator/replay evidence",
+  "source_sha256": "fd393667f8364a6c6e70b2d77ed182428f88826f6a4633efab11e9b73345fa3e",
+  "design_sha256": "9df97821119a20c7564409ac15b472ad85e015565952ddabc129796c7e3fbc93",
+  "prompt_sha256": "42abb707c3b60dd5568cddd05a8699f7810ceb51e97d8a6b3bc19e4e731f56b8",
+  "prompt_token_count": 1618,
+  "prompt_ids_path": "artifacts/t9-cpu-recovery/c1-token-reference-v1/prompt-ids.canonical.json",
+  "prompt_ids_file_sha256": "f6250c5582be70caafbd47eff4842118ddc835057be035cce8070c8d3b1b759c",
+  "alphabet_codepoints": [
+    9,
+    10,
+    13,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126
+  ],
+  "token_ids": {
+    "PAD": 0,
+    "EOS": 1,
+    "UNK": 2,
+    "A": 39,
+    "B": 40
+  },
+  "max_new_tokens": 8,
+  "vectors": [
+    {
+      "name": "internal_PAD_UNK_then_EOS",
+      "rectangular_row": [
+        39,
+        0,
+        40,
+        2,
+        1,
+        0
+      ],
+      "expected_accept": true,
+      "effective_ids": [
+        39,
+        0,
+        40,
+        2,
+        1
+      ],
+      "generated_length": 5,
+      "completion_mask": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "raw_ascii": "AB",
+      "raw_sha256": "38164fbd17603d73f696b8b4d72664d735bb6a7c88577687fd2ae33fd6964153",
+      "termination": "eos",
+      "truncated": false
+    },
+    {
+      "name": "EOS_first",
+      "rectangular_row": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected_accept": true,
+      "effective_ids": [
+        1
+      ],
+      "generated_length": 1,
+      "completion_mask": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "raw_ascii": "",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "termination": "eos",
+      "truncated": false
+    },
+    {
+      "name": "EOS_at_cap",
+      "rectangular_row": [
+        39,
+        40,
+        39,
+        40,
+        39,
+        40,
+        39,
+        1
+      ],
+      "expected_accept": true,
+      "effective_ids": [
+        39,
+        40,
+        39,
+        40,
+        39,
+        40,
+        39,
+        1
+      ],
+      "generated_length": 8,
+      "completion_mask": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "raw_ascii": "ABABABA",
+      "raw_sha256": "5f8759998bc50f1afa6549f25aa6786d52c6e2f1172ffda616b6a230e3963f4f",
+      "termination": "eos",
+      "truncated": false
+    },
+    {
+      "name": "last_PAD_without_EOS",
+      "rectangular_row": [
+        39,
+        0,
+        40,
+        2,
+        39,
+        40,
+        39,
+        0
+      ],
+      "expected_accept": true,
+      "effective_ids": [
+        39,
+        0,
+        40,
+        2,
+        39,
+        40,
+        39,
+        0
+      ],
+      "generated_length": 8,
+      "completion_mask": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "raw_ascii": "ABABA",
+      "raw_sha256": "41a807afe27629aef41d4f9338d7c2b903f658690fd5000ac6355f6d35e70be2",
+      "termination": "length",
+      "truncated": true
+    },
+    {
+      "name": "all_special_without_EOS",
+      "rectangular_row": [
+        0,
+        2,
+        0,
+        2,
+        0,
+        2,
+        0,
+        2
+      ],
+      "expected_accept": true,
+      "effective_ids": [
+        0,
+        2,
+        0,
+        2,
+        0,
+        2,
+        0,
+        2
+      ],
+      "generated_length": 8,
+      "completion_mask": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "raw_ascii": "",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "termination": "length",
+      "truncated": true
+    },
+    {
+      "name": "same_raw_short_tokens",
+      "rectangular_row": [
+        39,
+        1
+      ],
+      "expected_accept": true,
+      "effective_ids": [
+        39,
+        1
+      ],
+      "generated_length": 2,
+      "completion_mask": [
+        1,
+        1
+      ],
+      "raw_ascii": "A",
+      "raw_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "termination": "eos",
+      "truncated": false
+    },
+    {
+      "name": "same_raw_more_tokens",
+      "rectangular_row": [
+        39,
+        2,
+        1
+      ],
+      "expected_accept": true,
+      "effective_ids": [
+        39,
+        2,
+        1
+      ],
+      "generated_length": 3,
+      "completion_mask": [
+        1,
+        1,
+        1
+      ],
+      "raw_ascii": "A",
+      "raw_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "termination": "eos",
+      "truncated": false
+    },
+    {
+      "name": "non_PAD_tail_after_EOS",
+      "rectangular_row": [
+        39,
+        1,
+        40,
+        0
+      ],
+      "expected_accept": false,
+      "expected_reason": "non_padding_after_eos"
+    },
+    {
+      "name": "short_without_EOS",
+      "rectangular_row": [
+        39,
+        40
+      ],
+      "expected_accept": false,
+      "expected_reason": "incomplete_generation"
+    },
+    {
+      "name": "no_generated_tokens",
+      "rectangular_row": [],
+      "expected_accept": false,
+      "expected_reason": "incomplete_generation"
+    },
+    {
+      "name": "token_id_out_of_vocab",
+      "rectangular_row": [
+        101,
+        1
+      ],
+      "expected_accept": false,
+      "expected_reason": "token_type_or_range"
+    },
+    {
+      "name": "negative_token_id",
+      "rectangular_row": [
+        -1,
+        1
+      ],
+      "expected_accept": false,
+      "expected_reason": "token_type_or_range"
+    },
+    {
+      "name": "bool_token_id",
+      "rectangular_row": [
+        true,
+        1
+      ],
+      "expected_accept": false,
+      "expected_reason": "token_type_or_range"
+    },
+    {
+      "name": "over_cap",
+      "rectangular_row": [
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39,
+        39
+      ],
+      "expected_accept": false,
+      "expected_reason": "completion_length_bound"
+    }
+  ],
+  "note": "Mask includes actual generated PAD/UNK beforeEOS. Raw drops0/1/2 and is deliberately lossy; same raw does not permit slot/token merging. PostEOS tail must be knownPAD0. NoEOS row must hit8token cap.",
+  "native_calls": false,
+  "production_rows": false
+}

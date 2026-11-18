@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "task": "T1",
+  "status": "accepted",
+  "accepted_at_utc": "2026-11-17T19:34:58.262773+00:00",
+  "worker_evidence": {
+    "blockers": [],
+    "checks": [
+      "Ruff",
+      "mypy",
+      "pip check dev/core",
+      "clean core/dev/build hash-lock installs",
+      "sdist-to-wheel build in clean builder",
+      "wheel imports and both py.typed markers"
+    ],
+    "environment_manifest": "environments.json",
+    "file_sha256": {
+      "pyproject.toml": "677e59cd02f32ae5d7555967074ba2f73118736820124a964bc190cef665ac8a",
+      "requirements/build.lock": "a098eaa2da46ab6c79ccab1586634389895d826ee137bd88d0aa303cc38018a6",
+      "requirements/core.lock": "156f5715e891379a9ef4a73e2e0426e8c38a1e0481c60747d713799be3ed0b82",
+      "requirements/dev.lock": "4765e45f2cfa1bc3a6936964acecfbc6b35ef5ca6c5d71feb5015cb4bf3c6886"
+    },
+    "hardware_manifest": "hardware-runtime.json",
+    "pytest": {
+      "junit": "pytest-wheel.xml",
+      "log": "pytest-wheel.txt",
+      "passed": 28
+    },
+    "python": "3.13.3",
+    "recorded_at_utc": "2026-11-17T19:34:37.051696+00:00",
+    "scope": "CPU foundations only; no physics/parser/training/models/cloud calls",
+    "task": "T1",
+    "wheel_check": "wheel-check.json"
+  },
+  "pm_independent_checks": {
+    "isolated_core_wheel_imports": true,
+    "both_py_typed_markers": true,
+    "no_training_cloud_or_test_extras": true,
+    "config_round_trip": true,
+    "ruff_passed": true,
+    "mypy_passed": true
+  },
+  "limitations": [
+    "CPU Python 3.13 foundations only; training-stack compatibility not tested",
+    "No product parser or physics verification acceptance implied"
+  ],
+  "source_hashes": {
+    "src/cmt_rl/__init__.py": "9a2aeb23ad8eb39ca02f18e4459cc653ddf830106682d099497a7a272190c0f0",
+    "src/cmt_rl/config.py": "20267c5f0e6d8e605f3a2910d8f205aa834e8576c9bfb7dbb7df5a47525451d9",
+    "src/cmt_verifier/__init__.py": "366bed08fd671707318d5ea6d18e86685486e95fd2e1be94c4783a3ec6219b24"
+  },
+  "evidence_hashes": {
+    "artifacts/t1/pytest-wheel.txt": "ad970dc13ee4f0cc4e1eb344f8b8a060dff766eb49519cb03171094303646fdf",
+    "artifacts/t1/wheel-check.json": "2a5c2511bceef7e4c9f31888cb3a6a89e99bd7f3719ab149c770bf1de5ad3d5e",
+    "artifacts/t1/hardware-runtime.json": "0201f97fa174c0213a35ce51cc65e39f7b1b2161348ec5b93e0589932ddf7868"
+  }
+}

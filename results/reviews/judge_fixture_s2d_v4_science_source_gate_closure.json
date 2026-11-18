@@ -1,0 +1,82 @@
+{
+  "activity": {
+    "certification_solver_checker_worker_SQL_native_GPU_provider_calls": false,
+    "product_imports_or_source_changes": false,
+    "production_rows_or_new_physics": false,
+    "root_preparer_or_grader_helper_imports": false,
+    "self_issued_implementation_or_execution_grant": false
+  },
+  "actual_reference_independent_verification": {
+    "HP_full_joint_binding_but_no_normal_quota_membership": true,
+    "all_7_serialized_certificates_and_234_annotation_bindings_checked": true,
+    "catalog_semantic_and_execution_hashes_recomputed": 49,
+    "complete_catalogs": 49,
+    "critical_rows_with_independently_derived_predicates": 118,
+    "feasibility_evaluation": "NOT run; checked future infeasibility remains an acceptable diagnostic, never license to refill/change tiers or quotas.",
+    "full_canonical_solver_input_bytes": 359071,
+    "full_group_commitments": 7,
+    "full_traces_reconstructed": 234,
+    "graded_complete_maps_and_ticks_reparsed": 234,
+    "joint_sha256": "8b41fb3361ba399718b074f28d435561bba0dd32b5b158832a49449ecd6529ee",
+    "old_to_current_delta": "Only normative adapter-spec hash -> joint -> plan -> input changed. All group/public/candidate semantics and fixed quotas unchanged.",
+    "physical_body_opaque_ID_prompt_contract_and_fullmap_resource_bindings": "verified from captured originals/public API components; no fake dataset PublicTask",
+    "plan_sha256": "f8d0021d80e7b743a8c74ad87e450e1092951d6c1e671e0a36d2b2e2e1dfb522",
+    "primary_candidates": 845,
+    "primary_groups": 5,
+    "raw_nomination_positions": 1183,
+    "rubric_sha256": "5f8f5b707f669f14fe64175270a718ecf51ffb71bf64b110b58cc22e4c0caa62",
+    "solver_input_domain_sha256": "e3b7e4b7288f30fd5b4dee27e677ab91ca94a90c374d5297439c24ab43804937"
+  },
+  "baseline": "All66 packaged accepted source hashes match. T1a acceptance/frozen tools and existing environments untouched.",
+  "blockers": [],
+  "closures": {
+    "S2D-D1": "Explicit protocol/domain/record/nested full-map schemas and deterministic ordering; raw certificates are referenced only by FileRef in execution and retained separately in bounded owned evidence. Stable semantic hashes remain certificate-independent.",
+    "S2D-D2": "Supplied raw inventory and fixed49 attempted/status entries are separate from reached rebuilt-unavailable diagnostics. PreparationFailure stage table uses null IDs until actual complete joint/plan/input exists, never zero hashes or invented successful checks.",
+    "S2D-ENG-1": "Typed empty operational/integrity EarlyFailure branch retains actual returned metadata and count0 while bypassing checker; empty claimed feasible/infeasible is integrity. Nonempty complete bounded delivery receives independent checker. Concrete malformed identity/ref/schema/checker rejection dominates operational metadata; ordinary resource stops remain unavailable. No numeric partial selection.",
+    "S2D-ENG-2": "Exact required immutable external68 source-pin context and required specs/rubric are declared trusted inputs, not self-attestation. Accepted66 values and exact2 new external hash fields required; invalid/missing/unsorted/contradictory values reject before grading. PreparationFailure versus consume AdapterContractError is explicit.",
+    "S2D-ENG-C1": "Copy sorted unique critical tuples into S2c only; original S1 annotations remain unchanged in semantic/execution evidence.",
+    "S2D-ENG-C2": "Use direct complete integer rational pairs and exact actual result/input/domain ref mappings; no Number-object confusion or raw-vs-domain SHA substitution.",
+    "no_call_and_exceptions": "Call-start flags plus nullable typed solver/checker observations distinguish zero invocation, started/no validated result and actual returned metadata, without fabricated counters/wall. Atomic handle burn precedes authority recheck, remains burned after errors; no reentrant/repeated invocation."
+  },
+  "decision": "clear_exact_S2d_v4_design_and_actual_reference_source_gate",
+  "failure_fixture_gate": {
+    "PM_schema_compatibility_with_v4": "passed; historical synthetic lineage remains explicitly fake",
+    "capture_completeness": "Entire as-returned bounded tuple captured; does NOT mean mathematically complete proof. Only independent accepted checker validates proof semantics.",
+    "current_reference": "results/reviews/judge_fixture_s2d_engineering_failure_vectors_science_v2.json",
+    "external_pin_refusal_cases": 5,
+    "history": "Prototype SCI mock-vector v1 and earlier packet/history remain preserved; use reviewed SCI-v2 routing reference. Root first descriptor algebraic:null harness history and reviewer absent raw/null alignment history also retained; neither changed actual catalog bytes.",
+    "independent_PM_readback": "passed",
+    "invalid_return_observation_choice": "Null SolverObservation/count means no validated returned result was admitted, not an assertion about original invalid tuple length. Raw invalid returns remain captured evidence.",
+    "literal_mock_routing_cases": 8,
+    "old_no_call_wire_packets": 6,
+    "old_no_call_wire_scenarios": 3
+  },
+  "implementation_source_gate_conditions": [
+    "PM pins exact v4 proposal/spec, actual-reference manifest and this closure plus independently reviewed finite failure vectors before authorizing only proposed2modules/2tests.",
+    "Product must not import or copy PM/SCI preparers/auditors as its oracle; compare immutable literal bytes and hash vectors.",
+    "Future caller must supply genuine original process-local VerifiedTruth and matching pools, not captured serialized certificates. New helper never certifies truth or bypasses private authority.",
+    "All49 complete validation calls bounded; unavailable/integrity retains original inventories with reached statuses and no plan/selection. No new physical cases, refill, tier downgrade, provider/model calls or production roles.",
+    "Exactly one solve and independent check pair as applicable per valid consumed handle; returned partial/operational data never establishes feasible/infeasible selection without correct source/checker agreement."
+  ],
+  "independence_statement": "Advisor designed earlier v2/v3 proposals. This record independently reviews PM v4 corrections and root actual-reference bytes with a separate stdlib/Fraction audit, rather than claiming independent acceptance of the advisor\u2019s own earlier design. Root independently reviewed/froze advisor mock vectors; engineering independently reviewed v4 and actual projections. PM owns the separate source grant.",
+  "normative_adapter_spec_sha256": "8dc62df4a5240861d84ba75c70befe448ddde7d47cc61ab443ee8ff3583ee0f1",
+  "reviewed_sha256": {
+    "artifacts/judge-fixtures/s2d/actual-independent-reference-v3/manifest.json": "df79dc4786fe5917ee6614236fbac4c01f321e18b02a2e889ddf44c14e146661",
+    "artifacts/judge-fixtures/s2d/public-derivations-v1/manifest.json": "3f9feb623014183ecd37afab9b7e44a318fb620fca69b0cab83539317843b08d",
+    "artifacts/judge-fixtures/s2d/reference-catalog-originals-v1/manifest.json": "ca2420a34ec3cd5e5bdbdf275b5884b092f79a4b708d0cb63bae923fd34ad36e",
+    "results/reviews/audit_s2d_actual_reference_science_v1.py": "c6782f1d3d225220b1ba4b1e8c71f311751da281ac05ecd501033abbd52145be",
+    "results/reviews/judge_fixture_s2d_actual_binding_science_readback_v1.json": "19d1615ad06f6e28e990c4cbb1454bf6ff336e1d838f4a621e3173b7840825d5",
+    "results/reviews/judge_fixture_s2d_actual_reference_science_readback_v1.json": "eaa72139c3d73e448824a1e86cea7f06d54217337716dc25646306e9de053c68",
+    "results/reviews/judge_fixture_s2d_call_failure_reference_v3.json": "1b5c5e231f0f69c40926c6ab852dc79a7d52e14111bc0bab878921c6aa984f06",
+    "results/reviews/judge_fixture_s2d_engineering_failure_vectors_science_v2.json": "6d80418d637f69a221befde6f9a29ecabc9f44fa532c03cfb5c0837156f225b6",
+    "results/reviews/judge_fixture_s2d_exact_packet_addendum_v4.json": "ccd80be14f30f3e728aadbf8142fe11d37c694a9b1ba7fc79530e4b8f96b6818",
+    "results/reviews/judge_fixture_s2d_failure_vectors_pm_readback_v1.json": "9652ad939c2abb9098dc4fcb3d63b5bf15641384bc4eee3b517915bb299de3f2",
+    "results/reviews/judge_fixture_s2d_no_call_wire_pm_readback_v1.json": "64376ba03d30d98d365c4c6843559d6cd41fe3b646ce7e7f4912de406fe3c475",
+    "results/reviews/judge_fixture_s2d_packet_reference_v1.json": "5fe879550843fefd735b23b2bee6ab114cb1808eabb7d0e4b53da11ef60da18c",
+    "results/reviews/judge_fixture_s2d_worker_engineering_review_v2.json": "6f8fd1c77e626ebbae990d6c092db4e80a70e273c4ace3088345f2d5a0d6862d",
+    "results/reviews/prepare_s2d_engineering_failure_vectors_science_v2.py": "c2677b0ea34709c7d70fddc05d744a9ec2ae5865a5f5c072261a0ce95b1a4f69"
+  },
+  "reviewed_utc": "2026-11-18T12:12:19.479497+00:00",
+  "schema_version": 1,
+  "scope": "Exact two new private adapter modules/two tests under subsequent PM source authorization. Design/reference closure only; no implemented adapter acceptance, solver allocation, live truth authority, production/calibration/export or native-model qualification."
+}

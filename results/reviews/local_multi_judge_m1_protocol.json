@@ -1,0 +1,235 @@
+{
+  "schema_version": 1,
+  "protocol": "cmt-local-multi-judge-m1-v1",
+  "status": "Frozen prospective planning; runner/preexecution review pending; no inference performed by this artifact",
+  "scope": "Exactly one new thinking configuration per installed model, three known excluded scalar P1 finals each. Software-only feasibility/tuning, not multi-model accuracy, calibrated rewards, generalization, final acceptance or RL training.",
+  "source_pins": {
+    "artifacts/local-judge/qwen38-provenance.json": "e724aa9c7f02757b6e5249c18304a3bc15f2cddc94ce98e6bfaf54a88e41c536",
+    "artifacts/local-judge/qwen38-current-official-manifest.json": "25b843619e944cd0ae6069f94ff4e5e26a16e109ccbc0a66a0f05979ed70098e",
+    "artifacts/local-judge/qwen38-metadata.json": "10f4b39c12ab325c45ba90b1313e5af972c3d835c9d0c76304bed51ba0d26263",
+    "artifacts/local-judge/official-metadata/sha256-448d29437397713495b408d51b4ccbc5ba95240a7583643efb2304921950b111": "448d29437397713495b408d51b4ccbc5ba95240a7583643efb2304921950b111",
+    "artifacts/local-judge/isolated-store.json": "0ab9d3a1b969421da4aec8e38149ef84d9a21932c08138c9c11b44100475b35b",
+    "artifacts/local-judge/version-discovery.json": "6b3415559eb45aa947e218e3dc3c0c064c83b0768aa1d7d3aa9b1699b8d3ae60",
+    "artifacts/local-judge/cpu-feasibility-v1/execution-pins.json": "57b7943b04377db0b35131c95a95dfafbd0d284c8b5abd3e939a5f6f165feeed",
+    "results/reviews/local_judge_feasibility_protocol.json": "889ed55b64d2bd7f68c74f0cda1d101d4d5f37e1216fa323e3f8581098174b27",
+    "results/reviews/local_judge_feasibility_science_review.json": "669b7477842a7a2def6f74dffa6736da9c3670a370b7479100416708418d66a2",
+    "artifacts/local-judge/cpu-feasibility-v2-thinking/USER_PAUSED.json": "5e1ecd485509527502345ac90e8ee418ede131b6326eeb6811ef615ac068b527",
+    "artifacts/local-judge/ollama-source/api_types.go": "2f38141506af42d3ece12a89517ace40077e6327b034128ef7d0ee054ab83d3e",
+    "artifacts/local-judge/ollama-source/llm_llama_server.go": "2ab9b14c525ef31bdd8ada548326330b3cba096c8ccda863a895bc836cf117f9",
+    "artifacts/local-judge/ollama-source/server_routes.go": "fe40523b0a35b03c12bb8d530d3478e9d08a32e4723366ccaed0148ac8705e5a",
+    "artifacts/local-judge/cpu-feasibility-v1/request-1.json": "a7992dacae5e59445bf61cd860018284adb2821f93295b2d4361e8ef69e80881",
+    "artifacts/local-judge/cpu-feasibility-v1/request-2.json": "9d405c850b291583426758f5998c70a74dc14b17f09f17c3fc8892d6a9585b09",
+    "artifacts/local-judge/cpu-feasibility-v1/request-3.json": "cd74e5a785bc30486674d214bf04f39aa4ed120a550525cb2a30148c99ec03d5"
+  },
+  "models_in_fixed_order": [
+    {
+      "member_id": "gemma",
+      "request_model": "gemma4:31b",
+      "manifest_sha256": "6316f0629137b426c9d9b853ffc4c8209589f30ee39aebede6285096c0ff47e7",
+      "quantization": "Q4_K_M",
+      "provenance": "Previously verified project-owned Gemma manifest/blob/runtime pins.",
+      "store_manifest_path": "manifests/registry.ollama.ai/library/gemma4/31b"
+    },
+    {
+      "member_id": "qwen",
+      "request_model": "qwen3.8:27b-q4_K_M",
+      "manifest_sha256": "25b843619e944cd0ae6069f94ff4e5e26a16e109ccbc0a66a0f05979ed70098e",
+      "installed_catalog_manifest_sha256_not_used": "22130167c4c20e20c7b71454612966ca8e8171e9b3cc8ab6ce8aa6cbfec79643",
+      "quantization": "Q4_K_M",
+      "store_manifest_path": "manifests/registry.ollama.ai/library/qwen3.8/27b-q4_K_M",
+      "provenance": "Use exact official standard manifest in project-owned store. Model/projector/license payload digest, size and media type match installed layers; from annotations differ. Config identical; use official92-byte params rather than installed params with extra draft_num_predict4. The two manifests are NOT byte-identical. No uncensored aliases.",
+      "official_config": {
+        "mediaType": "application/vnd.docker.container.image.v1+json",
+        "digest": "sha256:492b2922d38e553cabc2d319345644ed482874fbf5e5c9e4495cbf8e17b0cf5f",
+        "size": 215
+      },
+      "official_layers": [
+        {
+          "mediaType": "application/vnd.ollama.image.projector",
+          "digest": "sha256:ac3714bfdddeca31351f2752bf1a63f266f4df87c0b68c895e44945ca704448e",
+          "size": 931146016,
+          "from": "mmproj-qwen3.8-27b-bf16.gguf"
+        },
+        {
+          "mediaType": "application/vnd.ollama.image.model",
+          "digest": "sha256:f5f1dd8920d417aac2718b0bda3403da274301efdd6760b4f0f4b864ff2ad57d",
+          "size": 16810714464
+        },
+        {
+          "mediaType": "application/vnd.ollama.image.license",
+          "digest": "sha256:4c6a8e842ef0d8504549facfb03f1273a8d0022991519bc1888522cc1a5517d1",
+          "size": 11345
+        },
+        {
+          "mediaType": "application/vnd.ollama.image.params",
+          "digest": "sha256:448d29437397713495b408d51b4ccbc5ba95240a7583643efb2304921950b111",
+          "size": 92
+        }
+      ]
+    }
+  ],
+  "provenance_gate": {
+    "advisor_check": "Current provenance JSON pinned after explicit payload-comparison correction; official manifest SHA256 independently recomputed; three payload descriptors compared against installed metadata; official params blob SHA/size verified. No weight bytes loaded.",
+    "before_execution": "PM freezes exact project-store manifest/blob links, all full blob SHA verifications, native tokenizer/template/config/params identities and exact Ollama binary/backend/source hashes. Model display names are not identities. No downloads, global catalog modifications or silent metadata refresh during campaign.",
+    "draft_support": "Pinned api_types.go has DraftNumPredict/draft_num_predict; appendDraftArgs returns without draft arguments when value<=0. Explicit0 overrides inherited default4. Require actual owned runner command/runtime evidence of no speculative draft mode, model or backend. Fail before inference on unsupported/ignored option; never silently omit it."
+  },
+  "shared_request_settings": {
+    "decoding_policy": "No retries, sampling overrides, tools, fallback model, rubric changes or automatic repair. Freeze all remaining effective defaults before execution.",
+    "format": {
+      "additionalProperties": false,
+      "properties": {
+        "score": {
+          "enum": [
+            0,
+            0.25,
+            0.5,
+            0.75,
+            1
+          ],
+          "type": "number"
+        }
+      },
+      "required": [
+        "score"
+      ],
+      "type": "object"
+    },
+    "keep_alive": "10m",
+    "options": {
+      "frequency_penalty": 0,
+      "min_p": 0,
+      "num_batch": 512,
+      "num_ctx": 4096,
+      "num_gpu": 0,
+      "num_keep": 4,
+      "num_predict": 512,
+      "num_thread": 4,
+      "presence_penalty": 0,
+      "repeat_last_n": 64,
+      "repeat_penalty": 1,
+      "seed": 20261123,
+      "stop": [],
+      "temperature": 0,
+      "top_k": 64,
+      "top_p": 0.95,
+      "draft_num_predict": 0
+    },
+    "shift": false,
+    "stream": false,
+    "think": true,
+    "truncate": false
+  },
+  "settings_rule": "Construct each member request by adding its frozen request_model and the exact source messages. All supported remaining defaults are already explicit in shared settings; inherited typical_p1.0 stays documented, deprecated typical_p not sent. No model params may override explicit request options. Native templates differ by model and must be frozen separately. draft0 is an additional declared runtime control relative to older Gemma probes, not an isolated thinking-only experiment.",
+  "cases": [
+    {
+      "index": 1,
+      "source_request_path": "artifacts/local-judge/cpu-feasibility-v1/request-1.json",
+      "messages_sha256": "df30768159e01aa02e5dcc02fd995183575e31bbbcdf278747dd1ac3024c7ea9",
+      "private_expected_score": 1,
+      "candidate_final_utf8": "{\"kind\":\"series\",\"coefficients\":[\"0\",\"1\",\"-1/2\"]}"
+    },
+    {
+      "index": 2,
+      "source_request_path": "artifacts/local-judge/cpu-feasibility-v1/request-2.json",
+      "messages_sha256": "52d0ba05c00bf768fd2786c65faa9f911e647112c0ba895078a0526161ffa06c",
+      "private_expected_score": 0,
+      "candidate_final_utf8": "{\"kind\":\"series\",\"coefficients\":[\"0\",\"1\",\"1/2\"]}"
+    },
+    {
+      "index": 3,
+      "source_request_path": "artifacts/local-judge/cpu-feasibility-v1/request-3.json",
+      "messages_sha256": "4fb81dd02eb5c6e4e373b4a839c0455df081a544204ea59f232415cf9299a2ec",
+      "private_expected_score": 0.75,
+      "candidate_final_utf8": "{\"kind\":\"series\",\"coefficients\":[\"0\",\"2\",\"-1/2\"]}"
+    }
+  ],
+  "privacy": "Use exact messages from the three pinned v1 request files, in case order1,2,3. Do not send fixture labels, expected anchors, IDs, prior outputs, other-model outputs, references or private annotations. Neither model sees the other judgment. Own judge thinking is output evidence only, never input feedback.",
+  "campaign_identity": {
+    "namespace": "artifacts/local-judge/multi-m1-v1/",
+    "observation_ids": [
+      "multi-m1-v1-gemma-1",
+      "multi-m1-v1-gemma-2",
+      "multi-m1-v1-gemma-3",
+      "multi-m1-v1-qwen-1",
+      "multi-m1-v1-qwen-2",
+      "multi-m1-v1-qwen-3"
+    ],
+    "freshness": "Each scheduled observation is one fresh submission in this new campaign. Do not import v1/v2 scores or caches. New observation IDs are transport ledger metadata, not messages.",
+    "prior_uncertainty": "Before ANY new model-loading/render request, PM must record all prior project-owned probe/helper/runner processes stopped or reconciled, while preserving USER_PAUSED and uncertain v2 first attempt. Do not count unknown outcome as success, retry or fresh observation. Planning/CPU resumption does not authorize automatic continuation of an old attempt. Never stop/unload shared/global jobs."
+  },
+  "resource_controls": {
+    "endpoint": "http://127.0.0.1:11435/api/chat",
+    "ownership": "Project-owned loopback-only daemon/store; verify exact daemon PID/command/environment and owned runner child/loopback port. Never access shared11434.",
+    "environment": {
+      "CUDA_VISIBLE_DEVICES": "-1",
+      "OLLAMA_NO_CLOUD": "1",
+      "OLLAMA_HOST": "127.0.0.1:11435",
+      "OLLAMA_NUM_PARALLEL": "1",
+      "OLLAMA_MAX_LOADED_MODELS": "1"
+    },
+    "placement": "At most one project CPU model resident and one request active at any time, including all render/tokenize/load phases. Inspect exact resident digest and size_vram0 and runner -ngl0/-t4/no-draft evidence before and after each phase/request. GPUs remain reserved for other project.",
+    "memory": "At least64GiB available before first model load; stop further requests below32GiB available. No additional stress jobs or thread/config sweeps.",
+    "model_switches": "Only project-owned model replacement/eviction permitted; freeze swap mechanism and control-call bounds before execution. No global unload/stop. Since both models render before any inference, later reloading for inference must preserve identical weights/runtime/template/options and gate bindings; do not re-render or generate warmup answers.",
+    "warmups": "Zero generated warmup/probe requests beyond six planned observations. Administrative placement/model-loading calls are separately bounded/logged, never counted as judgments."
+  },
+  "budgets": {
+    "inference_submissions_max": 6,
+    "native_debug_render_requests_max": 6,
+    "native_tokenize_requests_max": 12,
+    "retries": 0,
+    "concurrency": 1,
+    "connect_timeout_seconds": 5,
+    "per_request_wall_seconds": 600,
+    "whole_campaign_wall_seconds": 4200,
+    "deadline_anchor": "Persist UTC/monotonic start and boot/process identity immediately before FIRST native render submission; all ensuing model loads/switches, rendering/tokenization, review delays and inference consume this same4200s budget. No preload of first model outside the budget. No deadline reset on restart/review or partial completion.",
+    "per_call": "Absolute monotonic/SIGALRM wall deadline covers connect, headers and bounded body, limited by remaining campaign budget. Abort if no time remains; a full600s allowance is not guaranteed near campaign end.",
+    "raw_response_cap_bytes": 65536,
+    "strict_final_content_cap_bytes": 4096,
+    "generated_tokens_per_observation_max": 512,
+    "token_semantics": "NumPredict512->native n_predict on one generated stream; thinking plus final share this cap. EvalCount=predicted_n is backend total, not final-only tokens. Record returned counts/finish; length stop is unavailable even if score JSON appears."
+  },
+  "phase_order": [
+    "P0 verify old-process cleanup, all provenance/request/runtime pins, exclusive namespace and full immutable six-request manifest; do not start any inference.",
+    "P1 start global4200s timer; load/render/tokenize Gemma cases1,2,3, then switch project-owned resident to Qwen and render/tokenize cases1,2,3. Each native render uses _debug_render_only:true and must show zero generated tokens/empty answer.",
+    "P2 retain and audit one completed BOTH-MODEL gate covering six exact native prompts,12 tokenizer responses, CPU/no-draft evidence, manifests/options/requests/raw evidence hashes, global deadline and mode checks. No inference until PM/science preexecution gate passes. Review time consumes budget.",
+    "P3 reload exact Gemma condition if necessary; infer cases1,2,3 once each, then switch to exact Qwen condition and infer cases1,2,3 once each. Reverify full gate/pins/CPU at consumption; no extra renders or warmup generations.",
+    "P4 independently audit exact Decimal inner JSON, private expected labels, termination and resource/latency/pause/partial accounting; report every observation, including skipped/uncertain/unavailable."
+  ],
+  "render_and_context_gate": {
+    "exact_native_render": "Call own pinned native debug renderer with exact model/messages/options/schema/thinktrue and no truncate/shift. Retain actual template bytes/hash and source-backed model-specific mode evidence. Do not assume Gemma marker strings apply to Qwen. Rendering must be for same native request mapping used for actual generation.",
+    "screen": "ASCII native rendered prompt <=2048bytes as conservative screen; no edits/normalization/truncation to make it fit.",
+    "tokenize": "Discover internal tokenizer port from verified owned runner command/PID; POST exact rendered content with parse_special:true and both add_special:false/true. Retain exact args, raw responses and token arrays. Require max(counts)+512+128<=4096 for every request. No public /api/tokenize assumption.",
+    "all_members_before_inference": "Any render/token/context/mode/CPU/provenance failure blocks all six inference calls; do not infer the member that happened to pass.",
+    "thinking": "Verify requested native enable_thinking path and actual render differences/metadata; emitted thinking need not exist to claim requested-mode execution. Do not assert unobservable internal reasoning."
+  },
+  "outcomes_and_scoring": {
+    "attempt_files": "Exclusive durable per-observation intent before send, raw bytes/partial bytes and separate transport outcome afterward. Persist UTC/monotonic timing, exact request hash, member digest, resource placement and global deadline. Duplicate attempt IDs cannot send again; no replacement/resampling.",
+    "transport": "Require complete bounded HTTP200 response and supported exact model identity attested to current pinned resident/runner. Reject provider errors, refusal, non-stop/length termination or context preservation failure. Record capture completeness/hash scope rather than pretending partial capture is whole response.",
+    "strict_score": "Parse entire message.content as a single JSON object using parse_int=Decimal and parse_float=Decimal; reject duplicate/escaped duplicate keys/nonfinite/extra keys/bool/string/null. Exactly score at0,.25,.5,.75,1; compare exact Decimal before optional trainer float. No regex salvage, clipping, rounding or thinking-to-score extraction.",
+    "thinking": "Save each separate own message.thinking field verbatim in raw outcome and optional hashed separate artifact. Do not include it in final-score parsing, other-member requests or future feedback. Keep total response cap.",
+    "private_comparison": "Independently compare each member case to unchanged private expected1,0,.75. All three must match for that member rubric-feasibility pass; unavailable or mismatch is retained failure.",
+    "campaign_pass": "Both members operationally complete and all six exact expected anchors matched. Report per-member and campaign outcomes separately; no majority/fusion reward implemented.",
+    "disagreement": "Record exact/binary agreement and private-reference comparison on matched case IDs; disagreement never maps to0, resampling or a reference reward. Agreement is diagnostic, not truth. Three repeated variants of one problem do not estimate accuracy/calibration/generalization.",
+    "cache": "No training success-cache reads/writes or cached outcomes as fresh measurements."
+  },
+  "stop_and_partial_policy": {
+    "transport_timeout_or_disconnect_or_capture_overflow": "Close client, retain partial bytes/uncertain execution, stop all further campaign submissions. Do not assume server stopped, retry, cancel/unload automatically or switch to another model while execution is uncertain. PM reconciles only project-owned processes.",
+    "user_pause": "Persist explicit pause/attempt inventory; halt further submissions, preserve unknown in-flight status. No automatic resumption/retry or fresh-measurement relabeling.",
+    "resource_or_integrity_or_budget_failure": "Stop further submissions and retain completed/remaining-slot statuses. No smaller context/output, new seed, alternate aliases or extended deadline.",
+    "wrong_or_invalid_score": "Record mismatch or unavailable strictly. If transport is known complete and resource/integrity gates remain intact, continue remaining ORIGINAL scheduled observations unchanged for a complete six-case report; never request replacements.",
+    "resume": "Read immutable completed evidence only. No attempted observation is re-sent. A future campaign is explicitly versioned and must disclose the failed/paused/partial campaign; no silent4200s reset."
+  },
+  "approval_and_claims": {
+    "next_gate": "PM prepares separate runner and project-store pins; scientific preexecution source/both-model render review clears exact campaign within existing user authorization. This file alone does not execute anything.",
+    "no_acceptance_data": "No production row access; no50-group tuning or untouched acceptance use in M1. Any later multi-judge tuning/selection/calibration is separately frozen.",
+    "no_training": "GPU jobs wait for user availability notice. These CPU software results cannot authorize RL training or establish a judge reward pipeline."
+  },
+  "activity": {
+    "inference_or_API_calls": false,
+    "server_startup_or_model_load": false,
+    "downloads": false,
+    "production_views_opened": false,
+    "new_physics_groups": 0,
+    "worker_source_implementation": false
+  }
+}

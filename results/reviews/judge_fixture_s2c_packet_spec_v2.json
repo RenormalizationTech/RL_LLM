@@ -1,0 +1,259 @@
+{
+  "schema_version": 1,
+  "protocol": "fixture-s2c-solver-v2",
+  "status": "prospective_closed_metadata_packets_only_no_source_authorization",
+  "canonical": "C=JSON UTF8 sort_keys=True,separators=(comma,colon),ensure_ascii=False,allow_nan=False. Strict ints/bools/strings/null/arrays/closed objects only. H(d,v)=SHA256(ASCII(d)+NUL+C(v)). Raw bytes use plainSHA256. Every field below required; unknowns reject recursively; no implicit model_dump. Arrays have specified order. No float, NaN, duplicate/escaped-duplicate keys, noncanonical encoding or bool-as-int.",
+  "hash_domains": {
+    "input": "fixture-s2c-input-v2",
+    "local": "fixture-s2c-local-proof-v2",
+    "family": "fixture-s2c-family-proof-v2",
+    "summary": "fixture-s2c-summary-v2",
+    "map_resource": "fixture-s2c-map-v2",
+    "group_rank": "fixture-s2c-group-rank-v2",
+    "candidate_rank": "fixture-s2c-candidate-rank-v2",
+    "option_rank": "fixture-s2c-option-rank-v2"
+  },
+  "primitives": {
+    "Hash": "exact lowercase64hex str",
+    "ID": "exact ASCII [A-Za-z0-9][A-Za-z0-9_.-]{0,127}; actual role IDs additionally equal frozen S2a inventory",
+    "Int": "exact int, never bool/float/subclass",
+    "Bit": "Int0or1",
+    "Family": [
+      "p1",
+      "sw",
+      "normal_order"
+    ],
+    "Role": [
+      "software",
+      "judge_rubric_tuning",
+      "judge_acceptance"
+    ],
+    "Purpose": [
+      "abstract_software_graph",
+      "catalog_metadata"
+    ],
+    "Profile": "array of Bit: p1=[p75,alg],sw=[p25,p50,alg],normal_order=[alg]",
+    "Map": "array [[coordinate,[n,d]],...] in complete literalS2b full_keys order; coordinate=3strict nonnegative ints, n/d reduced d>0 zero=[0,1], accepted256bit coefficients. Actual role full domain mandatory; abstract graph only permits a smaller sorted unique coordinate subset and synthetic finite rational labels, never physics truth authority.",
+    "JSONText": "exact UTF8-encodable str <=65536B, C(json.loads(text))==text.encode(UTF8), generic JSON object only; cannot execute or parse scalar arithmetic",
+    "CandidateRef": "closed {catalog_id:Slot,position:Int0..31}",
+    "Slot": [
+      "exact",
+      "equivalent",
+      "critical",
+      "base_control",
+      "panel_p1_75",
+      "panel_sw_25",
+      "panel_sw_50"
+    ]
+  },
+  "schemas": {
+    "Input": {
+      "schema_version": "literal Int1",
+      "protocol": "literal fixture-s2c-solver-v2",
+      "purpose": "Purpose",
+      "role": "Role",
+      "plan_sha256": "Hash",
+      "solver_spec_sha256": "rawSHA of this closed spec file; spec does not include goldens/design/result hashes",
+      "nomination_spec_sha256": "Hash; catalog_metadata equals frozenS2b normative SHA",
+      "quotas": "array[Quota] in family order, one per present family",
+      "groups": "array[Group], sort family then group_id then example_id"
+    },
+    "Quota": {
+      "family": "Family",
+      "groups": "Int0..20",
+      "panel_p1_75": "Int0..10",
+      "panel_sw_25": "Int0..5",
+      "panel_sw_50": "Int0..5",
+      "algebraic_minimum": "Int0or5; actual role always5"
+    },
+    "Group": {
+      "group_id": "ID",
+      "example_id": "ID",
+      "family": "Family",
+      "public_problem_json": "JSONText containing problem_id:ID; validated public-domain Problem required upstream for catalog_metadata",
+      "prompt": "str <=32768UTF8B, exact original prompt, not reconstructed",
+      "answer_contract_json": "JSONText <=4096B, accepted model_bytes(answer_contract) required upstream for catalog_metadata",
+      "truth_map": "Map (private solver metadata, never judge input)",
+      "pool_sha256": "Hash of complete frozen S2b semantic pool, abstract tests use explicitly dummy claim",
+      "control_tier": "partial|noncritical_zero|critical_fallback|none",
+      "candidates": "array[Candidate] ordered catalog index then position; all169positions for catalog_metadata; small explicit subsets only in abstract_software_graph"
+    },
+    "Candidate": {
+      "catalog_id": "Slot",
+      "position": "Int0..31, actual exact<1/equivalent<8/others<32",
+      "descriptor_sha256": "Hash",
+      "state": "graded|unadmitted",
+      "admitted_final_json": "null if unadmitted else exact span str <=4096UTF8B; no outerASCIIwhitespace",
+      "candidate_map": "null if unadmitted else Map",
+      "ticks": "null if unadmitted else Int0..4",
+      "critical_predicates": "array unique bounded ASCII labels sorted lex; actual annotation S1 predicates verified upstream",
+      "algebraic": "bool; only equivalent explicit genuine S2b rewrite can be true",
+      "locally_eligible": "bool",
+      "active_tier_eligible": "bool",
+      "rejection": "null|construction_ineligible|format_rejected|duplicate_admitted_bytes|target_ticks_mismatch|not_distinct_from_exact|critical_predicate_required|noncritical_zero_required"
+    },
+    "LocalProof": {
+      "schema_version": "literal Int1",
+      "protocol": "literal fixture-s2c-solver-v2",
+      "input_sha256": "H(input,entireInput)",
+      "groups": "array[LocalGroup], same private family/group-rank order used by solver"
+    },
+    "LocalGroup": {
+      "group_id": "ID",
+      "profiles": "array[ProfileProof], lex bit-tuple order enumerating ALL4/8/2profiles"
+    },
+    "ProfileProof": {
+      "profile": "Profile",
+      "state": "feasible|infeasible",
+      "slot_candidates": "array[SlotEdges] for exactly included slots in slot_order",
+      "matching": "array[Assignment], maximum matching across positive+negative components; feasible case is canonical complete witness",
+      "chosen_rows": "array[Assignment] identicalmatching if feasible, empty if infeasible",
+      "hall": "null if feasible else Hall"
+    },
+    "SlotEdges": {
+      "slot": "Slot",
+      "candidate_refs": "array[CandidateRef] exactly all eligible profile edges in candidate-rank order, including parallel resources"
+    },
+    "Assignment": {
+      "slot": "Slot",
+      "candidate_ref": "CandidateRef; refcatalog mustequal slot"
+    },
+    "Hall": {
+      "resource_kind": "positive_bytes|negative_maps",
+      "slots": "nonempty unique slot_order subset from that component",
+      "neighbor_sha256": "sorted unique exact neighbor resource Hash list; cardinality<slotscount"
+    },
+    "FamilyProof": {
+      "schema_version": "literal Int1",
+      "protocol": "literal fixture-s2c-solver-v2",
+      "input_sha256": "H(input,entireInput)",
+      "local_proof_sha256": "H(local,entireLocalProof)",
+      "family": "Family",
+      "group_order": "array[ID] in privategroup rank",
+      "quota": "Quota copiedexactly",
+      "state_shape": "[11,6]p1/[6,6,6]sw/[6]normal_order",
+      "forward_layers": "array[str] lengthn+1; each lowercaseHEX of fixedlength state01bytes",
+      "suffix_layers": "array[str] lengthn+1, suffix_layers[i] contributions of groups[i:]",
+      "state": "feasible|infeasible",
+      "chosen_options": "array[OptionRef] allngroups if feasible else empty",
+      "actual_algebraic_count": "Int0..20 if feasible else null"
+    },
+    "OptionRef": {
+      "group_id": "ID",
+      "profile": "Profile",
+      "option_rank_sha256": "Hash"
+    },
+    "Summary": {
+      "schema_version": "literal Int1",
+      "protocol": "literal fixture-s2c-solver-v2",
+      "input_sha256": "H(input,entireInput)",
+      "local_proof_sha256": "Hash|null only on interrupted unavailable input/local stage",
+      "family_proofs": "array[FamilyRef] complete family prefix in family order",
+      "state": "software_graph_feasible|catalog_allocation_feasible|quota_infeasible|allocation_unavailable|input_integrity_error",
+      "selected_refs": "array[Selected] allselected refs on feasible, empty otherwise",
+      "counts": "Counts if feasible else null",
+      "stop": "null if feasible else Stop"
+    },
+    "FamilyRef": {
+      "family": "Family",
+      "family_proof_sha256": "H(family,entireFamilyProof)"
+    },
+    "Selected": {
+      "group_id": "ID",
+      "slot": "Slot",
+      "candidate_ref": "CandidateRef"
+    },
+    "Counts": {
+      "groups": "Int0..50",
+      "base_cases": "Int0..200",
+      "panel_cases": "Int0..20",
+      "unique_cases": "Int0..220",
+      "algebraic_by_family": "array[AlgebraicCount] family order",
+      "control_tiers": "array[TierCount] exact tier order partial,noncritical_zero,critical_fallback,none"
+    },
+    "AlgebraicCount": {
+      "family": "Family",
+      "count": "Int0..20 actualunsaturated"
+    },
+    "TierCount": {
+      "tier": "partial|noncritical_zero|critical_fallback|none",
+      "count": "Int0..50"
+    },
+    "Stop": {
+      "stage": "input|local_matching|family_dp|reconstruct|proof_serialization",
+      "reason": "operation_limit|wall_limit|memory_limit|byte_limit|incomplete_pool|identity_conflict|terminal_unreachable|invalid_input",
+      "family": "Family|null",
+      "group_id": "ID|null"
+    }
+  },
+  "conditional_rules": [
+    "All IDs unique where required; groups count equals quota.groups. catalog_metadata requires role tuning/acceptance, exactly50preselected IDs/families20/20/10, fixedpanels10/5/5 and everyalgminimum5; abstract purpose requires rolesoftware, <=50groups, <=169positions/group and its explicit smallerquota. No abstract output maytag catalog_allocation_feasible.",
+    "GenericJSONtext cannot grant actual public-task authority. Actual adapter must validate unchanged PublicTask/G4 projection and S2b complete pool/live authority independently under latercustodygate; this stage doesnotimplement it.",
+    "unadmitted => admitted/map/ticks null, predicates empty, allthreebooleans false, rejection construction_ineligible orformat_rejected. graded => nonnullspan/map/ticks; grade4 iff truthmap; eligible means rejectionnull; excludedgraded requires exact rejection. Locallyeligible lowercontrol tier staysactivefalse and rejectionnull. Noncontrol active==local. Grade0 critical/noncritical and tier recomputed from accepted annotation; abstractflags purely graphtest data.",
+    "For identical physicalcontext, same admitted bytes MUST map identically; compare fullpayload after hashes. Positive grade4 maptruth and negatives map!=truth. Duplicate catalog/position, descriptor identities/differentpayload hashcollision, hidden incompletepool or missing169actualpositions reject before allocation.",
+    "Context collision key derives physicalbody by parsing public_problem_json and removing ONLY top-level problem_id. Publictaskkey=SHA256(ASCIIreward-public-task-v1+NUL+C(body)). Compare FULL C(body), promptUTF8 and answer_contract_jsonUTF8 in addition to hashes. Group/example/source labels never enter physicalidentity. Duplicate entire triple across groups is identity_conflict even when problem_id differs. Same physicalbody/differentprompt is distinct conditioning, but cannot circumvent actualpreselected canonicalleakagegroup inventory or count as independentnewphysics.",
+    "Map resource is H(fixture-s2c-map-v2,completeMap); byte resource plainSHA256(admitted UTF8). Mapresource is internal same-context ID, NOT a substitute for S2b candidate_map SHA domain; canonical full bodies retained for equality. No cross-problem answerstring uniqueness.",
+    "Infeasible profile records maximum matchings of both components; choose positive Hall deficit first if bothfail. Hall subset is alternating-reachable unmatched slots from deterministic matching, slotordered. Complete graphs and labels are independently checkable; no omitted difficult candidates.",
+    "States fixed rowmajor p1=p75*6+alg,sw=(p25*6+p50)*6+alg,normal=alg. Capacity is fixed productiondimensions even in smallabstractgoldens. Unreachable states zero. Both tables have n+1layers; suffix[n] and forward[0] contain zero state only. Reject transitions whose exactpanel sum exceeds target, saturate ALG ONLY min(5,a+bit).",
+    "Reconstruction exactsuffixpredicate: for prefixpanel p and chosenoption panelq, required suffix panels r=target-p-q must be componentwise nonnegative. Some reachable suffixstate with EXACT panelr and algebraic s qualifies iff min(5,prefixAlg+optionAlg+s)==5 (catalog target5). Update prefixAlg=min(5,prefixAlg+optionAlg). If abstractquota algebraic_minimum0, no algebraic condition. Onceprefixalready5 ANY reachable suffixalgebraic s qualifies, including0. Never compute requiredsuffixAlg as 5-prefix and ask exactequality.",
+    "Feasiblefamily chosenoptions count n and allquota relations verified; infeasiblefamily chosenempty,actualcountnull, terminalabsent in COMPLETE forwardtable. Summaryfeasible requires allfamiliesfeasible and fullselectedlist; no partial success. For otherstates selectedempty/countsnull/stopnon-null. Fullmetadata/graphs remain separateprivatepins, no row/truth/native/export authority.",
+    "Hash every entire closedbody under its stateddomain, no envelope/self-digest. Inputincludes solver_specSHA of thisspec; specnever includes design/golden/resultSHA. Localbinds input; familybinds input/local; summarybinds input/local/family. Certificate/sourceexecution/PID/time/counters go into separatebounded executionevidence, rawSHA boundoutside semanticpackets; complete deterministic success/infeasible proofs stable, interrupted runtimeoutcomes not promisedrepeatidentical."
+  ],
+  "rank_arrays": {
+    "group": [
+      "protocol",
+      "plan_sha256",
+      "role",
+      "family",
+      "group_id",
+      "example_id"
+    ],
+    "candidate": [
+      "protocol",
+      "plan_sha256",
+      "role",
+      "group_id",
+      "pool_sha256",
+      "catalog_id",
+      "position",
+      "descriptor_sha256",
+      "plainSHA(admittedUTF8)",
+      "H(map_resource,candidate_map)"
+    ],
+    "option": [
+      "protocol",
+      "plan_sha256",
+      "role",
+      "group_id",
+      "family",
+      "profile",
+      "canonical_witness_refs"
+    ],
+    "witness_ref_fields": [
+      "catalog_id",
+      "position",
+      "descriptor_sha256",
+      "admitted_sha256",
+      "map_resource_sha256"
+    ],
+    "tie_rules": "Group digest/group_id/example_id; candidate digest/catalogindex/position/descriptorSHA/admittedUTF8/C(map); option digest/profilebits/fullwitness-candidate-rank sequence. Allascending lex. Canonical local witness fixed by complete residualmatching before optionhash. No alternatewitness hashsearch."
+  },
+  "limits": {
+    "input_bytes": 134217728,
+    "proof_packet_bytes": 134217728,
+    "groups": 50,
+    "rows": 8450,
+    "slots": 6,
+    "edges_per_profile": 192,
+    "feasibility_calls": 77200,
+    "matching_edge_visits": 88934400,
+    "DP_transition_tests": 83928,
+    "reconstruct_option_checks": 400,
+    "wall_seconds": 180,
+    "CPU_seconds": 120,
+    "AS_bytes": 536870912,
+    "native_imports": false,
+    "actual_role_execution_authorized": false
+  },
+  "gate": "These are finite proposedsourcegatelimits, not executedfeasibilityguarantees. Independent checker gets fresh identical per-role counters; implementation/executionapproval separate. Abstract golden constructor is bounded literal/stdlib enumeration only, not product solver or role feasibility."
+}

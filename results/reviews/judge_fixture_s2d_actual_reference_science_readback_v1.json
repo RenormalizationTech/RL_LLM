@@ -1,0 +1,21 @@
+{
+  "HP_excluded_from_primary_and_full_joint_bound": true,
+  "certification_solver_checker_worker_native_SQL_calls": false,
+  "critical_rows_independently_derived": 118,
+  "graded_maps_and_ticks_independently_parsed": 234,
+  "groups": 7,
+  "input_domain_sha256": "e3b7e4b7288f30fd5b4dee27e677ab91ca94a90c374d5297439c24ab43804937",
+  "joint_sha256": "8b41fb3361ba399718b074f28d435561bba0dd32b5b158832a49449ecd6529ee",
+  "old_reference_semantics_identical_except_acyclic_spec_rehash": true,
+  "plan_sha256": "f8d0021d80e7b743a8c74ad87e450e1092951d6c1e671e0a36d2b2e2e1dfb522",
+  "pool_semantic_and_execution_hashes": 49,
+  "positions": 1183,
+  "primary_groups": 5,
+  "primary_positions": 845,
+  "product_or_root_preparer_imports": false,
+  "proposal_sha256": "ccd80be14f30f3e728aadbf8142fe11d37c694a9b1ba7fc79530e4b8f96b6818",
+  "reference_manifest_sha256": "df79dc4786fe5917ee6614236fbac4c01f321e18b02a2e889ddf44c14e146661",
+  "schema_version": 1,
+  "script_sha256": "c6782f1d3d225220b1ba4b1e8c71f311751da281ac05ecd501033abbd52145be",
+  "status": "passed_independent_bytes_Fraction_projection_readback_NOT_live_authority_or_allocation"
+}

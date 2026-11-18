@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "decision": "two_narrow_design_clarifications_block_implementation_gate",
+  "design_sha256": "86927c3a5cdb66e2408c7671dc32b840a9ddc8a1c8e08e263dd6f8419e791700",
+  "reviewed_current_final_design": true,
+  "blockers": [
+    {
+      "id": "G4-D1",
+      "severity": "medium",
+      "location": "contracts.batch_digest_no_cycle",
+      "finding": "Current revision correctly excludes full expected snapshots and transitive original/slot/snapshot digests, but the independent batch-entry canonical payload remains prose rather than an exact field/encoding schema. The no-cycle property must not depend on generic nested model_dump exclusion or future model fields.",
+      "correction": "Freeze a dedicated exact whitelist and domain/canonical encoding before implementation. Recommended payload and construction order are specified below. Do not feed full OriginalSlotInput, expected.identity, identity_json, OriginalSlotSnapshot, header/snapshot digests or derived original/slot binding hashes into the batch digest. Bind completed expected packets with the full snapshot hash afterward.",
+      "required_tests": [
+        "Standalone batch payload is constructible before any batch_sha256 is assigned; its computation never traverses expected snapshots.",
+        "Changing only nested batch identity fields cannot change the standalone batch digest input; full snapshot validation still rejects any mismatch.",
+        "Changing any whitelisted identity/task/prompt/contract/request/raw-hash/length/truncation entry changes digest; order changes digest. Unknown fields rejected, not silently incorporated."
+      ]
+    },
+    {
+      "id": "G4-D2",
+      "severity": "medium",
+      "location": "contracts.group_public_task / group validation tests",
+      "finding": "Exact physical problem equality excluding opaque IDs is not the complete policy-conditioning contract. Require the actual stored prompt bytes and answer-contract bytes to match within each G block as well. PublicTask currently derives prompt/contract from the problem, but G4 should validate the conditioning invariant explicitly rather than infer it from the physical key or assume opaque IDs cannot affect the prompt.",
+      "correction": "Each G block must match (physical public_task_key, exact prompt UTF8 bytes, exact canonical AnswerContract bytes), with the same header model/template/conditioning configuration. Reject prompt/context differences even if physical keys or leakage groups agree. Preserve every original ID/byte snapshot; do not normalize, strip IDs, rewrite prompts or regroup to make mismatched slots pass.",
+      "required_tests": [
+        "Same physical key with differing stored prompt bytes rejects before any format/cache/transport work, including forged/model_copy inputs.",
+        "Different answer-contract bytes reject even if physical key matches.",
+        "Identical public problem/prompt/contract replicas with distinct sample/request/slot IDs pass. Future T9 tokenized input equality is separately tested, not claimed by G4."
+      ]
+    }
+  ],
+  "recommended_exact_batch_payload": {
+    "domain": "A new frozen versioned domain, e.g. reward-batch-input-v1 followed by NUL; hash only the canonical JSON payload below.",
+    "canonical_encoding": "Freeze explicit deterministic compact UTF8 JSON with sorted keys/no nonfinite values, exact integer/boolean types and a hard byte bound. Persist/check this protocol; no generic object repr or mutable decoded dictionaries as authority.",
+    "top_level_exact_keys": [
+      "schema_version",
+      "slots"
+    ],
+    "schema_version": 1,
+    "slots": "Ordered array, exact length B. Each entry has ONLY the keys below.",
+    "entry_exact_keys": [
+      "identity_without_batch",
+      "task_json_utf8",
+      "format_request_json_utf8",
+      "raw_length",
+      "raw_sha256",
+      "truncated"
+    ],
+    "identity_without_batch_exact_keys": [
+      "schema_version",
+      "update_id",
+      "slot_id",
+      "slot_index",
+      "policy_snapshot_sha256",
+      "request_id",
+      "problem_id",
+      "group_id",
+      "sample_id"
+    ],
+    "task_json_utf8": "Exact canonical PublicTask model JSON rendered as a UTF8 string; already includes public problem, exact prompt, answer contract and dataset provenance. No expected packet or batch-derived member.",
+    "format_request_json_utf8": "Exact canonical FormatRequest model JSON as UTF8 string; includes per-slot request/problem/group/sample identity and answer contract.",
+    "raw_length": "Exact nonnegative original byte count under UpdateLimits.",
+    "raw_sha256": "Collector SHA256 of the exact original bounded raw bytes, independently computed before batch digest.",
+    "truncated": "Strict bool for original collector flag.",
+    "order": "Collector raw hash -> whitelisted batch input digest -> fill/check every identity.batch_sha256 -> mint/bind independent original expected packets -> full original/slot/snapshot canonical digests. Exclusion is by fixed schema/path, never by removing arbitrary values equal to a hash."
+  },
+  "otherwise_clear_design": [
+    "Atomic full B=K*G snapshot and all slot rows before candidate format/preparation/cache parent/judge work; bounds include original raw32769 without truncation.",
+    "All-status original binding and fresh authoritative format validation; invalid policy0 distinct from unavailable; no verifier/private fallback.",
+    "Current slot receipts/IDs/raw remain separate from shared winning G2 attempt proof; exact current visible fp/spec/wire required, not winner/current original-ID equality.",
+    "Idempotent parent-registration/link and cache-success/association gap repair; original immutable snapshot and budgets retained. No distributed/execution exactly-once claim.",
+    "Strict global cache-only returns only preexisting sealed vectors after read-only provenance revalidation; unsealed remains pending even with cache hits; SQLite bookkeeping clarification preserved.",
+    "Complete B-tick CAS seal with exact ordered association-set checks; no partial numeric result or ready-slot array leakage through PendingRewards.",
+    "All fresh validation/scoring/G2 operations outside ledger writers; atomic immutable comparisons at association/seal. Explicit upper bounds and operation deadlines; no T9 optimizer/advantage proof claimed."
+  ],
+  "pins_verified": {
+    "declared_design_inputs": 10,
+    "accepted_G3_source_modules_unchanged": 49,
+    "actual_G3_PM_acceptance_present": true
+  },
+  "G3_status": "Actual G3 science and PM acceptance are complete. Draft pending wording is stale, not a blocker; implementation approval must pin actual G3 acceptance records.",
+  "pins": {
+    "artifacts/t8a2/g4/design.json": "86927c3a5cdb66e2408c7671dc32b840a9ddc8a1c8e08e263dd6f8419e791700",
+    "results/reviews/t8a2_g3_science_acceptance.json": "fa910ba2e5a03ab13dce0d0a924e5106c2c04e1cd4d79ba6875e7f3f10bd5f69",
+    "results/reviews/t8a2_g3_acceptance.json": "fae68ef0ce22ba1e79ca2d74f375c055c57e617fab13c5d38ae3e547b5a5831b",
+    "results/reviews/t8a2_g4_pm_requirements.json": "2364df3ffb2ba7fc6353750776447be219e3e8f91ad942c3563e78e63308c772",
+    "results/reviews/t8a2_g4_requirements_science_review.json": "d0aff1a8c5fda1ffc70bec24da2008832a5b34b2a2e811ff9208d0d20c0004cf",
+    "artifacts/t8a2/design.json": "5259af561e5d5faea3d7ebd71ff08b5a12ead09889aba6697b795b77d87ab0b1",
+    "artifacts/t8a2/reviewed-plan-v2.md": "e41af545cd6193155218cbf5dd612f2d854a924def28c6df848683abf8d32104",
+    "artifacts/t8a2/g2/handoff.json": "aee81b05e892c2d44c2bd68c7579fc31a3ffc87a845b275191a39ab001d863d8",
+    "results/reviews/t8a2_g2_acceptance.json": "4fde0f34e3456e19d7c63ff4e2eae77b07f9156eeb0ed3d0f45d7cd316d823f2",
+    "artifacts/t8a2/g3/handoff.json": "84b463279b9ba07892992877e2672efae3e953a48de2e654aba22fb7b524ebad",
+    "results/reviews/t8a2_g3_pm_audit.json": "47aa77166d264995b3aa5759400f7ed2ee8d91907b3ce806ac3ff03a15d019c0",
+    "results/reviews/t8a2_g3_science_fix_review.json": "f01f3416edc2ba3aaaa1c74e7de48a31d1f8496028fdb0ca8daa360199bcd4b1",
+    "results/reviews/t8a2_g3_cache_only_storage_clarification.json": "f8a8ff46ead1879d7bd0842168027a3670620ec8afa7ca7f1273211e56eda42d"
+  },
+  "activity": {
+    "implementation": false,
+    "SQL_or_tests": false,
+    "production_rows": false,
+    "models_HTTP_GPU": false,
+    "new_physics_groups": 0,
+    "product_edits": false
+  }
+}

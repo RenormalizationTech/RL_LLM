@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "decision": "accepted G2 only",
+  "scope": "Mock-only single-request cache, durable attempts/budgets, validated immutable outcomes/successes and recovery. Not G3 observations, G4 complete reward vectors, live transport, judge calibration or T9 trainer acceptance.",
+  "wheel_sha256": "b1a1938b0752068512a806a74884234d467b0bd694d33c39ffcac19087c03cfa",
+  "tests": "362 selected tests,86 new G2 cases;109 isolated-wheel checks",
+  "source_wheel_installed_modules": 46,
+  "evidence_sha256": {
+    "artifacts/t8a2/g2/handoff.json": "aee81b05e892c2d44c2bd68c7579fc31a3ffc87a845b275191a39ab001d863d8",
+    "results/reviews/t8a2_g2_science_acceptance.json": "91d0de4a594c6616dcde371d21280c25890a68f0dc0b9812ac8fbaf154631017",
+    "results/reviews/t8a2_g2_pm_audit.json": "8bcd8a5d121567e99ba8d855d09b562e93fd91d09fef60c0f99041bda5afec0c",
+    "results/reviews/t8a2_g2_pm_pin_audit.json": "1c1fc62dbcb56b4440465598c9b6930b746822f590f067b0b7ccefb346f43737"
+  },
+  "independent_pm_audit": "Passed valid-zero caching, prefix coalescing, zero-write cache-only paths, unknown execution restart/new-parent stop, replay envelope limits, exact raw diagnostics and immutable outcomes.",
+  "unresolved_blockers": [],
+  "full_T8_accepted": false,
+  "remaining": [
+    "G3 fresh calibration observations",
+    "G4 complete ordered reward barrier",
+    "real Ollama extraction/transport and calibrated judge",
+    "actual trainer/recovery integration"
+  ],
+  "frozen": "Preserve accepted G2 source/tests/wheel and .venv-t8a2-g2-core; later stages use separate modules and environments."
+}

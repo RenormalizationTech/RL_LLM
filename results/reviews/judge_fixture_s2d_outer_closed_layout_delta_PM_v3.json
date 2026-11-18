@@ -1,0 +1,6 @@
+{
+  "status": "passed_outerV3_only_closed_layout_guard_delta",
+  "inverse_AST_equals_V2": true,
+  "source_sha256": "53ef0997c1e4076dad2413b5b65336ce6e78c08c4f6d51c88ae165daf8a27a17",
+  "actual_calls": 0
+}

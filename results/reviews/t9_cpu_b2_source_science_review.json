@@ -1,0 +1,110 @@
+{
+  "activity": {
+    "grant_created": false,
+    "model_GPU": false,
+    "native_or_core_imports": false,
+    "original_edits": false,
+    "production_rows": false,
+    "semantic_restore_or_execution": false,
+    "source_edits": false,
+    "static_product_API_probes": true
+  },
+  "blockers": [],
+  "created_utc": "2026-11-18T10:14:54.277313+00:00",
+  "decision": "accept_B2_static_phase_state_checkpoint_source",
+  "independent_evidence_sha256": {
+    "artifacts/t9-cpu-recovery/b2-implementation/baseline-verification.json": "b7759cbb4531fdfa3d1ee306f9141b197cbe75e4f0ac0e8f77ce04cff207eec1",
+    "artifacts/t9-cpu-recovery/b2-implementation/science-independent-source-probes.json": "c0170bcb7a8f44c327275c57255a86c655d424f7a46243184f25ee83fc60ae7f",
+    "results/reviews/audit_t9_cpu_b2_science.py": "66dd46a0040dea5705f33320c09a054ac29a8d733ffe5b440799bff62a0a6770",
+    "results/reviews/t9_cpu_b2_independent_state_reference_v1.json": "53a29a1099372df22450b2c0645160402b5b6d34fa643f5b0b3de5c34bb8c6be"
+  },
+  "reported_tests": {
+    "Ruff": "passed_as_pinned_evidence",
+    "broad_historical_rerun": false,
+    "focused": 190
+  },
+  "reviewed_handoff": {
+    "path": "artifacts/t9-cpu-recovery/b2-implementation/handoff.json",
+    "sha256": "1783478a27b5f40d93fa2646b5e268b4910840a6e5773a02a8dfd6222463ab48"
+  },
+  "reviewed_input_sha256": {
+    "artifacts/t9-cpu-recovery/b1-implementation/handoff.json": "be1057352da46b9cf60bab6806aa62ea452025d19aebda9c58d05baf29d21a83",
+    "artifacts/t9-cpu-recovery/b2-independent-state-reference-v1/schema-and-projections.json": "24c67f7e30537cb545f95244501c206d20ae7585037e993ed4a55c87d923cb5a",
+    "artifacts/t9-cpu-recovery/c1-worker-implementation/handoff-v5.json": "8674738099ffb915ec354fc0a7760b18f91af6bddb294e4e72bbb72d76a825d2",
+    "artifacts/t9-cpu-recovery/c1-worker-implementation/source-final-serializer-v2/tests/test_t9_cpu_c1_metadata.py": "b688d184705db1240e3e502aac6c6e8daa90f71e694a491f99c485b4c96b9a4a",
+    "artifacts/t9-cpu-recovery/c1-worker-implementation/source-final-serializer-v2/tests/test_t9_cpu_c1_supervision.py": "342f0cdab775e74d88f264d8915c7ed8b1612cce3d055a7c41c61843be1094a3",
+    "artifacts/t9-cpu-recovery/c1-worker-implementation/source-final-serializer-v2/tools/t9_cpu_recovery/c1_trainer_probe.py": "b334d41e99ae26994b3d22ebe6c481bd2f555e7ec984777d17bd24d4e53c500e",
+    "artifacts/t9-cpu-recovery/c1-worker-implementation/source-final-serializer-v2/tools/t9_cpu_recovery/run_c1_trainer_probe.py": "edd85ac2e1f03ba130d90097a139104e786cc3b704bedb2042dd326d4c786a77",
+    "results/reviews/t9_cpu_b1_acceptance.json": "0456a72d5a8f3166d35ae9d757f98d13de350e22cdd4f6915e2b4c02eb096d01",
+    "results/reviews/t9_cpu_b2_independent_state_reference_v1.json": "53a29a1099372df22450b2c0645160402b5b6d34fa643f5b0b3de5c34bb8c6be",
+    "results/reviews/t9_cpu_b2_state2048_implementation_approval.json": "e9e82571c35d368938e9c3f5d82efc71176d1601c6cfd669e8df7e81f39c67fa",
+    "results/reviews/t9_cpu_b2_state_phase_proposal_v1.json": "27370512a64291c48e2e6e93b1892149abf6ead99d2aa308e36d98d775aa0474",
+    "results/reviews/t9_cpu_b2_state_phase_science_review_v1.json": "247bc4fced7afe49cb53d5ff160c3cc2bb33b2ae7a5604c7527f71866501f0d2",
+    "results/reviews/t9_cpu_c2_c3_extension_design_v2.json": "5470e39c04517567d02f3f5b958d8aed899888575e3412fca4e2e5ce15a4314d",
+    "tests/test_t9_cpu_profile_2048.py": "170b7cc02888195c6a789442e8270aa75802bd4de0d899428b4d58ab937b0963",
+    "tests/test_t9_cpu_token_bytes_2048.py": "67a1d296a8a17d0eface8dfea2117115525f8211638010402627532aab342fb9",
+    "tools/t9_cpu_recovery/profile_2048.py": "f3b007a0be26155bad93d5eba160ed4524723148cc4091a01051ddb15d96f677",
+    "tools/t9_cpu_recovery/token_bytes_2048.py": "46d7c6caf91569afa4a9111ac56d92e62500e86044ec44e7ff11853d68aa363e"
+  },
+  "reviewer_harness_history": {
+    "artifacts/t9-cpu-recovery/b2-implementation/science-probe-history/harness-fault.json": "a69a77021555bba2aee86cdcfb96be0e5dea543e5bf80f318295ba8886fe254b",
+    "artifacts/t9-cpu-recovery/b2-implementation/science-probe-history/missing-phase-helper-v1.py": "9dec63c7fb57e20849d10e048b41829c18d057d2d2bd7778d69ad13fbec7c07f"
+  },
+  "schema_version": 1,
+  "scope_conditions": [
+    "B2 static byte/state/context/checkpoint acceptance only; no T1 semantic chain/restore permit or T2 native runner acceptance/implementation authorization.",
+    "C0 borrowed arrays/tensors are syntax/encoding fixtures, not evidence of a2048 GRPO trajectory or valid native RNG restore.",
+    "External expected contexts/source/runtime claims and well-shaped dataclass results are not provenance, G4-seal or execution capabilities; future semantic verifier must revalidate graph, originals, mask totals and rewards.",
+    "No native/model/core import, DB/transport call, GPU job, new data/physics group or native diagnostic was performed here."
+  ],
+  "source_assessment": [
+    "Explicit stable/reserved phases and exact0..3/0..2 steps revalidated on every consumption. All logical parent counters remain s; completed batch/provider event counts are s or s+1 as specified, with no fabricated sampler/loader Generator.",
+    "RNGv3 requires exact Python/NumPy syntax,5056 CPUuint8 bytes, fixed-indexed selection with generator_state null and empty explicit_generators. Presence/type/closed-key checks reject legacy sampler and false/null/missing substitutions.",
+    "Exact external expected_cursor bytes are owned and match actual cursor bytes; genesis committed tokens0 enforced, later committed totals remain externally bound rather than inventing a universal B*4*s formula. Later graph verifier must derive provenance from actual masks.",
+    "State context digest includes phase, logical step, complete B1 context with source/runtime claims and decoded canonical expected cursor. Immutable contexts are reconstructed, not trusted after object-level mutation or via old/subclass objects.",
+    "Checkpoint context requires stable phase, matching step and full canonical profile-context equality including external claims. Same mode/K/normative profile with foreign source/runtime claims rejects.",
+    "All8 immutable actual leaf hashes pass before any actual config/state/tensor semantic decoder. Trusted expected-cursor/context validation is separate from decoding actual leaves. Exact file set, resource/manifest identity, canonical metadata, neutral tensor rules, pristine38a base/reference and policy config/rawsemantic hashes remain enforced.",
+    "Independent16 packet reconstruction used frozen B1 configs, B2 literals and accepted C0 raw leaves/independently recomputed tensor semantic hashes, then compared manifest/object/policy identities with worker evidence. Unresolved produced_by refs are intentionally static-only, not executable graph proof.",
+    "Every result remains native/runtime/graph unassessed and restore/training/G4-proofFalse. No IO/native/core/model operations exist in these byte APIs. B1/S0/S1/old1024/core/runtime/C1 archived sources and original failures remain unchanged."
+  ],
+  "source_sha256": {
+    "tests/test_t9_cpu_checkpoint_bytes_2048.py": "1efeb1ca915f7210a565161b0639c9ca8752b9e93385259549144c0bde12a105",
+    "tests/test_t9_cpu_state_bytes_2048.py": "caec8c3028153462b5e64a6139d8ceb01b4b316990c4e6641c79070de093afd3",
+    "tools/t9_cpu_recovery/checkpoint_bytes_2048.py": "5e9fab93f366a48417f592f4388c7d7bd6e7c1d9e09f208525c22146cb2555f0",
+    "tools/t9_cpu_recovery/state_bytes_2048.py": "2ac33ee3e6f79833ec12a74a7ce0613d7594010e5fb0542a00a0f7371729efce"
+  },
+  "verification": {
+    "all8_actual_leaf_hashfirst_probes": true,
+    "all_prior_C1_failed_output_files_verified": 132,
+    "baseline_maps_verified": {
+      "B1_accepted_live_source_and_tests_sha256": 4,
+      "C0_accepted_file_sha256": 26,
+      "accepted_installed_core_sha256": 60,
+      "immutable_C1_h5_source_snapshot_sha256": 4,
+      "independent_reference73_sha256": 73,
+      "old1024_static_tools_and_tests_sha256": 22,
+      "runtime19_sha256": 19
+    },
+    "independent_negatives": 13,
+    "independent_stable_packets": 16,
+    "independent_state_contexts": 28,
+    "pin_maps": {
+      "evidence_sha256": {
+        "count": 13,
+        "mismatches": []
+      },
+      "input_sha256": {
+        "count": 17,
+        "mismatches": []
+      },
+      "source_sha256": {
+        "count": 4,
+        "mismatches": []
+      },
+      "source_snapshot_sha256": {
+        "count": 4,
+        "mismatches": []
+      }
+    }
+  }
+}

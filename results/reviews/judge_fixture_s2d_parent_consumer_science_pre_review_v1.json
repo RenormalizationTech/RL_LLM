@@ -1,0 +1,37 @@
+{
+  "blockers": [
+    {
+      "correction": "Use explicit recursive closed primitive type/range checks before correlations, and/or typed canonical-byte equality for exact expected numeric records. Reject bool/float for every integer field (version, calls, refbytes, observed_delivery_count, index/position/ticks, limits, identity). Keep literal booleans checked by is True/False. Add prefix controls and rehashed metadata tests against a genuine output once available; do not import product models into the independent consumer.",
+      "id": "INT-SCI-T1",
+      "issue": "Promised exact metadata admits bool/int and float/int aliases through Python equality. Result schema_version=True or1.0 passes protocol guard; calls.actual_solve=True equals expected1. Similar rawRef/selected-position/tick equality relies on untyped dict equality.",
+      "repro": "Guard-only synthetic prefix: schema_version2 rejects at result_protocol; True and1.0 reach later gate_ref failure. Separate fixed-count dict mutation actual_solve=True compares equal by Python but differs in canonical typed JSON bytes. This is not a claimed full forged integration success.",
+      "severity": "medium",
+      "source": "results/reviews/consume_s2d_actual_pm_v1.py"
+    }
+  ],
+  "created_utc": "2026-11-18T13:29:57.960299+00:00",
+  "decision": "parent_consumer_pre_review_one_typed_metadata_blocker_child_and_final_execution_gate_pending",
+  "positive_checks": [
+    "Parent starts absolute180s anchor before preflight and carries through capture, settled-read checks, consumer, publication and finally clock. Reused helper hash fixed, combined16MiB/256entries/depth3/outstanding32+overflow1 unchanged.",
+    "Parent uses -I/-B explicit env/CUDA-1/thread1 and import boundary; no HOME override. Exactly one Popen delegated to accepted helper, no retry. Source/harness/reference/installed-source checks precede launch. Fresh prefixes no-overwrite; output FD identity retained for settled reads.",
+    "Consumer binds gate/raw inventory/source68/Joint/Plan/Input/Execution/Outcome, resolves positive rawrefs, checks exact summary/link/input/map/resource/selected-original/row/quota correlations without rerunning semantic checker. Global P1 panel quota1 across2groups; SW panels25/50 required for singleSWgroup; no per-P1group panel requirement.",
+    "Fixed counters distinguish49direct+49prepare rebuilds,7certifications,468private grades,7private exchanges,1prepare/solve/check plus2consume including negative reuse. Must be confirmed against pending child instrumentation; no child source is reviewed here.",
+    "Parent provisional audit outcome explicitly requires actual outerexit0. Final acceptance must also bind independently measured real wholeparentwall/exit/owned identity/receipt; parent JSON alone cannot satisfy this condition."
+  ],
+  "probe_refs": {
+    "artifacts/judge-fixtures/s2d/science-parent-consumer-review-v1/typed-guard-probes.json": "f04cf3435cb1236a303b65eb67bc98ce49df83b84d2844c3d70dbd6f7c144eab",
+    "results/reviews/audit_s2d_consumer_types_science_v1.py": "3a09f1531e80374178f4e49a9aaa5d2a69bca14cb6531e49d9b996139e464279"
+  },
+  "remaining_final_gate": [
+    "Review exact child/bootstrap/instrumentation code and v3wheel/installed/source evidence before final3sources gate.",
+    "Add explicit trusted outer capture qualification for real wrapper exit0 and full monotonic wall<=180 including shutdown/publication; no reset or hard fsync-time guarantee.",
+    "Consumer remains structural source-bound validation only; fabricated self-consistent toy proof metadata is not genuine semantic authority. Successful actual source-pinned check call and independently inspected raw evidence required."
+  ],
+  "reviewed_sha256": {
+    "results/reviews/consume_s2d_actual_pm_v1.py": "274db01ccb284501a2eb2386f767a2fb3acda7f9f1e419aba0a8222a3501bb41",
+    "results/reviews/run_s2d_actual_pm_v1.py": "38a479740fe05036055b38e5b3c339cc71236732485663cd9ab2d3a590514583",
+    "results/reviews/s2d_outer_mechanism_pm_v1.py": "71f61794b9a1152f1e462d38005b112050faf042ab504c9eb43aaac03c439a2a"
+  },
+  "schema_version": 1,
+  "scope": "Current frozen parent/consumer source only and harmless stdlib guard probes. No launcher execution, metadata preflight, actual semantic solver/checker/core/model/worker/GPU/SQL/provider calls."
+}

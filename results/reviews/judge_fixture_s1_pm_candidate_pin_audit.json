@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "candidate_sha256": "7a50ddf8ee4229685f458ed4feb2e020b79fbfd4d4eb2e912400d2e22c230132",
+  "declared_hash_entries": 168,
+  "source_snapshot_wheel_installed_modules": 58,
+  "unchanged_G4_modules": 53,
+  "typing_markers": 2,
+  "wheel_sha256": "ccd70acd2d9df9cb7a5873bac85affaf68e60d23907c648a557f92c15afb4fed",
+  "scope": "Candidate pin verification; final science/handoff acceptance still pending."
+}

@@ -1,0 +1,135 @@
+{
+  "activity": {
+    "B2_implementation": false,
+    "GPU": false,
+    "byte_only_product_API_probes": true,
+    "model_calls": false,
+    "native_or_core_imports": false,
+    "production_rows": false,
+    "source_edited": false
+  },
+  "baseline_map_counts_verified": {
+    "accepted_installed_core_sha256": 60,
+    "immutable_C1_h4_snapshot_sha256": 4,
+    "independent_raw_reference_sha256": 38,
+    "old1024_static_tools_and_tests_verified": 22,
+    "runtime19_sha256": 19
+  },
+  "blockers": [],
+  "created_utc": "2026-11-18T09:43:23.379539+00:00",
+  "decision": "accept_B1_static_profile_token_stats_source",
+  "evidence_sha256": {
+    "artifacts/t9-cpu-recovery/b1-implementation/baseline-verification.json": "8d4d6a9bd6994a635218a3d046cd442602853cdd2724fa0214df7c362d03cb99",
+    "artifacts/t9-cpu-recovery/b1-implementation/science-independent-source-probes.json": "0b4f5afe8f45e6ff63f5b1669cbda548b00e9955e76dcd508a2b00ccd9745bfd",
+    "results/reviews/audit_t9_cpu_b1_science.py": "bf554074fb124293f9f6023a5e7cda42acb016cab2afc8a142a298818474bf2f",
+    "results/reviews/t9_cpu_b1_independent_profile_reference_v1.json": "f10968cc328a0b98e1142a5efd063a6ea00fc871c2b0eb1e3b9b6e1595d3877f",
+    "results/reviews/t9_cpu_b1_independent_token_reference_v1.json": "756daca78976bf5c7a743d5c0bf2c47e8c36f72323d1c83feebf729418f50a2e"
+  },
+  "independent_verification": {
+    "additional_checks": {
+      "bool_dimension": true,
+      "forged_completion_mask_rederived_from_raw": true,
+      "hash_before_parse": true,
+      "mutated_context": true,
+      "overlap": true,
+      "trailing": true
+    },
+    "four_profile_configs": "All exact primitive types, canonical bytes/rawSHA reconstructed from old4023 profile, pinnedC1 full67 generation and accepted2048/RNG-role/mode/K changes; no product-derived expected profile values.",
+    "four_profile_reference": {
+      "path": "results/reviews/t9_cpu_b1_independent_profile_reference_v1.json",
+      "sha256": "f10968cc328a0b98e1142a5efd063a6ea00fc871c2b0eb1e3b9b6e1595d3877f"
+    },
+    "raw_admitted": 9,
+    "raw_rejected": 9,
+    "raw_token_stats_cases": 18,
+    "valid_semantic_hashes_and_originals_match": true
+  },
+  "old_C1_failure_files_unchanged": 39,
+  "pin_verification": {
+    "evidence_sha256": {
+      "count": 21,
+      "mismatches": []
+    },
+    "input_sha256": {
+      "count": 31,
+      "mismatches": []
+    },
+    "runtime_source_sha256": {
+      "count": 19,
+      "mismatches": []
+    },
+    "source_sha256": {
+      "count": 4,
+      "mismatches": []
+    },
+    "source_snapshot_sha256": {
+      "count": 4,
+      "mismatches": []
+    }
+  },
+  "reported_tests": {
+    "Ruff": "passed_as_pinned_worker_evidence",
+    "focused": 94,
+    "full_historical_rerun": false
+  },
+  "reviewed_handoff": {
+    "path": "artifacts/t9-cpu-recovery/b1-implementation/handoff.json",
+    "sha256": "be1057352da46b9cf60bab6806aa62ea452025d19aebda9c58d05baf29d21a83"
+  },
+  "reviewed_input_sha256": {
+    "artifacts/t9-cpu-recovery/c1-worker-implementation/handoff-v4.json": "742b2c62a7abb23f083622dc8b880c03750d9b37eb5b22fb2e2dc2d677a1f743",
+    "artifacts/t9-cpu-recovery/c1-worker-implementation/source-final-constructor-v1/tests/test_t9_cpu_c1_metadata.py": "2d561dc1f8750442bb15c1391f65c3426ffa71d6510abb6c39f75b3758f90df3",
+    "artifacts/t9-cpu-recovery/c1-worker-implementation/source-final-constructor-v1/tests/test_t9_cpu_c1_supervision.py": "342f0cdab775e74d88f264d8915c7ed8b1612cce3d055a7c41c61843be1094a3",
+    "artifacts/t9-cpu-recovery/c1-worker-implementation/source-final-constructor-v1/tools/t9_cpu_recovery/c1_trainer_probe.py": "70565b65055b211a41de3d9ee40755d747c9c1ad645b9473c8dd372a2e5a27d7",
+    "artifacts/t9-cpu-recovery/c1-worker-implementation/source-final-constructor-v1/tools/t9_cpu_recovery/run_c1_trainer_probe.py": "70a2e9fa6ccb6f48c7fa4a1dbabd4b2949b54141947130099a96ed8636a42008",
+    "artifacts/t9-cpu-recovery/c1-worker-implementation/source-final-v5/tools/t9_cpu_recovery/c1_trainer_probe.py": "84582a34385e8f83b152cf8685c74e75a9a5cf32efa1cc21e8fec7003307246c",
+    "artifacts/t9-cpu-recovery/c1-worker-implementation/source-final-v5/tools/t9_cpu_recovery/run_c1_trainer_probe.py": "ffd48f82152732252343b120f09f33e3cca600e374ebdd5393f17f8e864f0ebb",
+    "results/reviews/judge_fixture_s1_pm_cases.json": "aed254aeb035021ba8c72dd22385ecdfa6c821ade0714cbb212fbe9565c8a866",
+    "results/reviews/t9_cpu_b1_independent_token_reference_v1.json": "756daca78976bf5c7a743d5c0bf2c47e8c36f72323d1c83feebf729418f50a2e",
+    "results/reviews/t9_cpu_b1_profile2048_implementation_approval.json": "e7ea1f085ed3c77c224f254386b871736be3d95f56a48d433381091376a4857f",
+    "results/reviews/t9_cpu_c1_constructor_revision_approval_v1.json": "1a1ff70f823b7e0c1da982ab2410b53e72f4a16db0b5d47aeb485f273cced4de",
+    "results/reviews/t9_cpu_c1_constructor_revision_proposal.json": "e13abeff4432098eecd2dacbe6ac7425864a7d0633b12161a169a91cc624225b",
+    "results/reviews/t9_cpu_c1_full_source_science_closure_v3.json": "bf37283ef5850ecc5533c7a20a9ca31f714c044f50e06ed924db89d4059a47ea",
+    "results/reviews/t9_cpu_c1_original_failure_science_review.json": "e8589cfe898a8e5eba54b12b91075fe758b7a42e437d83ae5dcddaa41a07ae7f",
+    "results/reviews/t9_cpu_c1_trainer_design_v4.json": "5c115ed8d7bd22e59199836afcc4c401a528138a688fe5a7751dc2dcc69a5ded",
+    "results/reviews/t9_cpu_c2_c3_extension_design_science_review_v2.json": "c8fd0fa1f835b38e0d040c6cf1b2e9e52dd74857dbe68348b34a14798b9cb6b8",
+    "results/reviews/t9_cpu_c2_c3_extension_design_v2.json": "5470e39c04517567d02f3f5b958d8aed899888575e3412fca4e2e5ce15a4314d",
+    "results/reviews/t9_cpu_c2_c3_pm_design_review_v1.json": "705f430451a00e920ac83283ad937d11b6dcbf9da1fef77f56e12bf647c1ac63",
+    "results/reviews/t9_cpu_s0_acceptance.json": "2af4a2b0ecdd63ce5c28ba950ebe139862ac0f6ec85ea52f54a17f840cbfd188",
+    "results/reviews/t9_cpu_s1a_acceptance.json": "8a727c80b9216972b23ba540988fa87ce06988403ddfc6f08b22d963a934d5b2",
+    "results/reviews/t9_cpu_s1b_acceptance.json": "362a380cb7e950dbe435c36a0274d032e8799cc5e7ee38382dad3e53fe1d78c0",
+    "results/reviews/t9_cpu_s1c_acceptance.json": "9e128151e0b3bb24c71526936d0a460c1c68439fb3920125e77363cdda2d8479",
+    "results/reviews/t9_cpu_s1d_acceptance.json": "00ec53aa09410dfe36f945703b510f57102d3de5fc2ec37087502ae76f404c45",
+    "results/reviews/t9a_cpu_compatibility_recovery_design_v2.json": "fdc2849e608ffff7db9d415535cf51743c238cd5c1fafc2e9fea2d2f963154f2",
+    "tools/t9_cpu_recovery/artifacts.py": "2fa39af2a1c5c3dd373b608877a9cf3a5877321832cc2ee7962a0c791960a159",
+    "tools/t9_cpu_recovery/checkpoint_bytes.py": "dc6b7fcee4ee9d065aca2b1c02418886eef7331838446219e39627176e595080",
+    "tools/t9_cpu_recovery/config_bytes.py": "69288112f1670b70a143cbdbf2ec429cc33905f35cc2e79a9f725f1708cfd1ca",
+    "tools/t9_cpu_recovery/contracts.py": "d5de3feffcb97a5d1d67923f9863e0cea84cbcfd61b6f6275934983142e68296",
+    "tools/t9_cpu_recovery/leaf_contracts.py": "e459c2b7d2077d13272ffa329ee2100ad0d486030c78af937b4a8d96a0f76ff7",
+    "tools/t9_cpu_recovery/safetensors_bytes.py": "34e3d70b9087f41c605e27f61dc62a36065ce5c6961f063e2a865c10d0913247",
+    "tools/t9_cpu_recovery/state_bytes.py": "740ecaf8d84a2a0984a37975d675419cd602229b36c60cdd2c6426c6a48a33d8"
+  },
+  "reviewed_source_sha256": {
+    "tests/test_t9_cpu_profile_2048.py": "170b7cc02888195c6a789442e8270aa75802bd4de0d899428b4d58ab937b0963",
+    "tests/test_t9_cpu_token_bytes_2048.py": "67a1d296a8a17d0eface8dfea2117115525f8211638010402627532aab342fb9",
+    "tools/t9_cpu_recovery/profile_2048.py": "f3b007a0be26155bad93d5eba160ed4524723148cc4091a01051ddb15d96f677",
+    "tools/t9_cpu_recovery/token_bytes_2048.py": "46d7c6caf91569afa4a9111ac56d92e62500e86044ec44e7ff11853d68aa363e"
+  },
+  "schema_version": 1,
+  "scope_conditions": [
+    "B1 only: literal static profile/config/token/stats bytes. No B2 state/checkpoint or semantic transaction/restore implementation acceptance.",
+    "No native tokenizer/model/generation/loss compatibility, training/recovery, production data or calibrated-judge claims.",
+    "External source execution gates still pin actual parser/runtime files; passive PARSER_REUSE_PINS and dummy source/runtime maps do not prove code provenance.",
+    "Full graph/G4/current-task/raw/context bindings remain later gates; do not trust caller-constructed result flags/fields as execution authority."
+  ],
+  "source_assessment": [
+    "Exactly two new stdlib modules and two tests, outside accepted core distribution. Four finite mode/K profiles; no filesystem/native/core/model imports in their APIs. Provenance pin values are externally supplied immutable claims, not actual runtime attestation.",
+    "Exact typed frozen profile/token contexts are privately reconstructed at consumption; source/runtime tuples sorted, unique, bounded and immutable. Object-level mutation/subclass/old-context labels cannot bypass new protocol/mode/K/B/P/C/tokenizer/profile checks.",
+    "Config validation hashes raw immutable bytes before context-specific exact expected-byte comparison; no untrusted config JSON decoder, duplicate/extra/type relaxation or unknown runtime class execution.",
+    "Tensor validation hashes raw bytes first, bounds1MiB/header64KiB/depth/integer dimensions, requires exact token/stat keys/dtypes/shapes, contiguous exhaustive nonoverlapping payload and finite scalar semantics. Reuses only pinned header/scalar mechanics, not old1024 named layouts.",
+    "Prompt masks require left PAD0 then active ASCII IDs; generated PAD0/UNK2 remain active exposures. First EOS inclusive, later tailPAD only; absentEOS requires actual mode cap. No inverse tokenization, EOS repair, regeneration or shortening.",
+    "Stats API revalidates immutable original token bytes under the requested owned context, derives inactive zero ranges from actual EOS masks and binds stats to token fileSHA. Replaced result completions cannot falsify mask constraints.",
+    "Wire/semantic/context/binding hashes have distinct projections. Results stay runtime-compatibility-unassessed with restore/training/G4-proof flagsFalse; no checkpoint, graph or truth capability arises from these dataclasses.",
+    "All old1024/S0/S1 tools/tests, installed58core+2markers,19runtime sources, immutable C1h4 snapshots and39 old failed output files checked unchanged. Active C1 serializer revision is deliberately outside B1 live pin scope."
+  ]
+}

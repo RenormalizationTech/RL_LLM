@@ -1,0 +1,116 @@
+{
+  "status": "passed",
+  "reference_manifest_sha256": "5033f8f5ba213f8b531ba144247acc011fbde403e8d560f0d4a6ad4b7429d314",
+  "cases": [
+    {
+      "case_id": "P00_genesis",
+      "structural_commits": 0,
+      "tip_is_commit_derived": true
+    },
+    {
+      "case_id": "P01_intent_only",
+      "structural_commits": 0,
+      "tip_is_commit_derived": true
+    },
+    {
+      "case_id": "P02_partial_rollout",
+      "structural_commits": 0,
+      "tip_is_commit_derived": true
+    },
+    {
+      "case_id": "P03_complete_core_B4",
+      "structural_commits": 0,
+      "tip_is_commit_derived": true
+    },
+    {
+      "case_id": "P04_complete_core_B8",
+      "structural_commits": 0,
+      "tip_is_commit_derived": true
+    },
+    {
+      "case_id": "P05_scripted_short_EOS",
+      "structural_commits": 0,
+      "tip_is_commit_derived": true
+    },
+    {
+      "case_id": "P06_prepared",
+      "structural_commits": 0,
+      "tip_is_commit_derived": true
+    },
+    {
+      "case_id": "P07_step_intent",
+      "structural_commits": 0,
+      "tip_is_commit_derived": true
+    },
+    {
+      "case_id": "P08_uncommitted_post",
+      "structural_commits": 0,
+      "tip_is_commit_derived": true
+    },
+    {
+      "case_id": "P09_commit_before_ack",
+      "structural_commits": 1,
+      "tip_is_commit_derived": true
+    },
+    {
+      "case_id": "P10_structural_terminal3",
+      "structural_commits": 3,
+      "tip_is_commit_derived": true
+    },
+    {
+      "case_id": "P11_forged_opaque_vector",
+      "structural_commits": 0,
+      "tip_is_commit_derived": true
+    },
+    {
+      "case_id": "N00_corrupt_leaf",
+      "all_selected_refs_null": true
+    },
+    {
+      "case_id": "N01_missing_published_leaf",
+      "all_selected_refs_null": true
+    },
+    {
+      "case_id": "N02_wrong_link",
+      "all_selected_refs_null": true
+    },
+    {
+      "case_id": "N03_dangling_link",
+      "all_selected_refs_null": true
+    },
+    {
+      "case_id": "N04_cycle_like_identity",
+      "all_selected_refs_null": true
+    },
+    {
+      "case_id": "N05_conflicting_commits",
+      "all_selected_refs_null": true
+    },
+    {
+      "case_id": "N06_wrong_post_cursor_phase",
+      "all_selected_refs_null": true
+    },
+    {
+      "case_id": "N07_wrong_prompt_binding",
+      "all_selected_refs_null": true
+    },
+    {
+      "case_id": "N08_wrong_completion_binding",
+      "all_selected_refs_null": true
+    },
+    {
+      "case_id": "N09_future_core_field",
+      "all_selected_refs_null": true
+    },
+    {
+      "case_id": "N10_foreign_full_profile",
+      "all_selected_refs_null": true
+    },
+    {
+      "case_id": "N11_mask_geometry",
+      "all_selected_refs_null": true
+    }
+  ],
+  "native_core_or_SQL_calls": false,
+  "proof_or_restore_authority": false
+}

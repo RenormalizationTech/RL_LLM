@@ -1,0 +1,113 @@
+{
+  "blockers": [
+    {
+      "blocking_for_source_gate": true,
+      "category": "RNG/sampler provenance, not an RL algorithm redesign",
+      "concrete_correction": [
+        "Versioned narrow wording correction: preserve BOTH unmodified framework constructor seed calls. Final GRPO device-specific reset owns the postinitialization sampling stream, seed20261201 for process0. No harness reseed or model_init rebuild afterward. Record observed RNG at constructor exit and actual later boundaries, not a claim of only one native reset.",
+        "For RepeatSampler(shuffle=False), record deterministic index repetition, configured seed20261201 as unused for shuffling, generator_present=False and sampler_rng_state=None/not_applicable. Keep data_seed20261202 as declared configuration only unless actual observed wrapper uses it. Do not manufacture a standalone seeded generator or C0-style5056-byte sampler record and label it used native state.",
+        "Record any actual DataLoader/wrapper generator and global iteration/shuffle RNG consumption separately. C1 observations need not match the old prospective S1b sampler-state schema. No attempt to suppress native generation-batch randperm or iterator seed draws.",
+        "Add a source/metadata regression for the two seed sites and the no-generator branch, or an equivalent recorded native initialization/sampler observation requirement. These are source-gate corrections; no native execution is needed now."
+      ],
+      "design_location": {
+        "lines": [
+          178,
+          184,
+          511
+        ],
+        "path": "results/reviews/t9_cpu_c1_trainer_design_v2.json"
+      },
+      "finding": "The design claims Trainer.__init__ performs the sole postconstruction training reseed and RepeatSampler consumes args.seed. Pinned GRPOTrainer additionally executes accelerate.utils.set_seed(args.seed,device_specific=True) AFTER super().__init__. With shuffle_dataset=False, RepeatSampler creates NO generator and its iterator uses list(range(...)), so no sampler RNG stream is consumed. The design still lists sampler seed20261202 and sampler JSON state, which must not be reported as actually used native sampler state.",
+      "id": "C1-D1",
+      "primary_evidence": [
+        {
+          "fact": "Trainer.__init__ calls Transformers set_seed(args.seed).",
+          "line": 452,
+          "path": ".venv-t9-cpu-recovery/lib/python3.13/site-packages/transformers/trainer.py"
+        },
+        {
+          "fact": "A second built-in device-specific seed reset follows Trainer.__init__; single process index0 => effective same20261201.",
+          "line": 483,
+          "path": ".venv-t9-cpu-recovery/lib/python3.13/site-packages/trl/trainer/grpo_trainer.py"
+        },
+        {
+          "fact": "RepeatSampler receives seed=args.seed and shuffle=args.shuffle_dataset.",
+          "line": 685,
+          "path": ".venv-t9-cpu-recovery/lib/python3.13/site-packages/trl/trainer/grpo_trainer.py"
+        },
+        {
+          "fact": "Only shuffle=True creates generator; shuffle=False iterator takes deterministic range with no sampler RNG.",
+          "line": 1738,
+          "path": ".venv-t9-cpu-recovery/lib/python3.13/site-packages/trl/trainer/utils.py"
+        },
+        {
+          "fact": "DataLoader iterator base_seed draws from loader.generator, which is independently observable and must not be mistaken for RepeatSampler RNG.",
+          "line": 697,
+          "path": ".venv-t9-cpu-recovery/lib/python3.13/site-packages/torch/utils/data/dataloader.py"
+        },
+        {
+          "fact": "data_seed feeds SeedableRandomSampler conversion only for a RandomSampler, not this custom RepeatSampler.",
+          "line": 1176,
+          "path": ".venv-t9-cpu-recovery/lib/python3.13/site-packages/accelerate/data_loader.py"
+        }
+      ],
+      "severity": "medium"
+    }
+  ],
+  "decision": "algorithmic_design_clear_except_one_narrow_seed_provenance_correction_required_before_source_gate",
+  "explicit_science_scope_decisions": {
+    "C1_only2048": "Clear prospectively for this exact existing1618-character software prompt; no shortening/truncation, actualIDs/mask equality at nativegenerate and total<=1626positions<4096. Keep1024 S1a/c/d sources/profile frozen; C1expanded config/observations are NOT their qualified checkpoint/rollout artifacts or an inherited C2/C3 profile approval.",
+    "constant_zero": "Clear: atmost8one-character ASCII/specialtokens cannot contain15-character <final></final>, so all originals legitimately format-invalid/truncated-invalid. G4 must establish eachzero rather than manually fill scores. beta0.04 KL may cause updates despite advantage0; no required nonzero reward/gradient/change and no accuracy claim. Require two actual optimizer/schedulersteps and finite states.",
+    "full_vocabulary": "Clear: no PAD/UNK suppression, per-row firstEOS inclusive mask includes internalPAD/UNK; only synthetictailpadding excluded. Native PAD clipping heuristic is separate from true EOS/cap truncation. Raw text binds by dropping special0/1/2 in fixedASCII/Fuse mapping, never inverse retokenization.",
+    "native_hook_order": "Pinned callback order is clip -> on_pre_optimizer_step -> optimizer.step -> on_optimizer_step -> scheduler.step -> zero_grad -> incrementglobalstep -> on_step_end. Observe gradients at preoptimizer and scheduler/globalstep at step_end; do not falsely require schedulerincrement at on_optimizer_step. Native _prepare_inputs shuffles after G4 using torch.randperm; keep it unchanged, capture pre/post arrays and RNG.",
+    "no_judge": "Clear: frozen explicitly synthetic never-submitted judge identity, zero-update submissionbudget, transportNone and absent dedicated G2cache. Record8originals/twoG4vectors, zerojudgeattempts/claims/cachecreation. No verifier correctness/reference fallback.",
+    "observed_G4_parent": "Clear for C1 only: parent_checkpoint_sha256 may bind actual immutable pre-rollout observed-native-state manifest as opaque G4parent identity, with explicit parent_kind=t9cpu-c1-observed-native-state-v1,graph_unassessed=True,recoverable=False and real currentglobalstep+1. No fake S0checkpoint/commit/HEAD or graph-producer refs. G4sealing proves complete reward readiness only. Policyconfig hash uses actual C1config, not old S1cprofile.",
+    "originals_and_barrier": "Native generate delegate once, fullB4 owned ordered originaltokens/raw/masks/RNG/termination frozen BEFORE any format/G4 work. Native no_grad reference computations may precede G4; no policygradient/backward/optimizer until exact revalidated CompleteRewardVector. One named reward callback returns full finite4floats or propagates error, never None/NaN or partialarray. Native metric/cursor/RNG changes before callback remain observed, not a C2pending/recovery guarantee.",
+    "resource_and_claims": "Clear proposed one original native Trainer.train(max_steps2), CPUone-thread/offline/networkguard, same absolute180s/16MiB aggregate inclDB/WAL/logs/failures/supervisor. Limits are stop conditions, not performance promises or authorization; no retry/options rescue or physical exactly-once/recovery/GRPOscience/GPUacceptance claim."
+  },
+  "mandatory_source_gate_conditions": [
+    "Use isolated child launch -I with -B/nonoptimized Python, or an equivalently explicit PYTHONPATH/user-site/current-directory sanitation policy; do not depend only on hash-reading installed files. Verify actual imported cmt_rl/cmt_verifier module origins and accepted58-source bytes are in prepared environment, plus pinned native package/source origins. Any repository tools import must use exact separatelypinned paths without enabling editable src shadow. No environment changes.",
+    "Preserve all original native methods; scope generate/processor/stopping taps to exact unwrapped PEFT/base targets, delegate once and restore in finally. Do not replace generation with callable/provider or manual training loop.",
+    "Runtime equality checks for actual67resolved/prepared GenerationConfig fields and 57supportedGRPOkwargs remain mandatory; AST support is not runtime compatibility evidence. Only declared max_length/disable_compile/special-token internal deltas allowed; unexpected model defaults/processors/warnings halt unchanged original.",
+    "Narrow dtype wording: all floating model/gradient/logp tensors CPUfloat32; token IDs, masks, indices and RNGbytes retain their proper integral/bool/uint8 dtypes. Do not assert every tensor is float32.",
+    "Pin accepted G4/actualcore/runtime/source/publicsoftwaretask and newC1fullconfig in concrete implementation/execution grants. Freeze precise observation-manifest/policy hash projections and harmless supervisor tests before native approval.",
+    "Do not run before the seed receipt correction, concrete source audit and separate explicit original execution gate. Acceptedsource/envs and allnegative evidence remain immutable."
+  ],
+  "reviewed_design_sha256": "9df97821119a20c7564409ac15b472ad85e015565952ddabc129796c7e3fbc93",
+  "reviewed_sha256": {
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/accelerate/data_loader.py": "8debfb20c6ae58eff3a466cfd67244a12cc8b8d3de00316a6c1d54b0310ee6ca",
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/accelerate/utils/random.py": "5effd9266f5e682d90eeb819cbd3a93ae9cab938a780c8834021f4d2a84d5711",
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/peft/peft_model.py": "b847795c28bc4b00b3224c0dcea90edbee40ee60384cd104fdafd7056afcb13e",
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/torch/optim/adam.py": "b099132d262d6cb16eefa48ab4bae789a0655cafb8571e421ef4fe3d2ff7c34c",
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/torch/optim/adamw.py": "3112d8799ef9ab608b855a5708087d5576971463923c41d4a6a227006871f551",
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/torch/optim/lr_scheduler.py": "f0ab0a6ec222e2b9352628c7f68b743d9092a8c007d07eb90e46a0f2322be3ed",
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/torch/utils/data/dataloader.py": "fb570c93b335431b466af1c67b7346bedeea5e9845912f093f576cc69422f4e2",
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/transformers/generation/configuration_utils.py": "d83f2281f939402be1633a29f3c760e29f5d2f284258d8ed99693b873744074b",
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/transformers/generation/utils.py": "55fd5c50aa785e226afa03e4507b8d27c0328714c0bd048bc60af9e8813a1173",
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/transformers/models/qwen3/configuration_qwen3.py": "27863e9718fdbc899f2d0e567621e4d3d36d8dc500c1d54b49dba4242d08d2bd",
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/transformers/models/qwen3/modeling_qwen3.py": "4b95c371fd26d40c69083dab36ac1eafd8cf82b415a0bb827275097c5ad2305b",
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/transformers/trainer.py": "c3eac8fa28bda6330fd4dee131e7fe7d9bdc0fa35d9de944fce52cb97b379bab",
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/transformers/trainer_callback.py": "6247d4e6afb62bb1b645c99d6832e76a364e7525e268234a4ac989028b7c84df",
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/transformers/trainer_utils.py": "20e32d05ef22f366ab9ce91c6dbec2290b2e46f8da749d52eeebaf6a4349bd8e",
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/transformers/training_args.py": "444c4c5617b89e05ae4a31de3c4f7fc1f6311496a9bf7ef357aa69be3aa2afff",
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/trl/trainer/grpo_config.py": "e71900f3a0590cceb1ad67f07e9845fc3b517eae85f3d16300a32a4b652a00bb",
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/trl/trainer/grpo_trainer.py": "bb6905182acf2ec426f1dc9ffc37e5210d58ee47d2764f7cf12dbb90a4a28954",
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/trl/trainer/utils.py": "7096881df3fd78411be857e79b82f7c0eb8f3b5d9b0771de06275bacc9af98e3",
+    "results/reviews/audit_t9_cpu_c1_design_science.py": "afddcb664fcaab5146c85ee98393ddb8c2b5655f85cebf6ff38401964369cbe9",
+    "results/reviews/t9_cpu_c1_trainer_design_v2.json": "9df97821119a20c7564409ac15b472ad85e015565952ddabc129796c7e3fbc93"
+  },
+  "schema_version": 1,
+  "scope": "Design/source-read only. No model/native imports, construction, tokenization, generation, Trainer/G4/SQLite calls, network, GPU or production/private row access. One explicitly allowed existing software_validation/train publicrow was checked against literaldesign; otherrow contents were not interpreted.",
+  "static_evidence": {
+    "AST_GenerationConfig_frozen_fields_matched": 67,
+    "AST_supported_GRPO_kwargs": 57,
+    "accepted_installed_core_modules_match": 58,
+    "input_pins_match": 27,
+    "native_imports_or_execution": false,
+    "production_or_private_rows_opened": false,
+    "prompt_ASCII_bytes": 1618,
+    "prompt_sha256": "42abb707c3b60dd5568cddd05a8699f7810ceb51e97d8a6b3bc19e4e731f56b8",
+    "runtime_source_pins_match": 15,
+    "selected_existing_software_public_row": 0
+  }
+}

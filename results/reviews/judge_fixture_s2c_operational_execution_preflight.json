@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "scope": "Actual-prefix metadata preflight only; no core import or attempt reservation",
+  "draft_gate_sha256": "3d3a5cab73a909f3b692e4d2a582653d09fcee121702ee3a0fd38e8012eff34a",
+  "cases": [
+    {
+      "case": "five_groups_panel",
+      "input_bytes": 11177,
+      "summary_state": "software_graph_feasible"
+    },
+    {
+      "case": "six_groups_saturation",
+      "input_bytes": 12921,
+      "summary_state": "software_graph_feasible"
+    },
+    {
+      "case": "zero",
+      "input_bytes": 2562,
+      "summary_state": "software_graph_feasible"
+    }
+  ]
+}

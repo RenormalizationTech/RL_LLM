@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "decision": "clear_final_S2a_metadata_implementation_science_gate",
+  "blockers": [],
+  "pins": {
+    "artifacts/judge-fixtures/s2/s2a-addendum.json": "b525f19342754ea77f558a6c5570a7b836870641159ff4bb8d7c7ad3fba7aa16",
+    "results/reviews/judge_fixture_s2a_metadata_reference.json": "2a44925bb70f3ee0f0cd07cc9c36c068550a4a83743292150685e5685f5ba374",
+    "results/reviews/prepare_s2a_metadata_reference.py": "21ae977e6bf75a131c00b4d844b858384e1f54b5a4ccc50de81d86646d654b02",
+    "results/reviews/audit_s2a_metadata_reference_science.py": "b1c9163729f8c797b562637af1fab1c1cd9bd5d86bc1baa1fad225e402a84785",
+    "data/manifests/judge_role_inventory_v1.json": "5c308714dc7b78016df325e1db287988d10ce0538e9225396c44ca9d3efd43c7",
+    "results/reviews/judge_fixture_s2a_addendum_science_review.json": "2f547377e7ebe392563513868a9a299ce3ab10f639df43b4e08556d09b7da8cc"
+  },
+  "verified": {
+    "plan_sha256": "acf14fac39ef4616f37ceb5b1b952f6a5e4bec70caf7ff18b02c608b0db00d69",
+    "reference_file_sha256": "2a44925bb70f3ee0f0cd07cc9c36c068550a4a83743292150685e5685f5ba374",
+    "canonical_body_bytes": 50493,
+    "canonical_full_plan_bytes": 50583,
+    "groups": 100,
+    "distinct_leakage_groups": 100,
+    "roles": 2,
+    "groups_per_role": 50,
+    "family_counts_per_role": {
+      "p1": 20,
+      "sw": 20,
+      "normal_order": 10
+    },
+    "repeat_counts_per_role": {
+      "p1": 4,
+      "sw": 4,
+      "normal_order": 2
+    },
+    "scalar_hash_mutations_checked": 1397
+  },
+  "method": "Independent stdlib reconstruction from frozen inventory/addendum; no preparer/product planner imports or execution. Compared every expected body field, derived row/role/allassignment digest, exactcatalogrequesttuple, requirements, sourceclaim, reviewpin, repeat flag and complete canonical serialization/hash. Nested exact keysets checked against reviewed schemas; independent recomputation uses no reference-body field as source of expected derivation.",
+  "source_claims": "Exactdummy1*64/2*64 preserved as literal test provenance, not actual running-source attestation or access authority.",
+  "whitelist_and_acyclicity": "Plan digest covers exact14fieldbody whitelist; rootplan_sha256 excluded. Source-row assignment hashes/repeat ranks use only prior source fields; sourceclaim code hashes do not embed generatedplan. All1397scalar mutations changed planID; these checks establish digestbinding, not futureproduct validator correctness.",
+  "scope": "Scientific preimplementation gate now clear for exactly fixture_plan_contracts.py,fixture_plan.py and test_fixture_plan_s2.py under separate PM implementation approval. Full100-IDgolden fixture prerequisite satisfied. No S2bc/role access/oracle/catalog/solver/export/publiccase/observation implementation authorized.",
+  "remaining_acceptance": "Future source/isolatedwheel/import/privacy/strictness audit still required. Actual sourceclaims must replace dummyvalues only as explicitly pinned callerprovenance in real metadata builds; numericalfeasibility and production/calibration flags stay unassessed/false.",
+  "activity": {
+    "metadata_only": true,
+    "product_edits": false,
+    "production_rows": false,
+    "new_physics_groups": 0,
+    "oracles_workers_models_HTTP_GPU": false
+  }
+}

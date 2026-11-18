@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "decision": "accept concrete S1 design; implementation remains queued behind G3/G4",
+  "design_sha256": "25ff9762b303e89952e9cda3a813d8a89d379a1311dfbe095286a5d3b8e6be0d",
+  "science_review_sha256": "26d530ea22faacf3b3412fe4be6dfdd3a944cd54edf2ee1181a65ac116c5ba09",
+  "implementation_authorized": false,
+  "next": "Explicit PM implementation gate against the accepted package baseline; existing excluded/manual anchors only, all S0/S1 custody and private-runtime boundaries remain.",
+  "production_role_materialization": false
+}

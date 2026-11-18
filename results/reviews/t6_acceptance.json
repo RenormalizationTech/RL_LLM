@@ -1,0 +1,281 @@
+{
+  "schema_version": 1,
+  "task": "T6",
+  "status": "accepted",
+  "scope": "deterministic certified1640-group ML dataset with disjoint roles and sealed tests; not model evaluation",
+  "source_and_preexecution_acceptance": "results/reviews/t6_stage_b_preexecution.json",
+  "tests": {
+    "full": "556 passed in 213.06s (0:03:33)",
+    "targeted": "59 passed in 88.23s (0:01:28)",
+    "mypy": "Success: no issues found in 56 source files",
+    "ruff": "All checks passed!",
+    "format": "56 files already formatted",
+    "core_and_dev_pip_check": "No broken requirements found"
+  },
+  "source_review": "PM and scientific advisor cleared schema/purpose/RNG, frozen exclusions, scoped reference access and durable publication/recovery before generation.",
+  "dataset": {
+    "path": "artifacts/t6b/production-v1",
+    "repeat_path": "artifacts/t6b/production-v1-repeat",
+    "content_sha256": "bd58dc2e2a271e0c793062cd0f585700eeed3032a3b7f7b24ec6ebe4f89cd7ab",
+    "execution_sha256": "56ea263dd5a033b8f0d1da4cb6fe124ff444021c65f82111b8192efe17db46ac",
+    "repeat_execution_sha256": "19a3ec88b5a7e3cdde0ea40b6d7033275ad22e6b0ab12e49f8b854a8aaa7cf4a",
+    "identical_content_and_data_files": true,
+    "unique_groups": 1640,
+    "by_family": {
+      "p1": 660,
+      "sw": 640,
+      "normal_order": 340
+    },
+    "by_partition": {
+      "train": 1000,
+      "ml_development": 200,
+      "parameter_test": 260,
+      "structural_test": 180
+    },
+    "development_roles": {
+      "model_selection": 100,
+      "judge_rubric_tuning": 50,
+      "judge_acceptance": 50
+    },
+    "structural_predicates": {
+      "normal_structural": 40,
+      "p1_cancellation": 40,
+      "p1_d4_interior": 40,
+      "sw_structural": 60
+    }
+  },
+  "exclusions": {
+    "prior_software_groups": 3625,
+    "journal_sources": 22,
+    "selected_overlap": 0,
+    "all_selected_group_ids_unique": true
+  },
+  "pool": {
+    "candidates": 3000,
+    "constructed": 3000,
+    "construction_failures": 0,
+    "unique_observed_groups": 2961,
+    "quota_shortfalls": [],
+    "by_family": [
+      {
+        "family": "p1",
+        "attempted": 1000,
+        "constructed": 1000,
+        "construction_failures": 0,
+        "unique_groups_observed": 1000,
+        "duplicate_candidate_rows": 0,
+        "excluded_unique_groups": 0,
+        "excluded_candidate_rows": 0,
+        "raw_ineligible_rows": 0,
+        "unexcluded_ineligible_only_groups": 0,
+        "eligible_available_groups": 1000,
+        "selected_groups": 660,
+        "unselected_eligible_groups": 340
+      },
+      {
+        "family": "sw",
+        "attempted": 1000,
+        "constructed": 1000,
+        "construction_failures": 0,
+        "unique_groups_observed": 1000,
+        "duplicate_candidate_rows": 0,
+        "excluded_unique_groups": 0,
+        "excluded_candidate_rows": 0,
+        "raw_ineligible_rows": 2,
+        "unexcluded_ineligible_only_groups": 2,
+        "eligible_available_groups": 998,
+        "selected_groups": 640,
+        "unselected_eligible_groups": 358
+      },
+      {
+        "family": "normal_order",
+        "attempted": 1000,
+        "constructed": 1000,
+        "construction_failures": 0,
+        "unique_groups_observed": 961,
+        "duplicate_candidate_rows": 39,
+        "excluded_unique_groups": 80,
+        "excluded_candidate_rows": 105,
+        "raw_ineligible_rows": 0,
+        "unexcluded_ineligible_only_groups": 0,
+        "eligible_available_groups": 881,
+        "selected_groups": 340,
+        "unselected_eligible_groups": 541
+      }
+    ],
+    "raw_boson_structural_patterns": 4,
+    "boson_adjoint_classes": 3,
+    "committed_provenance_groups_including_prior": 6506
+  },
+  "independent_reference_certification": {
+    "determinant_target_p1": 660,
+    "BCH_SW": 640,
+    "ladder_normal": 340
+  },
+  "pm_grading_service_audit": {
+    "schema_version": 1,
+    "scope": "T6 stage-B service round trip; generated references, no model evaluation",
+    "content_sha256": "bd58dc2e2a271e0c793062cd0f585700eeed3032a3b7f7b24ec6ebe4f89cd7ab",
+    "correct_references_by_family": {
+      "p1": 660,
+      "sw": 640,
+      "normal_order": 340
+    },
+    "mutated_answer_rejected_by_family": [
+      "normal_order",
+      "p1",
+      "sw"
+    ],
+    "new_physics_groups_created": false,
+    "purpose": "sealed_ml",
+    "source_sha256": "b7557d1325e65969c195449d69e761c5cd1b89899434d3ead2deb3413a460311"
+  },
+  "pm_access_audit": "results/reviews/t6_stage_b_access_audit.json",
+  "pm_freeze_audit": "results/reviews/t6_stage_b_freeze_audit.json",
+  "scientific_final_review": "Metadata-only review verified all quotas, disjointness, complete-pool accounting, file/execution/content pins, committed provenance and unchanged preexecution inputs; final condition of all-reference service audit is now satisfied.",
+  "evidence_sha256": {
+    "artifacts/t6b/production-handoff.json": "613c8b5dba50854e71789710ffe82956c86be54f6fe2509f3853116e43afa479",
+    "artifacts/t6b/handoff.json": "a05c17c6679080bfd7ed08634196be239dc86097ac0d5b93cc5f94b390233fa7",
+    "results/reviews/t6_stage_b_preexecution.json": "47aaeb60750bc2982e927553eca023abb247ed26dcda8e1fa202487e48a3bd18",
+    "results/reviews/t6_production_reference_audit.json": "ad8ec598c2f00426b44977ab932f33123c3ae01f02a45308347b3ed6d6a3a42c"
+  },
+  "source_at_generation": [
+    {
+      "path": "cmt_rl/__init__.py",
+      "sha256": "9a2aeb23ad8eb39ca02f18e4459cc653ddf830106682d099497a7a272190c0f0"
+    },
+    {
+      "path": "cmt_rl/config.py",
+      "sha256": "20267c5f0e6d8e605f3a2910d8f205aa834e8576c9bfb7dbb7df5a47525451d9"
+    },
+    {
+      "path": "cmt_rl/dataset_build.py",
+      "sha256": "94f9698c1d4367211e12abb49dcfda239bfad07259ef20f2a26f533af3d22cb0"
+    },
+    {
+      "path": "cmt_rl/dataset_exclusions.py",
+      "sha256": "0273fc52ad19eee8bc84619339312e813c017e1cb5bf011068fcdb98390dbd71"
+    },
+    {
+      "path": "cmt_rl/dataset_identity.py",
+      "sha256": "90ea6abd11d2fbf92268e278bf82c930c245e02e8d669bd32e0f2738ea466228"
+    },
+    {
+      "path": "cmt_rl/dataset_io.py",
+      "sha256": "a435775605c82448e4989425f9b6779a02ffb34f61bab9cb568d5deaf28c8f2d"
+    },
+    {
+      "path": "cmt_rl/dataset_keys.py",
+      "sha256": "f4914abc2e70281b4011b9f8bb60262669e542b3d2918c1e202c497af093ce51"
+    },
+    {
+      "path": "cmt_rl/dataset_pool.py",
+      "sha256": "e85668f665815db7884a979f5b361ac38d8d42f428a368ee4a1b2e59e327101c"
+    },
+    {
+      "path": "cmt_rl/dataset_protocol.py",
+      "sha256": "753db4159d496407190b62181fce0b0ab2d572f12896290a0c85723a2bcf96b1"
+    },
+    {
+      "path": "cmt_rl/dataset_sealed.py",
+      "sha256": "e1003bcb2fd239bcf8f8f72da93cf9acca0540fa383660448672e5fff538afdc"
+    },
+    {
+      "path": "cmt_rl/dataset_sealed_freeze.py",
+      "sha256": "2834c0fa25ef41f43b6cf32df5bd6218e9306c8695911eef876b556e1a544df6"
+    },
+    {
+      "path": "cmt_rl/dataset_sealed_protocol.py",
+      "sha256": "a32af65164118abc83c1c55465efaedd49e51b67f95d15c48ea943f2f3d79517"
+    },
+    {
+      "path": "cmt_rl/dataset_stage_a.py",
+      "sha256": "5f28e5c8cf7b8c2c4c6585a27354d3d2171519078ae796172cc71812568eab60"
+    },
+    {
+      "path": "cmt_rl/dataset_stage_b.py",
+      "sha256": "6fb1791a99f66fe18e856c7c1cd343187e5e746edf765bd9635b5ff7e5e8d154"
+    },
+    {
+      "path": "cmt_rl/operator_development.py",
+      "sha256": "cc8d58510719e251b7e56da6597581cf3f10a94dd33d502c47baa05f7eb67140"
+    },
+    {
+      "path": "cmt_rl/p1_development.py",
+      "sha256": "9176ce775936e730a0ef253c031b7b651812f160dfb4cb296d2aafc67b4f0f29"
+    },
+    {
+      "path": "cmt_rl/rewards.py",
+      "sha256": "133370293f9d82d29bb5907955ad62d128a4107230192603ba077fa6aaf3640e"
+    },
+    {
+      "path": "cmt_rl/sw_development.py",
+      "sha256": "ff3494fe09009047691bf7652d2f1f55fbec2aa8d9c53874e289800162fa97e0"
+    },
+    {
+      "path": "cmt_verifier/__init__.py",
+      "sha256": "a9fc162a30bc4eb5b16935902cb957a724fed9753e3db02fb9a563ea315cff10"
+    },
+    {
+      "path": "cmt_verifier/_worker_entry.py",
+      "sha256": "c541a19f0c905ef9a86ee7e5b3ac96a2f1dd2d051ee797ca883b80b1b80613d1"
+    },
+    {
+      "path": "cmt_verifier/contracts.py",
+      "sha256": "fb731bc1013395593160407f5d605705bdd9ccc85e1ac6dbdce302fd37a03fa6"
+    },
+    {
+      "path": "cmt_verifier/operator_contracts.py",
+      "sha256": "a387287c89855346462f3f20a4e8729e90a6760e881da5d10ed21be4d94dbf29"
+    },
+    {
+      "path": "cmt_verifier/operator_oracle.py",
+      "sha256": "8ec0d7fc9f8d1d60062ff65d7317771070ba4de079fcbd64485b8a9c34a3135c"
+    },
+    {
+      "path": "cmt_verifier/operators.py",
+      "sha256": "1c584526fcb4a502a17d82c4eb7a7866454e3b06cb125e37fd5ca9eec3f2abdb"
+    },
+    {
+      "path": "cmt_verifier/p1_contracts.py",
+      "sha256": "d7b0b80043adafa3aec00590cd8e90353d29f4b557a58ac6762b28d3e75dc326"
+    },
+    {
+      "path": "cmt_verifier/p1_oracle.py",
+      "sha256": "7b3702bcfecff417c73de455fcffd158027f8fbf1e5c76bb26dc190204418943"
+    },
+    {
+      "path": "cmt_verifier/perturbation.py",
+      "sha256": "48d6d108afa414568a66801cf17b3b3995124a439d7dcfa7948ecf01f17e9f2d"
+    },
+    {
+      "path": "cmt_verifier/rational.py",
+      "sha256": "3f0ab7e3666a191d185e0853b050de6e3fc3a475fe92a84ab551cc08f74e3dc0"
+    },
+    {
+      "path": "cmt_verifier/schrieffer_wolff.py",
+      "sha256": "f5a63dca05072b3e39bc5f5956f63de25c6f1a85c9a2c2f35710b180e0fb7840"
+    },
+    {
+      "path": "cmt_verifier/sw_contracts.py",
+      "sha256": "7454690c7d54d611ad2c8e232ad3670d704775d0bcea230a05c5749ee9e8d5d4"
+    },
+    {
+      "path": "cmt_verifier/sw_oracle.py",
+      "sha256": "cc8670a5bde21d41065a0d682dc3e04faa4b6baaf7214858e4017aa1178ead72"
+    },
+    {
+      "path": "cmt_verifier/worker.py",
+      "sha256": "1ce5242d750ed29d773bc76d8380e3a348cbcd68815d235ffc9aa0b8c2fa7f12"
+    }
+  ],
+  "reviewed_wheel_sha256": "3af98b2ff3417f2113b1ebb4e0651e5154fb9ab0375098c69723e0f091e1185a",
+  "source_provenance_note": "Source/runtime pins describe the reviewed generation environment. Later offline T8 source edits are separate; the accepted core wheel/runtime remains immutable.",
+  "limits": [
+    "No model outputs, training, live judging or physics-performance claims",
+    "No human question/answer inspection of sealed views; only metadata and automatic certification/grading",
+    "Structural boson rows are coefficient-mixture groups within four raw high-inversion words/three adjoint classes, not40 independent new identities",
+    "No seed/cap changes, quota refills or omitted failures; all prescribed allocations met"
+  ],
+  "next": "T7 model-selection pilot input freeze and GPU feasibility; offline T8a reference-free format/public-task implementation. Live judging still requires provider/model/budget."
+}

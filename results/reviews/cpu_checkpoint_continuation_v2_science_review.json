@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "decision": "accept_corrected_narrow_CPU_continuation_evidence",
+  "blockers": [],
+  "resolved_finding": {
+    "id": "CP-V1-1",
+    "v1": "Optimizer state loaded without a branch-local deep copy could alias and mutate the saved checkpoint, confounding later negative branches. Original source, outputs and negative review remain unchanged.",
+    "v2": "Every optimizer and scheduler load uses copy.deepcopy. Recursive tensor/container/scalar equality against an independent checkpoint_guard is asserted after EVERY branch, including both negatives. This closes the cross-branch state-alias confound."
+  },
+  "verified_results": {
+    "restored": {
+      "losses": [
+        -0.020089030265808105,
+        -0.027816176414489746
+      ],
+      "maximum_adapter_error": 0.0,
+      "bitwise_equal": true
+    },
+    "missing_optimizer_negative": {
+      "losses": [
+        -0.020089030265808105,
+        -0.026777058839797974
+      ],
+      "maximum_adapter_error": 0.00743652880191803,
+      "bitwise_equal": false
+    },
+    "missing_rng_negative": {
+      "losses": [
+        -0.009404122829437256,
+        -0.02234894037246704
+      ],
+      "maximum_adapter_error": 0.007011920213699341,
+      "bitwise_equal": false
+    }
+  },
+  "source_review": "Adapter is reloaded on a pristine frozen base, adapter tensors checked before continuation, optimizer/scheduler restored and Torch RNG restored after model construction. Positive continuation compares two losses, every trainable tensor, optimizer state and final learning rate. Frozen base checked in all branches; saved checkpoint guard checked in all branches.",
+  "limitations": [
+    "No probe rerun; reviewed exact source and recorded artifact bytes.",
+    "Missing-optimizer control omits the full optimizer state including stored learning rate; not a moments-only ablation.",
+    "Synthetic random tiny Qwen3/LoRA, FP32 CPU single thread, fixed in-memory inputs/reference/old log probabilities; not standalone full-process or TRL Trainer resume.",
+    "No rollout journal, distributed state, CUDA RNG, atomic checkpoint publication, exactly-once optimizer/data-position recovery, full T9 or scientific training claim.",
+    "Report does not compare the complete final scheduler and RNG dictionaries; bitwise next-two-step equality is the supported behavioral result."
+  ],
+  "pins": {
+    "results/reviews/probe_cpu_checkpoint_continuation_v2.py": "ad15aca29dd468dae45bac51075cdd6491b42cbde994328bac8c32ba28fca3ba",
+    "artifacts/t9-cpu-checkpoint-v2/report.json": "426e6f44c623f198617314119a74f6bc25d097110cb26dc0bb1d213f7016ce46",
+    "artifacts/t9-cpu-checkpoint-v2/state.pt": "40c0d82aadb4eced1fad45f3b5fd3c55668e42272cf65fa235c56c1e74caf52e",
+    "results/reviews/cpu_checkpoint_continuation_science_review.json": "1947d3a2595a7fe5b5e2ab588c4ea3078e4037713db0fcadd86c6c593bb63472",
+    "artifacts/t9-cpu-checkpoint-v2/adapter/adapter_model.safetensors": "0d89ddce60917f5fa05fe29a2149d4a594532aa9a27b2387a3a1295f2080e279",
+    "artifacts/t9-cpu-checkpoint-v2/adapter/README.md": "b9afd1c59e1f8477d013188c428f8cd5d78f38b2ff2c7547ff82beb45b600a91",
+    "artifacts/t9-cpu-checkpoint-v2/adapter/adapter_config.json": "7f50e775853cf3066b06d27ac367c90d9de4179eb5f28659b9d783f429e03558"
+  },
+  "activity": {
+    "inference": false,
+    "model_loading": false,
+    "GPU_calls": false,
+    "production_views_opened": false,
+    "physics_generation": false,
+    "worker_source_edits": false,
+    "model_probe_rerun": false
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "approved_narrow_correction": {
+    "CheckResult_new_field": "operational_stop: Stop | None = None, non-proof observermetadata only. Existing EarlyFailure and all four canonicalpacket schemas/domains remain UNCHANGED.",
+    "checker_postvalidated_operation_limit": "Track fullyvalidated Input explicitly. Return CheckResult(state=allocation_unavailable,input_sha256=verified_expected_input_hash,packet_refs=(),failure=None,execution=actualbudget.evidence(),operational_stop=owned Stop(stage=actual local_matching/family_dp/reconstruct,reason=operation_limit,family=None,group_id=None)). No Summary/ProofPacket synthesized; no claimed complete verification.",
+    "conditions": [
+      "Do not infer verified input identity merely because its rawhash matched; set it only after _input completes, including scope/context/domain/tier checks.",
+      "No routing operation_limit through unchanged EarlyFailure; never relabel as memory_limit/invalid_input or quota_infeasible. Other earlyparse/resource dispositions remain unchanged.",
+      "Preserve exact currentstage and cappedcounters, no counterreset/retry/solvercall/claimed hardOS isolation.",
+      "All successful checker results/defaultfieldNone and exact ninefrozenproofbytes remain unchanged. A supplied unavailable Summary remains failuremetadata and cannot prove runtimecause or allocation.",
+      "Defensive prevalidated operation-limit injection must never acquire a verifiedinputSHA or counterfeitproof. If handled in this new observerfield, use input_sha256=None and Stop(stage=input,reason=operation_limit) rather than falselyclaiming validation; normal fixedinputcounter bounds make this an invariant/test boundary, not permission to alter limits.",
+      "Add narrow publicchecker exact-cap fault regression; assert typed unavailable, failureNone, emptyrefs, operationalstopactualstage/reason, originalsource/constants/proofs unchanged. Retain candidate2/env and failinghistory. Source/pin/newwheel acceptance follows separately."
+    ],
+    "decision": "clear_PM_operational_stop_approach_for_separate_candidate3_source_revision"
+  },
+  "blockers": [
+    {
+      "expected": "Honest unavailable metadata, no proofrefs/partialselected result, no infeasibility or invalid-input relabeling.",
+      "finding": "check_abstract catches post-input LimitReached(operation_limit) but routes it to _failure/EarlyFailure. The frozen pre-input EarlyFailure.reason enum intentionally excludes operation_limit, causing an uncaught Pydantic ValidationError instead of allocation_unavailable.",
+      "id": "S2C-SCI-P1",
+      "locations": [
+        {
+          "line": 1294,
+          "path": "src/cmt_rl/fixture_solver.py"
+        },
+        {
+          "line": 799,
+          "path": "src/cmt_rl/fixture_solver.py"
+        },
+        {
+          "line": 584,
+          "path": "src/cmt_rl/fixture_solver_contracts.py"
+        }
+      ],
+      "repro_evidence": "artifacts/judge-fixtures/s2c/implementation/science-source-boundary-v1.json",
+      "repro_source": "results/reviews/audit_s2c_science_source.py",
+      "reproduction": "Final installed66core, exact zero-min literal input and three originalproofs. Start fresh _Budget with matching_edge_visits at its fixed88934400cap (constants/source unchanged), then call publicchecker. Firstactualmatchingedge triggers realcharge/LimitReached; returns uncaughtValidationError input_value=operation_limit. Same budget state through solve_abstract produces correct unavailable Summary control.",
+      "severity": "medium",
+      "source_sha256": {
+        "src/cmt_rl/fixture_solver.py": "53918753235f6fd1bd3d38d8224a82a68a146f13aa82b541e77f7223826890bb",
+        "src/cmt_rl/fixture_solver_contracts.py": "ae53fa9911358c04b21eda29587ffc5903d0de710dfe24b4a230c0ce9a6d4348"
+      }
+    }
+  ],
+  "decision": "reject_final_candidate2_pending_one_checker_resource_boundary_fix",
+  "final_candidate2": {
+    "declared_primary_paths_checked": 151,
+    "handoff_sha256": "a3673dfa675df4b299e610639837351988caca08cda5351ac5418033c090bb43",
+    "isolated_environment": "Candidate2 .venv-judge-fixture-s2c-core remains unchanged.",
+    "old_accepted_S2b_sources_unchanged": 64,
+    "source_build_wheel_installed_modules": 66,
+    "supplementary_build_metadata_and_archives_verified": true,
+    "two_final_source_sha256": {
+      "src/cmt_rl/fixture_solver.py": "53918753235f6fd1bd3d38d8224a82a68a146f13aa82b541e77f7223826890bb",
+      "src/cmt_rl/fixture_solver_contracts.py": "ae53fa9911358c04b21eda29587ffc5903d0de710dfe24b4a230c0ce9a6d4348"
+    },
+    "typing_markers": 2,
+    "wheel_entries": 73,
+    "wheel_sha256": "cf15e11450bd8cacf44ed21fb607c74bcfd880b94ad9596dbb8e25f2512668c8"
+  },
+  "history": "Existing W1history plus new failing checker evidence retained. The advisor installed audit completed normally while explicitlycapturing the product ValidationError; no harness failure occurred in this probe.",
+  "other_review_results": {
+    "PM_independent_evidence": "Actual installedPMreport matches same handoff, includes3cases/9packets and24rehash/scope attack rejections. Those passedconditions do not exercise this newlyreproduced capexhaustion branch.",
+    "W1": "Resolved in finalcontracts ae53fa99...; strict/extra/fromattributes/context relaxation denied, directmodelJSON parsing unsupported. Public raw APIs were alreadystrict. Originalv1snapshot/finding preserved; not reported as newcurrentblocker.",
+    "algorithm": "Reviewed completepositive-byte/negative-map matching, canonicalprefix search, Hall witnesses, activecontroltiers, context-local conflicts, familyDP forward/suffix recurrences, exactremainingpanels, ALG0minimum and saturatedALG5/actual6 bookkeeping. No other mathematical blocker found.",
+    "parser_and_scope": "Rawhash/type/4MiB bounds, strictpurposeabstract/software beforeinnerinterpretation, duplicate/canonical/int/depth/cumulativecontainer boundaries, opaquecandidatebytes and ID-free physical+prompt+contract alias rejection present. No catalogadapter/roles/physics/native/model/IO capability.",
+    "proofs": "Final installed solve/check APIs reproduce all3literal cases and all9canonical outputpackets exactly. Checker independently traverses graph/maximum/Hall/canonicalprefix/frontier/summary relations but explicitly shares lowlevelalgorithm helpers; it is not an independent scientificoracle.",
+    "resource": "Streaming aggregate8MiB proofcount, fixedoperation/time bounds and failuremetadata are inprocess only; no hardCPU/AS claim. The one uncovered operationlimit checker path is the blocker above."
+  },
+  "reviewed_sha256": {
+    "artifacts/judge-fixtures/s2c/implementation/candidate-v1-history/finding.json": "17b8589263505e37c54fc5ae369dfd9a2865237eaed16c9fe25ef448d1eeb82f",
+    "artifacts/judge-fixtures/s2c/implementation/handoff.json": "a3673dfa675df4b299e610639837351988caca08cda5351ac5418033c090bb43",
+    "artifacts/judge-fixtures/s2c/implementation/science-source-boundary-v1.json": "37c883a65aafd108f00c3a6d6a7794c834fd959151c3305e1a5773bcc4a9b82d",
+    "results/reviews/audit_s2c_science_source.py": "a8f92da950adcbe6f55b45b85947cfccae6a38b42aee31dced64e97e6dd7941d",
+    "results/reviews/judge_fixture_s2c_implementation_approval.json": "b3d344b9f8e1594cab1aed691de492477234626946d29f40a7069508454bc8c8",
+    "results/reviews/judge_fixture_s2c_installed_pm_audit.json": "7b39a72ce24917bb8e1e4834757081766e80164ce98193da4e800c6ab3706b2c",
+    "results/reviews/judge_fixture_s2c_source_boundary_addendum_v1.json": "f2f35185f1e936ae98c7026b10259c0efed82853bfb3a86d08d42f19219f1f89",
+    "src/cmt_rl/fixture_solver.py": "7a648996ad1cb191fb75bdaddf5b0c0a17275afb568c79fd7bb98f7057a429f6",
+    "src/cmt_rl/fixture_solver_contracts.py": "0b347049700ef5ad761bd764fe064061bc5b36a600c127217b4aeabf5a7baa36",
+    "tests/test_fixture_solver.py": "420891d48e4dafbdea8e72c365ceb5b1d8aef089f9a54d3e4abd55a2bf02f8e9",
+    "tests/test_fixture_solver_contracts.py": "167f5fe33f215c606b80c16d19d8df276a8b6cd8fd096792379b216294c45040"
+  },
+  "schema_version": 1,
+  "scope": "Scientific source review only, not acceptedS2c. No broadsuite/native/model/GPU/oracle/generator/production calls; only fixedabstractliteralpackets and one internalbudget fault. Product/C1worker files untouched."
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "scope": "Partial stdlib boundaries only, native launch disabled",
+  "predecessor": "results/reviews/t9_cpu_c1_partial_source_v1.json",
+  "negative_review": "results/reviews/t9_cpu_c1_partial_source_science_review.json",
+  "source_sha256": {
+    "tools/t9_cpu_recovery/c1_trainer_probe.py": "292e4694d5dbd9fa28d4dc23e93fa24ff996f76594e3d6d07d37e9442ce22fe9",
+    "tools/t9_cpu_recovery/run_c1_trainer_probe.py": "84f5e73dd1a494b193e0c176390b9609781647e3e59d330fceab37e93211d73d",
+    "tests/test_t9_cpu_c1_metadata.py": "cad80bda64f9f976622d44fb04aa9521235d1b5547d506f8958ca4d8f2d4e85b",
+    "tests/test_t9_cpu_c1_supervision.py": "40e4baa674a3b259a396dbf75f759338d28649ccf314f7bebb668e8d80479cc2"
+  },
+  "snapshot": "artifacts/t9-cpu-recovery/c1-partial-source-v2",
+  "fixes": {
+    "C1-PARTIAL-P1": "Exact built-in container, own tuple first, all validation reads same tuple",
+    "C1-PARTIAL-P2": "Unconditional owned-group kill/child reap including leader-already-exited; unexpected descendants fail original",
+    "C1-PARTIAL-P3": "Root device/inode + no-follow fd, fd-relative reservation/log, identity checked before/through/final accounting"
+  },
+  "tests": {
+    "command": "python3 -B -m unittest tests.test_t9_cpu_c1_metadata tests.test_t9_cpu_c1_supervision",
+    "passed": 16,
+    "ruff": "passed",
+    "harmless_subprocesses_only": true,
+    "harness_ESRCH_race_history": "artifacts/t9-cpu-recovery/c1-partial-v2-test-history"
+  },
+  "remaining": [
+    "Independent corrected-boundary review",
+    "Full native Trainer/G4 source",
+    "Strict isolated offline launch preflight/durable supervisor outcome",
+    "Independent complete source audit and separate original execution gate"
+  ],
+  "native_execution_authorized": false
+}

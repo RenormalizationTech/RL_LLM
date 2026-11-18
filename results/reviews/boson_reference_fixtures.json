@@ -1,0 +1,424 @@
+{
+  "schema_version": 1,
+  "purpose": "Independent P3 development reference fixtures; not product-verifier or model-evaluation evidence",
+  "route": "stdlib Fraction; direct right-to-left unnormalized input-word action versus falling-factorial monomial action; HP coefficients from ordered ladder amplitudes",
+  "basis": "|n>_u=(adag)^n|0>; a|n>_u=n|n-1>_u; adag|n>_u=|n+1>_u",
+  "points": [
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "cutoff_dimensions": [
+    13,
+    17
+  ],
+  "proof_scope": "Word length <=4; output total degree <=4; rational coefficients; each eta coefficient and every shift checked separately; degree<=4 difference has five distinct exact zeros",
+  "complete_coefficient_key_count": 30,
+  "hp_amplitudes": {
+    "plus_correct": {
+      "eta0": "n",
+      "eta1": "-n*(n-1)/4",
+      "shift": -1
+    },
+    "plus_wrong_order": {
+      "eta0": "n",
+      "eta1": "-n*n/4",
+      "shift": -1
+    },
+    "minus_correct": {
+      "eta0": "1",
+      "eta1": "-n/4",
+      "shift": 1
+    },
+    "minus_wrong_order": {
+      "eta0": "1",
+      "eta1": "-(n+1)/4",
+      "shift": 1
+    }
+  },
+  "advisor_full_record_sha256": "ddd804ff8016ab17ed9088d6db42b8733b9f3d1641a92ddaf4770360c898b336",
+  "fixtures": [
+    {
+      "id": "aa_dagger",
+      "task": "normal_order",
+      "input_terms": [
+        {
+          "coefficient": "1",
+          "word": [
+            "a",
+            "adag"
+          ]
+        }
+      ],
+      "expected_terms": [
+        {
+          "eta_power": 0,
+          "p": 1,
+          "q": 1,
+          "coefficient": "1"
+        },
+        {
+          "eta_power": 0,
+          "p": 0,
+          "q": 0,
+          "coefficient": "1"
+        }
+      ],
+      "mutations": [
+        {
+          "id": "dropped_constant",
+          "candidate_terms": [
+            {
+              "eta_power": 0,
+              "p": 1,
+              "q": 1,
+              "coefficient": "1"
+            }
+          ]
+        },
+        {
+          "id": "changed_nonzero_coefficient",
+          "candidate_terms": [
+            {
+              "eta_power": 0,
+              "p": 1,
+              "q": 1,
+              "coefficient": "2"
+            },
+            {
+              "eta_power": 0,
+              "p": 0,
+              "q": 0,
+              "coefficient": "1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a2_adagger2",
+      "task": "normal_order",
+      "input_terms": [
+        {
+          "coefficient": "1",
+          "word": [
+            "a",
+            "a",
+            "adag",
+            "adag"
+          ]
+        }
+      ],
+      "expected_terms": [
+        {
+          "eta_power": 0,
+          "p": 2,
+          "q": 2,
+          "coefficient": "1"
+        },
+        {
+          "eta_power": 0,
+          "p": 1,
+          "q": 1,
+          "coefficient": "4"
+        },
+        {
+          "eta_power": 0,
+          "p": 0,
+          "q": 0,
+          "coefficient": "2"
+        }
+      ],
+      "mutations": [
+        {
+          "id": "dropped_constant",
+          "candidate_terms": [
+            {
+              "eta_power": 0,
+              "p": 2,
+              "q": 2,
+              "coefficient": "1"
+            },
+            {
+              "eta_power": 0,
+              "p": 1,
+              "q": 1,
+              "coefficient": "4"
+            }
+          ]
+        },
+        {
+          "id": "changed_nonzero_coefficient",
+          "candidate_terms": [
+            {
+              "eta_power": 0,
+              "p": 2,
+              "q": 2,
+              "coefficient": "2"
+            },
+            {
+              "eta_power": 0,
+              "p": 1,
+              "q": 1,
+              "coefficient": "4"
+            },
+            {
+              "eta_power": 0,
+              "p": 0,
+              "q": 0,
+              "coefficient": "2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "number_squared",
+      "task": "normal_order",
+      "input_terms": [
+        {
+          "coefficient": "1",
+          "word": [
+            "adag",
+            "a",
+            "adag",
+            "a"
+          ]
+        }
+      ],
+      "expected_terms": [
+        {
+          "eta_power": 0,
+          "p": 2,
+          "q": 2,
+          "coefficient": "1"
+        },
+        {
+          "eta_power": 0,
+          "p": 1,
+          "q": 1,
+          "coefficient": "1"
+        }
+      ],
+      "mutations": [
+        {
+          "id": "changed_nonzero_coefficient",
+          "candidate_terms": [
+            {
+              "eta_power": 0,
+              "p": 2,
+              "q": 2,
+              "coefficient": "2"
+            },
+            {
+              "eta_power": 0,
+              "p": 1,
+              "q": 1,
+              "coefficient": "1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "commutator_a2_adagger2",
+      "task": "normal_order",
+      "input_terms": [
+        {
+          "coefficient": "1",
+          "word": [
+            "a",
+            "a",
+            "adag",
+            "adag"
+          ]
+        },
+        {
+          "coefficient": "-1",
+          "word": [
+            "adag",
+            "adag",
+            "a",
+            "a"
+          ]
+        }
+      ],
+      "expected_terms": [
+        {
+          "eta_power": 0,
+          "p": 1,
+          "q": 1,
+          "coefficient": "4"
+        },
+        {
+          "eta_power": 0,
+          "p": 0,
+          "q": 0,
+          "coefficient": "2"
+        }
+      ],
+      "mutations": [
+        {
+          "id": "dropped_constant",
+          "candidate_terms": [
+            {
+              "eta_power": 0,
+              "p": 1,
+              "q": 1,
+              "coefficient": "4"
+            }
+          ]
+        },
+        {
+          "id": "changed_nonzero_coefficient",
+          "candidate_terms": [
+            {
+              "eta_power": 0,
+              "p": 1,
+              "q": 1,
+              "coefficient": "5"
+            },
+            {
+              "eta_power": 0,
+              "p": 0,
+              "q": 0,
+              "coefficient": "2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zero_cancellation",
+      "task": "normal_order",
+      "input_terms": [
+        {
+          "coefficient": "1",
+          "word": [
+            "a",
+            "adag"
+          ]
+        },
+        {
+          "coefficient": "-1",
+          "word": [
+            "a",
+            "adag"
+          ]
+        }
+      ],
+      "expected_terms": [],
+      "mutations": [
+        {
+          "id": "spurious_identity",
+          "candidate_terms": [
+            {
+              "eta_power": 0,
+              "p": 0,
+              "q": 0,
+              "coefficient": "1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hp_plus",
+      "task": "hp_order1",
+      "operator": "Splus/sqrt(2S)",
+      "eta": "1/S",
+      "expected_terms": [
+        {
+          "eta_power": 0,
+          "p": 0,
+          "q": 1,
+          "coefficient": "1"
+        },
+        {
+          "eta_power": 1,
+          "p": 1,
+          "q": 2,
+          "coefficient": "-1/4"
+        }
+      ],
+      "mutations": [
+        {
+          "id": "wrong_square_root_order_extra_term",
+          "candidate_terms": [
+            {
+              "eta_power": 0,
+              "p": 0,
+              "q": 1,
+              "coefficient": "1"
+            },
+            {
+              "eta_power": 1,
+              "p": 1,
+              "q": 2,
+              "coefficient": "-1/4"
+            },
+            {
+              "eta_power": 1,
+              "p": 0,
+              "q": 1,
+              "coefficient": "-1/4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hp_minus",
+      "task": "hp_order1",
+      "operator": "Sminus/sqrt(2S)",
+      "eta": "1/S",
+      "expected_terms": [
+        {
+          "eta_power": 0,
+          "p": 1,
+          "q": 0,
+          "coefficient": "1"
+        },
+        {
+          "eta_power": 1,
+          "p": 2,
+          "q": 1,
+          "coefficient": "-1/4"
+        }
+      ],
+      "mutations": [
+        {
+          "id": "wrong_square_root_order_extra_term",
+          "candidate_terms": [
+            {
+              "eta_power": 0,
+              "p": 1,
+              "q": 0,
+              "coefficient": "1"
+            },
+            {
+              "eta_power": 1,
+              "p": 2,
+              "q": 1,
+              "coefficient": "-1/4"
+            },
+            {
+              "eta_power": 1,
+              "p": 1,
+              "q": 0,
+              "coefficient": "-1/4"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "advisor_summary": {
+    "fixtures": 7,
+    "exact_action_comparisons": 70,
+    "nontrivial_mutations": 10,
+    "all_passed": true
+  }
+}

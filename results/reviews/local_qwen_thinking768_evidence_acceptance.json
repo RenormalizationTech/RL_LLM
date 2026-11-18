@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "decision": "accept completed negative software-feasibility evidence only",
+  "science_review_sha256": "9a7d2695ae5d18df752bfebc29fa43bbc20bde73a4c1179865b180c1890c9f27",
+  "feasibility": "failed",
+  "training_judge_qualified": false,
+  "scores": [
+    "1",
+    "0",
+    null
+  ],
+  "unavailable": "Original partial-credit observation reached length768 with emptyfinal. No wrong-score or zero label assigned.",
+  "calls": {
+    "inference": 3,
+    "render": 3,
+    "tokenize": 6,
+    "controls": 3,
+    "metadata": 24
+  },
+  "CPU_service": "unloaded and closed, no shared/GPU process touched",
+  "next": "Offline G4/S1 first. Any new recipe/model/configuration needs a fresh versioned preexecution gate; no replacement/resampling of these originals."
+}

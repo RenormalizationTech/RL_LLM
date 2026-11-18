@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "protocol": "fixture-s2c-abstract-source-boundary-addendum-v1",
+  "status": "DESIGN ADDENDUM ONLY; no source or role-access approval",
+  "inputs_sha256": {
+    "results/reviews/judge_fixture_s2c_solver_design_v2.json": "dd22cc9bc7c6d7201ecc48731075236faa0cb258bc6c9821ff39ec0582029903",
+    "results/reviews/judge_fixture_s2c_packet_spec_v2.json": "ac46f8a294fa05e4a9ad90ed36efa3b21724584d4177a942718457a709116a52",
+    "results/reviews/judge_fixture_s2c_abstract_reference.json": "069936e36ac35ed9d390073a2239c5d104852790f34c5946fb8263a16295c04a",
+    "results/reviews/judge_fixture_s2c_reference_pm_audit.json": "39d5cae36b8625bde34c6f77b2df5f04cf814888292acfc6c1a4c18c125fb66c"
+  },
+  "precedence": "Narrow initial-source boundary and algminimum0 clarification over immutable S2cv2spec/design. Existing v2spec/goldenbytes/domains remain unchanged. Initialimplementationapproval must pin rawv2spec + thisaddendum + newreference independently. Thisaddendum doesnotcontain newreference/output hashes, preventing a referencecycle.",
+  "initial_scope": {
+    "allowed_input_purpose": "abstract_software_graph",
+    "allowed_input_role": "software",
+    "disallowed": "Reject catalog_metadata evenwith rolesoftware; reject judge_rubric_tuning and judge_acceptance evenwith purposeabstract_software_graph. Reject before ANY physical-context interpretation, ranking, matching orDP. Outerboundeddecode/closedtypevalidation is allowed to identify these fields. Fail input_integrity_error(stage=input,reason=invalid_input); never silentlydowngrade/relabel.",
+    "allowed_result": "software_graph_feasible or honest quota_infeasible/allocation_unavailable/input_integrity_error for abstractmetadata only. catalog_allocation_feasible is unreachable/unsupported in initialAPI. No serializedtag/hash/status/boolean can activate dormant production capabilities.",
+    "no_adapter": "Only closedmetadata schemas/matching/DP/proofchecking + focusedsynthetic tests. No S2bcatalog-to-IR adapter, row/corpusloader, rolecustody/grant, truth certification/oracle, runtimegrader/request integration, export, database, native/model/HTTP/GPU.",
+    "pool_sha256": "For abstractsoftware graphs ONLY an opaque synthetic pool label/hash used by deterministic ranking. It is NOT an attestation of an S2bCatalogPool or jointpool. Even if its bytes accidentally match a realpool hash, API gains no authority and mustnotlookitup.",
+    "future_adapter_requirement": "Group candidates contain all7catalogs/169positions, so a single S2bCatalogPool contentSHA cannot commit to them. Before any future catalog_metadata support, separately freeze an exact acyclic ordered7-pool commitment with fixedcatalog_order, exactonepool/catalog, shared originalbinding/truth/exactfinal/spec consistency, fullcompletepool hashes, no duplicate/missing/abortedpool, semantic/execution separation and independentliteralhashvectors. No such domain/projection is frozen or implemented here; do not guess one or reuse currentGroup.pool_sha256 as a purported livejointpool.",
+    "authority": "Actual role-frozen IDs/custody and livecertification remain futuregates. Abstractinputs use synthetic contexts/maps/labels, not supportedProblem or calibratedjudge truth; even successful 50group abstract rehearsal cannot claim actualrolepoolfeasibility."
+  },
+  "algminimum0": {
+    "forward_terminal": "At exact target panelvector, terminalfeasible iff EXISTS reachable algebraic state a in0..5 with a>=quota.algebraic_minimum. Allowed abstractminimum0 accepts ANYa including0; actualcatalogminimum5 wouldrequirea5 but remainsunsupported. Never hardcode terminalALG5 for all abstractquotas.",
+    "suffix_completion": "Let r=targetPanels-prefixPanels-optionPanels; allr>=0 and reachable suffixPanelsEXACTr. Then some suffixAlg s qualifies iff min(5,prefixAlg+optionAlg+s)>=quota.algebraic_minimum. For minimum5 this is exactly==5; for minimum0 every reachable suffixAlg qualifies. Prefixupdate remains min(5,prefixAlg+optionAlg). Never subtract requiredALG to demand oneexact suffix state.",
+    "actual_count": "Output actual unsaturated selectedbit sum (may0or6), not saturatedterminal count. Min0 doesnotforce using serializationonly or forbid algebraic candidates; it merely imposes no lower bound. Private rank + exactpanelconstraints stilldetermine canonicalwitness.",
+    "new_literal_reference": "results/reviews/judge_fixture_s2c_zero_min_reference.json; onegroup, panel0, equivalentbit0 only, algminimum0, no reachableALG5. Complete Input/LocalProof/FamilyProof/Summary canonicalbodies/hashes, chosenrows and allforward/suffixlayers. Constructedbeforeproductsolver source with stdlib literalenumeration, not copied from a productalgorithm."
+  },
+  "operational_envelope": {
+    "input_bytes": 4194304,
+    "aggregate_proof_bytes": 8388608,
+    "per_proof_packet_bytes": 8388608,
+    "outer_protocol_upper_bytes": 134217728,
+    "proof_accounting": "8MiB is aggregate of all serializedproof/outputpackets returned by one solve/checker invocation; if Inputbytes are returned again as output they count too. Keep input and outputs boundedbeforepublication, no truncate-to-success. Eachpacket also<=8MiB. No hidden replay/child outputs. Future broaderbounds need separatelyversionedgate.",
+    "predecode_depth": 16,
+    "integer_digits": 78,
+    "containers_total": 100000,
+    "other_limits_unchanged": {
+      "wall_seconds": 180,
+      "CPU_seconds": 120,
+      "AS_bytes": 536870912,
+      "feasibility_calls": 77200,
+      "matching_edge_visits": 88934400,
+      "DP_transition_tests": 83928,
+      "reconstruct_option_checks": 400
+    },
+    "limits_are_operational": "Crossing byte/depth/digit/container/time/memory/operation envelope is allocation_unavailable, never mathematical quota_infeasible, droppedcandidate, zero score, partialsuccess or limit-baseddifferentallocation. Invalidtypes/duplicatekeys/closedschema/hash/canonical violations are input_integrity_error. No automaticretry/limitrelax/refill.",
+    "canonical_encoding": "Unchanged C UTF8ensure_ascii=False sortkeys+compact separators, exactints/bools/strings/null/arrays/objects; rawcanonicalbody required. No replacement decoding, surrogatepass, floats/NaN/Infinity, comments or trailingdata."
+  },
+  "parser_order": [
+    "Require exactowned immutablebytes and externallyexpected input domainHash; check raw1..4MiB bound first, hash identity beforedecode. Hash domain is fixture-s2c-input-v2 +NUL+raw canonicalpacket. Proofchecker similarly bounds aggregate proofbytes and verifies externallyexpected packetrefs. Malformed hash fields are integrityfailure. Oversize maystop beforehash to avoid unboundedwork; report canonicalinput identity unknown, not fabricated.",
+    "UTF8strictdecode boundedraw, then one quote/escape-aware lexicalscan BEFORE json.loads. Count every unquoted [ or { asonecontainer and nestingdepth including rootcontainer=1. Enforce depth<=16, cumulativecontainers<=100000. Ignore braces/digits inside quotedstrings for these counts. Scan each signedinteger token ignoring only optional minus when countingdigits; max78digits. Floats/exponents/constants are forbidden, not rounded/coerced. Scanner neednot accept syntacticallyinvalidJSON; decoderremainsmandatory afterscan.",
+    "Use duplicate/escapedduplicate-key hook, bounded parse_int, explicit float/constant rejection. Strictclosednested schemas, exact primitive types and allexisting perfieldbounds afterdecode; reject relaxed/coerced/copiedinstance paths. Check complete canonicalbytes equaloriginal. No expression parser or evaluation.",
+    "Before parsing EACH Group.public_problem_json and answer_contract_json, enforce their existingUTF8bytecaps65536/4096, same strictUTF8/duplicate/number/canonicalobject rules and SAME depth16/int78 limits. Containerbudget is cumulative across outerpacket plus EVERY such innerJSONText occurrence, even identicaltexts. Check before those innerdecodes; no trusted-inner shortcut. Parse each occurrence once during ownedinputvalidation; re-use only its ownedvalidatedprimitive projection thereafter.",
+    "Prompt and abstract admitted_final_json remain opaque UTF8text under existingbytebounds; DO NOT decode candidate JSON/scalar expressions or infer grades/algebraic truth. Braces/digits there do not add innerparser containers. Their only roles are abstract byteidentity and graphmetadata.",
+    "Proofchecker uses fresh invocation counters. Aggregatecontainerbudget100000 includes checked Inputouter+allinnerJSONText+ALLproofpacket lexicalscans; no perpacket reset allowing unbounded totals. Serializedin-process frozenproof instances do not skip bounded canonical/projection/consistency checks.",
+    "Bound canonicalserialization by a reviewed streaming bytecounter or a proven conservative schema-size estimate BEFORE allocating/publishing unbounded output. Exceed8MiB =>allocation_unavailable. No partialselectedrefs/vector is ever returned as success."
+  ],
+  "early_failure_protocol": {
+    "principle": "Before a canonical Input has passed hash/parse/schema/initialscope, do not mint a normal Summary claiming input_sha256=H(validInput). Typed failuremetadata is separate from semanticproofs. After fullyvalidated Input exists a Summary unavailable maybind its validinputSHA, stillselected_refs=[]/counts=null.",
+    "closed_preinput_failure_fields": [
+      "schema_version",
+      "protocol",
+      "state",
+      "stage",
+      "reason",
+      "expected_input_sha256",
+      "verified_input_sha256",
+      "summary_sha256",
+      "selected_refs",
+      "counts"
+    ],
+    "types": "schema_version strict1; protocol literalfixture-s2c-software-failure-v1; state allocation_unavailable|input_integrity_error; stage input|json_text|proof_parse|proof_serialization; reason byte_limit|depth_limit|integer_limit|container_limit|wall_limit|memory_limit|invalid_input|identity_conflict; expected_input_sha256 Hash|null; verified_input_sha256=null; summary_sha256=null; selected_refs=[]; counts=null. Never a proof/capability. CallerwrongHash is integrityinvalid_input; limit breach is unavailable. InvalidexpectedHash may be represented null instead of echoing malformed/unboundedcallertext.",
+    "no_leakage": "Only bounded IDs/stage/reason/counters/pins in separate executionmetadata; no arbitrary raw candidate/rolecontent or traceback copied into publicerrors. No runtime/privategrade fallback."
+  },
+  "required_preimplementation_and_tests": [
+    "Independently verify new4packet literalhashes/whitelists/frontiers/witness and actual0algebraic count; preserve both prior minimum5cases and saturation6case unchanged.",
+    "Allpurpose/rolecrosscombinations negative exceptexactabstract/software, beforecontext or solve hooks. Dummy pool label nevertriggercatalog/filelookup. Productcannotimport independentreferenceconstructor.",
+    "Positive depth16/int78/containers100000 and oneover resourcecases, including escapedquotes, quotedbrace/digitstrings (notstructuralcounters), strictUTF8/surrogate/noncanonical/duplicates/floats negatives. A 78digit integer canstillfail256bit arithmeticbound; digitlimit is not numericcorrectness approval.",
+    "InnerJSONText depth/digit/container negatives before inner json.loads; aggregate budget crossing distributed across several separatelysmall texts/proofpackets. Candidate/prompt JSON-lookingtext staysopaque.",
+    "Input4MiB/proofaggregate8MiB boundaries, all limit failuretags unavailable with no proof/selectedpartialsuccess; mockedserialization/memory/wallstops honest. Exactsourcefiles/imports/API/supervision/counters frozen in separatePMimplementationapproval, no source authorized by thisaddendum."
+  ],
+  "activity": {
+    "design_only": true,
+    "existing_v2_files_modified": false,
+    "product_source_created": false,
+    "role_rows_opened": false,
+    "new_physics_groups": false,
+    "native_or_model_calls": false
+  }
+}

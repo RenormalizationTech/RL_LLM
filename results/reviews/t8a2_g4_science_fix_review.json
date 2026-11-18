@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "decision": "G4-P1_P2_resolved_no_remaining_blocker_identified_in_narrow_fix_review_final_acceptance_pending",
+  "blockers": [],
+  "resolved_findings": [
+    {
+      "id": "G4-P1",
+      "status": "resolved",
+      "source": "src/cmt_rl/reward_ledger.py",
+      "source_sha256": "8fec20ae0514f49a449af22737874cfdecb892fa945a27442b160b3685388b6a",
+      "basis": "Accepted G2 CacheStorageError hierarchy now caught alongside G4 storage/deadline errors; CacheDeadlineError inherits it. Recoverable cache infrastructure errors produce nonnumeric PendingRewards outside the handler; CacheIntegrityError remains separately mapped to RewardIntegrityError.",
+      "independent_original_repro": "Existing valid2-slot software snapshot with cache path pointing at temporary directory now raises PendingRewards with diagnostics, rather than escaping CacheStorageError."
+    },
+    {
+      "id": "G4-P2",
+      "status": "resolved",
+      "source": "src/cmt_rl/reward_ledger.py",
+      "source_sha256": "8fec20ae0514f49a449af22737874cfdecb892fa945a27442b160b3685388b6a",
+      "basis": "Existing-seal path first parses ready rows and checks complete original cardinality/order/row bytes plus seal content/association set, BEFORE any cache open or fresh availability-sensitive validation. Missing immutable ledger association is corruption. Temporarily unavailable external cache/format evidence still remains Pending after structural integrity holds.",
+      "independent_original_repro": "Two existing-software invalid-format slots seal to(0,0); temporary SQLite deletion of position1 with exact trigger restored now raises RewardIntegrityError(\"Sealed update has incomplete ready association set\"), not sealed-state pending."
+    }
+  ],
+  "reproduction": {
+    "script": "/tmp/rl_llm_g4_advisor_probe.py",
+    "script_sha256": "f1add1e827e14416434d1f1e7a921df9534adc27685681f4934ed0ef536d07b8",
+    "command": "PYTHONPATH=src:. .venv/bin/python /tmp/rl_llm_g4_advisor_probe.py",
+    "executed_scope": "ONLY the two original small mock/temporary-SQLite reproductions. No broad tests or added cases.",
+    "original_history": "Prior negative review and pre-review source snapshots retained."
+  },
+  "source_diff_review": [
+    "Only reward_ledger.py changed among four new modules relative to preserved preliminary snapshot.",
+    "Adds G2 storage exception handling; strengthened ready-row/association comparisons on seal; exact structural existing-seal checks before availability work; wraps invalid serialized seal as typed integrity error.",
+    "No new worker/scorer/G2 callback placed inside SQLite write transactions; added association/model checks only revalidate immutable typed packets.",
+    "No source mutation to any49 accepted G3 modules."
+  ],
+  "worker_regression_evidence": {
+    "record": "artifacts/t8a2/g4/pytest-ledger-initial.txt",
+    "recorded_result": "60 passed in153.48s",
+    "reviewed_not_rerun": true,
+    "source_cases": [
+      "Execute and readonly cache-open failure -> Pending with no cause/context/ticks; ready rows preserved and zero mock calls.",
+      "Injected G2 CacheDeadlineError -> Pending, no seal or numerical exception context.",
+      "Execute and readonly missing association beneath existing seal -> Integrity before cache/format availability callbacks, zero mock calls."
+    ]
+  },
+  "acceptance_boundary": "Fix/source clearance only. Final combined tests, frozen handoff/source/evidence pins, isolated installed wheel and actual PM/science audit remain required. No G4/full T8/Trainer/calibration/production acceptance.",
+  "source_pins": {
+    "src/cmt_rl/reward_ledger_contracts.py": "8c248f16bbc4914fefcc0085593b360bcdf30ebf4b9b3ff32bc46e2fba8c4e2c",
+    "src/cmt_rl/reward_ledger_store.py": "03613af7b947dcb9a0217ade7d32e5bf1e548641115cd5a556c709cd06a8dfe9",
+    "src/cmt_rl/judge_backend.py": "5fee509953778a5fb335093b1b6dcaa4abc913a234b55ed42ef6bc95cc5af03c",
+    "src/cmt_rl/reward_ledger.py": "8fec20ae0514f49a449af22737874cfdecb892fa945a27442b160b3685388b6a"
+  },
+  "evidence_pins": {
+    "tests/test_reward_ledger_g4.py": "ca8d7e1a1411a5558601e5fae3903d483fe9ef120eb3832ca7d529870f1a1542",
+    "artifacts/t8a2/g4/pytest-ledger-initial.txt": "9da1cce0de5af16795a8bb05ab04ea96073bf4319d062c073a9b03a169171428",
+    "results/reviews/t8a2_g4_science_pre_review.json": "28c9d6dbe2a2fc6d785cbc729726926df3ae38840112a1564cf2a08c511426d0",
+    "results/reviews/t8a2_g4_implementation_approval.json": "24c9463aea829f220d87c9d1c9390093f09405f0304040b8d93dcde401322cbe",
+    "artifacts/t8a2/g4/design.json": "b1ccd2c8e7fbb02290a84f42a0c87a45916d6b77efc0893f9679f6311e13a148",
+    "artifacts/t8a2/g4/pre-review-source/pins.json": "e8ac40d8a6aa01ec384579d6b3ee30f0e5fe0b1492f3d545a18b829b3f6e7457"
+  },
+  "activity": {
+    "product_or_test_edits": false,
+    "production_rows": false,
+    "new_physics_groups": 0,
+    "models_HTTP_GPU": false,
+    "only_original_two_temporary_mock_reproductions": true
+  }
+}

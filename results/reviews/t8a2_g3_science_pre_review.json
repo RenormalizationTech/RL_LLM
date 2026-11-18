@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "decision": "preliminary_source_review_one_actionable_blocker_final_wheel_acceptance_pending",
+  "findings": [
+    {
+      "id": "G3-P1",
+      "severity": "medium",
+      "blocking_approved_protocol": true,
+      "source": "src/cmt_rl/judge_observations.py",
+      "source_sha256": "3a76decc760707de57340f8e66442796ed9d52a06569f02982405f494e991741",
+      "lines": [
+        798,
+        927
+      ],
+      "finding": "A complete, attested executed response with finish_reason=length is conflated with unknown execution. _capture.execution_known only accepts stop/completed, so _write_delivery commits a persistent uncertain plan stop. Remaining prespecified fresh observations become plan_stopped even though the bounded original request completed normally at its output cap.",
+      "reproduction": {
+        "fixture": "Existing excluded software tasks()[0] via tests.g1_helpers; no new physics group or production view.",
+        "method": "Two scheduled observations sharing the same valid prepared request, budget2; ScriptedMockTransport((MockReply(raw_response=b'',finish_reason='length',truncated=True),MockReply())). Resolve orders0 then1.",
+        "observed": "First immutable terminal unavailable/transport/no ticks; one uncertain attempt stop. Second returns pending/plan_stopped; only1 mock submission.",
+        "control": "Replace first reply with complete bad-JSON finish=stop: first unavailable/invalid_response; no stop; second valid;2 submissions.",
+        "script": "/tmp/rl_llm_g3_advisor_probe.py",
+        "script_sha256": "e28416c4b91f057dc81233950b6ff22879b72dd7b2100b1974fa2677056a049a",
+        "command": "PYTHONPATH=src:. .venv/bin/python /tmp/rl_llm_g3_advisor_probe.py"
+      },
+      "correction": "Separate transport execution-completion knowledge from score-admissible termination. Explicitly recognize the reviewed completed output-cap finish (length) with exact attempt/model/runtime identity and complete capture as known executed, but ALWAYS unavailable/no score. Retain raw/truncation and spent charge, and continue only subsequent original scheduled observations. Do not treat arbitrary/unknown finish strings, incomplete capture, foreign identity or uncertain execution as known completed. Add no-resend/reopen regressions plus a length case containing valid-looking score JSON to prove no score salvage."
+    }
+  ],
+  "positive_source_observations": [
+    "Separate observation schema with WAL/FULL, immutable plans/attempts/charges/deliveries/terminals/stops and same-plan stop FK; no G2 cache API imports.",
+    "Fresh observation IDs include plan/case/replicate/fingerprint/order; same fingerprint is not fresh-observation coalescing. Historical terminal reuse does not reserve a replacement attempt.",
+    "BEGIN IMMEDIATE encloses joint budget/order/attempt/charge/claim/intent checks. G1 fresh validation/scoring and mock send are outside write transactions.",
+    "Cache-only service routes to read-only/absent-store paths before registration/recovery; known historical records retained, no training-cache fallback.",
+    "Pending-intent recovery closes unavailable and durably stops, without replacement permit; attempt deadline strictly before lease; late deliveries append without overwriting terminal.",
+    "Bounded replay admission262144, raw65536 and evidence8MiB constraints and readback hashes are present; exact G2P1/P2 regression evidence exists in new tests."
+  ],
+  "evidence_scope": {
+    "worker_selected_tests_recorded": "54 passed in85.52s, read from pytest-expanded-fixed.txt; not an independently rerun full suite",
+    "independent_execution": "Two small existing-software mock cases against temporary SQLite only, total3 mock sends; no HTTP/model/GPU.",
+    "frozen_prior_packaged_sources": 46,
+    "frozen_prior_source_hashes_unchanged": true,
+    "final_acceptance": "Pending fixes, frozen handoff and isolated-wheel audit; this record does not accept G3."
+  },
+  "pins": {
+    "src/cmt_rl/judge_observation_contracts.py": "03e0ef5e75472bfaad9894c47172ca4e84473774409674361a266dc999a14c3b",
+    "src/cmt_rl/judge_observation_store.py": "69ae8f4afe76410b16f9633a519dca7a266c68b873dfdaf9c888d3c9c1382431",
+    "src/cmt_rl/judge_observations.py": "3a76decc760707de57340f8e66442796ed9d52a06569f02982405f494e991741",
+    "tests/test_judge_observation_store_g3.py": "35ff867347e8335b9e6bc7bcabb572af71d523dba14d8997d75c66c2fd28ba7a",
+    "tests/test_judge_observations_g3.py": "76378667afdb6f44453b43680ff671ebdb1c3bc93b7a913722ab330af8074b58",
+    "artifacts/t8a2/g3/design.json": "90f5ae82b2f56c318955f3bb1c21b4d1ea79347202eeca114af3cd488749de09",
+    "artifacts/t8a2/g3/pytest-expanded-fixed.txt": "e3970a30931a0e00e26f0ce050b3997d6d54b7665fed2947ff3a1991e52a7a51",
+    "artifacts/t8a2/g3/mypy-current.txt": "b1fdd8413863455c6896d811c9ab42dc9256d679a668643bb18df2318c3bc875"
+  },
+  "activity": {
+    "product_edits": false,
+    "production_rows": false,
+    "new_physics_groups": 0,
+    "inference": false,
+    "HTTP": false,
+    "GPU": false,
+    "temporary_SQLite_only": true
+  }
+}

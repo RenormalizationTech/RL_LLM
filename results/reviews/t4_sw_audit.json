@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "scope": "Independent SW development cases, not model evaluation",
+  "exact_fixtures_passed": [
+    "degenerate_retained_general_vd",
+    "unequal_retained_energies",
+    "two_eliminated_levels",
+    "degenerate_eliminated"
+  ],
+  "physics_mutations_rejected": 14,
+  "isospectral_wrong_fixed_basis_rejected": true,
+  "ordered_retained_basis_permutation_verified": true,
+  "maximum_response_payload_bytes": 2918,
+  "maximum_response_framed_bytes": 2922,
+  "public_prompts_match_public_inputs_only": true,
+  "source_hashes": {
+    "src/cmt_verifier/sw_contracts.py": "7454690c7d54d611ad2c8e232ad3670d704775d0bcea230a05c5749ee9e8d5d4",
+    "src/cmt_verifier/sw_oracle.py": "cc8670a5bde21d41065a0d682dc3e04faa4b6baaf7214858e4017aa1178ead72",
+    "src/cmt_verifier/schrieffer_wolff.py": "f5a63dca05072b3e39bc5f5956f63de25c6f1a85c9a2c2f35710b180e0fb7840",
+    "src/cmt_verifier/contracts.py": "7f22dc495b3c7b63ee4f1831328d3710fbbd7f785a6a867aa5e760b4c17a866c",
+    "src/cmt_verifier/rational.py": "4180631e463c9af92118500756d4a7d451bf58c610429cd6090a814e405e7ddd",
+    "src/cmt_verifier/worker.py": "2b3fcee607a686b9e2bad1df3546332670feb1e15237525a922e28465fc5f7f4"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "decision": "clear_local_staging_design_no_scientific_blockers_implementation_and_final_audit_remain",
+  "design_sha256": "3993ef7012a61f5449df655df04b4b1a9db0b65b8024f2a071c2c7c908e9a664",
+  "blockers": [],
+  "scope": "Standalone stdlib-only local seven-file validator/copier plus new tests; no network, credentials, base/model/tensor loading or publication. This is not a release-readiness gate.",
+  "verified_design": [
+    "Exactly6payload files plus release_manifest.json; closed manifest file map excludes manifest itself. Exact original manifest bytes are copied unchanged and their SHA belongs only in outside staging report, avoiding self-reference.",
+    "Closed branch-specific provenance declarations: strict version/bool/integer/hash/revision fields, RLAIF judge/calibration declarations mandatory, RLVR judge null; all are declarations rather than proven training/calibration/licensing.",
+    "Fresh nonnested destination, exact flat regular-file allowlist, no symlink path components or entries, bounded streamed copy and post-copy sizes/hashes/allowlist reread. Exclusive external report; failed partial destination retained as failed evidence, never overwrite/silent retry.",
+    "Adapter metadata checks do not validate safetensors keys/shapes/finite values or runnable PEFT/base compatibility; those remain explicit later gates.",
+    "No accepted package modules/tests/environments/locks change; new independent tool need not import the reference publisher, HF SDK or project runtime.",
+    "Actual account/repo/visibility, licensed tokenizer/template provenance, both trained adapters, independent evaluation/judge qualification, safe tensor/base reload, remote revision/empty-cache verification remain later gates."
+  ],
+  "implementation_acceptance_conditions": [
+    "Freeze finite numeric size/stream bounds in initial implementation/source or explicit config before any real artifact staging; test exact and one-over. Routine suggested defaults: manifest256KiB, each text/JSON metadata1MiB, adapter2GiB, copy chunk1MiB, with finite rank/target-list/string bounds. These are review suggestions, not values already specified by the design; record chosen values and unsupported-feature policy for final audit.",
+    "Inspect symlink components with lstat before resolving; resolving first can erase evidence of symlinks. Reject equal/nested/aliased directory relationships before destination creation. Use explicit names and regular no-follow/exclusive handles, not recursive copy/globs.",
+    "Treat no additional PEFT state as a checked feature policy: test bias=all/lora_only, modules_to_save, DoRA/lora_bias/trainable-token or other unsupported state-bearing extensions; reject unsupported values clearly rather than assuming modules_to_save alone covers them. Preserve supported metadata bytes; no silent stripping or rewriting.",
+    "Revalidate copied hashes and exact manifest bytes, all7regular filenames and declared counts before success. A source/destination mutation observed during the deterministic test window must fail with retained partial evidence; copied bytes must match the reviewed manifest.",
+    "Keep local_staging_only status unconditional on success. Do not infer tensor integrity, scientific performance, provenance authenticity, license compliance, both-branch completion or Hub readiness from matching declared file hashes.",
+    "Threat model stays honest: lstat/no-follow and rehash guard common mistakes but do not prove security against malicious parent rename, hardlinks or mutation after the final check. Actual release requires exclusive custody and independent audit; no adversarial-race-proof claim.",
+    "Use dummy synthetic bytes only for tests, marked not trained/not uploaded. Verify no network/credential/base-loading code/imports. Staging report must be outside source and destination and itself exclusively created."
+  ],
+  "reference_assessment": "Read-only tuneLLM publisher hash matches accepted protocol. It demonstrates later explicit file allowlisting/revision publication concepts but imports HF and reads credentials when run; it was NOT imported or executed and must not be used by this CPU-only staging tool.",
+  "pins": {
+    "results/reviews/hf_adapter_staging_design.json": "3993ef7012a61f5449df655df04b4b1a9db0b65b8024f2a071c2c7c908e9a664",
+    "results/reviews/hf_adapter_release_protocol.json": "80387d9c0dab8b2aa3dfcea89ee5d2f025e773af72f0c6bab4311985f58ac224",
+    "../tuneLLM/scripts/publish_release.py": "22baa34169ddb21fc12c74aeb1fa3a4a46dddcd2722bf675f9004dcc22f4f4f2"
+  },
+  "activity": {
+    "implementation_or_tests": false,
+    "accepted_source_env_edits": false,
+    "network_credentials_or_publication": false,
+    "production_training_artifacts": false,
+    "models_GPU": false
+  }
+}

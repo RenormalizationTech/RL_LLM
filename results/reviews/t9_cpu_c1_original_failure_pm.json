@@ -1,0 +1,33 @@
+{
+  "GPU_used": false,
+  "actual_outer_exit": 1,
+  "attempts": 1,
+  "created_utc": "2026-11-18T09:12:41.869757+00:00",
+  "decision": "preserve_failed_C1_original_not_native_compatibility_acceptance",
+  "direct_child_and_parent_reaped": true,
+  "evidence_sha256": {
+    "artifacts/t9-cpu-recovery/c1-native-original-pm-v1/audit-failure.json": "fd01132712d35e730f23db001c2b0296fbfb177399a9949948f5134031ef79b3",
+    "artifacts/t9-cpu-recovery/c1-native-original-pm-v1/audit-invocation.json": "92166e035cd5118a6557e8cf053a42ca9db011f7d372736486c99e3f5d7f2757",
+    "artifacts/t9-cpu-recovery/c1-native-original-pm-v1/outer-cleanup.json": "b6bb9de427a8d48331784402a4d2c5ed2525374628e49f3e3f527b39e0f3b148",
+    "artifacts/t9-cpu-recovery/c1-native-original-pm-v1/outer-observation.json": "4e890c455c0478497f3b55845e95264aa80389db78b7f4867f83652b288e7144",
+    "artifacts/t9-cpu-recovery/c1-native-original-pm-v1/owned-output.json": "8a22ada1f7f815b3ac0d158f21e5d0825c3464cede6f4b41d8670ded319eaa8e",
+    "artifacts/t9-cpu-recovery/c1-native-original-pm-v1/parent.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts/t9-cpu-recovery/c1-native-original-pm-v1/parent.stdout": "e42873e2d72ea0111196ae213db657991111a5867a5a781fb5ca71797b1e76a4",
+    "artifacts/t9-cpu-recovery/c1-native-trainer-v1/attempt.reserved": "f9c10f0f10bf23aea4e6c8f6694c7250f64a0214b004140e4991b1d256b78c04",
+    "artifacts/t9-cpu-recovery/c1-native-trainer-v1/child.log": "9323ee261ad0cd07230c1e497c786f1baa0ee5bb4fdfe813996cf3b1dd5d45cd",
+    "artifacts/t9-cpu-recovery/c1-native-trainer-v1/execution-pins.json": "bbe7d0892e08fe0895045cb6ee2706e95325a9379af3cb1599a4048d4b950e9a",
+    "artifacts/t9-cpu-recovery/c1-native-trainer-v1/failure.json": "0763ccd7d7b6fc37a227b77067dfd9217f25b617fadc1d28625ab204c33016ba",
+    "artifacts/t9-cpu-recovery/c1-native-trainer-v1/invocation.json": "a2a06013e3264dea5b1515fd95e35aa48f29a43ef0cab3afeeeb049fe5085177",
+    "artifacts/t9-cpu-recovery/c1-native-trainer-v1/public-task.json": "7f3b188977b07a18a4aa40fb7fb468a911cea9a756151ef6810b0d0602f2e921",
+    "artifacts/t9-cpu-recovery/c1-native-trainer-v1/supervision.json": "50e32f3a5fe333c5883609a202b150935b26412712415dd72cdeac6f1cf9f067",
+    "artifacts/t9-cpu-recovery/c1-native-trainer-v1/tokenizer-spec.json": "caad9769a274eab4dccf699952b3587472d92b277f50663ed597a88c7a484703",
+    "artifacts/t9-cpu-recovery/c1-native-trainer-v1/tokenizer.json": "fbedcd9ea081a15ce96aa12d0cbbd551e4c1b089d564ffe4d00e01a43c4a33d3"
+  },
+  "native_parent_elapsed_ns": 12944829938,
+  "outer_failure_elapsed_ns": 12980780072,
+  "retry_performed": false,
+  "root_cause_observed": "FrozenJudgeSpec requires parameters.stream is False; probe passed parameters={}; ValidationError before Trainer construction/train.",
+  "schema_version": 1,
+  "scope": "Harness construction failure; no native GRPO/optimizer update/recovery or real trained adapter claim. Original prefixes immutable. Await independent scientific diagnosis before prospective source correction.",
+  "training_started": false
+}

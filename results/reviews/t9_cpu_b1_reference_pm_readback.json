@@ -1,0 +1,82 @@
+{
+  "admitted": 9,
+  "cases": [
+    {
+      "admitted": true,
+      "case_id": "b4-p1024"
+    },
+    {
+      "admitted": true,
+      "case_id": "b4-p1025"
+    },
+    {
+      "admitted": true,
+      "case_id": "b4-p1618"
+    },
+    {
+      "admitted": true,
+      "case_id": "b4-p2048"
+    },
+    {
+      "admitted": false,
+      "case_id": "b4-p2049-reject"
+    },
+    {
+      "admitted": true,
+      "case_id": "b8-p1024"
+    },
+    {
+      "admitted": true,
+      "case_id": "b8-p1025"
+    },
+    {
+      "admitted": true,
+      "case_id": "b8-p1618"
+    },
+    {
+      "admitted": true,
+      "case_id": "b8-p2048"
+    },
+    {
+      "admitted": false,
+      "case_id": "b8-p2049-reject"
+    },
+    {
+      "admitted": true,
+      "case_id": "edge-invisible_length"
+    },
+    {
+      "admitted": false,
+      "case_id": "edge-bad_tail"
+    },
+    {
+      "admitted": false,
+      "case_id": "edge-extra_eos_tail"
+    },
+    {
+      "admitted": false,
+      "case_id": "edge-short_no_eos"
+    },
+    {
+      "admitted": false,
+      "case_id": "edge-bad_mask"
+    },
+    {
+      "admitted": false,
+      "case_id": "edge-masked_stat"
+    },
+    {
+      "admitted": false,
+      "case_id": "edge-nan_stat"
+    },
+    {
+      "admitted": false,
+      "case_id": "edge-bad_vocab"
+    }
+  ],
+  "context_profile_binding_unassessed": true,
+  "decision": "independent_raw_reference_readback_matches_18_literal_cases",
+  "implementation_acceptance": false,
+  "native_or_product_imports": false,
+  "schema_version": 1
+}

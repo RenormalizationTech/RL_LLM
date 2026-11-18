@@ -1,0 +1,138 @@
+{
+  "blockers": [],
+  "changes_to_reviewed_inputs": false,
+  "checks": [
+    {
+      "check": "candidate_is_explicitly_not_authorized",
+      "passed": true
+    },
+    {
+      "check": "one_attempt_exact_integer",
+      "passed": true
+    },
+    {
+      "check": "source_sha256_count",
+      "passed": true
+    },
+    {
+      "check": "source_sha256_all_current_hashes",
+      "passed": true
+    },
+    {
+      "check": "fixed_inputs_sha256_count",
+      "passed": true
+    },
+    {
+      "check": "fixed_inputs_sha256_all_current_hashes",
+      "passed": true
+    },
+    {
+      "check": "installed_source_sha256_count",
+      "passed": true
+    },
+    {
+      "check": "installed_source_sha256_all_current_hashes",
+      "passed": true
+    },
+    {
+      "check": "all68_installed_source_hashes",
+      "passed": true
+    },
+    {
+      "check": "source_review_raw_ref",
+      "passed": true
+    },
+    {
+      "check": "exact68_review_context",
+      "passed": true
+    },
+    {
+      "check": "entire_reference_manifest_in_39_pinned_inputs",
+      "passed": true
+    },
+    {
+      "check": "joint_raw_ref",
+      "passed": true
+    },
+    {
+      "check": "plan_raw_ref",
+      "passed": true
+    },
+    {
+      "check": "input_raw_ref",
+      "passed": true
+    },
+    {
+      "check": "exact_harness4_v3_parent_v2_consumer",
+      "passed": true
+    },
+    {
+      "check": "outer_v2_is_fixed_input",
+      "passed": true
+    },
+    {
+      "check": "child_consumer_exact_call_schema",
+      "passed": true
+    },
+    {
+      "check": "child_harness_matches_gate",
+      "passed": true
+    },
+    {
+      "check": "parent_outer_current_path_alignment",
+      "passed": true
+    },
+    {
+      "check": "fresh_output_and_audit_prefixes",
+      "passed": true
+    },
+    {
+      "check": "no_execution_grant_published",
+      "passed": true
+    },
+    {
+      "check": "all68_wheel_source_hashes",
+      "passed": true
+    },
+    {
+      "check": "candidate_bytes_unchanged",
+      "passed": true
+    }
+  ],
+  "execution_or_semantic_calls": 0,
+  "reviewed": {
+    "results/reviews/capture_s2d_actual_outer_pm_v2.py": {
+      "bytes": 5926,
+      "sha256": "660dad2671b2f279f3ca2c3eb414cb862f4f7861101d188b93c8acd86a517ada"
+    },
+    "results/reviews/consume_s2d_actual_pm_v2.py": {
+      "bytes": 14950,
+      "sha256": "56bce064201ac8df04d3f3e1b32a8d621b7225301b07d469645ba8e5639f4601"
+    },
+    "results/reviews/judge_fixture_s2d_actual_execution_gate_candidate_v1.json": {
+      "bytes": 16186,
+      "sha256": "4f785ccf66a5ac8824efe52af185f8edbd8e24096df2261a57019a97b668e7a8"
+    },
+    "results/reviews/run_s2d_actual_pm_v3.py": {
+      "bytes": 8123,
+      "sha256": "7dac78f231fc16e3877568dbfac6d4e25b229f51a25ecff239a4e0611026c2f4"
+    },
+    "results/reviews/s2d_outer_mechanism_pm_v1.py": {
+      "bytes": 20983,
+      "sha256": "71f61794b9a1152f1e462d38005b112050faf042ab504c9eb43aaac03c439a2a"
+    },
+    "tools/judge_fixture_solver/child_software_adapter.py": {
+      "bytes": 23186,
+      "sha256": "3ec52d7c7d86aab60f29a7fab8d0a415e7d17715f8779970a5c2fc4a65573619"
+    }
+  },
+  "schema_version": 1,
+  "scope": "Read-only current-candidate engineering compatibility; no launch/preflight/core imports",
+  "source_read_findings": {
+    "authorization": "Candidate status is intentionally rejected by launch paths. A separately reviewed authorized gate is required; this is not a candidate compatibility defect.",
+    "limits": "CPU120/AS512MiB/FSIZE16MiB and 180s outer/16MiB/256 entries align.",
+    "outer_binding": "Parent v3 audit identities bind original owned audit/output; outer v2 binds actual stdout receipt and post-fsync closed inventories.",
+    "result_and_COMPLETE": "Child exact result fields and marker match consumer; inventory excludes result/COMPLETE."
+  },
+  "status": "clear"
+}

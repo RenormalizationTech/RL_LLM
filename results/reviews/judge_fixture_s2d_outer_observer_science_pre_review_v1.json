@@ -1,0 +1,38 @@
+{
+  "SG3_checkpoint": {
+    "path": "results/reviews/t9_cpu_t1b_SG3_custody_checkpoint_v1.json",
+    "scope": "Written before outer observer review; custody/carriers/absence/lock sequencing and candidate source-derived setup counts, no actual enrollment or SQL.",
+    "sha256": "76c36dd3671ba0894a95e889d02d4e6974f83edb477dce9056ebd9d153bbe3ac"
+  },
+  "blockers": [
+    {
+      "correction": "Implement or explicitly source-pin a trusted final nofollow bounded inventory/size check after receipt publication using fixed child/audit/receipt locations; bind their expected identities/actual closed inventories and enforce16MiB including receipt. Do not open SQL or mutate immutable evidence, increase caps, or replace source-proven child identities by freshly trusted path-only assertions. Can be delegated to an independently reviewed final consumer only if final gate actually mandates and invokes it before acceptance.",
+      "evidence": "Source has no final inventory/size traversal or independently pinned aggregate-check invocation. The parent reserve algebra gives nominal64KiB headroom, but is not an observed final total check.",
+      "id": "INT-OUTER-SCI-B1",
+      "issue": "Protocol explicitly requires final aggregate evidence including external receipt<=16MiB. Outer code bounds receipt<=64KiB but never counts final parent-audit+child-output+receipt bytes after receipt fsync.",
+      "location": "results/reviews/capture_s2d_actual_outer_pm_v1.py:main after receipt publication",
+      "severity": "medium"
+    }
+  ],
+  "created_utc": "2026-11-18T13:44:41.849326+00:00",
+  "decision": "outer_observer_pre_review_final_aggregate_check_required_before_execution_gate",
+  "execution_clearance": false,
+  "nonblocking_final_gate_precision": [
+    "Use remaining original outer budget when choosing wait timeout if preflight consumes material time; fixed179s relativewait alone is not a hard180s whole-run guarantee. Current post-fsync deadline+actual-tool wall check correctly rejects late outcomes; do not claim hard cancellation/fsync realtime.",
+    "Protocol old acceptance bullet still says checked feasible OR checked infeasible. The later independent-witness clause is stricter for this exact input: checked infeasible is preserved contradiction evidence, never final successful integration. Make this precedence explicit in final grant/audit; witness stays OUTSIDE solver/grant fixed inputs.",
+    "Protocol says acceptedV3 source/wheel and174pins verified; this review does not independently certify that packaging assertion. Exact child/bootstrap/counter/effective-limit source and final installed provenance remain final gate work."
+  ],
+  "positive_checks": [
+    "Outer monotonic anchor precedes gate/source reads; one subprocess.run invocation with179s wait, no retry. Successful final clock includes receipt fsync and directory fsync. External actual outer exit0 and full observed wall<=180 remain required, so parent-exited-zero record alone is not success.",
+    "Exclusive O_CREAT|O_EXCL|O_NOFOLLOW receipt; no overwrite. Source+parent hashes compared against prospective gate before launch. No import-time launch.",
+    "Timeout/parent nonzero cannot be accepted by normal outer return. Parent-death/escaped-session containment is explicitly unproven; subprocess.run timeout may kill only parent, so never infer descendant cleanup on this failure path. Existing parent logs/attempt evidence must remain preserved and no automatic retry."
+  ],
+  "reviewed_sha256": {
+    "results/reviews/capture_s2d_actual_outer_pm_v1.py": "46b8cb6c1b0bfb8e6f3c13c63f70ee52401e3a4197d9f215f74d61c67cd2b3a3",
+    "results/reviews/consume_s2d_actual_pm_v2.py": "56bce064201ac8df04d3f3e1b32a8d621b7225301b07d469645ba8e5639f4601",
+    "results/reviews/judge_fixture_s2d_actual_integration_protocol_proposal_v3.json": "cb3535fa59045a500bcac37103614b92d6a24049063fdd3705b0ab9890dfe0df",
+    "results/reviews/run_s2d_actual_pm_v2.py": "dd6b941bd89d4caf2ca2750df7f524944d9523b6c886f365d9c4ce32458c4a87"
+  },
+  "schema_version": 1,
+  "scope": "Read-only source/protocol inspection only; no imports/launch/preflight/child/core/model/solver/checker/worker calls. Final child source not yet supplied."
+}

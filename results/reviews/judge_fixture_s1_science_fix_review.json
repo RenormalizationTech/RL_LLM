@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "decision": "S1-P1_resolved_S1-P2_partially_resolved_one_remaining_artifact_integrity_blocker",
+  "blockers": [
+    {
+      "id": "S1-P2",
+      "severity": "medium",
+      "source": "src/cmt_rl/private_fixture_transforms.py",
+      "source_sha256": "e427d6436f0dfd8f0b71919b945935f2285bcaa9fbdbc860bf7848f1aa4132a6",
+      "lines": [
+        76,
+        102
+      ],
+      "finding": "Inventory only validates target-anchor/critical/equivalence requirements when attempt.eligible=True. A fresh distinct graded exact-slot attempt with ticks4 can be marked eligible=False/rejection=target_anchor_not_reached, with state=infeasible/selected_indexNone, and still validates. Thus typed artifacts can falsely suppress mathematically eligible fixed attempts.",
+      "reproduction": "Pure complete P1-domain synthetic metadata, correct counts and exact annotation ticks4; matching candidate/hash/annotation digests; exact slot. TransformAttempt(...eligible=False,rejection=\"target_anchor_not_reached\") and a one-attempt infeasible TransformInventory both validate. No problem or truth authority supplied/generated.",
+      "correction": "For EVERY attempt compute expected rejection from frozen decision priority and available validated annotation/bytes: format rejection; duplicate earlier bytes; target ticks mismatch; equivalent not distinct; critical lacks predicate; otherwise None. Require exact rejection/eligible agreement, then first eligible/selected/state consistency. Enforce false rejections as well as false acceptances. Preserve fail inventory and no label-based refill.",
+      "required_regressions": "Correct exact falsely rejected as targetnotreached; critical falsely notcritical; differing equivalent falsely notdistinct; valid other-target rejection; duplicate priority; model_copy/reload attacks. No forged infeasible inventory when any attempt meets its frozen slot."
+    }
+  ],
+  "resolved_findings": [
+    {
+      "id": "S1-P1",
+      "status": "resolved_in_current_source",
+      "basis": "Exact ordered3/12/15/30 coordinate tuple domains, canonical sorted masks, family-specific mandatory/order restrictions and SW symmetric mask pairs, independent counts recomputed from masks/exact. Original illegal99domain and declared7/6count probes nowreject."
+    }
+  ],
+  "S1-P2_closed_parts": "Strict hashes/candidate and annotation digest equality, eligibility-vs-rejection, annotation bindings, contiguous attempt indices, valid selected-index/state/first-eligible checks and positive eligible anchor requirements now enforced. Remaining negative rejection semantics above still block final freeze acceptance.",
+  "RubricSpec": "Copied foreign version/999 bound concern remains cleared by inherited revalidate_instances=always, not an open finding.",
+  "evidence": {
+    "source_review_request": "artifacts/judge-fixtures/s1/implementation/source-review-request-v3.json",
+    "source_request_sha256": "a36a3aed45c46cf7392161dc1dc1feb3e8d9758a76ccf5bb8b63bfc02a703e95",
+    "current_source_pins": {
+      "src/cmt_rl/private_rubric_contracts.py": "6844b2f49460c71bb1865c6965e5f5830d978efb3a0a0ccb225609be3dfdaabc",
+      "src/cmt_rl/private_truth_worker.py": "98381d4e03cb1879c9d91f93f22a0636ea0681ec8370f4788061661f49698376",
+      "src/cmt_rl/_private_truth_worker_entry.py": "ed10aae4433df0ea71a5cdb99488824d984c71be3d78afba7830be7f52b6038b",
+      "src/cmt_rl/private_rubric.py": "6bf8324235e60715d0848fd33e4c9bbab49b7b16f02f7b8c56f8468f36e3e4e3",
+      "src/cmt_rl/private_fixture_transforms.py": "e427d6436f0dfd8f0b71919b945935f2285bcaa9fbdbc860bf7848f1aa4132a6"
+    },
+    "probe": "artifacts/judge-fixtures/s1/science-review/rl_llm_s1_fix_probe.py",
+    "probe_sha256": "66ff8fc3deacaeed52826d3cd516db8e79ef6d5bd8c148fa52068ef1bf2af092",
+    "command": "PYTHONPATH=src:. .venv/bin/python /tmp/rl_llm_s1_fix_probe.py",
+    "test_evidence": "Read52focused schema-fixed passes; root reports355combined and final PM installed audit running. No passing installed audit or final acceptance claimed here.",
+    "independent_execution": "Only small pure contract/annotation fixtures; no oracle/model/generator or broad tests."
+  },
+  "baseline": {
+    "accepted_G4_modules": 53,
+    "unchanged": true
+  },
+  "activity": {
+    "worker_edits": false,
+    "production_rows": false,
+    "new_physics_groups": 0,
+    "models_HTTP_GPU": false
+  }
+}

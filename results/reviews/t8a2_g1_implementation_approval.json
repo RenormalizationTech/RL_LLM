@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "decision": "authorize CPU-only G1 implementation",
+  "scope": [
+    "strict contracts and original-input/format-outcome binding",
+    "immutable public-only prepared judge requests and exact fingerprint/wire bytes",
+    "exact Decimal anchor parsing into integerticks",
+    "generic transport protocol and scripted mocks; tests and isolated packaging"
+  ],
+  "scientific_gate": "cleared for G1 only; all design input pins matched before archival",
+  "reviewed_input_sha256": {
+    "artifacts/t8a2/design.json": "5259af561e5d5faea3d7ebd71ff08b5a12ead09889aba6697b795b77d87ab0b1",
+    "results/reviews/t8a2_design_v2_science_review.json": "67fd0860890d1933e7bdce1118b0516ca3a340828ea23d4a7d1cdee109f9318c",
+    "artifacts/t8a2/reviewed-plan-v2.md": "e41af545cd6193155218cbf5dd612f2d854a924def28c6df848683abf8d32104"
+  },
+  "plan_snapshot": "Reviewed plan frozen at artifacts/t8a2/reviewed-plan-v2.md. Later PM roadmap updates are informational and do not silently alter this G1 scope.",
+  "mandatory": "All conditions in t8a2_design_v2_science_review.json, including shallow-mutation defenses and original binding before every status branch. Preserve accepted T6/T8a1 files and both .venv-core/.venv-t8-core.",
+  "not_in_scope": [
+    "GPU use",
+    "real local/cloud inference",
+    "downloads of model weights",
+    "SQLite/cache/ledger implementation before G2 gate",
+    "production ML/test rows",
+    "new physics groups"
+  ],
+  "handoff": "artifacts/t8a2/g1/handoff.json",
+  "local_judge_policy": "User authorizes CPU work and local-model cross-check planning. Gemma v1 failed, v2 user-interrupted; neither is accepted for training. Multi-model comparison is separate from this mock-only G1 implementation."
+}

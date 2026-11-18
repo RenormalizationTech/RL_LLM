@@ -1,0 +1,171 @@
+{
+  "status": "independent_feasible_witness_found",
+  "input_raw_sha256": "1793caca0856a2b2f73548d153ac10db2ad8b66b727cc8c65c44cdd0e8d9c415",
+  "witness": [
+    {
+      "group_id": "swg-d1990f18dec0623eb9658b6e7ef51cabada673e4d3c60a91aa216ec93c752fba",
+      "slot": "exact",
+      "position": 0,
+      "admitted_sha256": "eb9eccdf8537706087e0a5c291f8987bb0f12ebec74a5ddbc2d47304d967eb86",
+      "map_resource_sha256": "1b9423510cd2f4528d0b892676e07002221e1c4ca67fdca1a59d5851a893da82"
+    },
+    {
+      "group_id": "swg-d1990f18dec0623eb9658b6e7ef51cabada673e4d3c60a91aa216ec93c752fba",
+      "slot": "equivalent",
+      "position": 0,
+      "admitted_sha256": "b493d869e811c94b5384af813679fbe027b6a0782057a37b33c89993647ca870",
+      "map_resource_sha256": "1b9423510cd2f4528d0b892676e07002221e1c4ca67fdca1a59d5851a893da82"
+    },
+    {
+      "group_id": "swg-d1990f18dec0623eb9658b6e7ef51cabada673e4d3c60a91aa216ec93c752fba",
+      "slot": "critical",
+      "position": 0,
+      "admitted_sha256": "309a9b1af508aeeec37b9e99e0a3cdd6b67c5cd90f39d161a2f40014cf5ad550",
+      "map_resource_sha256": "dbf47f3cb961a0ada73b012284245c7d3519e5d5ba8a926cfee2d888ec3762c4"
+    },
+    {
+      "group_id": "swg-d1990f18dec0623eb9658b6e7ef51cabada673e4d3c60a91aa216ec93c752fba",
+      "slot": "base_control",
+      "position": 14,
+      "admitted_sha256": "e48e0f5bdc9809085e045c0e0eeb10c07638e7d4a32c06a3a930a185140868e1",
+      "map_resource_sha256": "deb2d4044d240d92ccfaa6b40d72249be51501907ecd23c04384b4c484bfbaf3"
+    },
+    {
+      "group_id": "swg-d4eb4ad6d5214342e134609cc50508ad194e5cd62750cf4581146d56f4a0e183",
+      "slot": "exact",
+      "position": 0,
+      "admitted_sha256": "067b80ff8fb31bf0297eea505f2c1f9898dbf3b12cfa59d0fc89dd2ad7db57a4",
+      "map_resource_sha256": "2f249dfc58655ff29e6bf25339b2d266217c9bf08ffacdeba951cd0391be5aeb"
+    },
+    {
+      "group_id": "swg-d4eb4ad6d5214342e134609cc50508ad194e5cd62750cf4581146d56f4a0e183",
+      "slot": "equivalent",
+      "position": 0,
+      "admitted_sha256": "f331d0ffcf32f4caace906ccbf24cc7b10790b0887fbb7ebf5d42f6229c1b40f",
+      "map_resource_sha256": "2f249dfc58655ff29e6bf25339b2d266217c9bf08ffacdeba951cd0391be5aeb"
+    },
+    {
+      "group_id": "swg-d4eb4ad6d5214342e134609cc50508ad194e5cd62750cf4581146d56f4a0e183",
+      "slot": "critical",
+      "position": 0,
+      "admitted_sha256": "2ec6ac68e9158d35c5a0ca6b1db17c4474f6faffefe6bbdcb50eb6f015fc2b4f",
+      "map_resource_sha256": "45f9531107b6b1b0756e4036b9b965d2bc4fc458e04fb5cbefb253f226ea080f"
+    },
+    {
+      "group_id": "swg-d4eb4ad6d5214342e134609cc50508ad194e5cd62750cf4581146d56f4a0e183",
+      "slot": "base_control",
+      "position": 8,
+      "admitted_sha256": "7302938334f0073011b325fab686160b99d693a57dd4e1e401cc8a0c3459767b",
+      "map_resource_sha256": "afa992d5eb25d3b53713355a5bf22d78ee9925da329b251c6a84d87d05391682"
+    },
+    {
+      "group_id": "swg-d4eb4ad6d5214342e134609cc50508ad194e5cd62750cf4581146d56f4a0e183",
+      "slot": "panel_p1_75",
+      "position": 2,
+      "admitted_sha256": "c3bc70584e189490f949c1316e1bda0478f378bd173dca19c24c90e09e7f2fa2",
+      "map_resource_sha256": "33decca37234eef958649d5cd075c86594b59d4f89225769e57ce441c1a45ba8"
+    },
+    {
+      "group_id": "swg-7aa94cb5599e350d9d45bc2292f0e018b0a7e7f904f1c97c472406b06605a21b",
+      "slot": "exact",
+      "position": 0,
+      "admitted_sha256": "6857a828e13e99e7e0b69e6e4be412757e1a6af9bf12866439b0ae72839ae04d",
+      "map_resource_sha256": "c6e839847ccfa1c73aa037a1cb3760c27f68704ecb4c25b0f4328ec9c2544b05"
+    },
+    {
+      "group_id": "swg-7aa94cb5599e350d9d45bc2292f0e018b0a7e7f904f1c97c472406b06605a21b",
+      "slot": "equivalent",
+      "position": 0,
+      "admitted_sha256": "a2e51965a0cf30d870ec4b502e1476e33603cacc407be45d3cdefa349aeadd66",
+      "map_resource_sha256": "c6e839847ccfa1c73aa037a1cb3760c27f68704ecb4c25b0f4328ec9c2544b05"
+    },
+    {
+      "group_id": "swg-7aa94cb5599e350d9d45bc2292f0e018b0a7e7f904f1c97c472406b06605a21b",
+      "slot": "critical",
+      "position": 0,
+      "admitted_sha256": "956fade7f6431051660f81181ea6d6d637774ff65bdae4cd30e41c1ae1351bbd",
+      "map_resource_sha256": "5e097d7c147f496504771755054b85b6f7773fa41297e6502fcd74b6e5cbefc0"
+    },
+    {
+      "group_id": "swg-7aa94cb5599e350d9d45bc2292f0e018b0a7e7f904f1c97c472406b06605a21b",
+      "slot": "base_control",
+      "position": 0,
+      "admitted_sha256": "1a6293d35adc7d78d18ff6d3880566f75d53a2700a949a51abae7dda9be5f29b",
+      "map_resource_sha256": "3e84c4e6522750c6bbe652ec5712ed6e6728591fc0c1c1beeca78e91578aa991"
+    },
+    {
+      "group_id": "swg-7aa94cb5599e350d9d45bc2292f0e018b0a7e7f904f1c97c472406b06605a21b",
+      "slot": "panel_sw_25",
+      "position": 0,
+      "admitted_sha256": "9eed1be7c527655ee6fb7392bd56feae1c41efea9f2eb7c6e4404a3fb34ce6d7",
+      "map_resource_sha256": "e832c7794b4453ae1f37b9f8625317e2c4fa904af4ade459fea77ed6f68abc3b"
+    },
+    {
+      "group_id": "swg-7aa94cb5599e350d9d45bc2292f0e018b0a7e7f904f1c97c472406b06605a21b",
+      "slot": "panel_sw_50",
+      "position": 0,
+      "admitted_sha256": "51453dc915fd266df372265a1dfcc12ecc10fbf19af63c00200a1ff7fb0af500",
+      "map_resource_sha256": "3757b03a89b6eeae64970374664a29a827127982333ed04cc81efd541061b70a"
+    },
+    {
+      "group_id": "swg-6f3952831061af8ae9bb729b356a632276078e330b66088c1f5e32a22ea88974",
+      "slot": "exact",
+      "position": 0,
+      "admitted_sha256": "0fd31249b59d5dfb48e7c8463bea6982f1479e20657e9f3577b525a16d7713fb",
+      "map_resource_sha256": "75c5786bff34752fd0639b68b119d6f4d7a0f00eee39ea05e9f357344e1994d1"
+    },
+    {
+      "group_id": "swg-6f3952831061af8ae9bb729b356a632276078e330b66088c1f5e32a22ea88974",
+      "slot": "equivalent",
+      "position": 0,
+      "admitted_sha256": "45780657288b37910e1c95c697d0c76cda71fdaec9f8dfe1531bba7ab172f1f4",
+      "map_resource_sha256": "75c5786bff34752fd0639b68b119d6f4d7a0f00eee39ea05e9f357344e1994d1"
+    },
+    {
+      "group_id": "swg-6f3952831061af8ae9bb729b356a632276078e330b66088c1f5e32a22ea88974",
+      "slot": "critical",
+      "position": 0,
+      "admitted_sha256": "b90ddc1409a06091b8c0142872ef173606b51c392114302affcc7ec4606d8805",
+      "map_resource_sha256": "37f7ee5bcebfca4e1fa31290221005910b14b2b8131bfd7d72444a2678994644"
+    },
+    {
+      "group_id": "swg-6f3952831061af8ae9bb729b356a632276078e330b66088c1f5e32a22ea88974",
+      "slot": "base_control",
+      "position": 4,
+      "admitted_sha256": "85590c22edb92187b80345342375835c703142c962edde844b00cee7c3311bd2",
+      "map_resource_sha256": "5f9a52718e74d2313d1e3149dac3344be3f139898ad4a58f6cd562e0e78378e2"
+    },
+    {
+      "group_id": "swg-fcba457ce0e688be7ba811d9c90d7050956e2ee62a38698ddbb92261db885d96",
+      "slot": "exact",
+      "position": 0,
+      "admitted_sha256": "39a23795af6ba4fae82619f389dad6cf86a5fb471c9e87bbbb95c192fdcc4638",
+      "map_resource_sha256": "423fe877bd92b4649ebe9e60e6114d9c1ee3e09bbbf7a54aa5e483bd340ec101"
+    },
+    {
+      "group_id": "swg-fcba457ce0e688be7ba811d9c90d7050956e2ee62a38698ddbb92261db885d96",
+      "slot": "equivalent",
+      "position": 3,
+      "admitted_sha256": "c1d16366dcac95be698786f318c5919b135d3b001736c2424d8703170b7e7ce1",
+      "map_resource_sha256": "423fe877bd92b4649ebe9e60e6114d9c1ee3e09bbbf7a54aa5e483bd340ec101"
+    },
+    {
+      "group_id": "swg-fcba457ce0e688be7ba811d9c90d7050956e2ee62a38698ddbb92261db885d96",
+      "slot": "critical",
+      "position": 16,
+      "admitted_sha256": "0b4ed93c0ca633c31b13023251783252bef31aa3d8d656278fac85b9a2f9bad4",
+      "map_resource_sha256": "5e0b56eaba83b69148e5bd8a075ccf6326eafb1b8207750e4e1b3039867b27fa"
+    },
+    {
+      "group_id": "swg-fcba457ce0e688be7ba811d9c90d7050956e2ee62a38698ddbb92261db885d96",
+      "slot": "base_control",
+      "position": 16,
+      "admitted_sha256": "7a3cb765c84f8a5ceaa70aa67282e20a79db10fbde804293c5b5c68f94039743",
+      "map_resource_sha256": "3e196190bd37b253e1aeb9e443b01d477676a498d3e0355c137e91d3ef5b5220"
+    }
+  ],
+  "node_visits": 29,
+  "elapsed_ns": 9652024,
+  "product_solver_checker_calls": 0,
+  "scope": "One valid software-only witness; no canonical-optimum claim. Never supplied to actual product solver; frozen existing quotas/candidates only."
+}

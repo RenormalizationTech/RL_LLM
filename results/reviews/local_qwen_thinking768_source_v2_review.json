@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "decision": "clear_preparation_and_native_render_only",
+  "blockers": [],
+  "resolved_finding": {
+    "id": "Q768-S1",
+    "status": "resolved",
+    "evidence": "New helper adds unique with AST identical to original pinned duplicate-key-rejecting function. Existing six HTTP/helper functions unchanged. Runner changes from archived version only its helper SHA. Actual runner score parse statements passed all11 smoke cases at Decimal context precision2 and28."
+  },
+  "source_history": "All three archived v1 file hashes match current source_history and original negative review; historical negative review preserved. No campaign attempt is being replaced.",
+  "checks": {
+    "source_pin_count": 32,
+    "source_history_pin_count": 3,
+    "all_pins_match": true,
+    "actual_runner_parser_checks": 22,
+    "all_three_public_requests_match_M1_except_num_predict": true,
+    "original_deadline_and_native_gate_logic_unchanged": true
+  },
+  "clearance": {
+    "preparation": true,
+    "native_render_and_tokenization_only": true,
+    "inference": false,
+    "required_next_gate": "Actual immutable execution pins, exact M1 open-thinking native prompt equality, three renders/six tokenizes, tokenizer maxcount+768+128<=4096, CPU-only/no-spec/owned-runtime evidence and remaining original3000s budget require separate scientific/PM runtime clearance before any inference."
+  },
+  "protocol_conditions": [
+    "Official pinned Qwen manifest; thinking true768 total thinking+final tokens, context4096,CPU4,num_gpu0,draft0,unchanged public messages and five-anchor schema.",
+    "Three original known excluded software observations, no retries/replacements; length/timeout/malformed results unavailable and retained, no thought salvage.",
+    "Absolute900s per-request deadline limited by original3000s campaign anchor, including rendering/loading/reviews; no deadline reset.",
+    "No production role data, private expected/reference inputs, calibration/training claim or automatic launch beyond the cleared preparation/render phase."
+  ],
+  "parser_checks": [
+    {
+      "precision": 2,
+      "raw": "{\"score\":0}",
+      "accepted": true
+    },
+    {
+      "precision": 2,
+      "raw": "{\"score\":0.25}",
+      "accepted": true
+    },
+    {
+      "precision": 2,
+      "raw": "{\"score\":0.5}",
+      "accepted": true
+    },
+    {
+      "precision": 2,
+      "raw": "{\"score\":0.75}",
+      "accepted": true
+    },
+    {
+      "precision": 2,
+      "raw": "{\"score\":1}",
+      "accepted": true
+    },
+    {
+      "precision": 2,
+      "raw": "{\"score\":0,\"score\":1}",
+      "accepted": false
+    },
+    {
+      "precision": 2,
+      "raw": "{\"score\":0,\"sc\\u006fre\":1}",
+      "accepted": false
+    },
+    {
+      "precision": 2,
+      "raw": "{\"score\":true}",
+      "accepted": false
+    },
+    {
+      "precision": 2,
+      "raw": "{\"score\":\"1\"}",
+      "accepted": false
+    },
+    {
+      "precision": 2,
+      "raw": "{\"score\":0.750000000000000000001}",
+      "accepted": false
+    },
+    {
+      "precision": 2,
+      "raw": "{\"score\":1e-9999}",
+      "accepted": false
+    },
+    {
+      "precision": 28,
+      "raw": "{\"score\":0}",
+      "accepted": true
+    },
+    {
+      "precision": 28,
+      "raw": "{\"score\":0.25}",
+      "accepted": true
+    },
+    {
+      "precision": 28,
+      "raw": "{\"score\":0.5}",
+      "accepted": true
+    },
+    {
+      "precision": 28,
+      "raw": "{\"score\":0.75}",
+      "accepted": true
+    },
+    {
+      "precision": 28,
+      "raw": "{\"score\":1}",
+      "accepted": true
+    },
+    {
+      "precision": 28,
+      "raw": "{\"score\":0,\"score\":1}",
+      "accepted": false
+    },
+    {
+      "precision": 28,
+      "raw": "{\"score\":0,\"sc\\u006fre\":1}",
+      "accepted": false
+    },
+    {
+      "precision": 28,
+      "raw": "{\"score\":true}",
+      "accepted": false
+    },
+    {
+      "precision": 28,
+      "raw": "{\"score\":\"1\"}",
+      "accepted": false
+    },
+    {
+      "precision": 28,
+      "raw": "{\"score\":0.750000000000000000001}",
+      "accepted": false
+    },
+    {
+      "precision": 28,
+      "raw": "{\"score\":1e-9999}",
+      "accepted": false
+    }
+  ],
+  "pins": {
+    "results/reviews/probe_local_judge_http900.py": "83efe18b9020a0a9f6875caf82b47d310614d9673ef4464fd0b4bd3f1da9ec74",
+    "results/reviews/probe_local_qwen_thinking768.py": "f3c56435c62fa2f2549288ef4dbc43f0d8f7ddc329f214e4eaa7d546d716b403",
+    "results/reviews/local_qwen_thinking768_protocol.json": "eca5e8a065e718d07ecfabcd90e0a91dfc1b55d6a4a9c0f2db25a81495b45b88",
+    "results/reviews/local_qwen_thinking768_parser_smoke.json": "a86893ae5b7e66b08abc6adce1eda54632f0cc5d8c2953b3d55e585d950e097a",
+    "results/reviews/local_qwen_thinking768_source_review.json": "a077acf5aa51db6886d6ef5d8e9bd56b08b423019a5a2100080ace99fdbe5853"
+  },
+  "activity": {
+    "HTTP_calls": 0,
+    "model_inference": false,
+    "service_start": false,
+    "GPU": false,
+    "production_views": false,
+    "source_edits": false,
+    "pure_offline_actual_parser_checks": true
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "decision": "accept optional P1 guidance proposal only; no campaign or runtime support authorized",
+  "proposal_sha256": "20c9ad949a3e561645327128aea4d22c9c5257595435334362358599d4d7ef5b",
+  "mathematics": "Uninstantiated nondegenerate P1 formula handles Hermitian complex couplings, signed target gaps and non-target degeneracy; existing scalar scoring decisions unchanged.",
+  "privacy": "No instantiated Hamiltonian entries, required coefficients/masks, fixture labels or prior model responses in proposed public addendum.",
+  "byte_checks": "All source pins/string lengths/hashes and exact append composition verified. New system2779bytes exceeds prior2048 native-prompt byte screen; any future protocol must freeze a larger conservative byte screen BEFORE preparation and independently satisfy4096token context guard, never silently shorten after calls.",
+  "priority": "G4/S1 offline implementation first. Any later single-factor software trial needs separate source/native/runtime gates and new request identity; not fullfamily or training qualification."
+}

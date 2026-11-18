@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "decision": "approve_C1_source_implementation_only",
+  "inputs_sha256": {
+    "results/reviews/t9_cpu_c1_trainer_design_v3.json": "fa331faf6f8404c95b5925d61e176caf41b45255eb20abf93362ec4d7dc9d3a9",
+    "results/reviews/t9_cpu_c1_design_closure_science_review.json": "891e73f57221aaf26d2efb5fddee6f96adfb414caa3e56b2b08564ea399e0877",
+    "results/reviews/t9_cpu_c1_token_reference.json": "ae969a1bb8f24c56269f4de2512ce83bb2b601d00c2a14e8d1044933c263b951"
+  },
+  "source_files": [
+    "tools/t9_cpu_recovery/c1_trainer_probe.py",
+    "tools/t9_cpu_recovery/run_c1_trainer_probe.py"
+  ],
+  "tests": [
+    "tests/test_t9_cpu_c1_metadata.py",
+    "tests/test_t9_cpu_c1_supervision.py"
+  ],
+  "scope": "New CPU-only probe/supervisor, stdlib import-safe metadata and harmless subprocess supervision tests. Preserve all accepted source, environments and artifacts. No native execution without separate source review and execution approval.",
+  "limits": {
+    "attempts": 1,
+    "wall_seconds": 180,
+    "aggregate_bytes": 16777216,
+    "log_bytes": 1048576,
+    "failure_reserve_bytes": 65536
+  },
+  "native_execution_authorized": false,
+  "GPU_authorized": false
+}

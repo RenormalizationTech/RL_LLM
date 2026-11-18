@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "decision": "approve narrow CPU S1b source and synthetic tests",
+  "science_sha256": "1f35a2de440b9ea6c9d0e112f907b819958c49ede87e65e48ebf0e015eed1344",
+  "new_files": [
+    "tools/t9_cpu_recovery/state_bytes.py",
+    "tests/test_t9_cpu_state_bytes.py"
+  ],
+  "conditions": [
+    "exact FrozenStateContext type/fieldset and strictNone/intlengths revalidated at eachpublicAPI; expectedcursor separatelyclosedvalidated before hash, same logicalstep, max4096bytes. Dataclasscopies/constructors/status cannotbeauthority.",
+    "For optional1-of2 RNGlengthpins, check whichever exists; rng_length_constraints_checked=True onlyforRNGwhenBOTHpins supplied andmatched. Neither flag nor4bytegolden establishes nativecompatibility.",
+    "Returnimmutableboundedraw/canonicalbytes/scalars withfixedfalseexecutionflags, no mutableJSONtree or deserializednative object. Preservefullwronghash/unavailable evidence; wronghash mustnot reachrawJSONdecoder."
+  ],
+  "native_model_execution": false,
+  "accepted_source_edits": false,
+  "production_rows": false
+}

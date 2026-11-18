@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "decision": "accept narrow existing-oracle resource preflight evidence",
+  "report_sha256": "2f8b85a75368d7b4ce6906cc91b73b72b4269d3b7587d55382f03ffdc63aa41a",
+  "cases": 6,
+  "families": {
+    "p1": 2,
+    "sw": 2,
+    "normal_order": 2,
+    "hp": 0
+  },
+  "limits": {
+    "fresh_process_each_case": true,
+    "CPU_seconds": 2,
+    "wall_seconds": 3,
+    "address_bytes": 536870912,
+    "one_thread_environment": true,
+    "CUDA_VISIBLE_DEVICES": "-1",
+    "retries": 0,
+    "relaxations": 0
+  },
+  "maximum_fresh_wall_seconds": 0.8174031679518521,
+  "maximum_framed_certificate_bytes": 2032,
+  "verification": "All source/runtime/input-history/evidence pins, captured result objects and certificate sizes/hashes verified independently; no oracle rerun.",
+  "limits_of_acceptance": "Six existing excluded anchors only, HPnotmeasured. No S1 authority/certifier, arbitrary-domain resource coverage, production-role or judge qualification. Initial harness-only failures preserved."
+}

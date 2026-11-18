@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "status": "T9-S0-P1owned-input/stage-verification fix ready for independent review;39targetedtests/lintpassed",
+  "pins": {
+    "tools/t9_cpu_recovery/contracts.py": "d5de3feffcb97a5d1d67923f9863e0cea84cbcfd61b6f6275934983142e68296",
+    "tools/t9_cpu_recovery/artifacts.py": "2fa39af2a1c5c3dd373b608877a9cf3a5877321832cc2ee7962a0c791960a159",
+    "tests/test_t9_cpu_recovery_contracts.py": "6c79033091776e00c91942112de90237aef6e4d6d8d433d64e3ddf5e8503f544",
+    "tests/test_t9_cpu_recovery_artifacts.py": "1afce8ad83340d603161329079e4fd44de9a9dfe343a36d754283ab80955a013",
+    "artifacts/t9-cpu-recovery/s0-pytest-mutation-fixed.txt": "921f62478ea35d83d8396e8d34fca2fd8cf1199f57e4d6500534c6f75e7df5f8",
+    "results/reviews/t9_cpu_s0_science_pre_review.json": "1634fede3fbe2ae7d2a9796dd94c695ac8cf1ba5a7a9c25c1b267bcaaead7be6"
+  },
+  "fixes": [
+    "Manifest deepcopy occurs before validation; files mapping copied before validation/writerwait; all values exactimmutablebytes; refs copied at read/graph/inspect boundaries.",
+    "Full staged byte/manifest/hash/file-set check before finalrename; failures retain staged evidence, no corrupt final.",
+    "Imported commit chains reject reused logicalupdate identity, in addition to publication conflict checks."
+  ],
+  "tests": "Deterministic lockwait payload value/keyset/manifest/nestedref mutations, caller mutation during canonicalization, stagedcorruption, two-process childcommit race, transitivegraph metadata and imported reusedUUID; pure opaquebytesonly.",
+  "limits": "No actualtensor/G4proof/training/cursorvalue or modelsemantics validated; read-only inspection/immutableopaquecontrolstorage only.",
+  "pre_review_history": "artifacts/t9-cpu-recovery/s0-pre-review-source"
+}

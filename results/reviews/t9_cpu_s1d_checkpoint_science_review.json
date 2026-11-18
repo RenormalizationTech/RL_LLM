@@ -1,0 +1,34 @@
+{
+  "blockers": [],
+  "decision": "accept_narrow_S1d_static_eight_leaf_checkpoint_byte_validation",
+  "evidence": {
+    "candidate_declared_source_test_evidence_pins_match": true,
+    "focused_tests_reported": 26,
+    "frozen_baseline_pins_unchanged": 88,
+    "independent_stdlib_checks": 25,
+    "native_imports": false,
+    "source_test_snapshot_match": true
+  },
+  "reviewed_sha256": {
+    "artifacts/t9-cpu-recovery/s1d-handoff-v1.json": "739d7cb37584f847736742f3f2b47557a7c0fdc60fa086b19c709dcf28b19c20",
+    "artifacts/t9-cpu-recovery/s1d-pytest-final.txt": "b5da95a84ed86a4edf249fda68d972399fd799ce1a66a7ee49e3e1f25ed733d3",
+    "results/reviews/audit_t9_cpu_s1d_science.py": "eb8b9c8f086de2d2a48345a26f7411d6581360287cfbaeb9e04e47b18fac4f11",
+    "results/reviews/t9_cpu_checkpoint_reference.json": "63e21fb9aa6950818c5b2f9a89ef38bad88614b638c46c1f0354512cac236651",
+    "results/reviews/t9_cpu_s1d_checkpoint_design_science_review.json": "b510d87a24d2ee4e5ff1f47351a0f25498e2bec6a5ad67380544cb4fcb1c8b80",
+    "tests/test_t9_cpu_checkpoint_bytes.py": "694bab48d8d8fb62b9a1403de84b8b58f9f9e14b5f146c6b127464da0048e3d2",
+    "tools/t9_cpu_recovery/checkpoint_bytes.py": "dc6b7fcee4ee9d065aca2b1c02418886eef7331838446219e39627176e595080"
+  },
+  "schema_version": 1,
+  "scope_limits": [
+    "Eight supplied immutable byte leaves and structural checkpoint metadata only.",
+    "No executable graph/committed-head/G4sealed-proof verification, native RNG state validation/restoration, checkpoint restore, optimizer trajectory, model/training/GRPO/recovery acceptance.",
+    "No broad suites/native reruns/production access. Prior failed histories and allaccepted source/env baselines remain frozen."
+  ],
+  "source_review": {
+    "bindings": "Unchanged accepted S1c config, S1a tensor layouts and S1b state context checks. Recomputed base semantic identity fixed to literal38a02275..., reference==base, exact acyclic three-field policy hash and supplied expected manifest ref checked. Both literalpackets match.",
+    "flags": "runtime_compatibility_unassessed and graph_verification_unassessed fixedTrue; G4_proof_verified,restore_authorized,training_authorized fixedFalse. No store/load/native/model/IO/actualproof imports or calls.",
+    "hash_first": "Manifest size/SHA/domain ObjectID checked before S0parse. All8leafsize/SHA checks finish before ANY actualleafvalidator; independently corrupted everyrawleaf in both step0/3packets with allleafvalidators trapped.",
+    "snapshot": "Exact8name/bytes mapping privately copied, type/individual+aggregate bounds checked before context consumption. Nested exact contexts freshly reconstructed. Mutation during first configvalidator cannot change owned mapping/run/config/state expectations or returned immutable tuples.",
+    "static_limits": "Step3 unresolved producerrefs remain graphunassessed. All-zero structurallyvalid RNG can pass with correct rawrebinding but never gains native/restore authority. Arbitraryfinite adapterstate with correct policy likewise is static evidence; trajectory is not asserted. Python constructors/copies/records are metadata, not capabilities."
+  }
+}

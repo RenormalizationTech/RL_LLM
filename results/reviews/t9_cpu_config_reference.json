@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "scope": "Fixed prospective CPU harness configuration only; no native execution gate",
+  "generator_sha256": "b4f1cf958082fc63732d91aa49a2ed8d5fafe82ed27cc23b5fbbe89bc0eb60f4",
+  "input_sha256": {
+    "results/reviews/t9_cpu_generation_token_authority_addendum.json": "0fd9179d13b2bee3a4d4b0ea0c29b7881aa2e791053db6a3086a512264aafa4d",
+    "results/reviews/t9a_cpu_compatibility_recovery_design_v2.json": "fdc2849e608ffff7db9d415535cf51743c238cd5c1fafc2e9fea2d2f963154f2",
+    "artifacts/t9-cpu-recovery/native-layouts-v1/report.json": "0a6601e4434e7e8daf5541a45a4d5a57aa0b4ce931e13febfba056db3eec53e2"
+  },
+  "profile_path": "artifacts/t9-cpu-recovery/config-reference-v1/profile.canonical.json",
+  "profile_bytes": 4023,
+  "profile_sha256": "8b1109cdcea58dbdaf7dfc92f55e88ead9673b5b394a42eb07f6374d77409a46",
+  "vectors": [
+    {
+      "path": "artifacts/t9-cpu-recovery/config-reference-v1/config-0.json",
+      "context": {
+        "protocol": "t9cpu-config-context-v1",
+        "source_sha256": {
+          "harness_source": "1111111111111111111111111111111111111111111111111111111111111111"
+        },
+        "runtime_sha256": {
+          "dependency_lock": "2222222222222222222222222222222222222222222222222222222222222222"
+        }
+      },
+      "bytes": 4229,
+      "sha256": "19b47a83f436e68c3ad60ceff51f674e7bafa16306fd96a69138ec7613d3f698",
+      "context_sha256": "9eeacb07810bde5e1541f49fca8b277d0308e6ee2d1e43c785a455043feff455"
+    },
+    {
+      "path": "artifacts/t9-cpu-recovery/config-reference-v1/config-1.json",
+      "context": {
+        "protocol": "t9cpu-config-context-v1",
+        "source_sha256": {
+          "harness_source": "1111111111111111111111111111111111111111111111111111111111111111"
+        },
+        "runtime_sha256": {
+          "dependency_lock": "3333333333333333333333333333333333333333333333333333333333333333"
+        }
+      },
+      "bytes": 4229,
+      "sha256": "57517887a237c770a8671f287bff9daeeeffd564108b0f81654e3cb07d02f536",
+      "context_sha256": "c589e402e5de88d2da2cf4be4fbd070c7f749e1024084181f69e57924e829577"
+    }
+  ],
+  "source_runtime_claims": "Dummy expected labels/hashes only; no filesystem attestation/execution authority",
+  "native_model_or_restoration_calls": 0,
+  "production_rows": false
+}

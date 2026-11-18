@@ -1,0 +1,26 @@
+{
+  "Ruff": "passed",
+  "admitted_raw_cases": 9,
+  "decision": "accept_B1_static2048_profile_token_stats_bytes",
+  "evidence_sha256": {
+    "artifacts/t9-cpu-recovery/b1-implementation/handoff.json": "be1057352da46b9cf60bab6806aa62ea452025d19aebda9c58d05baf29d21a83",
+    "results/reviews/t9_cpu_b1_independent_profile_reference_v1.json": "f10968cc328a0b98e1142a5efd063a6ea00fc871c2b0eb1e3b9b6e1595d3877f",
+    "results/reviews/t9_cpu_b1_independent_token_reference_v1.json": "756daca78976bf5c7a743d5c0bf2c47e8c36f72323d1c83feebf729418f50a2e",
+    "results/reviews/t9_cpu_b1_pm_source_audit.json": "cd9ea56778e1b539574dfb2851f939b9ecda58c3937033ed4528d6f81ffc8fe0",
+    "results/reviews/t9_cpu_b1_reference_pm_readback.json": "2cc7b4eb5e270a1315c261470b89edae6b420ca5dc855d9d91692132405d9de2",
+    "results/reviews/t9_cpu_b1_source_science_review.json": "f242bf1bf7c4b62cdb9705d12eeebeabb4b5e88c92e8aea7cfeed85f7b214797"
+  },
+  "focused_tests": 94,
+  "independent_profiles": 4,
+  "independent_raw_cases": 18,
+  "native_execution_authorized": false,
+  "rejected_raw_cases": 9,
+  "schema_version": 1,
+  "scope": "New typed2048 byte contexts and fixed mode/K profiles only; all acceptedold1024 tools/core/env and C1failedhistory frozen. No native model/runtime/graph/G4/restore/training authority.",
+  "source_sha256": {
+    "tests/test_t9_cpu_profile_2048.py": "170b7cc02888195c6a789442e8270aa75802bd4de0d899428b4d58ab937b0963",
+    "tests/test_t9_cpu_token_bytes_2048.py": "67a1d296a8a17d0eface8dfea2117115525f8211638010402627532aab342fb9",
+    "tools/t9_cpu_recovery/profile_2048.py": "f3b007a0be26155bad93d5eba160ed4524723148cc4091a01051ddb15d96f677",
+    "tools/t9_cpu_recovery/token_bytes_2048.py": "46d7c6caf91569afa4a9111ac56d92e62500e86044ec44e7ff11853d68aa363e"
+  }
+}

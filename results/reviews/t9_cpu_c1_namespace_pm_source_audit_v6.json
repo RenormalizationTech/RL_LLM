@@ -1,0 +1,16 @@
+{
+  "decision": "independent_PM_h6_namespace_only_AST_allfourfiles_verified",
+  "fresh_scoped_tests": 3,
+  "handoff_sha256": "18d092c590cab98b80fde100a72e55fa6db93429218171d80db5fa36293b10a6",
+  "historical_fullsuite_rerun": false,
+  "historical_fullsuite_tests": 41,
+  "native_AST_changes": false,
+  "native_execution_authorized": false,
+  "schema_version": 1,
+  "source_sha256": {
+    "tests/test_t9_cpu_c1_metadata.py": "9bf7107bd15fd8ee73a13609c9254c1fb11e6a270a2dc158e8fdf2413ae93345",
+    "tests/test_t9_cpu_c1_supervision.py": "342f0cdab775e74d88f264d8915c7ed8b1612cce3d055a7c41c61843be1094a3",
+    "tools/t9_cpu_recovery/c1_trainer_probe.py": "7507dfc7fe385c97e955ec51e5467bcf9d781d435aacbcd5ee144ea9c8949a29",
+    "tools/t9_cpu_recovery/run_c1_trainer_probe.py": "58c347f328150fe2567ceec0ea4cb973dfa20f325f393a5b1138ca624fda7a6b"
+  }
+}

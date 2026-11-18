@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "decision": "accepted T9 CPU S1b static state bytes only",
+  "source_and_test_sha256": {
+    "tools/t9_cpu_recovery/state_bytes.py": "740ecaf8d84a2a0984a37975d675419cd602229b36c60cdd2c6426c6a48a33d8",
+    "tests/test_t9_cpu_state_bytes.py": "b7d8526f49da5a6d0680f3d7c1485a86a4f11967ec501a151a5c7c629af2f176"
+  },
+  "handoff_sha256": "4ee27dcd8a1c482801f641cbd786b12c1a0352c422ea3ad94cece52cc804ea24",
+  "science_sha256": "349461d3d601a63a700e426c1bfe1a30ce7c92defc67737d9886c49c636fae40",
+  "focused_tests": 61,
+  "independent_science_cases": 23,
+  "S0_S1a_unchanged": true,
+  "accepted_core_modules_unchanged": 60,
+  "scope": "Only1newstatebytesmodule+1test accepted. No config/tasks/bundle/tensorcrossleaf/nativeRNG/optimizer/schema interoperability or actualcheckpoint/training/recovery proof. Later runtimecontext/authority must independently rehash/revalidate andrestore only underseparate gate.",
+  "blockers": [],
+  "native_model_or_restore_accepted": false,
+  "GPU_authorized": false,
+  "frozen": "state_bytes.py, its test and s1b-source-v1 immutable; next source separate"
+}

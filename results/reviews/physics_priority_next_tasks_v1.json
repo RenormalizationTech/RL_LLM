@@ -1,0 +1,114 @@
+{
+  "accepted_starting_point": {
+    "G1_G4": "Public-only requests, exact numeric-score admission, cache/fresh-observation separation and complete reward vectors accepted. Reuse these interfaces; no further recovery infrastructure required for the next planning tasks.",
+    "S2d": "Actual software-only adapter interop accepted on7 manual/excluded anchors,49 catalogs/1183 positions,5 primary groups and23 selected rows. This is a software fixture demonstration, not50-group calibration or qualified-judge evidence.",
+    "T1_T6": "Package and exact bounded verifier families accepted;1640 certified disjoint-group dataset accepted. This validates the benchmark construction, not model learning or general CMT transfer.",
+    "judge": "Low-thinking Qwen passed only3 known excluded P1 software finals. Neither cross-family calibration nor untouched acceptance has passed. Do not use it as a qualified RLAIF reward model yet."
+  },
+  "executed_here": {
+    "GPU": 0,
+    "LLM_inference": 0,
+    "SQL": 0,
+    "core_proof_or_worker_calls": 0,
+    "new_fixture_materialization": 0,
+    "production_question_or_answer_views_opened": 0
+  },
+  "infrastructure_stop": {
+    "StageB_C_D": "Binder remains unexecuted; no runtime enrollment, fixture setup or443campaign expansion/execution.",
+    "T1b": "Finish only the already-granted corrected-source/mock review against preserved V1 findings, then freeze the record. V1 remains blocked pending corrected candidate; no actual proof qualification implied.",
+    "excluded_next_work": [
+      "New checkpoint/recovery assurance program",
+      "New custody/runner mechanisms",
+      "GPU allocation or training",
+      "LLM/judge inference or model downloads",
+      "Opening production/test question views in this planning task"
+    ]
+  },
+  "no_calendar_limits": true,
+  "objective": "Move the next work toward scientific reward validity, independent graded fixtures and interpretable evaluation; retain narrow P1/SW/single-mode boson scope.",
+  "ordered_tasks": [
+    {
+      "activity": "Source/known-software-fixture review only; no model calls.",
+      "deliverable": "One table per family: public assumptions/conventions, exact answer equivalence, informative components, critical errors and independent evaluation route. Reuse existing examples and fixture IDs; no new physics families or generators.",
+      "depends_on": [
+        "Accepted exact P1/SW/boson contracts",
+        "Accepted public request and grading interfaces"
+      ],
+      "id": "PH1",
+      "pass_criteria": [
+        "RLVR returns1 only for complete retained-order exact correctness; every physically incorrect, format-valid final returns0. Infrastructure unavailability remains unavailable, never policy0.",
+        "SW comparisons retain fixed basis/gauge and all matrix coefficients; boson comparisons cover all shifts/orders, zero outputs and cutoff artifacts.",
+        "RLAIF sees public problem and extracted final only; private truth/masks/labels and verifier outcomes stay exclusively in offline evaluation. Format validity alone conveys no physical correctness.",
+        "Partial-credit rules preserve exact-first, critical sign/target/basis/order0 and family-reachable anchors; zero-informative-core tasks remain binary."
+      ],
+      "task": "Freeze a compact physics reward and claim matrix"
+    },
+    {
+      "activity": "Planning now. No fixture generation, certification or solver execution is requested by this artifact.",
+      "deliverable": "A small role-specific fixture-build proposal and independent annotation checklist; use the frozen blueprint counts/transform limits rather than inventing another allocation system.",
+      "depends_on": [
+        "PH1",
+        "Accepted S1/S2b/S2c/S2d software components",
+        "Existing50-group tuning-role metadata"
+      ],
+      "id": "PH2",
+      "pass_criteria": [
+        "Keep50 tuning groups separate from50 untouched acceptance groups, with20P1/20SW/10normal in each; software anchors never count as ML calibration groups.",
+        "Before any future tuning materialization, specify constructor-versus-independent-annotator ownership and exact private/public outputs. Existing S2d software success does not establish tuning-pool feasibility.",
+        "Preserve200 balanced base cases plus20 graded-panel cases and40 genuinely fresh repeats per role as the accepted prospective blueprint; deterministic bounded shortages are reported before judge calls, without adaptive refill.",
+        "Independently audit rational component values, essential/secondary/zero masks, observable critical predicates, algebraic-versus-byte equivalence and actual reachable anchors. HP remains demonstrations only.",
+        "No production rows are accessed now. Later work, if assigned, starts with tuning role only; acceptance content stays sealed."
+      ],
+      "task": "Make the tuning-fixture build scientifically ready using accepted components"
+    },
+    {
+      "activity": "Report design only; zero inference. Judge calibration remains incomplete.",
+      "deliverable": "A concise report schema and synthetic scoring examples, using existing exact/critical/partial software labels; later pure-CPU metric code can follow as a small separate implementation task.",
+      "depends_on": [
+        "PH1",
+        "Accepted G1-G4 and calibration blueprint"
+      ],
+      "id": "PH3",
+      "pass_criteria": [
+        "Strict Decimal anchor parsing; binary correctness iff score==1. Critical-tagged finals require exactly0 independently of binary agreement.",
+        "Report all scheduled observations, availability, class/family denominators, exact-anchor confusion/MAE, algebraic equivalence and fresh-repeat stability. Cache reuse is not a fresh observation.",
+        "Use the already-frozen conjunctive gates: observed binary agreement/recall/rejection/family>=95%, critical exact0 for all, plus existing graded/equivalence/stability gates. Do not replace these with three-case feasibility or inter-judge agreement.",
+        "Report Wilson intervals and group-level uncertainty with correlated variants/repeats treated honestly; observed95% agreement is not a95% lower-confidence-bound claim.",
+        "Private deterministic physics checks evaluate judge decisions offline; never substitute verifier scores or reference answers into the AIF reward."
+      ],
+      "task": "Prepare an offline calibration/evaluation report specification"
+    },
+    {
+      "activity": "Planning only; GPU work remains paused until user availability notice.",
+      "deliverable": "One prespecified comparison sheet for binary RLVR versus calibrated reference-free RLAIF under the same GRPO policy/training configuration; keep this separate from CPU infrastructure compatibility evidence.",
+      "depends_on": [
+        "PH1",
+        "Accepted T6 roles/splits"
+      ],
+      "id": "PH4",
+      "pass_criteria": [
+        "Match initialization, training-group/prompt allocation, rollout/exposure budgets, completion limits, optimizer/KL settings and scheduled seeds; account for differing reward cost and unavailable groups explicitly.",
+        "Use only model_selection for configuration decisions; keep parameter_test and structural_test sealed. Judge tuning/acceptance roles never enter policy training.",
+        "Primary policy evaluation uses the independent deterministic exact checker; report family and parameter/structural partitions, format/truncation/availability separately.",
+        "Specify paired seed/group summaries and uncertainty, disclose all scheduled seeds and actual exposures, and restrict claims to the bounded synthetic families.",
+        "CPU tiny-model and3-known-final judge probes do not establish policy quality, GRPO learning, recovery or general physics transfer."
+      ],
+      "task": "Finish a minimal fair-comparison analysis sheet for the eventual GPU run"
+    }
+  ],
+  "practical_next_assignment": "After the corrected T1b source-only closure, do PH1 first and PH3 next using existing software fixtures. Prepare PH2 role-specific build details without opening rows. Keep PH4 concise; no infrastructure extension is a prerequisite for these documents.",
+  "schema_version": 1,
+  "status": "physics_priority_planning_only_no_execution",
+  "supporting_record_sha256": {
+    "results/reviews/judge_calibration_blueprint.json": "f39cfdd45fcae5c3b481edee6e88a94e9417e18c1b5d769e78a03f16bc770315",
+    "results/reviews/judge_calibration_blueprint_pm_review.json": "c88ac200899146e7d44ecc39fbb5030f34ca7225ef5fe4dc90223a88f56cde4a",
+    "results/reviews/judge_fixture_s2d_operational_acceptance_v2.json": "92671a815d965f6448d14106ffd1c17362c822eb5f2d2076dbb5427dae78b863",
+    "results/reviews/local_qwen_low768_science_review.json": "a732ebf6037d662f7ce2983c29e1fd7c6fa9fa920888886448bcb03d01e350a0",
+    "results/reviews/t6_acceptance.json": "88ab4f8b3d81a9338b294aa95db42728dbfca6ff2b6b1d91365fc3080ea477e9",
+    "results/reviews/t8a2_g1_acceptance.json": "3d60d6e689b554a22592a0ca3a9974f76a02e539a525e68dcdc158ad59d532f2",
+    "results/reviews/t8a2_g2_acceptance.json": "4fde0f34e3456e19d7c63ff4e2eae77b07f9156eeb0ed3d0f45d7cd316d823f2",
+    "results/reviews/t8a2_g3_acceptance.json": "fae68ef0ce22ba1e79ca2d74f375c055c57e617fab13c5d38ae3e547b5a5831b",
+    "results/reviews/t8a2_g4_acceptance.json": "b205fe6701ec1303e644a731e9cb1c972fd78083b6f18a353e1d4c2a27b4327a",
+    "results/reviews/t9_cpu_t1b_source_science_review_v1.json": "e52add78b454fb1f2fde21657c8fe2ef1ef3202455e106c0c81e4d2379617c6a"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "decision": "bindings_and_candidate_goldens_verified_no_mathematical_reference_correction_remaining_source_scope_gate",
+  "blockers": [],
+  "pins": {
+    "results/reviews/judge_fixture_s2b_software_bindings.json": "216e03b89a17b7279bc0d7f4e614c6fe746266de6a6500affd998f5263199ddf",
+    "results/reviews/judge_fixture_s2b_candidate_reference.json": "03552e24d6c4cf41dfe4f49234b60cf0361a2097e1a4162557bc642513b39cba",
+    "results/reviews/prepare_s2b_software_bindings.py": "0cc8396918b826569dbd6a3f48c2c1f03510d0959a78f9e4ba6a6d4327fcf0cb",
+    "results/reviews/prepare_s2b_candidate_reference.py": "ab08cbe10c5fe98f49aac78894017ab9c7a7dfaf91eb17b0299050ad17091403",
+    "results/reviews/audit_s2b_candidate_reference_science.py": "a5e7390927f341af60bb18f5be0f89668da05eab56540a251d9c17b8e235d766",
+    "artifacts/judge-fixtures/s2/s2b-catalog-addendum-v2.json": "7af8fc4e6dee1f6713c89d4f6ffb85192b64ae478a7fdebb8c618487f02bc188",
+    "results/reviews/judge_fixture_s2b_hash_closure_science_review.json": "a430a6b6dfedcd0456067f2ec6e30a9cb5fbded84bff8dbf4cf1aa6cd715480e",
+    "results/reviews/judge_fixture_s1_pm_cases.json": "aed254aeb035021ba8c72dd22385ecdfa6c821ade0714cbb212fbe9565c8a866",
+    "results/reviews/p1_reference_fixtures.json": "de0b47935cad380a04c792d70956ee1194b8189a074bf5e6479f5ba3ff2c0ef4",
+    "results/reviews/sw_reference_fixtures.json": "7bf580907f7c2cad18cd632eff34c9e2b8c747087d7ece0467f484edaf2eb8d7",
+    "results/reviews/boson_reference_fixtures.json": "ec36167dcd45f0a35621b0a681c59bd222bf543a3c8de643c09282731de137a3"
+  },
+  "verified": {
+    "existing_manual_bindings": 7,
+    "unique_old_case_ids": 7,
+    "catalog_groups": 49,
+    "literal_positions": 1183,
+    "constructed_rows_independently_rebuilt": 234,
+    "construction_ineligible_rows": 949,
+    "accepted_core_modules_unchanged": 60
+  },
+  "independent_method": "Own stdlib/Fraction checker imports no preparer/productcatalog/grader/parser/worker/audit_component_rubric. Reconstructed all7problemJSONbyte strings from originalcorpus values+accepteddefault conventions, compared oldS1proposedbytes/anchors/IDs/purposes and allbindinghashes. Recomputed everypool/keyrank/selector/keep/change, everycomplete rationalmap and rawserializedbytes with independentrecursivepretty renderer, then scored via separate complete-map predicates and recomputed admission/tier/counts for ALL1183positions.",
+  "checked_physics_and_semantics": [
+    "P1nonzero essentiale2 withsecondarye1, diagonalzero-core binary; no .25/.5 fabrication. Nonzerocubiccontrol partial, diagonalcontrol noncriticalzero.",
+    "SWcomplete12cellmap/9independent keys, m3quadraticcore and pairedmirroredwrites. Independently recomputed signedpermutations, mandatory/asymmetry/oppositesign/zero/alternativecritical predicates; .25/.5integerthresholds and .75secondary errors.",
+    "Normalordering baseline firstmerges identicalwords/dropszero weights thencountsa/adag; cancellationmapzero retained. Essentialnoncommuting terms versuscommutingsecondary, spurioustermcritical, zero-mapfallback honestlycritical.",
+    "HPplus/minus2fixedoldanswers and wrongordereta1delta checked; binarygrading andfallback/noncritical labelscorrect. Softwaredemonstrations only, not independentMLtestgroups.",
+    "Rawkeyorder/termorder/compact/spaced/twoindentstyles and algebraicall-nonzero rewrites match; duplicate-before-target and exact-equivalent distinction reproduced. Fullnegative map/byte equivalence retained for futureS2c, no selectedcandidate oradaptive refill.",
+    "All234constructed knownsmallcase rows are within nominalbyte/scalar/bit/term profile by directconstructioncheck; no productgrammar/oracle certificate or generalresource/domain coverage claimed."
+  ],
+  "reference_corrections": [],
+  "precise_source_contract_conditions": [
+    "Freeze exactnewsource/testfile scope and allowedimports/API in separatePMapproval: software-onlycatalogschemas+constructor/validator, no roletruth/loader/certifier/newworker/dataset/solver/export/publiccase/request/model/runtime reward code. All60baseline modules/tests/envs stayimmutable.",
+    "Pin exact7entrybindinglist and3corpus/input/spec/golden/sourcehashes; reject calleraliases/changedcaseIDs/purposes/problem/proposedbytes. Catalog mustverifyunchanged freshprocess-localS1authority fromharness and maynotmint/relabel it. Hashes/serializedcertificates are not authority.",
+    "Make reference->runtime mapping explicit: reference selected maps toresolved_keys and keep maps tokeep_keys in descriptor/hashselection order; reference changed maps to changed_keys in literalfull_keys order of allactualvalue differences, including mirroredSWcells. Preserve that order in poolhash; do not accidentallyinterpret generic descriptor-order prose as a different ordering. Existinggoldenvectors already freeze this choice; no vector re-generation needed.",
+    "Compactfailed reference rows omit raw/map/annotation expectations; futureclosedruntime rows must still populate everyrequiredfield with state-coherent null/false/reason values. Never weakenclosedruntime schemas to match omitted expectationkeys.",
+    "Productruntime mustnotimport/read independentPMcandidateconstructor or audit_component_rubric as its own oracle. Use unchanged acceptedS1grade_private for actualsoftwaregrading, suppliedauthority, and separateindependentgoldens as tests only; independentauditor remains separatelyowned.",
+    "Actualparser/byteoffsetbinding/S1receipt/fulltrace/predicate-state validation remains required during source/installedacceptance. Add separatelybounded negativecandidate tests forgrammar/scalar/AST/bits/terms/rawstorage/unavailable/abort/false rejection/tier/copy cases; these7smallgoldens do not cover those boundaries.",
+    "Implement exactsemantic-versus-execution projection from reviewedv2; changingfreshcertificate evidence must preservesemanticpoolSHA. Do not use referenceJSON as runtime results, auto-refill failurepositions or perform crosscatalogselection/quotafeasibility in S2b."
+  ],
+  "remaining_gates": "This record clears scientificreview of bindings/candidate reference, not productsource authorization by itself. Separateexactsource scope approval and subsequent source/corewheel/independent acceptance required. S2c matching/quota, S3custody/roleaccess, calibration/qualifiedjudge and model/GPU work remain separate.",
+  "independent_probe": {
+    "path": "results/reviews/audit_s2b_candidate_reference_science.py",
+    "command": ".venv/bin/python results/reviews/audit_s2b_candidate_reference_science.py",
+    "status": "passed",
+    "native_oracle_product_calls": 0
+  },
+  "activity": {
+    "product_source_edits": false,
+    "production_rows": false,
+    "new_physics_groups": 0,
+    "certification_or_oracle_calls": false,
+    "models_native_HTTP_GPU": false
+  }
+}

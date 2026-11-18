@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "packaged_source_modules": 68,
+  "wheel_entries": 75,
+  "new_sources_and_tests": 4,
+  "snapshots": 4,
+  "typing_markers": 2,
+  "all_current_snapshot_wheel_installed_bytes_match": true,
+  "baseline66_unchanged": true,
+  "source_review_sha256": "24c8e14435212ec872e58cd1380d262dfa20257e9e4685802f125a4de6f33b5a",
+  "wheel_sha256": "a774ce6a7838660a52291e8a0c54e903b08761d6308195c4d8d894c0914f8051",
+  "core_lock_sha256": "156f5715e891379a9ef4a73e2e0426e8c38a1e0481c60747d713799be3ed0b82",
+  "installed_core_distributions": {
+    "annotated-types": "0.8.0",
+    "cmt-rl": "0.1.0",
+    "mpmath": "1.3.0",
+    "numpy": "2.5.5",
+    "pip": "25.0.1",
+    "pydantic": "2.14.3",
+    "pydantic-core": "2.50.4",
+    "sympy": "1.14.0",
+    "typing-inspection": "0.4.5",
+    "typing-extensions": "4.16.0"
+  },
+  "audit_sha256": "617968c37f9c3c007c4440a04945c34eabf06c814ebe73853b8a05db527f9bff",
+  "actual_solver_or_provider_GPU_calls": false,
+  "harness_history": "Initial inline metadata check incorrectly rejected NumPy as a training extra. NumPy2.5.5 is explicitly in frozen core.lock. Corrected check matches every core dependency/version and permits only project distribution and pip in addition. No product or environment change."
+}

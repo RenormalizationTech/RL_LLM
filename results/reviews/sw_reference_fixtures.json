@@ -1,0 +1,678 @@
+{
+  "schema_version": 1,
+  "purpose": "Independent SW development reference fixtures, not product or model evaluation",
+  "route": "Exact off-block linear solves and explicit BCH, no product helper imports",
+  "sympy": "1.14.0",
+  "fixtures": [
+    {
+      "id": "degenerate_retained_general_vd",
+      "h0_diagonal": [
+        "0",
+        "0",
+        "2"
+      ],
+      "v": [
+        [
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "-1",
+          "2"
+        ],
+        [
+          "1",
+          "2",
+          "3"
+        ]
+      ],
+      "retained": [
+        0,
+        1
+      ],
+      "expected_coefficients": [
+        [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "-1"
+          ]
+        ],
+        [
+          [
+            "-1/2",
+            "-1"
+          ],
+          [
+            "-1",
+            "-2"
+          ]
+        ]
+      ],
+      "s1": [
+        [
+          "0",
+          "0",
+          "-1/2"
+        ],
+        [
+          "0",
+          "0",
+          "-1"
+        ],
+        [
+          "1/2",
+          "1",
+          "0"
+        ]
+      ],
+      "s2": [
+        [
+          "0",
+          "0",
+          "1/2"
+        ],
+        [
+          "0",
+          "0",
+          "2"
+        ],
+        [
+          "-1/2",
+          "-2",
+          "0"
+        ]
+      ],
+      "s1_only_second_order_off_block": [
+        [
+          "-1"
+        ],
+        [
+          "-4"
+        ]
+      ],
+      "full_second_order_off_block_zero": true,
+      "mutations": [
+        {
+          "mutation": "wrong_sign",
+          "quadratic_candidate": [
+            [
+              "1/2",
+              "1"
+            ],
+            [
+              "1",
+              "2"
+            ]
+          ]
+        },
+        {
+          "mutation": "missing_half",
+          "quadratic_candidate": [
+            [
+              "-1",
+              "-2"
+            ],
+            [
+              "-2",
+              "-4"
+            ]
+          ]
+        },
+        {
+          "mutation": "one_asymmetric_cell",
+          "quadratic_candidate": [
+            [
+              "-1/2",
+              "0"
+            ],
+            [
+              "-1",
+              "-2"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unequal_retained_energies",
+      "h0_diagonal": [
+        "0",
+        "1",
+        "3"
+      ],
+      "v": [
+        [
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "0",
+          "2"
+        ],
+        [
+          "1",
+          "2",
+          "0"
+        ]
+      ],
+      "retained": [
+        0,
+        1
+      ],
+      "expected_coefficients": [
+        [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        [
+          [
+            "-1/3",
+            "-5/6"
+          ],
+          [
+            "-5/6",
+            "-2"
+          ]
+        ]
+      ],
+      "s1": [
+        [
+          "0",
+          "0",
+          "-1/3"
+        ],
+        [
+          "0",
+          "0",
+          "-1"
+        ],
+        [
+          "1/3",
+          "1",
+          "0"
+        ]
+      ],
+      "s2": [
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "s1_only_second_order_off_block": [
+        [
+          "0"
+        ],
+        [
+          "0"
+        ]
+      ],
+      "full_second_order_off_block_zero": true,
+      "mutations": [
+        {
+          "mutation": "wrong_sign",
+          "quadratic_candidate": [
+            [
+              "1/3",
+              "5/6"
+            ],
+            [
+              "5/6",
+              "2"
+            ]
+          ]
+        },
+        {
+          "mutation": "missing_half",
+          "quadratic_candidate": [
+            [
+              "-2/3",
+              "-5/3"
+            ],
+            [
+              "-5/3",
+              "-4"
+            ]
+          ]
+        },
+        {
+          "mutation": "one_denominator",
+          "quadratic_candidate": [
+            [
+              "-1/3",
+              "-2/3"
+            ],
+            [
+              "-2/3",
+              "-2"
+            ]
+          ]
+        },
+        {
+          "mutation": "one_asymmetric_cell",
+          "quadratic_candidate": [
+            [
+              "-1/3",
+              "1/6"
+            ],
+            [
+              "-5/6",
+              "-2"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "two_eliminated_levels",
+      "h0_diagonal": [
+        "0",
+        "0",
+        "2",
+        "4"
+      ],
+      "v": [
+        [
+          "0",
+          "0",
+          "1",
+          "1"
+        ],
+        [
+          "0",
+          "0",
+          "2",
+          "-1"
+        ],
+        [
+          "1",
+          "2",
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "-1",
+          "0",
+          "0"
+        ]
+      ],
+      "retained": [
+        0,
+        1
+      ],
+      "expected_coefficients": [
+        [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        [
+          [
+            "-3/4",
+            "-3/4"
+          ],
+          [
+            "-3/4",
+            "-9/4"
+          ]
+        ]
+      ],
+      "s1": [
+        [
+          "0",
+          "0",
+          "-1/2",
+          "-1/4"
+        ],
+        [
+          "0",
+          "0",
+          "-1",
+          "1/4"
+        ],
+        [
+          "1/2",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "1/4",
+          "-1/4",
+          "0",
+          "0"
+        ]
+      ],
+      "s2": [
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "s1_only_second_order_off_block": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "full_second_order_off_block_zero": true,
+      "mutations": [
+        {
+          "mutation": "wrong_sign",
+          "quadratic_candidate": [
+            [
+              "3/4",
+              "3/4"
+            ],
+            [
+              "3/4",
+              "9/4"
+            ]
+          ]
+        },
+        {
+          "mutation": "missing_half",
+          "quadratic_candidate": [
+            [
+              "-3/2",
+              "-3/2"
+            ],
+            [
+              "-3/2",
+              "-9/2"
+            ]
+          ]
+        },
+        {
+          "mutation": "omitted_eliminated_level",
+          "quadratic_candidate": [
+            [
+              "-1/2",
+              "-1"
+            ],
+            [
+              "-1",
+              "-2"
+            ]
+          ]
+        },
+        {
+          "mutation": "one_asymmetric_cell",
+          "quadratic_candidate": [
+            [
+              "-3/4",
+              "1/4"
+            ],
+            [
+              "-3/4",
+              "-9/4"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "degenerate_eliminated",
+      "h0_diagonal": [
+        "0",
+        "0",
+        "2",
+        "2"
+      ],
+      "v": [
+        [
+          "0",
+          "0",
+          "1",
+          "1"
+        ],
+        [
+          "0",
+          "0",
+          "2",
+          "-1"
+        ],
+        [
+          "1",
+          "2",
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "-1",
+          "0",
+          "0"
+        ]
+      ],
+      "retained": [
+        0,
+        1
+      ],
+      "expected_coefficients": [
+        [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        [
+          [
+            "-1",
+            "-1/2"
+          ],
+          [
+            "-1/2",
+            "-5/2"
+          ]
+        ]
+      ],
+      "s1": [
+        [
+          "0",
+          "0",
+          "-1/2",
+          "-1/2"
+        ],
+        [
+          "0",
+          "0",
+          "-1",
+          "1/2"
+        ],
+        [
+          "1/2",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "1/2",
+          "-1/2",
+          "0",
+          "0"
+        ]
+      ],
+      "s2": [
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "s1_only_second_order_off_block": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "full_second_order_off_block_zero": true,
+      "mutations": [
+        {
+          "mutation": "wrong_sign",
+          "quadratic_candidate": [
+            [
+              "1",
+              "1/2"
+            ],
+            [
+              "1/2",
+              "5/2"
+            ]
+          ]
+        },
+        {
+          "mutation": "missing_half",
+          "quadratic_candidate": [
+            [
+              "-2",
+              "-1"
+            ],
+            [
+              "-1",
+              "-5"
+            ]
+          ]
+        },
+        {
+          "mutation": "one_asymmetric_cell",
+          "quadratic_candidate": [
+            [
+              "-1",
+              "1/2"
+            ],
+            [
+              "-1/2",
+              "-5/2"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "fixtures": 4,
+    "mutations": 14
+  }
+}

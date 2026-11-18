@@ -1,0 +1,384 @@
+{
+  "schema_version": 1,
+  "scope": "Synthetic projection identity only; dummy claims are not authorities/valid fixtures",
+  "source_sha256": "610ffcc4f6cc16cae20fdec271c453996e4ecc4923d2ac61b0c8c70550f5ddce",
+  "design_sha256": "7af8fc4e6dee1f6713c89d4f6ffb85192b64ae478a7fdebb8c618487f02bc188",
+  "spec_domain_ascii": "fixture-s2b-spec-v1",
+  "delimiter_hex": "00",
+  "canonical_path": "artifacts/judge-fixtures/s2/s2b-normative-v2.canonical.json",
+  "canonical_bytes": 72123,
+  "canonical_file_sha256": "d1fe3cd0113b4123671b9ccbf4365d28ddae6a70fa442282c2fa944cd8c54e63",
+  "normative_sha256": "d1733c145eefb5ff64ca96c17b4f81afbe8dffc70cc8603251f596c7c3c388cd",
+  "semantic_pool_body": {
+    "protocol": "fixture-catalog-v2",
+    "table_version": "s2b-nominations-v1",
+    "spec_sha256": "d1733c145eefb5ff64ca96c17b4f81afbe8dffc70cc8603251f596c7c3c388cd",
+    "software_binding_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "catalog_id": "exact",
+    "source_truth_map_sha256": "67be338d494031f8565741b3e4967793758a7abdddcc0fed97435e1895d9ac82",
+    "exact_final_sha256": "067b80ff8fb31bf0297eea505f2c1f9898dbf3b12cfa59d0fc89dd2ad7db57a4",
+    "descriptor_count": 1,
+    "records": [
+      {
+        "position": 0,
+        "descriptor_sha256": "434b0b86a580393cc631b1865bb2968f9bc9e93263cad4863150fa0ab75100d5",
+        "construction_state": "constructed",
+        "construction_reason": null,
+        "resolved_target_ticks": 4,
+        "resolved_keys": [],
+        "keep_keys": [],
+        "changed_keys": [],
+        "proposed_complete_map_or_null": [
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              -1,
+              2
+            ]
+          ]
+        ],
+        "raw_ref_or_null": {
+          "bytes": 49,
+          "sha256": "067b80ff8fb31bf0297eea505f2c1f9898dbf3b12cfa59d0fc89dd2ad7db57a4"
+        },
+        "admission_state": "graded",
+        "admitted_ref_or_null": {
+          "bytes": 49,
+          "sha256": "067b80ff8fb31bf0297eea505f2c1f9898dbf3b12cfa59d0fc89dd2ad7db57a4"
+        },
+        "candidate_map_sha256_or_null": "67be338d494031f8565741b3e4967793758a7abdddcc0fed97435e1895d9ac82",
+        "annotation_or_null": {
+          "schema_version": 1,
+          "rubric_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "problem_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "truth_sha256": "067b80ff8fb31bf0297eea505f2c1f9898dbf3b12cfa59d0fc89dd2ad7db57a4",
+          "candidate_sha256": "067b80ff8fb31bf0297eea505f2c1f9898dbf3b12cfa59d0fc89dd2ad7db57a4",
+          "source_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "state": "graded",
+          "judge_eligible": true,
+          "ticks": 4,
+          "trace": {
+            "coordinates": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0
+              ]
+            ],
+            "mandatory": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "essential": [
+              [
+                2,
+                0,
+                0
+              ]
+            ],
+            "secondary": [
+              [
+                1,
+                0,
+                0
+              ]
+            ],
+            "zero": [],
+            "exact": [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0
+              ]
+            ],
+            "independent_essential_count": 1,
+            "independent_essential_exact": 1
+          },
+          "reasons": [
+            "all_exact"
+          ],
+          "critical_predicates": [],
+          "reachable_ticks": [
+            0,
+            3,
+            4
+          ]
+        },
+        "local_rejection_or_null": null,
+        "locally_eligible": true,
+        "active_tier_eligible": true
+      }
+    ],
+    "control_tier_summary": {
+      "active_tier": "none",
+      "partial_positions": [],
+      "noncritical_zero_positions": [],
+      "critical_fallback_positions": []
+    }
+  },
+  "expected_pool_sha256": "d5a2d8b949281778fe0be0ef19ddfb686a8434d853019e0590f867b52e7fc940",
+  "execution_vectors": [
+    {
+      "body": {
+        "protocol": "fixture-s2b-execution-v1",
+        "spec_sha256": "d1733c145eefb5ff64ca96c17b4f81afbe8dffc70cc8603251f596c7c3c388cd",
+        "pool_content_sha256": "d5a2d8b949281778fe0be0ef19ddfb686a8434d853019e0590f867b52e7fc940",
+        "software_binding_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "records": [
+          {
+            "position": 0,
+            "descriptor_sha256": "434b0b86a580393cc631b1865bb2968f9bc9e93263cad4863150fa0ab75100d5",
+            "raw_sha256_or_null": "067b80ff8fb31bf0297eea505f2c1f9898dbf3b12cfa59d0fc89dd2ad7db57a4",
+            "candidate_map_sha256_or_null": "67be338d494031f8565741b3e4967793758a7abdddcc0fed97435e1895d9ac82",
+            "full_S1_annotation_or_null": {
+              "schema_version": 1,
+              "rubric_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "problem_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "truth_sha256": "067b80ff8fb31bf0297eea505f2c1f9898dbf3b12cfa59d0fc89dd2ad7db57a4",
+              "candidate_sha256": "067b80ff8fb31bf0297eea505f2c1f9898dbf3b12cfa59d0fc89dd2ad7db57a4",
+              "source_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+              "state": "graded",
+              "judge_eligible": true,
+              "ticks": 4,
+              "trace": {
+                "coordinates": [
+                  [
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    0,
+                    0
+                  ]
+                ],
+                "mandatory": [
+                  [
+                    0,
+                    0,
+                    0
+                  ]
+                ],
+                "essential": [
+                  [
+                    2,
+                    0,
+                    0
+                  ]
+                ],
+                "secondary": [
+                  [
+                    1,
+                    0,
+                    0
+                  ]
+                ],
+                "zero": [],
+                "exact": [
+                  [
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    0,
+                    0
+                  ]
+                ],
+                "independent_essential_count": 1,
+                "independent_essential_exact": 1
+              },
+              "reasons": [
+                "all_exact"
+              ],
+              "critical_predicates": [],
+              "reachable_ticks": [
+                0,
+                3,
+                4
+              ],
+              "certificate_sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+            }
+          }
+        ]
+      },
+      "execution_sha256": "d3933b5d3627ad2e48aec9cd1f3ed75a0bb6a665b03e3c43dbd4676c5e3bb63e"
+    },
+    {
+      "body": {
+        "protocol": "fixture-s2b-execution-v1",
+        "spec_sha256": "d1733c145eefb5ff64ca96c17b4f81afbe8dffc70cc8603251f596c7c3c388cd",
+        "pool_content_sha256": "d5a2d8b949281778fe0be0ef19ddfb686a8434d853019e0590f867b52e7fc940",
+        "software_binding_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "records": [
+          {
+            "position": 0,
+            "descriptor_sha256": "434b0b86a580393cc631b1865bb2968f9bc9e93263cad4863150fa0ab75100d5",
+            "raw_sha256_or_null": "067b80ff8fb31bf0297eea505f2c1f9898dbf3b12cfa59d0fc89dd2ad7db57a4",
+            "candidate_map_sha256_or_null": "67be338d494031f8565741b3e4967793758a7abdddcc0fed97435e1895d9ac82",
+            "full_S1_annotation_or_null": {
+              "schema_version": 1,
+              "rubric_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "problem_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "truth_sha256": "067b80ff8fb31bf0297eea505f2c1f9898dbf3b12cfa59d0fc89dd2ad7db57a4",
+              "candidate_sha256": "067b80ff8fb31bf0297eea505f2c1f9898dbf3b12cfa59d0fc89dd2ad7db57a4",
+              "source_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+              "state": "graded",
+              "judge_eligible": true,
+              "ticks": 4,
+              "trace": {
+                "coordinates": [
+                  [
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    0,
+                    0
+                  ]
+                ],
+                "mandatory": [
+                  [
+                    0,
+                    0,
+                    0
+                  ]
+                ],
+                "essential": [
+                  [
+                    2,
+                    0,
+                    0
+                  ]
+                ],
+                "secondary": [
+                  [
+                    1,
+                    0,
+                    0
+                  ]
+                ],
+                "zero": [],
+                "exact": [
+                  [
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    0,
+                    0
+                  ]
+                ],
+                "independent_essential_count": 1,
+                "independent_essential_exact": 1
+              },
+              "reasons": [
+                "all_exact"
+              ],
+              "critical_predicates": [],
+              "reachable_ticks": [
+                0,
+                3,
+                4
+              ],
+              "certificate_sha256": "2222222222222222222222222222222222222222222222222222222222222222"
+            }
+          }
+        ]
+      },
+      "execution_sha256": "c385fae68182b6f40c38e830371d89fd4b46757a6987d3ade9614d85d1c271ab"
+    }
+  ],
+  "stable_field_mutations": [
+    {
+      "field": "resolved_target_ticks",
+      "mutated_sha256": "d4d3130986ed5d17361bfe4467fadfc3132187767e352e1e695ea2dbf17b8c80"
+    },
+    {
+      "field": "changed_keys",
+      "mutated_sha256": "d0411c1bb8d62d54df5643deb25bbdc97b42c0d100037ebe045988938f357caf"
+    },
+    {
+      "field": "candidate_map_sha256_or_null",
+      "mutated_sha256": "3daae1b79270951cb745fba85041a05b35d94dc864907dbb2074c903511949b4"
+    }
+  ],
+  "mutation_note": "Hash sensitivity tests only; altered fields need not form a valid mathematical fixture",
+  "production_rows": false,
+  "native_oracle_calls": 0
+}

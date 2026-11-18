@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "status": "passed narrow PM probe; independent scientific review pending",
+  "source": "results/reviews/probe_cpu_checkpoint_continuation.py",
+  "source_sha256": "0b7d6ec935aa3a8cb1be96b584daca5ec62ddc0ba55ed07e83fe7606ed921ea4",
+  "report": "artifacts/t9-cpu-checkpoint-v1/report.json",
+  "report_sha256": "fa501cfc4f29074fc4862ed5a89d640945940886704575753a3a4d06448a0a00",
+  "scope": "CPU-only tiny random Qwen3/PEFT adapter + AdamW/scheduler/Torch-RNG continuation on synthetic fixed GRPO-style loss, dropout0.2.",
+  "positive": "Reloaded adapter, optimizer moments/step, scheduler/LR and Torch RNG matched next2 losses and all adapter tensors bitwise; base unchanged.",
+  "negative_controls": [
+    "Missing optimizer state diverges max adapter abs0.00743653",
+    "Missing RNG state diverges max adapter abs0.00630005"
+  ],
+  "GPU_context_initialized": false,
+  "not_claimed": [
+    "TRL Trainer resume",
+    "sampled rollout replay",
+    "atomic checkpoint publication",
+    "exactly-once optimizer recovery",
+    "GPU or real4B compatibility",
+    "trained project adapter"
+  ]
+}

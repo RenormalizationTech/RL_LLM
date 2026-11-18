@@ -1,0 +1,8 @@
+{
+  "actual_certification_or_product_calls": false,
+  "annotations": 234,
+  "certificates": 7,
+  "grader_source_sha256": "f768c0fc59dca838cac01af6c7ecf6035a8497b953083eda05e72cce419f7c72",
+  "rubric_sha256": "5f8f5b707f669f14fe64175270a718ecf51ffb71bf64b110b58cc22e4c0caa62",
+  "status": "passed_serialized_provenance_binding_only_no_live_authority"
+}

@@ -1,0 +1,181 @@
+{
+  "activity": {
+    "GPU": false,
+    "grant_created": false,
+    "native_launches": 0,
+    "native_or_core_imports": false,
+    "production_rows": false,
+    "review_real_child_launches": 0,
+    "review_real_proc_queries": 0,
+    "review_signals_sent": 0,
+    "source_edited": false
+  },
+  "blockers": [],
+  "created_utc": "2026-11-18T10:29:59.326944+00:00",
+  "decision": "clear_exact_C1_tracker_v4_mechanism_source_pending_final_namespace_pins",
+  "evidence_sha256": {
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/science-mechanism-probes.json": "151664d911cf9d9718a192721bd265dc87f36613c7f62e973b4fef8f3879ce27",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/tracker-first-candidate.py": "e545b59ddbefb248e77ef756feb40f8e1ab1adfdbbed64c3aa671f7c2f3a0ae6",
+    "results/reviews/audit_c1_tracker_v4_science.py": "416613168c52c0e8f9ff6aad5cd41b11c82ac0b2513a6f340ba281d230ef34a1"
+  },
+  "historical_test_evidence_sha256": {
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/final/existing/old": "aaa8d3c8d74ad3e8f6b1772aa9c7e0eaa528cb42fc93599ce2f125b00d4c424c",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/final/nonzero/audit/outer-cleanup.json": "e8b44c67149cda6bc7188ae07bbf18b4cab20749c7e316ea45a5231dc2c33e7f",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/final/nonzero/audit/outer-observation.json": "22933c8a98f377e613c5f5019e50a8af37b280575ff9cc8e88c7a5373194e0f7",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/final/nonzero/audit/owned-output.json": "941b52e40879e6c12df011e8b91f6a126d19fea26a537036ab8cc1e0e5ebd382",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/final/nonzero/audit/parent.stderr": "5a695eea5b00a31f8aef7dbb89c8f798fab371246ac1549afe84b16420707b99",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/final/nonzero/audit/parent.stdout": "1e0cef3844b7fc0baebdd04d3099f91745c5676ca7b8e04d2330309f35d20c28",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/final/output_replace/audit/outer-cleanup.json": "b30f510deca724501be97d61793f74a8d823026d07aded4235b979ee45575dbe",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/final/output_replace/audit/outer-observation.json": "5f05a27d0041009308732975bd681d5588589a924b890d2c4548b59d7aaaba53",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/final/output_replace/audit/owned-output.json": "54e2021d198dd803ec8b43627531d3a51458a5d0cbc7f58a3e2042c677b06585",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/final/output_replace/audit/parent.stderr": "5a695eea5b00a31f8aef7dbb89c8f798fab371246ac1549afe84b16420707b99",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/final/output_replace/audit/parent.stdout": "1e0cef3844b7fc0baebdd04d3099f91745c5676ca7b8e04d2330309f35d20c28",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/final/output_replace/native/foreign": "2b7847b7b705781d7cf21a05e9c1bb37cbf078aea103bc3edcc6aca52ab65453",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/final/stream_overflow/audit/outer-cleanup.json": "e63319fcb5853fbb104cff45e02b5a7dba056706d4d9c3c83aa57a49b92b968a",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/final/stream_overflow/audit/outer-observation.json": "b5155b94a52d6826bf70ceeaad44a2dcc4a0882ddd7c7b7bccbfdc2222651c69",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/final/stream_overflow/audit/owned-output.json": "81fb85f2d94e38ca19127d304d0dbe072cb7c4fbc598ef1ce2aabba3baf41f37",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/final/stream_overflow/audit/parent.stderr": "5a695eea5b00a31f8aef7dbb89c8f798fab371246ac1549afe84b16420707b99",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/final/stream_overflow/audit/parent.stdout": "b3201b98fbeb31686d06e0834d8e3bf8735c7d31bfa47011d0bac381813da2dc",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/final/success/audit/outer-cleanup.json": "e8b44c67149cda6bc7188ae07bbf18b4cab20749c7e316ea45a5231dc2c33e7f",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/final/success/audit/outer-observation.json": "a2b7c733f007fc613f7214e9055055dc450042accc78c07dd8b7ef5b80b13b76",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/final/success/audit/owned-output.json": "4bb0ea1e677e159d77854bd5d1da97737f1acc7553f79c1458e9f2d90698325c",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/final/success/audit/parent.stderr": "5a695eea5b00a31f8aef7dbb89c8f798fab371246ac1549afe84b16420707b99",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/final/success/audit/parent.stdout": "1e0cef3844b7fc0baebdd04d3099f91745c5676ca7b8e04d2330309f35d20c28",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/final/timeout/audit/outer-cleanup.json": "a45c602c3c2b2656ac058a00c129ae4d55050de246432977d35f75d9ce10cee1",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/final/timeout/audit/outer-observation.json": "9ec63b188c460b5a3cebe17b8d5575371b97771a74886cb09b9f1cf892aa7f68",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/final/timeout/audit/owned-output.json": "cc8038a4303b45ea79580ffc837c5328e729c445658032e622548d1f93a3439b",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/final/timeout/audit/parent.stderr": "5a695eea5b00a31f8aef7dbb89c8f798fab371246ac1549afe84b16420707b99",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/final/timeout/audit/parent.stdout": "1e0cef3844b7fc0baebdd04d3099f91745c5676ca7b8e04d2330309f35d20c28",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/legacy-capture-regressions.py": "0ee62d38cb30604aaa9a8aa54dfb8c28f829fc039b4fe17ccda449bf99dd3500",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/legacy-capture-results.json": "f7ef1ec638eba6c8eea57cac28ac8d65c206405680dc9309b1f7fbd16a691361",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/round2/final/existing/old": "aaa8d3c8d74ad3e8f6b1772aa9c7e0eaa528cb42fc93599ce2f125b00d4c424c",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/round2/final/nonzero/audit/outer-cleanup.json": "e8b44c67149cda6bc7188ae07bbf18b4cab20749c7e316ea45a5231dc2c33e7f",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/round2/final/nonzero/audit/outer-observation.json": "e93691b1d9e453a1b1302af97ecafea34c8f8b6ae60d5029d7d449f7577c7d4a",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/round2/final/nonzero/audit/owned-output.json": "9470ad7de9de50dffbc8572cdd62252a8d9cfde906c6aabd219fd2de07b49098",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/round2/final/nonzero/audit/parent.stderr": "5a695eea5b00a31f8aef7dbb89c8f798fab371246ac1549afe84b16420707b99",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/round2/final/nonzero/audit/parent.stdout": "1e0cef3844b7fc0baebdd04d3099f91745c5676ca7b8e04d2330309f35d20c28",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/round2/final/output_replace/audit/outer-cleanup.json": "84b4bb43ce9af970d4060b1b2129e31cbbc954a47667a2ed3088db404957cb0b",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/round2/final/output_replace/audit/outer-observation.json": "282f14557c01b82155f2300b9c781fc5b19e6f443abcc77df49e620ddf6984df",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/round2/final/output_replace/audit/owned-output.json": "b082764b57472867b760adfc7a3e9552b5e1ef1522ff805cd98eb526f4f96b8f",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/round2/final/output_replace/audit/parent.stderr": "5a695eea5b00a31f8aef7dbb89c8f798fab371246ac1549afe84b16420707b99",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/round2/final/output_replace/audit/parent.stdout": "1e0cef3844b7fc0baebdd04d3099f91745c5676ca7b8e04d2330309f35d20c28",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/round2/final/output_replace/native/foreign": "2b7847b7b705781d7cf21a05e9c1bb37cbf078aea103bc3edcc6aca52ab65453",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/round2/final/stream_overflow/audit/outer-cleanup.json": "296a56559c440a3ee33d0c52b250f0b9105567549635e4faa9aa0681aca9df59",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/round2/final/stream_overflow/audit/outer-observation.json": "cf905f9a677508ffcb75387fae095e06908057dd1e322b0ef4c541175d74844c",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/round2/final/stream_overflow/audit/owned-output.json": "2b1b5b4eaab39e78c39268676909bcdf79abc163ca2e0abc105aaab4df67f7a1",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/round2/final/stream_overflow/audit/parent.stderr": "5a695eea5b00a31f8aef7dbb89c8f798fab371246ac1549afe84b16420707b99",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/round2/final/stream_overflow/audit/parent.stdout": "b3201b98fbeb31686d06e0834d8e3bf8735c7d31bfa47011d0bac381813da2dc",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/round2/final/success/audit/outer-cleanup.json": "e8b44c67149cda6bc7188ae07bbf18b4cab20749c7e316ea45a5231dc2c33e7f",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/round2/final/success/audit/outer-observation.json": "fc8dc5918015de24cf761745e837ada5de699a559cd9b1bfc0fbbedd99650009",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/round2/final/success/audit/owned-output.json": "9afd238bee6f24a8489e46a28e021a038947c0a1fb8f7c30b4180b3ef441bc1e",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/round2/final/success/audit/parent.stderr": "5a695eea5b00a31f8aef7dbb89c8f798fab371246ac1549afe84b16420707b99",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/round2/final/success/audit/parent.stdout": "1e0cef3844b7fc0baebdd04d3099f91745c5676ca7b8e04d2330309f35d20c28",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/round2/final/timeout/audit/outer-cleanup.json": "03328fbcbaf7d5cbcd1a8d9dd754e0ad2680b38cea039e22d402127a90a07fab",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/round2/final/timeout/audit/outer-observation.json": "87347b2a54c1c40fee490b79f959d28942d0af7ddb168a57162713a04e25d89d",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/round2/final/timeout/audit/owned-output.json": "0db11acda81c7cd49aeca6fcd9b7fff4405bad1f4eacf9f05aece72d50b75f20",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/round2/final/timeout/audit/parent.stderr": "5a695eea5b00a31f8aef7dbb89c8f798fab371246ac1549afe84b16420707b99",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/round2/final/timeout/audit/parent.stdout": "1e0cef3844b7fc0baebdd04d3099f91745c5676ca7b8e04d2330309f35d20c28",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/round2/legacy-capture-regressions.py": "9ccaa5f237c3c6abba15a1907820b2395cd3b2f654e3a96ca379b788d6a30cb5",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/round2/legacy-capture-results.json": "cec7ee6dcdb7c7750d153b36a3c5a3460c0fbb21df4b58667a22cbd75c164b3b",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/round2/outstanding_overflow/audit/outer-cleanup.json": "84a5abc6010c30f754c178ff94cfb5c9270c832d6945f7765f55756ac6d25292",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/round2/outstanding_overflow/audit/outer-observation.json": "5af95fdd779af861e153ecea4495a1124b7076c3a89f54e524d719fc2fbebfc9",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/round2/outstanding_overflow/audit/owned-output.json": "0cd33b17d16ac6579492e025e0c70b6d1a709002d3ce31a17db957cb9c71b731",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/round2/outstanding_overflow/audit/parent.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/round2/outstanding_overflow/audit/parent.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/round2/sequential48/audit/outer-cleanup.json": "e8b44c67149cda6bc7188ae07bbf18b4cab20749c7e316ea45a5231dc2c33e7f",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/round2/sequential48/audit/outer-observation.json": "b943f57e56244729e028d0f22694defca6f93ce0907d76db18ed4eb9223dd1ee",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/round2/sequential48/audit/owned-output.json": "0783e92b1fc15c230eafdf02842b19717e11990be1266529e06f97df96cfae2b",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/round2/sequential48/audit/parent.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/round2/sequential48/audit/parent.stdout": "d117fa006ba9208500b2930ce69cbde436c647afa917cb7396a9bc9111a46dd2",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/round2/tracker-regressions.py": "ecdea1d45d8bcd37f45bcc5d2387128558c7c58c93368939611c622910b4906e",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/round2/tracker-results.json": "51bc7190777abbfd494fa4c5185906b43556daf883405914b62f7a9c2889a503",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/sequential48/audit/outer-cleanup.json": "ba42974dd0a72def11255c075b3022bd70bd449104cad8fe8cc232c39fbe80a1",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/sequential48/audit/outer-observation.json": "ec003c233bc710de483c4f9137e753ace8c17eabedd879681eb9be2f2740f907",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/sequential48/audit/owned-output.json": "731a25dc419c2236b50b22571e98b4f73e2f8ce2f2109114f7c2412d74768322",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/sequential48/audit/parent.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/sequential48/audit/parent.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/tracker-first-candidate.py": "e545b59ddbefb248e77ef756feb40f8e1ab1adfdbbed64c3aa671f7c2f3a0ae6",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v4/tracker-regressions.py": "9bc4b66fe4ddd8f01596d2e7cf65f9b4a4b36bff201289a330b4ddeb0cf94c85"
+  },
+  "limitations": [
+    "Observed identity mismatches are not signalled; no stronger atomic guarantee against PID/group reuse racing after a fresh proc check, same-account attackers, escaped sessions or parent death is claimed.",
+    "Only directly launched supervisor is waited/reaped by wrapper; grandchild state is observed/controlled by ownership and actual process parent.",
+    "Prototype regression source/results are retained/pinned evidence. Reviewer repeated pure mocked mechanisms only, with zero actual children/signals/proc queries; no native acceptance inferred."
+  ],
+  "native_execution_authorized": false,
+  "remaining_before_native": [
+    "This clears the EXACT prototype mechanism bytes only. HANDOFF_SHA and SCIENCE_SHA remain intentionally invalid placeholders; no native preflight or grant is authorized.",
+    "Finish separately reviewed h6 namespace-only source, then bind exact h6 handoff/science hash and actual clearance decision, full final wrapper/proposal/capture pins and fresh prospective grant. Re-review final literal-only delta before launch.",
+    "V3 and earlier failures remain failed. Do not reinterpret this semantics amendment as successfulv3, a larger allowed model/work budget or an automatic retry."
+  ],
+  "reviewed_amendment_sha256": {
+    "results/reviews/t9_cpu_c1_process_tracker_amendment_v4.json": "e020efb8d225efad680f93b8143648bc6d0b021ff411a3442bc54b0d7c0e1672",
+    "results/reviews/t9_cpu_c1_process_tracker_session_amendment_v4.json": "d9090f5ad0879410ea754c581368b43eeaa8cc4fabee70c143a5a4b8bf92c6cc"
+  },
+  "reviewed_proposal": {
+    "path": "results/reviews/t9_cpu_c1_tracker_mechanism_proposal_v4.json",
+    "sha256": "dc6c0944863824ec3eca0b9e73308da9ae6268c52251311646727cbc4ce4b055"
+  },
+  "reviewed_source": {
+    "path": "results/reviews/audit_c1_native_original_pm_v4.py",
+    "sha256": "bd657b7699d7e83a7263bce3eda0c4dd24c67b27b6c930997a736e8810786705"
+  },
+  "schema_version": 1,
+  "source_assessment": [
+    "Explicit tracking amendment replaces lifetime retention with bounded outstanding/unreaped identities: normal table32 plus one failure-only overflow record, fixed wall/byte/log/model/token budgets. Retired count is bounded scalar diagnostic information, not complete child launch history or a total process budget claim.",
+    "Only explicit same-PID-namespace proc_info missing/ESRCH reconciliation retires descendant entries. Present Z or reparented entries stay; missed tree traversal is not retirement evidence. Parse/permission/namespace/starttick/PG/SID failures are fail-closed, not eviction.",
+    "Inherited-session flag is minted only at direct owned-parent admission after checking current PPID and matching parent PG/SID, or a child is already in its own PID session. Root initial admission requires self PG/SID and sets no transition flag.",
+    "For previously admitted inherited child, refresh requires same PID/startticks and permits exactly one change to group=session=ownPID; flag clears. Arbitrary or subsequent PG/SID changes reject. Reparenting does not relax identity checks.",
+    "Cleanup starts with an empty group set: no initial blind root group signal. It rechecks namespace and each current PID/startticks/PG/SID before selecting groups, accounts for the authorized pending session transition, and skips observed mismatches. The reserved ownership-verified overflow identity participates in that fresh cleanup path without normal-table admission.",
+    "Pure independent mocks verify admission provenance/one-time transition, present zombie/reparent retention and gone-only retirement, mismatch/no-signal, permission/parse failures, namespace failure, absent-root no blind signal and inherited overflow transitioning to its own freshly signalled group.",
+    "Pinned real48 sequential harmless test observed48 retirements/normalpeak2/exit0. True overflow test retained normalpeak32 plus reserve1 and reaped direct parent; mismatch tests and six legacy capture mechanisms pass. These are mechanism evidence, not native training or proof of complete child observation.",
+    "Clock, FD identity, bounded streams, actual parent exit/time, strict original-file consumer, no-retry and provisional-publication behavior retain prior reviewed scope. No native/core imports or original/model calls occurred in this review."
+  ],
+  "verification": {
+    "evidence_files_pinned": 77,
+    "first_failed_candidate_source_preserved": true,
+    "independent_mock_checks": {
+      "admission_transition_reparent_zombie_retire": true,
+      "namespace_mismatch_no_signal_or_retirement": true,
+      "no_blind_root_and_fresh_overflow_transition_cleanup": true,
+      "observed_replacement_or_PG_SID_mismatch_not_signalled": true,
+      "permission_parse_not_retired": true
+    },
+    "retained_legacy_cases": 6,
+    "retained_real_harmless_regressions": {
+      "controlled_session_transition": {
+        "exactly_once_inherited_to_self": true,
+        "later_foreign_change_rejected": true
+      },
+      "mismatches": {
+        "PID_starttick_PG_SID_reject_and_not_signalled": true
+      },
+      "namespace": {
+        "reject_without_retirement": true
+      },
+      "outstanding_overflow": {
+        "direct_parent_reaped": true,
+        "error": "owned_outstanding_process_count",
+        "exit": -9,
+        "normal_peak": 32,
+        "overflow_reserved": true,
+        "retired_observed": 0
+      },
+      "permission_parse": {
+        "reject_without_retirement": true
+      },
+      "retirement": {
+        "only_missing_identity_retired": true,
+        "present_reparented_zombie_retained": true
+      },
+      "sequential48": {
+        "direct_parent_reaped": true,
+        "error": null,
+        "exit": 0,
+        "normal_peak": 2,
+        "overflow_reserved": false,
+        "retired_observed": 48
+      }
+    }
+  }
+}

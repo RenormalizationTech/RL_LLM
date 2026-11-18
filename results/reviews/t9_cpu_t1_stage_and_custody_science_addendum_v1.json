@@ -1,0 +1,27 @@
+{
+  "activity": {
+    "DB_core_worker_native_calls": false,
+    "design_only": true,
+    "product_edits": false
+  },
+  "blockers": [],
+  "decision": "confirm_T1a_pure_byte_first_and_external_managed_DB_custody",
+  "formal_review": {
+    "path": "results/reviews/t9_cpu_t1_transaction_design_science_review_v2.json",
+    "sha256": "3c9be909b0181fcae3a5e22d6457dd23c19d40e97e06225d4f0759b86ec41113"
+  },
+  "formal_review_preserved_unchanged": true,
+  "mandatory_custody_rule": {
+    "SQLite_auxiliary_IO": "Permitted bookkeeping only in explicitly managed operational namespace. Read-only API does not imply filesystem immutability; missing main DB must not be created.",
+    "frozen_evidence_audits": "Verified raw DB bytes in supported in-memory deserialization or an independently owned audit copy. No file-backed SQLite open on immutable originals.",
+    "managed_ledger_and_cache": "Controller-owned mutable operational namespaces outside all immutable S0 object/checkpoint/rollout/attempt evidence prefixes. Reject a supplied managed DB path under those immutable prefixes before opening it.",
+    "semantic_hashes": "Exclude mutable DB paths/PIDs/inodes/clock and auxiliary files from immutable semantic hashes; privately bind actual operational custody separately as already specified."
+  },
+  "remaining_T1a_source_gate": "Exact closed nested schemas, independent literal hash/DAG/context vectors, bounded public inspector API and explicit new-module/test scope. Existing formal review SG1-SG4 remain applicable with proof/permit tests deferred to T1b.",
+  "reviewed_utc": "2026-11-18T10:55:18.779924+00:00",
+  "schema_version": 1,
+  "stage_split": {
+    "T1a": "Pure byte graph/schema/context inspection and tests only. No actual core/SQLite/format-worker calls, native construction or permit minting. Static flags remain restore/training/G4-proof false.",
+    "T1b": "Private bound resolver, actual accepted G4 read-only proof and process-local one-use permit integration require separate exact source and integration-execution approvals. No callbacks/bare ticks/public serialized receipt authority."
+  }
+}

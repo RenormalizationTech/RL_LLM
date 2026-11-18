@@ -1,0 +1,17 @@
+{
+  "status": "original_v1_child_success_outer_audit_failed_preserved",
+  "cause": "PM consumer confused two-field CandidateRef with five-field witness reference; reconstructed summary added three fields absent from accepted S2c CandidateRef, causing summary_selected_exact rejection. Product correct summary uses catalog_id and position only.",
+  "actual_child_exit": 0,
+  "actual_supervised_parent_exit": 1,
+  "actual_outer_exit": 1,
+  "actual_outer_whole_ns": 57068554483,
+  "actual_child_elapsed_ns": 56879136606,
+  "actual_solver_state": "software_graph_feasible",
+  "actual_solver_checker_calls": [
+    1,
+    1
+  ],
+  "originals": "artifacts/judge-fixtures/s2d/actual-integration-v1 +actual-integration-pm-v1 +results/reviews/judge_fixture_s2d_actual_outer_observation_v1.json",
+  "correction": "New independent consumerV3 removes only three invented fields from reconstructed CandidateRef; originalmetadata/map/byteschecks remain. Read-only saved-output validation before any prospectively reviewed new original.",
+  "scope": "Original overall audit remains failure; no semantic rerun/retry authorized by this record."
+}

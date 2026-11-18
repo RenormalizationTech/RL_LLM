@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "purpose": "Independent development acceptance specification, not executed product-verifier evidence",
+  "reference_coefficients": [
+    "0",
+    "0",
+    "-1/2"
+  ],
+  "control_final": "<final>{\"kind\":\"series\",\"coefficients\":[\"0\",\"0\",\"-1/2\"]}</final>",
+  "final_cases": [
+    {
+      "id": "explanation",
+      "raw": "An explanation.\n<final>{\"kind\":\"series\",\"coefficients\":[\"0\",\"0\",\"-1/2\"]}</final>\nDone.",
+      "expected_status": "correct"
+    },
+    {
+      "id": "equivalent_fraction",
+      "raw": "<final>{\"kind\":\"series\",\"coefficients\":[\"0\",\"0\",\"(-2)/4\"]}</final>",
+      "expected_status": "correct"
+    },
+    {
+      "id": "reordered_json",
+      "raw": "<final>{\"coefficients\":[\"0\",\"0\",\"-1/2\"],\"kind\":\"series\"}</final>",
+      "expected_status": "correct"
+    },
+    {
+      "id": "missing",
+      "raw": "no final",
+      "expected_status": "invalid"
+    },
+    {
+      "id": "unclosed",
+      "raw": "<final>{\"kind\":\"series\",\"coefficients\":[\"0\",\"0\",\"-1/2\"]}",
+      "expected_status": "invalid"
+    },
+    {
+      "id": "duplicate",
+      "raw": "<final>{\"kind\":\"series\",\"coefficients\":[\"0\",\"0\",\"-1/2\"]}</final><final>{\"kind\":\"series\",\"coefficients\":[\"0\",\"0\",\"-1/2\"]}</final>",
+      "expected_status": "invalid"
+    },
+    {
+      "id": "nested",
+      "raw": "<final><final>{\"kind\":\"series\",\"coefficients\":[\"0\",\"0\",\"-1/2\"]}</final></final>",
+      "expected_status": "invalid"
+    },
+    {
+      "id": "second_incomplete",
+      "raw": "<final>{\"kind\":\"series\",\"coefficients\":[\"0\",\"0\",\"-1/2\"]}</final><final>",
+      "expected_status": "invalid"
+    },
+    {
+      "id": "reversed",
+      "raw": "</final><final>{\"kind\":\"series\",\"coefficients\":[\"0\",\"0\",\"-1/2\"]}</final><final>",
+      "expected_status": "invalid"
+    },
+    {
+      "id": "trailing_inside",
+      "raw": "<final>{\"kind\":\"series\",\"coefficients\":[\"0\",\"0\",\"-1/2\"]} extra</final>",
+      "expected_status": "invalid"
+    },
+    {
+      "id": "duplicate_key",
+      "raw": "<final>{\"kind\":\"series\",\"kind\":\"series\",\"coefficients\":[\"0\",\"0\",\"-1/2\"]}</final>",
+      "expected_status": "invalid"
+    },
+    {
+      "id": "escaped_duplicate",
+      "raw": "<final>{\"kind\":\"series\",\"k\\u0069nd\":\"series\",\"coefficients\":[\"0\",\"0\",\"-1/2\"]}</final>",
+      "expected_status": "invalid"
+    },
+    {
+      "id": "too_few",
+      "raw": "<final>{\"kind\":\"series\",\"coefficients\":[\"0\",\"-1/2\"]}</final>",
+      "expected_status": "invalid"
+    },
+    {
+      "id": "extra_field",
+      "raw": "<final>{\"kind\":\"series\",\"coefficients\":[\"0\",\"0\",\"-1/2\"],\"score\":1}</final>",
+      "expected_status": "invalid"
+    },
+    {
+      "id": "boolean_coefficient",
+      "raw": "<final>{\"kind\":\"series\",\"coefficients\":[false,\"0\",\"-1/2\"]}</final>",
+      "expected_status": "invalid"
+    },
+    {
+      "id": "numeric_coefficient",
+      "raw": "<final>{\"kind\":\"series\",\"coefficients\":[0,\"0\",\"-1/2\"]}</final>",
+      "expected_status": "invalid"
+    },
+    {
+      "id": "nonfinite",
+      "raw": "<final>{\"kind\":\"series\",\"coefficients\":[NaN,\"0\",\"-1/2\"]}</final>",
+      "expected_status": "invalid"
+    },
+    {
+      "id": "valid_but_truncated",
+      "raw": "<final>{\"kind\":\"series\",\"coefficients\":[\"0\",\"0\",\"-1/2\"]}</final>",
+      "truncated": true,
+      "expected_status": "invalid"
+    }
+  ],
+  "rational_positive": [
+    {
+      "expression": "-2**2",
+      "expected": "-4"
+    },
+    {
+      "expression": "(-2)**2",
+      "expected": "4"
+    },
+    {
+      "expression": "2**-2",
+      "expected": "1/4"
+    },
+    {
+      "expression": "1/2/3",
+      "expected": "1/6"
+    },
+    {
+      "expression": "1/(2/3)",
+      "expected": "3/2"
+    },
+    {
+      "expression": "--2",
+      "expected": "2"
+    },
+    {
+      "expression": "1+-2",
+      "expected": "-1"
+    },
+    {
+      "expression": "-2**(-1)",
+      "expected": "-1/2"
+    }
+  ],
+  "rational_invalid": [
+    "1/(2-2)",
+    "0**-1",
+    "0**0",
+    "2**5",
+    "2**-5",
+    "2**(1+1)",
+    "2**3**2",
+    "1_000",
+    "0x10",
+    "0b10",
+    "1.0",
+    "1e0",
+    "True",
+    "I",
+    "lambda",
+    "1//2",
+    "1%2",
+    "1^2",
+    "1<2",
+    "abs(-1)",
+    "(1).__class__",
+    "[1][0]",
+    "(999999999999**4)**4",
+    "((999999999999**4)**4)*0"
+  ],
+  "resource_and_recovery_requirements": [
+    "UTF-8 byte bounds, not character bounds",
+    "Bounds before construction and after every rational node",
+    "Timeout/death/bad IPC preserve slot identity and yield unavailable reward",
+    "Known-good request after killed worker succeeds",
+    "Trusted request malformation raises contract error"
+  ]
+}

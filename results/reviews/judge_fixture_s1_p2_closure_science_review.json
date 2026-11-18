@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "decision": "S1-P2_resolved_in_current_source_and_matching_installed_modules_final_acceptance_pending_frozen_audit",
+  "blockers": [],
+  "source_sha256": {
+    "src/cmt_rl/private_rubric_contracts.py": "6844b2f49460c71bb1865c6965e5f5830d978efb3a0a0ccb225609be3dfdaabc",
+    "src/cmt_rl/private_truth_worker.py": "98381d4e03cb1879c9d91f93f22a0636ea0681ec8370f4788061661f49698376",
+    "src/cmt_rl/_private_truth_worker_entry.py": "ed10aae4433df0ea71a5cdb99488824d984c71be3d78afba7830be7f52b6038b",
+    "src/cmt_rl/private_rubric.py": "6bf8324235e60715d0848fd33e4c9bbab49b7b16f02f7b8c56f8468f36e3e4e3",
+    "src/cmt_rl/private_fixture_transforms.py": "be6d2ec519651db277e93889eeff8850f55a4225bd8e4cb4f14ba48108570469"
+  },
+  "installed_match": {
+    "src/cmt_rl/private_rubric_contracts.py": true,
+    "src/cmt_rl/private_truth_worker.py": true,
+    "src/cmt_rl/_private_truth_worker_entry.py": true,
+    "src/cmt_rl/private_rubric.py": true,
+    "src/cmt_rl/private_fixture_transforms.py": true
+  },
+  "baseline_modules_unchanged": 53,
+  "closure": "Every attempted candidate now recomputes format/duplicate/target/equivalent/critical rejection in the frozen priority, including previously rejected entries; selected index and state follow first eligible. Original false-infeasibility reproduction now raises ValidationError at ordered attempt admission.",
+  "independent_probe": {
+    "command": "PYTHONPATH=src:. .venv/bin/python artifacts/judge-fixtures/s1/science-review/rl_llm_s1_p2_closure_probe.py",
+    "exit_code": 0,
+    "original_false_infeasibility_rejected": true,
+    "pins": {
+      "artifacts/judge-fixtures/s1/science-review/rl_llm_s1_fix_probe.py": "66ff8fc3deacaeed52826d3cd516db8e79ef6d5bd8c148fa52068ef1bf2af092",
+      "artifacts/judge-fixtures/s1/science-review/rl_llm_s1_p2_closure_probe.py": "473998257dc9d1278d849c04d1082af831e4b1828458da0ce73e778d637a77ef"
+    }
+  },
+  "regression_evidence": {
+    "path": "artifacts/judge-fixtures/s1/implementation/pytest-final-residual.txt",
+    "sha256": "85d84c4298bbfbe451fcba96f7ee8a13bb139e82222879bff28522ae88e4efb9",
+    "result": "93 passed in 72.02s; reviewed regression source for false rejections across slots and priority; not rerun"
+  },
+  "history": "Initial negative review and before-fix reproduction preserved unchanged. P1 previously resolved. Existing PM audit v2 is positive narrow evidence, not final frozen-source acceptance; final PM audit and handoff pin review remain.",
+  "activity": {
+    "production_rows": false,
+    "new_physics_groups": 0,
+    "models_HTTP_GPU": false,
+    "worker_source_edits": false
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "decision": "approve narrow static checkpoint byte matcher and synthetic tests only",
+  "science_sha256": "b510d87a24d2ee4e5ff1f47351a0f25498e2bec6a5ad67380544cb4fcb1c8b80",
+  "S1c_acceptance_sha256": "9e128151e0b3bb24c71526936d0a460c1c68439fb3920125e77363cdda2d8479",
+  "new_files": [
+    "tools/t9_cpu_recovery/checkpoint_bytes.py",
+    "tests/test_t9_cpu_checkpoint_bytes.py"
+  ],
+  "source_conditions": [
+    "Exactly one new checkpoint_bytes.py and one test; accepted S0/S1a/S1b/S1c and C0 evidence remain immutable. Pin actual S1c acceptance and accepted source dependencies at source gate, not merely candidate status.",
+    "Snapshot exact manifest bytes, exact8filename/bytes mapping and all strict nested contexts/expected refs before decoder or callback. Validate total including manifest through unchanged S0CHECKPOINT_BYTES; individual config subsequently remains subject to S1c65536B bound. No borrowed aliases or returned mutable mappings.",
+    "Check expected manifest size/SHA/checkpoint-domain ObjectID BEFORE parsing. Unchanged S0closed structure+canonical bytes, exact run/step and producer shape still mandatory; this is not validate_store/validate_chain.",
+    "Hash/size-check ALL8 actual raw leaves against the owned manifest before ANY config/tensor/state validator or actual leaf decoder. Test a last-bad-leaf with all leaf validators trapped. Trusted external expected-cursor context validation may decode that expectation only; it must never substitute an unverified actual leaf as its authority.",
+    "Recompute semantic base from supplied tensor and compare to literal frozen base. Require reference==base and exact three-field policy projection; header claims or recomputed raw manifest alone cannot establish those identities.",
+    "Exact immutable returned raw leaf tuples/scalars only after all checks. Flags fixed init=False: runtime_compatibility_unassessed,graph_verification_unassessed true; G4_proof_verified,restore_authorized,training_authorized false. No serialized return record or Python caller construction is an execution capability.",
+    "Negative cases include rehashed changed base/reference/policy, wrong state/tensor step, copied/mutated contexts and leaf mapping during callbacks, malformed/extraneous manifest fields and canonicality/domain mismatches. Retain all failures.",
+    "Future executable graph, sealed G4 proof, actual runtime/base reconstruction, model/native restoration, tokenizer, rollout and training remain separately gated. No filesystem/native calls in this static matcher."
+  ],
+  "return_leaf_order": "8 literal checkpoint filenames sortedASCII, immutable named rawbyte tuples/scalars",
+  "native_or_graph_execution": false,
+  "GPU_or_production": false
+}

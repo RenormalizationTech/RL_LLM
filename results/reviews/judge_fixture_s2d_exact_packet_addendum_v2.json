@@ -1,0 +1,805 @@
+{
+  "activity": {
+    "new_physics_or_production_views": false,
+    "product_imports_or_source_edits": false,
+    "truth_certification_solver_worker_SQL_native_calls": false
+  },
+  "adapter_spec_sha256": "5d7ec9d313646c4fc5c4b043620c4454f09a5ccba8bbf4fd733d82ee8004af10",
+  "finding_resolution": {
+    "S2D-D1": "Exact nested contracts, protocol/domain literals/order/maps and exclusive certificate FileRefs proposed.",
+    "S2D-D2": "Separate raw SuppliedInventory, fixed49 ValidationSnapshot, stage-specific nullability and PreparationFailure prevent fabricated joint/plan/input IDs."
+  },
+  "independent_review_required": true,
+  "normative_spec": {
+    "FAMILIES": [
+      "p1",
+      "sw",
+      "normal_order"
+    ],
+    "SLOTS": [
+      "exact",
+      "equivalent",
+      "critical",
+      "base_control",
+      "panel_p1_75",
+      "panel_sw_25",
+      "panel_sw_50"
+    ],
+    "acceptance_requirements": {
+      "actual_reference_minimum": "Full coordinate/predicate/eligibility/tier/rejection and admitted-byte mapping checks across1183 positions; at least key literal row cases independently reconstructed; canonical physical alias mapping and HP exclusion; exact stable/execution projection mutations. No need to add physical inputs.",
+      "frozen_failures": "Finite early-failure schema/nullability tests; one unavailable in validation position j retains checked prefix and not_checked suffix, original raws unchanged; authority-invalid, malformed capture and one-shot/reentrant negative fixtures. No actual certification or calls in this design preparation.",
+      "remaining_actual_reference": "BEFORE source gate/freeze, independently derive actual seven GroupCommitments, full JointPoolCommitment, fixed AdapterPlan and exact five-primary canonical S2c Input bytes/domain hash from all seven existing manual anchors and frozen actual49 complete catalog artifacts, using pure byte readback if available. Otherwise retain this as a pending gate needing explicitly approved bounded fixture capture. No product constructor as oracle. Toy metadata does NOT satisfy this gate.",
+      "syntax_vectors": "Separate toy packets below are canonical/hash tests only. They cannot establish software input authority, actual catalog semantics, feasible allocation or an actual prepared handle."
+    },
+    "accepted_baseline_source_sha256": {
+      "src/cmt_rl/__init__.py": "9a2aeb23ad8eb39ca02f18e4459cc653ddf830106682d099497a7a272190c0f0",
+      "src/cmt_rl/_private_truth_worker_entry.py": "ed10aae4433df0ea71a5cdb99488824d984c71be3d78afba7830be7f52b6038b",
+      "src/cmt_rl/config.py": "20267c5f0e6d8e605f3a2910d8f205aa834e8576c9bfb7dbb7df5a47525451d9",
+      "src/cmt_rl/dataset_build.py": "94f9698c1d4367211e12abb49dcfda239bfad07259ef20f2a26f533af3d22cb0",
+      "src/cmt_rl/dataset_exclusions.py": "0273fc52ad19eee8bc84619339312e813c017e1cb5bf011068fcdb98390dbd71",
+      "src/cmt_rl/dataset_identity.py": "90ea6abd11d2fbf92268e278bf82c930c245e02e8d669bd32e0f2738ea466228",
+      "src/cmt_rl/dataset_io.py": "a435775605c82448e4989425f9b6779a02ffb34f61bab9cb568d5deaf28c8f2d",
+      "src/cmt_rl/dataset_keys.py": "f4914abc2e70281b4011b9f8bb60262669e542b3d2918c1e202c497af093ce51",
+      "src/cmt_rl/dataset_pool.py": "e85668f665815db7884a979f5b361ac38d8d42f428a368ee4a1b2e59e327101c",
+      "src/cmt_rl/dataset_protocol.py": "753db4159d496407190b62181fce0b0ab2d572f12896290a0c85723a2bcf96b1",
+      "src/cmt_rl/dataset_sealed.py": "e1003bcb2fd239bcf8f8f72da93cf9acca0540fa383660448672e5fff538afdc",
+      "src/cmt_rl/dataset_sealed_freeze.py": "2834c0fa25ef41f43b6cf32df5bd6218e9306c8695911eef876b556e1a544df6",
+      "src/cmt_rl/dataset_sealed_protocol.py": "a32af65164118abc83c1c55465efaedd49e51b67f95d15c48ea943f2f3d79517",
+      "src/cmt_rl/dataset_stage_a.py": "5f28e5c8cf7b8c2c4c6585a27354d3d2171519078ae796172cc71812568eab60",
+      "src/cmt_rl/dataset_stage_b.py": "6fb1791a99f66fe18e856c7c1cd343187e5e746edf765bd9635b5ff7e5e8d154",
+      "src/cmt_rl/fixture_catalog.py": "38a5fae984664ee2c8c67463015683b97bbcd5db064e7377552daed9871bd7f2",
+      "src/cmt_rl/fixture_catalog_construct.py": "74baa810abff267101a15b0568ca7784b78f0e8fdc88006e039a9b147de3a299",
+      "src/cmt_rl/fixture_catalog_contracts.py": "4718c4546903389932b38f0cb1324efedba0387a46de382a85c53ac1d982714b",
+      "src/cmt_rl/fixture_catalog_spec.py": "f99db2a8056d4ab2ce09375db5f920fc65c9a9b14f2864c2f46f00b7954f6008",
+      "src/cmt_rl/fixture_plan.py": "b92821e5850abf957985de63664f5b2352eb0e1aab6287bf836257f1b96bbac0",
+      "src/cmt_rl/fixture_plan_contracts.py": "70ce46c5bf2d2c96ab1ddd5dc7778b4ab9f768fce349b884713d3212e714bb71",
+      "src/cmt_rl/fixture_solver.py": "21ccb9d103d76abd1c02fdd0172cb32cd9d52bdb975c223f3c4387a995d338a5",
+      "src/cmt_rl/fixture_solver_contracts.py": "0b347049700ef5ad761bd764fe064061bc5b36a600c127217b4aeabf5a7baa36",
+      "src/cmt_rl/judge_backend.py": "5fee509953778a5fb335093b1b6dcaa4abc913a234b55ed42ef6bc95cc5af03c",
+      "src/cmt_rl/judge_binding.py": "f67c6a207eeb8a7ce247ed34a9a4997cdc3973c842ba687b0670bcbb3ba6bdef",
+      "src/cmt_rl/judge_cache.py": "dc927ba2279c980dc9f051b60515d1b98c3a8f2cf9852c0df40f5a8d0a643639",
+      "src/cmt_rl/judge_cache_contracts.py": "87ca46286b9f1639150423fb6d015983007a03766150a8df341e9d44721ea3b9",
+      "src/cmt_rl/judge_contracts.py": "52a8459c483787a17ceddfab3fad9496da4a8c9f6a0dc49da059006d184ba58b",
+      "src/cmt_rl/judge_observation_contracts.py": "03e0ef5e75472bfaad9894c47172ca4e84473774409674361a266dc999a14c3b",
+      "src/cmt_rl/judge_observation_store.py": "69ae8f4afe76410b16f9633a519dca7a266c68b873dfdaf9c888d3c9c1382431",
+      "src/cmt_rl/judge_observations.py": "efb913e1a813e9c1812297c85ad3e69581177c3f9e751b217e2ea0725ab03476",
+      "src/cmt_rl/judge_request.py": "cc2fac3abfe591ea0e00b82d21982da831cc857b93bdba7fc838327b4f504d1f",
+      "src/cmt_rl/judge_rubric.py": "4cca44ad9b08b57c283d092ecc445a8ca500bfa5900f333e0b917ba11df64dea",
+      "src/cmt_rl/judge_scores.py": "1cc140cf807fb48d5d72a9bf4c752de54b516c544c5a93bc51e27854cda7ff72",
+      "src/cmt_rl/judge_store.py": "d8777d9666606faea914889fbfd0634cf5f0e2762b038dc5834938e93041b7e8",
+      "src/cmt_rl/judge_transport.py": "6aa156401c2cf27f53736503d6dcd72c67c50e38088f8c31a079d27c8fbfad9f",
+      "src/cmt_rl/operator_development.py": "cc8d58510719e251b7e56da6597581cf3f10a94dd33d502c47baa05f7eb67140",
+      "src/cmt_rl/p1_development.py": "9176ce775936e730a0ef253c031b7b651812f160dfb4cb296d2aafc67b4f0f29",
+      "src/cmt_rl/private_fixture_transforms.py": "be6d2ec519651db277e93889eeff8850f55a4225bd8e4cb4f14ba48108570469",
+      "src/cmt_rl/private_rubric.py": "6bf8324235e60715d0848fd33e4c9bbab49b7b16f02f7b8c56f8468f36e3e4e3",
+      "src/cmt_rl/private_rubric_contracts.py": "6844b2f49460c71bb1865c6965e5f5830d978efb3a0a0ccb225609be3dfdaabc",
+      "src/cmt_rl/private_truth_worker.py": "98381d4e03cb1879c9d91f93f22a0636ea0681ec8370f4788061661f49698376",
+      "src/cmt_rl/public_tasks.py": "be7563d02807deda7f0f6a6fdfe4319b94a4126c9e710a8ae8cde408598344bc",
+      "src/cmt_rl/reward_ledger.py": "8fec20ae0514f49a449af22737874cfdecb892fa945a27442b160b3685388b6a",
+      "src/cmt_rl/reward_ledger_contracts.py": "8c248f16bbc4914fefcc0085593b360bcdf30ebf4b9b3ff32bc46e2fba8c4e2c",
+      "src/cmt_rl/reward_ledger_store.py": "03613af7b947dcb9a0217ade7d32e5bf1e548641115cd5a556c709cd06a8dfe9",
+      "src/cmt_rl/rewards.py": "133370293f9d82d29bb5907955ad62d128a4107230192603ba077fa6aaf3640e",
+      "src/cmt_rl/sw_development.py": "ff3494fe09009047691bf7652d2f1f55fbec2aa8d9c53874e289800162fa97e0",
+      "src/cmt_verifier/__init__.py": "a9fc162a30bc4eb5b16935902cb957a724fed9753e3db02fb9a563ea315cff10",
+      "src/cmt_verifier/_format_worker_entry.py": "b48d96394727c99115f66c14054deab471b781f0bc82bb3c553e5b4ea22b1e21",
+      "src/cmt_verifier/_worker_entry.py": "c541a19f0c905ef9a86ee7e5b3ac96a2f1dd2d051ee797ca883b80b1b80613d1",
+      "src/cmt_verifier/contracts.py": "fb731bc1013395593160407f5d605705bdd9ccc85e1ac6dbdce302fd37a03fa6",
+      "src/cmt_verifier/format_contracts.py": "2fdf42b2d2642bea711af0dbefffc39b8abca73bd5fb1a1310e03b730ad8e778",
+      "src/cmt_verifier/format_parse.py": "005cc80c60aa90d4a22c32d0c23fde068a5abd5931fbd42c8d4bb9a93edfb354",
+      "src/cmt_verifier/format_worker.py": "0f03405f4cf74182a57aeea24bcdc95262a6d67e8b25c150474fb279582ea467",
+      "src/cmt_verifier/operator_contracts.py": "a387287c89855346462f3f20a4e8729e90a6760e881da5d10ed21be4d94dbf29",
+      "src/cmt_verifier/operator_oracle.py": "8ec0d7fc9f8d1d60062ff65d7317771070ba4de079fcbd64485b8a9c34a3135c",
+      "src/cmt_verifier/operators.py": "1c584526fcb4a502a17d82c4eb7a7866454e3b06cb125e37fd5ca9eec3f2abdb",
+      "src/cmt_verifier/p1_contracts.py": "d7b0b80043adafa3aec00590cd8e90353d29f4b557a58ac6762b28d3e75dc326",
+      "src/cmt_verifier/p1_oracle.py": "7b3702bcfecff417c73de455fcffd158027f8fbf1e5c76bb26dc190204418943",
+      "src/cmt_verifier/perturbation.py": "48d6d108afa414568a66801cf17b3b3995124a439d7dcfa7948ecf01f17e9f2d",
+      "src/cmt_verifier/rational.py": "3f0ab7e3666a191d185e0853b050de6e3fc3a475fe92a84ab551cc08f74e3dc0",
+      "src/cmt_verifier/schrieffer_wolff.py": "f5a63dca05072b3e39bc5f5956f63de25c6f1a85c9a2c2f35710b180e0fb7840",
+      "src/cmt_verifier/sw_contracts.py": "7454690c7d54d611ad2c8e232ad3670d704775d0bcea230a05c5749ee9e8d5d4",
+      "src/cmt_verifier/sw_oracle.py": "cc8670a5bde21d41065a0d682dc3e04faa4b6baaf7214858e4017aa1178ead72",
+      "src/cmt_verifier/worker.py": "1ce5242d750ed29d773bc76d8380e3a348cbcd68815d235ffc9aa0b8c2fa7f12"
+    },
+    "canonical_and_hash": {
+      "adapter_spec": "H(domains.adapter_spec,normative_spec). Outer proposal metadata/input pins/vector list and this digest are excluded. No file-selfhash cycle.",
+      "canonical": "UTF8 json.dumps(sort_keys=True,separators=(comma,colon),ensure_ascii=False,allow_nan=False), no newline. Reject duplicate/escaped duplicate keys, all JSON floating/nonfinite tokens, excessive depth/containers/integers before typed construction. No repr/str/deepcopy fallback.",
+      "execution": "ExecutionBinding certificate is truth_certificate_ref ONLY; full raw certificate bytes exclusively in owned evidence bundle. Cases sorted binding SHA; catalogs SLOTS order; validation_ref resolves exact canonical ValidationSnapshot. source_sha256 hashes all current68 sources externally pinned. No raw bytes, base64, embedded certificate JSON, or certificate nonce fields in this hashed record.",
+      "group_joint": "Joint.groups contains seven FULL GroupCommitment records, sorted by binding_sha256, no refs/implicit hashes. Each group hash is H(group,complete GroupCommitment). catalogs are exactly seven CatalogRef in SLOTS order. Joint HP list exactly original plus/minus binding hashes sorted.",
+      "hash_rule": "H(domain,record)=SHA256(ASCII(domain)+one NUL+canonical exact closed record). Raw FileRef is plain SHA256 exact bytes. Hash every listed field, no recursive field removal. Own result digest is outside record.",
+      "plan": "primary_groups sorted by FAMILIES index then group_id/example_id, exact5. quotas exactly frozen three records in FAMILIES order. group_pool_sha256 equals H(group,that full group). S2c.plan_sha256=H(plan,full AdapterPlan).",
+      "projection": "SoftwareTaskProjection is captured exact canonical record and raw-ref bound in execution. public_problem_json and answer_contract_json are canonical JSON STRINGS; prompt exact render_public. Original problem only changes its top-level public-copy ID via accepted opaque_problem. Physical SHA uses accepted S2c ensure_ascii=False physical canonical body with ONLY top-level problem_id removed. Public opaque ID separately uses accepted dataset digest ensure_ascii=True.",
+      "raw_refs": "Hash records store FileRef only. Every referenced raw byte packet must resolve in the private evidence bundle, with full-byte equality on SHA collision and exact counts. No refs to managed filesystem paths."
+    },
+    "carrier_types": {
+      "OwnedEvidenceBundle": "Exact tuple of immutable positive rawRef/bytes pairs under declared cap, no live capabilities in serialized records. Missing, unsafe or oversized raw carrier cannot be silently replaced.",
+      "SoftwareCaseInput": "Exact owned immutable record: binding_raw:bytes, original_problem_raw:bytes, proposed_final_raw:bytes, truth_certificate_raw:bytes, original_truth:actual process-local VerifiedTruth reference, catalogs:tuple<RawCatalogInput>[7,7]. RawCatalogInput exact catalog_id:CatalogID,pool_raw:bytes. No callbacks/paths/lazy iterators/model serialization before cheap raw-bound capture. Parse original problem/binding from exact already-allowlisted raw bytes using pinned existing strict types only; require_authority/validate_pool still check original live truth and original raw ID. Caller certificate/proposed bytes are only audit claims until compared to original truth. Caller arrival order may vary, but canonical captured order is fixed."
+    },
+    "domains": {
+      "adapter_spec": "fixture-s2d-adapter-spec-v1",
+      "execution": "fixture-s2d-software-execution-v1",
+      "group": "fixture-s2d-software-group-v1",
+      "joint": "fixture-s2d-software-joint-v1",
+      "outcome": "fixture-s2d-software-outcome-v1",
+      "plan": "fixture-s2d-software-plan-v1",
+      "supplied_inventory": "fixture-s2d-software-supplied-inventory-v1"
+    },
+    "evidence_bundle": {
+      "capture_bounds": "Supplied original catalog raws<=32MiB and total unique owned evidence<=64MiB, each new packet<=8MiB; solver input<=4MiB, delivered proof sum<=8MiB. Source runtime/JSON bounds otherwise unchanged. Diagnostic<=4096 UTF8. Evidence cap is cooperative admission, not OS aggregate disk/CPU containment.",
+      "in_memory": "Private exact immutable tuple of (PositiveFileRef, exact bytes), sorted(sha256,bytes), unique digest. Deduplicate identical content; unequal full bytes sharing a digest is integrity_error. No pickle/models/callbacks/lazy iterators/path loaders. Capture exact bytes before validation or waiting; integer byte caps checked before copy/parse. It is an accidental-forgery API boundary, not hostile Python/FS isolation.",
+      "retention": "Retain original problem/proposed final/binding/certificate and all49 original pool raw bytes; any reached rebuilt-unavailable records/diagnostics separately; public projections/validation/inventory/joint/plan/input/execution and captured solver/checker failure packets/proofs as generated. Canonical JSON records are referenced by raw FileRef, never reparsed to rewrite original evidence.",
+      "unsafe_or_oversize_input": "Do not iterate arbitrary objects, invoke caller conversions, hash uncaptured unbounded bytes or fill gaps. Return bounded PreparationFailure with null uncaptured inventory/progress refs and no usable graph. Preserve only already-owned safe complete evidence refs; oversized/partial captures cannot be called complete inventory. No source/drop/reset/refill is authorized."
+    },
+    "limits": {
+      "binding_raw_bytes": 4096,
+      "cases": 7,
+      "catalogs": 49,
+      "certificate_raw_bytes": 65536,
+      "check_calls_per_handle": 1,
+      "delivered_proof_bytes": 8388608,
+      "diagnostic_bytes": 4096,
+      "evidence_bundle_raw_bytes": 67108864,
+      "json_containers": 100000,
+      "json_depth": 16,
+      "json_integer_digits": 78,
+      "new_packet_bytes": 8388608,
+      "original_problem_raw_bytes": 65536,
+      "positions": 1183,
+      "primary_groups": 5,
+      "primary_positions": 845,
+      "proposed_final_raw_bytes": 4096,
+      "solve_calls_per_handle": 1,
+      "solver_input_bytes": 4194304,
+      "supplied_catalog_raw_bytes": 33554432,
+      "validate_pool_calls": 49
+    },
+    "one_shot_handle": {
+      "authority_recheck": "After atomic burn, recheck require_authority against all original problems/capabilities and original binding/raw-certificate equality; no recertification. Failure makes input_integrity_error with no solver call, keeps actual prepared IDs only. Checked record bytes/hash/ref revalidation is cheap and deterministic; no new grading/49 validate_pool calls during solve consume.",
+      "carrier": "Private exact object identity in issuer registry, bound to minting PID, immutable owned bundle/input/joint/plan/execution and actual original7 live capabilities. No dataclass/model_copy/manual __new__/copy/pickle/deserialization acceptance.",
+      "no_global_exactly_once": "One handle means at most one solve and one check; a newly separately authorized preparation is not coalesced automatically. No exactly-once physical/provider claim. Registry uses live handles/owned references, no unbounded cumulative process or retired-handle history table.",
+      "state_machine": "ISSUED -> RUNNING_BURNED atomically under issuer lock BEFORE authority recheck/solver/check. Reentrant/concurrent or repeated consume, foreign issuer/PID, forged or stale handle rejects AdapterContractError before new work. Never return handle to ISSUED after exception/unavailable. Final state CONSUMED_SUCCESS or CONSUMED_FAILURE for audit only."
+    },
+    "ordering_and_invariants": {
+      "HP": "All7 full group commitments enter joint, including both HP tasks, with separate physical keys and full30 maps. hp_related_bindings links them privately. Neither HP is mapped to normal_order nor fed to solver.",
+      "allowlist": "Exactly original7 binding hashes and their purposes/tasks; all original problem/proposed-final/binding bytes compare against frozen S2b allowlist before catalog validation. Preserve original process-local truth capability; public copy never replaces original authority object.",
+      "candidate_table": {
+        "active_tier_eligible": "copy row.active_tier_eligible",
+        "admitted_final_json": "exact admitted bytes.decode UTF8, no reserialization/normalization",
+        "algebraic": "equivalent AND descriptor.admission_gate.algebraic is exactly true; all other false",
+        "candidate_map": "full proposed complete map converted Number.n/d to exact pair arrays, independently regraded/matched by validate_pool",
+        "catalog_id": "unchanged validated pool.catalog_id",
+        "critical_predicates": "actual annotation sorted distinct tuple; nonempty implies ticks0 and critical_error reason, no inference from catalog or ticks",
+        "descriptor_sha256": "row.descriptor_sha256",
+        "locally_eligible": "copy row.locally_eligible",
+        "position": "row.position",
+        "rejection": "copy exact accepted row.local_rejection_or_null; unadmitted construction_ineligible or format_rejected as accepted states",
+        "state": "graded iff actual row.admission_state graded; otherwise only construction-ineligible/format-rejected can become unadmitted",
+        "ticks": "actual row.annotation_or_null.ticks"
+      },
+      "declared_inventory_not_authority": "SuppliedInventory commits raw capture and declared bindings only; creation does not establish authority, completed grading or usable joint/plan. Missing/duplicate/malformed capture that cannot meet exact7x7 yields no inventory ID, no invented empty raw bytes.",
+      "full_inventory": "Every primary group has exact169 rows in SLOTS/position order. Every original49 catalog and1183 positions remains captured/joint-bound, including HP, inactive and rejected rows. Unavailable/not_evaluated_due_to_abort never becomes an unadmitted candidate.",
+      "input_arrival": "Caller cases/catalogs may arrive in any order after strict immutable typed carrier checks; snapshot raw bytes, reject duplicates, then sort cases by binding SHA/catalog SLOTS. Never select representative on collision.",
+      "physical_aliases": "Reject same canonical physical body or opaque example_id in primary groups even if caller varies original ID, prompt or contract; hash collision requires unequal-body rejection. Verify derived prompt/contract/exact physical bytes as full triple. No silent merge.",
+      "preparation_progress": "PrepareFailure refs follow table. A populated plan hash requires populated joint; populated solver_input requires populated plan; none mint handle. Current complete-input late pre-issue failures still return PreparationFailure. Only complete prepared handle may enter solver API.",
+      "resource_identity": "Full map is negative diversity resource, admitted bytes positive resource, both accepted S2c domains. Positive ticks4 iff map==truth. Lower control tiers preserved inactive and cannot be activated by matching failure.",
+      "source_maps_and_specs": "Stable hashes retain accepted catalog semantic source/rubric/map/bytes/tier/rejection bindings through pool_content_sha256. No fresh-cert scrubber. Adapter own source hashes are execution-only; stable adapter_spec hash commits this normative behavior and accepted baseline.",
+      "validation_vector": "Exactly49 entries sorted(binding_sha256,SLOTS index), unique expected7x7 positions. checked implies original pool completely validated and no rebuilt_unavailable ref. unavailable implies actual returned rebuilt-unavailable bytes ref, diagnostic optional. checked/unavailable require attempted=true. not_checked with attempted=false has rebuilt_unavailable and diagnostic null. A catalog validation that raises has state=not_checked, attempted=true and a bounded diagnostic_ref; no rebuilt_unavailable ref and no false successful check. Only one such stopping position is permitted. supplied_pool_raw_ref exact for all entries once full capture completed. ValidationSnapshot exists only after full raw inventory capture; unavailable is retained separately from original raw pool bytes."
+    },
+    "pins": {
+      "s2b_spec_sha256": "d1733c145eefb5ff64ca96c17b4f81afbe8dffc70cc8603251f596c7c3c388cd",
+      "s2c_boundary_sha256": "f2f35185f1e936ae98c7026b10259c0efed82853bfb3a86d08d42f19219f1f89",
+      "s2c_spec_sha256": "ac46f8a294fa05e4a9ad90ed36efa3b21724584d4177a942718457a709116a52"
+    },
+    "preparation_failure_table": [
+      {
+        "calls": "zero catalog/solve/check calls",
+        "joint": "null",
+        "plan": "null",
+        "reason_examples": [
+          "invalid_spec_pin",
+          "invalid_carrier",
+          "byte_limit",
+          "depth_limit"
+        ],
+        "solver_input": "null",
+        "stage": "preflight",
+        "supplied_inventory": "null",
+        "validation": "null"
+      },
+      {
+        "calls": "zero catalog/solve/check calls",
+        "joint": "null",
+        "plan": "null",
+        "reason_examples": [
+          "inventory_mismatch",
+          "byte_limit",
+          "integer_limit",
+          "capture_overflow"
+        ],
+        "solver_input": "null",
+        "stage": "inventory_capture",
+        "supplied_inventory": "null until complete exact7x7 bounded raw inventory is owned",
+        "validation": "null"
+      },
+      {
+        "calls": "zero validate_pool until exact7 bindings/original live authorities checked",
+        "joint": "null",
+        "plan": "null",
+        "reason_examples": [
+          "authority_invalid",
+          "original_binding_mismatch"
+        ],
+        "solver_input": "null",
+        "stage": "authority",
+        "supplied_inventory": "complete raw inventory ref",
+        "validation": "all49 not_checked"
+      },
+      {
+        "calls": "at most49 validate_pool; zero solver/checker",
+        "joint": "null",
+        "plan": "null",
+        "reason_examples": [
+          "catalog_invalid",
+          "catalog_unavailable",
+          "memory_limit"
+        ],
+        "solver_input": "null",
+        "stage": "catalog_validation",
+        "supplied_inventory": "complete raw inventory ref",
+        "validation": "checked prefix, possibly one unavailable, remainder not_checked; fixed binding+SLOTS order"
+      },
+      {
+        "calls": "zero solver/checker",
+        "joint": "null until complete commitment bytes exist",
+        "plan": "null",
+        "reason_examples": [
+          "identity_conflict",
+          "projection_mismatch",
+          "integer_limit",
+          "internal_error"
+        ],
+        "solver_input": "null",
+        "stage": "projection",
+        "supplied_inventory": "complete ref",
+        "validation": "all49 checked"
+      },
+      {
+        "calls": "zero solver/checker; no issued handle on failure",
+        "joint": "nonnull",
+        "plan": "nullable until complete plan",
+        "reason_examples": [
+          "byte_limit",
+          "capture_overflow",
+          "internal_error"
+        ],
+        "solver_input": "null unless complete exact canonical bounded input exists",
+        "stage": "solver_input_capture",
+        "supplied_inventory": "complete ref",
+        "validation": "all49 checked"
+      }
+    ],
+    "protocol": "fixture-s2d-normative-spec-v2",
+    "quotas": [
+      {
+        "algebraic_minimum": 0,
+        "family": "p1",
+        "groups": 2,
+        "panel_p1_75": 1,
+        "panel_sw_25": 0,
+        "panel_sw_50": 0
+      },
+      {
+        "algebraic_minimum": 0,
+        "family": "sw",
+        "groups": 1,
+        "panel_p1_75": 0,
+        "panel_sw_25": 1,
+        "panel_sw_50": 1
+      },
+      {
+        "algebraic_minimum": 0,
+        "family": "normal_order",
+        "groups": 2,
+        "panel_p1_75": 0,
+        "panel_sw_25": 0,
+        "panel_sw_50": 0
+      }
+    ],
+    "records": {
+      "AdapterOutcome": {
+        "exact_fields": {
+          "adapter_plan_sha256": "Hash",
+          "checker_state": "enum:software_graph_feasible|quota_infeasible|allocation_unavailable|input_integrity_error|null",
+          "execution_sha256": "Hash",
+          "failure": "SolveFailure|null",
+          "joint_pool_sha256": "Hash",
+          "proof_refs": "array<DeliveredProof>[0,5]",
+          "protocol": "literal:fixture-s2d-software-outcome-v1",
+          "purpose": "literal:software_catalog_adapter",
+          "role": "literal:software",
+          "schema_version": "literal-int:1",
+          "selection": "array<SelectedRow>[0,23]|null",
+          "solve_observation_ref": "PositiveFileRef",
+          "solver_input_ref": "PositiveFileRef",
+          "state": "enum:software_graph_feasible|quota_infeasible|allocation_unavailable|input_integrity_error"
+        },
+        "extra_fields": "forbidden",
+        "required": "every field, including nullable fields"
+      },
+      "AdapterPlan": {
+        "exact_fields": {
+          "adapter_spec_sha256": "Hash",
+          "joint_pool_sha256": "Hash",
+          "primary_groups": "array<PrimaryGroup>[5,5]",
+          "protocol": "literal:fixture-s2d-software-plan-v1",
+          "purpose": "literal:software_catalog_adapter",
+          "quotas": "array<Quota>[3,3]",
+          "role": "literal:software",
+          "schema_version": "literal-int:1"
+        },
+        "extra_fields": "forbidden",
+        "required": "every field, including nullable fields"
+      },
+      "CatalogRef": {
+        "exact_fields": {
+          "catalog_id": "CatalogID",
+          "pool_content_sha256": "Hash"
+        },
+        "extra_fields": "forbidden",
+        "required": "every field, including nullable fields"
+      },
+      "CheckerObservation": {
+        "exact_fields": {
+          "counters": "array<Counter>[0,16]",
+          "early_failure_raw_ref": "PositiveFileRef|null",
+          "hard_CPU_or_AS_isolation_proven": "literal-bool:false",
+          "operational_stop": "SolverStop|null",
+          "state": "enum:software_graph_feasible|quota_infeasible|allocation_unavailable|input_integrity_error",
+          "verified_input_sha256": "Hash|null",
+          "wall_seconds_hex": "FiniteNonnegativeFloatHex"
+        },
+        "extra_fields": "forbidden",
+        "required": "every field, including nullable fields"
+      },
+      "Counter": {
+        "exact_fields": {
+          "name": "ASCII[1,128]",
+          "value": "ExactInt[0,1000000000]"
+        },
+        "extra_fields": "forbidden",
+        "required": "every field, including nullable fields"
+      },
+      "DeliveredProof": {
+        "exact_fields": {
+          "domain_sha256": "Hash",
+          "kind": "enum:local|family|summary",
+          "raw_ref": "PositiveFileRef"
+        },
+        "extra_fields": "forbidden",
+        "required": "every field, including nullable fields"
+      },
+      "ExecutionBinding": {
+        "exact_fields": {
+          "adapter_plan_sha256": "Hash",
+          "cases": "array<ExecutionCase>[7,7]",
+          "joint_pool_sha256": "Hash",
+          "protocol": "literal:fixture-s2d-software-execution-v1",
+          "purpose": "literal:software_catalog_adapter",
+          "role": "literal:software",
+          "schema_version": "literal-int:1",
+          "solver_input_ref": "PositiveFileRef",
+          "source_sha256": "SourcePinMap",
+          "supplied_inventory_ref": "PositiveFileRef",
+          "validation_ref": "PositiveFileRef"
+        },
+        "extra_fields": "forbidden",
+        "required": "every field, including nullable fields"
+      },
+      "ExecutionCase": {
+        "exact_fields": {
+          "binding_sha256": "Hash",
+          "catalogs": "array<ExecutionCatalog>[7,7]",
+          "original_problem_ref": "PositiveFileRef",
+          "proposed_final_ref": "PositiveFileRef",
+          "public_projection_ref": "PositiveFileRef",
+          "truth_certificate_ref": "PositiveFileRef"
+        },
+        "extra_fields": "forbidden",
+        "required": "every field, including nullable fields"
+      },
+      "ExecutionCatalog": {
+        "exact_fields": {
+          "catalog_id": "CatalogID",
+          "checked_pool_execution_sha256": "Hash",
+          "supplied_pool_execution_sha256": "Hash",
+          "supplied_pool_raw_ref": "PositiveFileRef"
+        },
+        "extra_fields": "forbidden",
+        "required": "every field, including nullable fields"
+      },
+      "FileRef": {
+        "exact_fields": {
+          "bytes": "ExactInt[0,67108864]",
+          "sha256": "Hash"
+        },
+        "extra_fields": "forbidden",
+        "required": "every field, including nullable fields"
+      },
+      "GroupCommitment": {
+        "exact_fields": {
+          "answer_contract_ref": "PositiveFileRef",
+          "binding_sha256": "Hash",
+          "catalogs": "array<CatalogRef>[7,7]",
+          "physical_key": "Hash",
+          "prompt_ref": "PositiveFileRef",
+          "protocol": "literal:fixture-s2d-software-group-v1",
+          "public_problem_ref": "PositiveFileRef",
+          "purpose": "literal:software_catalog_adapter",
+          "role": "literal:software",
+          "schema_version": "literal-int:1",
+          "task": "Task",
+          "truth_map": "FullMap[task]"
+        },
+        "extra_fields": "forbidden",
+        "required": "every field, including nullable fields"
+      },
+      "JointPoolCommitment": {
+        "exact_fields": {
+          "adapter_spec_sha256": "Hash",
+          "groups": "array<GroupCommitment>[7,7]",
+          "hp_related_bindings": "array<Hash>[2,2]",
+          "protocol": "literal:fixture-s2d-software-joint-v1",
+          "purpose": "literal:software_catalog_adapter",
+          "role": "literal:software",
+          "rubric_sha256": "Hash",
+          "s2b_spec_sha256": "Hash",
+          "s2c_boundary_sha256": "Hash",
+          "s2c_spec_sha256": "Hash",
+          "schema_version": "literal-int:1"
+        },
+        "extra_fields": "forbidden",
+        "required": "every field, including nullable fields"
+      },
+      "PositiveFileRef": {
+        "exact_fields": {
+          "bytes": "ExactInt[1,67108864]",
+          "sha256": "Hash"
+        },
+        "extra_fields": "forbidden",
+        "required": "every field, including nullable fields"
+      },
+      "PreparationFailure": {
+        "exact_fields": {
+          "adapter_plan_sha256": "Hash|null",
+          "diagnostic": "UTF8Text[0,4096]",
+          "joint_pool_sha256": "Hash|null",
+          "protocol": "literal:fixture-s2d-software-preparation-failure-v1",
+          "purpose": "literal:software_catalog_adapter",
+          "reason": "FailureReason",
+          "role": "literal:software",
+          "schema_version": "literal-int:1",
+          "solver_input_ref": "PositiveFileRef|null",
+          "stage": "PreparationStage",
+          "state": "enum:allocation_unavailable|input_integrity_error",
+          "supplied_inventory_ref": "PositiveFileRef|null",
+          "validation_ref": "PositiveFileRef|null"
+        },
+        "extra_fields": "forbidden",
+        "required": "every field, including nullable fields"
+      },
+      "PrimaryGroup": {
+        "exact_fields": {
+          "binding_sha256": "Hash",
+          "example_id": "ID",
+          "family": "Family",
+          "group_id": "ID",
+          "group_pool_sha256": "Hash"
+        },
+        "extra_fields": "forbidden",
+        "required": "every field, including nullable fields"
+      },
+      "Quota": {
+        "exact_fields": {
+          "algebraic_minimum": "enum-int:0|5",
+          "family": "Family",
+          "groups": "ExactInt[0,20]",
+          "panel_p1_75": "ExactInt[0,20]",
+          "panel_sw_25": "ExactInt[0,20]",
+          "panel_sw_50": "ExactInt[0,20]"
+        },
+        "extra_fields": "forbidden",
+        "required": "every field, including nullable fields"
+      },
+      "SelectedRow": {
+        "exact_fields": {
+          "admitted_final_ref": "PositiveFileRef",
+          "binding_sha256": "Hash",
+          "catalog_id": "CatalogID",
+          "critical_predicates": "array<ASCII[1,128]>[0,30]",
+          "descriptor_sha256": "Hash",
+          "full_map_resource_sha256": "Hash",
+          "group_id": "ID",
+          "position": "ExactInt[0,31]",
+          "slot": "CatalogID",
+          "ticks": "ExactInt[0,4]"
+        },
+        "extra_fields": "forbidden",
+        "required": "every field, including nullable fields"
+      },
+      "SoftwareTaskProjection": {
+        "exact_fields": {
+          "answer_contract_json": "UTF8Text[1,4096]",
+          "binding_sha256": "Hash",
+          "example_id": "ID",
+          "physical_key": "Hash",
+          "prompt": "UTF8Text[1,32768]",
+          "protocol": "literal:fixture-s2d-software-task-v1",
+          "public_problem_json": "UTF8Text[1,65536]",
+          "purpose": "literal:software_catalog_adapter",
+          "role": "literal:software",
+          "schema_version": "literal-int:1",
+          "task": "Task"
+        },
+        "extra_fields": "forbidden",
+        "required": "every field, including nullable fields"
+      },
+      "SolveFailure": {
+        "exact_fields": {
+          "diagnostic": "UTF8Text[0,4096]",
+          "reason": "FailureReason",
+          "stage": "enum:handle_validation|authority_recheck|solver|proof_capture|checker|selection_binding"
+        },
+        "extra_fields": "forbidden",
+        "required": "every field, including nullable fields"
+      },
+      "SolveObservation": {
+        "exact_fields": {
+          "checker": "CheckerObservation|null",
+          "delivered_proofs": "array<DeliveredProof>[0,5]",
+          "expected_input_domain_sha256": "Hash",
+          "input_ref": "PositiveFileRef",
+          "observed_delivery_count": "ExactInt[0,100000]|null",
+          "proof_capture_complete": "bool",
+          "protocol": "literal:fixture-s2d-software-solve-observation-v1",
+          "purpose": "literal:software_catalog_adapter",
+          "role": "literal:software",
+          "schema_version": "literal-int:1",
+          "solver": "SolverObservation"
+        },
+        "extra_fields": "forbidden",
+        "required": "every field, including nullable fields"
+      },
+      "SolverObservation": {
+        "exact_fields": {
+          "counters": "array<Counter>[0,16]",
+          "early_failure_raw_ref": "PositiveFileRef|null",
+          "hard_CPU_or_AS_isolation_proven": "literal-bool:false",
+          "state": "enum:software_graph_feasible|quota_infeasible|allocation_unavailable|input_integrity_error",
+          "verified_input_sha256": "Hash|null",
+          "wall_seconds_hex": "FiniteNonnegativeFloatHex"
+        },
+        "extra_fields": "forbidden",
+        "required": "every field, including nullable fields"
+      },
+      "SolverStop": {
+        "exact_fields": {
+          "family": "Family|null",
+          "group_id": "ID|null",
+          "reason": "ASCII[1,128]",
+          "stage": "ASCII[1,128]"
+        },
+        "extra_fields": "forbidden",
+        "required": "every field, including nullable fields"
+      },
+      "SuppliedCase": {
+        "exact_fields": {
+          "binding_raw_ref": "PositiveFileRef",
+          "binding_sha256": "Hash",
+          "catalogs": "array<SuppliedCatalog>[7,7]",
+          "original_problem_ref": "PositiveFileRef",
+          "proposed_final_ref": "PositiveFileRef",
+          "truth_certificate_ref": "PositiveFileRef"
+        },
+        "extra_fields": "forbidden",
+        "required": "every field, including nullable fields"
+      },
+      "SuppliedCatalog": {
+        "exact_fields": {
+          "catalog_id": "CatalogID",
+          "pool_raw_ref": "PositiveFileRef"
+        },
+        "extra_fields": "forbidden",
+        "required": "every field, including nullable fields"
+      },
+      "SuppliedInventory": {
+        "exact_fields": {
+          "adapter_spec_sha256": "Hash",
+          "cases": "array<SuppliedCase>[7,7]",
+          "protocol": "literal:fixture-s2d-software-supplied-inventory-v1",
+          "purpose": "literal:software_catalog_adapter",
+          "role": "literal:software",
+          "schema_version": "literal-int:1"
+        },
+        "extra_fields": "forbidden",
+        "required": "every field, including nullable fields"
+      },
+      "ValidationEntry": {
+        "exact_fields": {
+          "attempted": "bool",
+          "binding_sha256": "Hash",
+          "catalog_id": "CatalogID",
+          "diagnostic_ref": "PositiveFileRef|null",
+          "rebuilt_unavailable_raw_ref": "PositiveFileRef|null",
+          "state": "enum:checked|unavailable|not_checked",
+          "supplied_pool_raw_ref": "PositiveFileRef|null"
+        },
+        "extra_fields": "forbidden",
+        "required": "every field, including nullable fields"
+      },
+      "ValidationSnapshot": {
+        "exact_fields": {
+          "entries": "array<ValidationEntry>[49,49]",
+          "protocol": "literal:fixture-s2d-software-validation-v1",
+          "purpose": "literal:software_catalog_adapter",
+          "role": "literal:software",
+          "schema_version": "literal-int:1"
+        },
+        "extra_fields": "forbidden",
+        "required": "every field, including nullable fields"
+      }
+    },
+    "scope": {
+      "allowed_inputs": [
+        {
+          "binding_sha256": "b963f612b1bf591ca98a6a5d9ecb3e05f0e6a5b04d098f28b4f62c3e91c8908b",
+          "case_id": "pm-nonzero_cubic",
+          "primary_family": "p1",
+          "purpose": "manual_software",
+          "solver_admitted": true,
+          "task": "p1"
+        },
+        {
+          "binding_sha256": "891795d4c09874ea7cdda66faedb73fac4142ba5ea586c793066f8284bb22105",
+          "case_id": "pm-diagonal",
+          "primary_family": "p1",
+          "purpose": "manual_software",
+          "solver_admitted": true,
+          "task": "p1"
+        },
+        {
+          "binding_sha256": "31e3f52016f0c49c1e7d61cb7563c80bf91908f90696202b6902d87e7702a799",
+          "case_id": "pm-degenerate_retained_general_vd",
+          "primary_family": "sw",
+          "purpose": "manual_software",
+          "solver_admitted": true,
+          "task": "sw"
+        },
+        {
+          "binding_sha256": "9d0a073da73e27b63b49e7c11f4666e8c1218585c3f932c70c092f778982548e",
+          "case_id": "pm-a2_adagger2",
+          "primary_family": "normal_order",
+          "purpose": "manual_software",
+          "solver_admitted": true,
+          "task": "normal_order"
+        },
+        {
+          "binding_sha256": "6ea12d99ff8579342912b5454bcc907af9417002a961544605ef7c6a70a4a1d3",
+          "case_id": "pm-zero_cancellation",
+          "primary_family": "normal_order",
+          "purpose": "manual_software",
+          "solver_admitted": true,
+          "task": "normal_order"
+        },
+        {
+          "binding_sha256": "ad42aac53c7508a99a4f734dcb36a26ab6b99da60cf690cd4e2f441ce7730e90",
+          "case_id": "pm-hp_plus",
+          "primary_family": null,
+          "purpose": "manual_software",
+          "solver_admitted": false,
+          "task": "hp_plus"
+        },
+        {
+          "binding_sha256": "1b7408d7f4f8339530b8d42e7f939782137858a87c5d97c7fbebc0458409e308",
+          "case_id": "pm-hp_minus",
+          "primary_family": null,
+          "purpose": "manual_software",
+          "solver_admitted": false,
+          "task": "hp_minus"
+        }
+      ],
+      "catalog_coverage": "Exactly7 approved existing manual software bindings,7 fixed catalogs each,49 complete catalogs and1183 retained positions. These are seven cases, not seven total catalog inventories.",
+      "demonstration_only": "HP plus/minus remain two linked demonstration tasks in one hp_demo related group. Preserve both full169-position inventories and validation evidence. Neither is mapped into normal_order nor counted for primary quotas. No HP extension to frozen S2c.",
+      "excluded": [
+        "No production or ML-role row loader, truth grant, purpose relabeling, metadata planner role assignment, publication/export or calibration qualification.",
+        "No new Hamiltonian/operator/group, fresh nomination, refill, adaptive pool expansion, altered scalar grammar/rubric, runtime private fallback or model/judge call.",
+        "No imports or execution of PM/SCI golden constructors/auditors in product. No solver call during this design task."
+      ],
+      "primary_group_counts": {
+        "normal_order": 2,
+        "p1": 2,
+        "sw": 1
+      },
+      "primary_solver_groups": 5,
+      "purpose": "software_catalog_adapter",
+      "role": "software"
+    },
+    "solver_and_failure": {
+      "independent_refs": "proof_capture_complete=false if delivery missing/over-count/overflow or raw evidence unsafe; observed_delivery_count records exact already-owned tuple length when cheaply known, else null. Reached prefix refs are diagnostic and cannot establish valid proof. Retain DeliveredProof in actual accepted delivery order (local, family proofs in FAMILIES order as present, summary last). Preserve duplicates/foreign packets in captured evidence; they must fail checker, not be sorted/deduplicated into a valid proof. Each raw_ref count/plainSHA plus accepted domainSHA recomputed. Proof bounds before decode.",
+      "infeasibility": "quota_infeasible iff solver AND checker quota_infeasible on complete required proofs; selection null, failure null. No summary/tier/quota fallback. Missing/invalid proof cannot establish infeasibility.",
+      "integrity": "Verified checker rejection, input/proof ref mismatch or semantic state disagreement is input_integrity_error, selection null, failure populated. Do not disguise failed integrity as infrastructure Pending/zero.",
+      "observation_binding": "SolveObservation captures actual counters sorted(name) and canonical float.hex wall observations, accepted early failure raw ref when present, checker operational_stop when present. These are private non-authority observations and not semantic proof hashes. AdapterOutcome binds its exact raw ref; no false bare-ticks API.",
+      "once": "Exactly one solve_abstract on immutable canonical Input bytes and accepted domain input hash per consumed prepared handle. If complete bounded solver delivery exists, exactly one independent check_abstract on the SAME input bytes and complete raw proof/ref list, unless delivery itself is missing/oversize/invalid; then unavailable/integrity and no check. Never solve-again-as-check or resample/refill.",
+      "replay": "Offline byte checker may read existing artifacts without issuing a fresh handle or solve. Serialized handle/plan/execution/certificate bytes confer no live authority; future replay APIs separately scoped.",
+      "success": "AdapterOutcome software_graph_feasible iff solver AND independent checker both feasible for identical input and exact delivered refs. proof_refs exact complete list, checker_state feasible, selection nonnull full checked SelectedRow list sorted(group order,SLOTS index); failure null. Each SelectedRow mapped back to original binding/catalog/position/descriptor/raw/map/predicates. Compare recomputed counts to checked summary. No export or truth capability.",
+      "unavailable": "Any solver or checker operational_stop/unavailable or missing/truncated delivery/capture limit is allocation_unavailable, selection null, bounded failure populated. Checker operational-stop keeps exact verified input SHA when known, zero counterfeit proof/summary. Reached proof refs remain diagnostic only."
+    },
+    "type_language": {
+      "ASCII[lo,hi]": "Exact string, ASCII-only byte count in inclusive bounds; no NUL.",
+      "CatalogID": [
+        "exact",
+        "equivalent",
+        "critical",
+        "base_control",
+        "panel_p1_75",
+        "panel_sw_25",
+        "panel_sw_50"
+      ],
+      "ExactInt[lo,hi]": "Exact int, never bool/float, inclusive bounds, lexical digit cap78 before decode.",
+      "FailureReason": [
+        "invalid_spec_pin",
+        "invalid_carrier",
+        "inventory_mismatch",
+        "original_binding_mismatch",
+        "authority_invalid",
+        "catalog_invalid",
+        "catalog_unavailable",
+        "identity_conflict",
+        "projection_mismatch",
+        "invalid_proof",
+        "solver_checker_disagreement",
+        "byte_limit",
+        "depth_limit",
+        "integer_limit",
+        "container_limit",
+        "wall_limit",
+        "memory_limit",
+        "operation_limit",
+        "capture_overflow",
+        "incomplete_delivery",
+        "internal_error"
+      ],
+      "Family": [
+        "p1",
+        "sw",
+        "normal_order"
+      ],
+      "FiniteNonnegativeFloatHex": "Exact canonical finite nonnegative float.hex() string; parse to finite nonnegative Python float and require roundtrip .hex() equality. Observation only; no JSON float tokens.",
+      "FullMap[task]": "JSON array of exact [[eta,p,q],[n,d]] entries, no objects. Coordinates are strict nonnegative ints. n,d exact ints, d>0, gcd(abs(n),d)=1; zero exactly[0,1]. Exact sorted full coordinate domain: p1 [(o,0,0) o0..2], sw [(o,i,j) o0..2 i,j0..1], normal [(0,p,q) p0..4 q0..4-p], hp [(eta,p,q) eta0..1 p0..4 q0..4-p]. 3/12/15/30 entries including zeros. New wire integer digit78 restriction may cause operational refusal if a future nonallowlisted value exceeds it; no rounding or mislabeling.",
+      "Hash": "lowercase ASCII ^[a-f0-9]{64}$",
+      "ID": "ASCII ^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$",
+      "PreparationStage": [
+        "preflight",
+        "inventory_capture",
+        "authority",
+        "catalog_validation",
+        "projection",
+        "solver_input_capture"
+      ],
+      "SourcePinMap": "Exact JSON object, string path keys length1..256 and lowercase Hash values. Exact68 expected keys: accepted66 source paths plus src/cmt_rl/fixture_adapter_contracts.py and src/cmt_rl/fixture_adapter.py. Compare all values against external source gate; no source-selfhash constants. No paths are executed/imported from records.",
+      "Task": [
+        "p1",
+        "sw",
+        "normal_order",
+        "hp_plus",
+        "hp_minus"
+      ],
+      "UTF8Text[lo,hi]": "Exact string, strict UTF8 byte count inclusive; no invalid surrogates; original spelling retained. No automatic strip except existing S2b admitted span.",
+      "grammar": "Types are named records/primitives; T|null means exact null or T. array<T>[lo,hi] is a JSON array of that length. Nested type names resolve exactly here; no tuple/string/object guessing. literal-int/bool distinguish bool from integer; enum-int permits only strict exact int members. All records require every exact field and reject extras."
+    }
+  },
+  "predecessor": {
+    "path": "results/reviews/judge_fixture_s2d_software_adapter_design_v1.json",
+    "sha256": "c3cfb1a322be937ad32b793f00ff1670227097d6074114a367a8fb273cca48ca"
+  },
+  "protocol": "fixture-s2d-exact-packet-addendum-v2",
+  "schema_version": 1,
+  "status": "SCIENTIFIC DESIGN PROPOSAL for independent PM review; NOT scientific acceptance/source authorization"
+}

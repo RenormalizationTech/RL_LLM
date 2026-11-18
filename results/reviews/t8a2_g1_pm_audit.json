@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "environment": "/home/angkunwu/Documents/RL_LLM/.venv-t8a2-core",
+  "same_final_different_prefix_shares_cache_identity": true,
+  "original_completion_receipts_remain_distinct": true,
+  "prefix_not_forwarded": true,
+  "nested_mutations_defensively_isolated": true,
+  "foreign_receipt_rejected": true,
+  "execution_states_unavailable": {
+    "uncertain": "transport",
+    "not_executed": "transport"
+  },
+  "raw_content_mismatch_unavailable": true,
+  "rehashed_content_forgery_rejected": true,
+  "changed_final_rejected_before_mock_send": true,
+  "valid_anchor_ticks": 3,
+  "physics_groups_generated": 0,
+  "production_views_read": false,
+  "real_model_calls": 0
+}

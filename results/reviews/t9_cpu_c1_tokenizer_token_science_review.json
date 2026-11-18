@@ -1,0 +1,214 @@
+{
+  "C1_PM_D1": {
+    "constructor_kwargs": {
+      "model_input_names": [
+        "input_ids",
+        "attention_mask"
+      ]
+    },
+    "primary_source": [
+      {
+        "fact": "Inherited default model_input_names includes token_type_ids.",
+        "file": "transformers/tokenization_utils_base.py",
+        "line": 1417
+      },
+      {
+        "fact": "Constructor honors explicit model_input_names kwarg.",
+        "file": "transformers/tokenization_utils_base.py",
+        "line": 1451
+      },
+      {
+        "fact": "When no call override, emit token_type_ids iff name is present in model_input_names.",
+        "file": "transformers/tokenization_utils_fast.py",
+        "line": 328
+      },
+      {
+        "fact": "Native regular generation passes complete tokenizer output via **generate_inputs.",
+        "file": "trl/trainer/grpo_trainer.py",
+        "line": 1293
+      }
+    ],
+    "required_runtime_guards": [
+      "Set exact ordered two-name list at tokenizer construction; record constructor argument and resolved property in C1-only fullconfig/tokenizer bytes.",
+      "Before BOTH native generate delegations require tokenizer-output keyset exactly input_ids/attention_mask, explicit integralIDs/masks, B4 and full1618-character originalencoding with unmodified all-valid promptmask. No token_type_ids, extra inputs, truncation or prompt edits.",
+      "Keep nativeTRL generation-call kwargs unchanged. Do not silentlydrop extra token_type_ids after an unexpected tokenize result; halt original attempt with retained evidence.",
+      "Prospective C1config correction only; oldS1c4023Bfixedprofile/acceptedtokenizer description unchanged. Native tokenizer/generation compatibility is not established by this static review."
+    ],
+    "status": "accepted_as_mandatory_prospective_source_choice"
+  },
+  "activity": {
+    "generator_or_training_calls": false,
+    "literal_extra_metadata_cases_only": true,
+    "native_imports": false,
+    "old_source_or_reference_edits": false,
+    "production_or_private_rows": false,
+    "tokenizer_or_model_construction": false
+  },
+  "blockers": [],
+  "decision": "clear_C1_tokenizer_precision_and_literal_token_metadata_only",
+  "independent_literal_audit": {
+    "model_or_tokenizer_calls": false,
+    "native_imports": false,
+    "negatives": 7,
+    "original_literal_vectors": 14,
+    "positives": 7,
+    "prompt_characters_and_IDs": 1618,
+    "same_raw_distinct_token_identity": true,
+    "status": "passed",
+    "supplementary_software_metadata_cases": [
+      {
+        "expected": {
+          "accept": false,
+          "reason": "non_padding_after_eos"
+        },
+        "name": "extra_EOS_after_first",
+        "rectangular_row": [
+          39,
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "expected": {
+          "accept": false,
+          "reason": "token_type_or_range"
+        },
+        "name": "float_token_id",
+        "rectangular_row": [
+          39.0,
+          1
+        ]
+      },
+      {
+        "expected": {
+          "accept": true,
+          "completion_mask": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "effective_ids": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "generated_length": 8,
+          "raw_ascii": "",
+          "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "termination": "length",
+          "truncated": true
+        },
+        "name": "all_PAD_at_cap",
+        "rectangular_row": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "expected": {
+          "accept": true,
+          "completion_mask": [
+            1,
+            1
+          ],
+          "effective_ids": [
+            0,
+            1
+          ],
+          "generated_length": 2,
+          "raw_ascii": "",
+          "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "termination": "eos",
+          "truncated": false
+        },
+        "name": "PAD_before_EOS",
+        "rectangular_row": [
+          0,
+          1
+        ]
+      },
+      {
+        "expected": {
+          "accept": true,
+          "completion_mask": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "effective_ids": [
+            39,
+            40,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "generated_length": 8,
+          "raw_ascii": "AB",
+          "raw_sha256": "38164fbd17603d73f696b8b4d72664d735bb6a7c88577687fd2ae33fd6964153",
+          "termination": "length",
+          "truncated": true
+        },
+        "name": "visible_short_but_eight_generated",
+        "rectangular_row": [
+          39,
+          40,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "reviewed_sha256": {
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/transformers/tokenization_utils_base.py": "a2d62f7e5d58f908b3a2d0b24ce6329e1e52c815082cedde29a5c007a23e7e83",
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/transformers/tokenization_utils_fast.py": "558e454ee6850e90e8bc5d1782e35878dfda1da9bfdf997ae113fa7ff771a0f3",
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/trl/trainer/grpo_trainer.py": "bb6905182acf2ec426f1dc9ffc37e5210d58ee47d2764f7cf12dbb90a4a28954",
+    "artifacts/t9-cpu-recovery/c1-token-reference-v1/prompt-ids.canonical.json": "f6250c5582be70caafbd47eff4842118ddc835057be035cce8070c8d3b1b759c",
+    "results/reviews/audit_t9_cpu_c1_token_science.py": "a316a9d3c89561ebfc2ed18ae93a4226e3072fa102a8bb0e4788515921fd9892",
+    "results/reviews/prepare_t9_cpu_c1_token_reference.py": "fd393667f8364a6c6e70b2d77ed182428f88826f6a4633efab11e9b73345fa3e",
+    "results/reviews/t9_cpu_c1_pm_tokenizer_precision.json": "14843105596fe5404911a0ac007d0ec1e722c4bb77d7cc77299439c25fc1c4d0",
+    "results/reviews/t9_cpu_c1_token_reference.json": "ae969a1bb8f24c56269f4de2512ce83bb2b601d00c2a14e8d1044933c263b951",
+    "results/reviews/t9_cpu_c1_trainer_design_science_review.json": "8653c42559d2e51e68bab7d524db16c726e0bb9860348bd3e7223d5c5d676f60",
+    "results/reviews/t9_cpu_c1_trainer_design_v2.json": "9df97821119a20c7564409ac15b472ad85e015565952ddabc129796c7e3fbc93"
+  },
+  "schema_version": 1,
+  "source_gate_status": "No new blocker from these inputs. Earlier C1-D1 frameworkdouble-reseed/no RepeatSampler-generator correction remains required until a separatelypinned versioned correction explicitly resolves it. This supplement grants no source/model execution approval.",
+  "supplements": "results/reviews/t9_cpu_c1_trainer_design_science_review.json; original immutable review and v2design not edited",
+  "token_authority_rules": [
+    "Effective IDs end at FIRST real EOS1 inclusive. Following rectangular-tail tokens must ALLbe PAD0; another EOS1 is non-padding corruption, not a second valid termination.",
+    "NoEOS is legitimate lengthtermination only at8generatedtokens. A short noEOS row or no generatedtokens is incomplete original evidence and aborts before reward resolution; never invent EOS or salvage as emptyraw policyzero.",
+    "ActualPAD0/UNK2 beforeEOS or at cap remain ACTIVE with mask1; only known postEOS syntheticpadding is0. AllPAD/UNK at8 can decodeempty yet is complete length-truncated original.",
+    "EOS at position8 is eos/nottruncated. FinalPAD withoutEOS is still true captruncation, independent of nativeTRL PAD clippingmetric heuristic.",
+    "RawASCII drops only IDs0/1/2 under frozenchar/Fuse mapping; inverse retokenization is intentionally non-authoritative. Same raw/hash with different originalID/mask lengths retains distinct slots/tokenbindings.",
+    "Prompt alphabet98characters plus3specials=vocab101; saved1618ID sequence/hashes/canonicalbytes independently match literalprompt, contain no specialIDs and roundtrip exactly with no native tokenizer.",
+    "Strict exact integerID checks reject bool andfloat before equality/index/range logic; allID values0..100. Metadata max8tokens is not permission to alter an observed original."
+  ]
+}

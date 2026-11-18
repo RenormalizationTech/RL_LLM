@@ -1,0 +1,1874 @@
+{
+  "accepted_source_or_evidence_modified": false,
+  "actual_calls": {
+    "SQLite": 0,
+    "core_imports": 0,
+    "format_workers": 0,
+    "native_model_GPU_provider": 0,
+    "proofs": 0
+  },
+  "api": {
+    "Resolver.open": "Resolver.open(*, controller_inputs: exact ControllerInputCarrier, runtime_inputs: exact RuntimeInputCarrier, custody: exact CustodyContext) -> Resolver | ResolutionFailure",
+    "argument_errors": "Explicit typed Python signatures use normal Python missing/extra argument TypeError before function entry. No variadic wrappers solely to remap binding errors. Once arguments bind, admitted carrier/schema/lifecycle errors use bounded ControllerContractError or PermitContractError with the fixed closed code set. Contract exception str/args contain only the code; suppress original causes/contexts at that boundary. Ordinary pre-entry TypeError is not a contract packet or authority.",
+    "close": "Resolver.close() -> None; idempotent when idle or already closed. During a busy public operation reject ControllerContractError(resolver_busy), leave owner/state/resources unchanged; caller may close after owner settles. No asynchronous cancellation, no waiting for proof, no second phase.",
+    "consume": "Resolver.consume(permit: exact RestorePermit) -> exact owned PrivateBytePlan | exact owned ResolutionFailure",
+    "consume_semantics": "Closed/consumed/PID/busy checks, exact handle class and registry ownership before attribute access or callback. Only exact registered unconsumed valid handle atomically burns and moves resolver to CONSUMING. Then original deadline, private ownership, runtime/custody/static, actual fresh G4 phase for all obligations, declared bytes and final shared snapshot/deadline rechecked. Any failure permanently consumes resolver/permit; no new resolve or permit. No partial private plan. Wire plan only audit projection, never rehydrates authority.",
+    "context_manager": "Not proposed in this revision; explicit try/finally close after operation settles. No new destructor-side proof/IO API.",
+    "failure_packet_vs_status": "consume returns only ResolutionFailure, not ResolutionView. Table packet_status for consume failures describes equivalent public classification for auditing, not a new field added to accepted ResolutionFailure. stage values remain accepted open/static/reconstruction/proof/recheck/consume. Entry path prefix consume/ identifies API, final token exact stage.",
+    "open_semantics": "Capture internal monotonic_ns anchor and issuer PID first. Strict owned byte/schema admission and deep reconstruction; controller/runtime digests only after each admitted context. No caller clock, callback, injected proof, runtime objects or free paths. Malformed trusted inputs raise ControllerContractError. Operational admission clock/resource failure returns redacted ResolutionFailure(stage=open, reason=INTERNAL_FAILURE/DEADLINE/RESOURCE_LIMIT, retryable=false, admitted digests or null), no resolver. No filesystem/SQLite/accepted core calls during open. Deadline=anchor+300000000000ns; never reset.",
+    "resolve": "Resolver.resolve() -> exact frozen ResolutionResult(view: exact owned ResolutionView, permit: exact opaque RestorePermit | None). ResolutionResult has exactly these two fields; not serialized as authority.",
+    "resolve_semantics": "At most one real resolve phase. Independently observe runtime/custody/static+canonical/proof and final freshness. Actionable result issues one identity-registry permit. Repeat before expiry re-owns view and returns same still-live permit, no new proof. Cached failure/nonaction result cannot acquire a permit later; external changes require explicit new resolver. Check deadline before cached exposure; expiry retires cached permit and stores redacted UNAVAILABLE/DEADLINE view, no new proof."
+  },
+  "contract_error_codes": {
+    "ControllerContractError": [
+      "carrier_type",
+      "carrier_shape",
+      "raw_identity",
+      "resource_bound",
+      "context_schema",
+      "wrong_process",
+      "resolver_closed",
+      "resolver_consumed",
+      "resolver_busy"
+    ],
+    "PermitContractError": [
+      "permit_type",
+      "permit_foreign",
+      "permit_unregistered",
+      "permit_retired",
+      "wrong_process",
+      "resolver_closed",
+      "resolver_consumed",
+      "resolver_busy"
+    ]
+  },
+  "controls": [
+    {
+      "action": "first TB08 resolve",
+      "formats_delta": 4,
+      "id": "Q01",
+      "proof_phases_delta": 1,
+      "result": "ResolutionResult(view=REPLAY_SAVED_ORIGINALS, same live permit)"
+    },
+    {
+      "action": "repeat TB08 resolve before expiry",
+      "formats_delta": 0,
+      "id": "Q02",
+      "proof_phases_delta": 0,
+      "result": "Freshly owned equal historical view, exact same permit object; no cached mutable view alias"
+    },
+    {
+      "action": "valid TB08 consume before expiry, unchanged custody and actual fresh proof",
+      "formats_delta": 4,
+      "id": "Q03",
+      "proof_phases_delta": 1,
+      "result": "PrivateBytePlan REPLAY_SAVED_ORIGINALS; burn=true before work, fresh consume receipt; no native authority"
+    },
+    {
+      "action": "close idle, then close again",
+      "id": "Q04",
+      "result": "None both times, no exceptions/no proof, all permits retired and cached raw private data released; state CLOSED"
+    },
+    {
+      "action": "mutate returned public view/byrefs using object.__setattr__ then consume original permit",
+      "id": "Q05",
+      "result": "Private issuer contexts/cache unchanged; consume independently revalidates private owned snapshot, never caller view. No additional capability minted."
+    },
+    {
+      "action": "mutate original admitted caller carrier after successful open",
+      "id": "Q06",
+      "result": "Resolver owns independent validated copies; foreign-property/lazy replacements on caller originals never read. Caller re-use through a new open rejects if malformed."
+    },
+    {
+      "action": "present DB same identity, content changes through cooperating SQLite writer",
+      "id": "Q07",
+      "result": "No readiness inference from inode. Fresh accepted proof decides; no automatic STALE solely due main content change."
+    },
+    {
+      "action": "legitimate regular nofollow/nlink1 managed WAL/SHM/journal appears/disappears/replaces",
+      "id": "Q08",
+      "result": "Allowed auxiliary bookkeeping after alias checks; no application writes, no sidecar immutable stamp comparison, no cleanup."
+    },
+    {
+      "action": "two concurrent resolve calls on one idle resolver, TB08",
+      "id": "Q09",
+      "result": "One admitted owner phase; other resolver_busy or later cache hit if owner already finished. Sum proof phases<=1; same single registry permit, no duplicate issuance."
+    },
+    {
+      "action": "two concurrent consume calls with same TB08 exact permit",
+      "id": "Q10",
+      "result": "One admitted owner burns once; other resolver_busy while busy, resolver_consumed afterward. Sum new proof phases<=1, at most one plan."
+    }
+  ],
+  "counters": {
+    "fixtures": "No vector authorizes actual SQLite/proof calls. Pre-source semantic expectations and later separately approved integration counters are distinct. Existing TB08 supplies eventual ready example; no new physical group.",
+    "maximum": "Per resolver lifetime<=2 phases, each<=96 formats; absolute300s anchor includes open/resolve/cache/consume/finalization. Any unavailable-only fault-unit proofs are mocked counter contracts and not positive live authority.",
+    "storage": "Each proof phase closes RewardLedger in finally; absent/present read-only only; zero connection retained across cached resolve/consume. Filesystem shared lock released before core/import/SQL/worker. Busy close cannot leak or steal operation-owned FDs.",
+    "units": "Per vector action deltas; ready TB08 baseline first resolve already used1 phase/4validations, excluded from action delta. Counter method invocation at entry, not successful return; ledger_open counts attempted opens. All provider/application writes always0. Snapshot construction counted separately, never a format worker."
+  },
+  "inputs": {
+    "results/reviews/t9_cpu_t1b_SG3_custody_checkpoint_v1.json": {
+      "bytes": 18621,
+      "sha256": "76c36dd3671ba0894a95e889d02d4e6974f83edb477dce9056ebd9d153bbe3ac"
+    },
+    "results/reviews/t9_cpu_t1b_SG4_fixedcase_count_checkpoint_v1.json": {
+      "bytes": 10537,
+      "sha256": "7cc45bda94d74ca426fc05db000ea471795840a34d687c27d6667d0dbf0d0c6d"
+    },
+    "results/reviews/t9_cpu_t1b_controller_reference_v1.json": {
+      "bytes": 5060,
+      "sha256": "be051325f78b360248b614a49fc3d55f5cab6a3d4a5c10020aa02e6d9e7ebf64"
+    },
+    "results/reviews/t9_cpu_t1b_exact_packet_correction_v2.json": {
+      "bytes": 15516,
+      "sha256": "cdaa3f0c09e6c7cf7a43199a0ff29189a691378c5b6ed5c379512f65fba9f575"
+    },
+    "results/reviews/t9_cpu_t1b_exact_packet_proposal_v1.json": {
+      "bytes": 37971,
+      "sha256": "396484ac42482dbd576df934e741604d75f5afa3ca1b4611bcbc1906df5c0aaf"
+    },
+    "results/reviews/t9_cpu_t1b_g4_stage_a_serializer_science_closure_v1.json": {
+      "bytes": 5248,
+      "sha256": "5ce8f3bd7ea0832d3c07b4d56d54e11058e772cfeaf8871c897a2240672899e0"
+    },
+    "results/reviews/t9_cpu_t1b_worker_engineering_review_v1.json": {
+      "bytes": 7611,
+      "sha256": "7bcbeeb8c4dbebf07f00c49632c45b8549a95d42bac3dfd611c826f3adf61a37"
+    }
+  },
+  "lifecycle": {
+    "close_transitions": "Idle OPEN/RESOLVED/CONSUMED -> CLOSED; repeated CLOSED close returns None. Retire permit, release owned cached private bytes and any inactive owned FDs; no live SQLite connection exists between phases.",
+    "failed_consume": "CONSUMING -> CONSUMED in finally before redacted failure or internal exception conversion; no reinstatement. Deadline/context/proof/storage failure leaves burned.",
+    "freshness": "A returned historical view is observation-time evidence, not continuously live. Resolver rechecks its own internal permit/deadline at every cached resolve or consume; old caller flag never authorizes.",
+    "registry": "Issuer-private identity registration, strong reference to at most one live permit tied to resolver object and original PID. Exact class alone is insufficient. Reject copying/pickling methods; any copy bypass/unregistered exact shell still fails registry. No public fields/properties expose owned carrier/cache references.",
+    "state_precedence": "Exact resolver class check, then issuer PID, CLOSED, CONSUMED, busy; then method-specific handle/argument validation. Invalid handles never burn another valid registered handle. Replayed consume after completed valid consume uses resolver_consumed, not misleading permit_foreign.",
+    "states": [
+      "OPEN",
+      "RESOLVING",
+      "RESOLVED",
+      "CONSUMING",
+      "CONSUMED",
+      "CLOSED"
+    ],
+    "successful_consume": "CONSUMING -> CONSUMED before returning owned plan; resolve thereafter resolver_consumed.",
+    "synchronization": "Private nonblocking state mutex protects busy/registry/transition only. Release before filesystem locks/core/SQLite/workers. One operation owner per resolver; concurrent/reentrant calls reject resolver_busy without waiting or disturbing owner. Recheck private owned inputs before any operation uses them. Only owner clears busy in finally."
+  },
+  "negative_vectors": [
+    {
+      "action_or_mutation": "controller carrier wrong exact class, including subclass with descriptor/property traps",
+      "baseline": "unopened trusted-shape fixture",
+      "expected": {
+        "call_deltas": {
+          "application_write": 0,
+          "build_snapshot": 0,
+          "format_validation": 0,
+          "ledger_open": 0,
+          "load_original": 0,
+          "proof_phases": 0,
+          "provider_send": 0,
+          "resume": 0,
+          "status": 0
+        },
+        "code": "carrier_type",
+        "exception_type": "ControllerContractError",
+        "handle_burn": "unchanged",
+        "new_live_permit": false,
+        "packet_reason": null,
+        "packet_stage": null,
+        "packet_status": null,
+        "private_bytes": false,
+        "resolver_transition": "unchanged",
+        "return": "exception"
+      },
+      "group": "carrier",
+      "id": "C01"
+    },
+    {
+      "action_or_mutation": "runtime carrier wrong exact class or subclass",
+      "baseline": "unopened trusted-shape fixture",
+      "expected": {
+        "call_deltas": {
+          "application_write": 0,
+          "build_snapshot": 0,
+          "format_validation": 0,
+          "ledger_open": 0,
+          "load_original": 0,
+          "proof_phases": 0,
+          "provider_send": 0,
+          "resume": 0,
+          "status": 0
+        },
+        "code": "carrier_type",
+        "exception_type": "ControllerContractError",
+        "handle_burn": "unchanged",
+        "new_live_permit": false,
+        "packet_reason": null,
+        "packet_stage": null,
+        "packet_status": null,
+        "private_bytes": false,
+        "resolver_transition": "unchanged",
+        "return": "exception"
+      },
+      "group": "carrier",
+      "id": "C02"
+    },
+    {
+      "action_or_mutation": "custody carrier wrong exact class or subclass",
+      "baseline": "unopened trusted-shape fixture",
+      "expected": {
+        "call_deltas": {
+          "application_write": 0,
+          "build_snapshot": 0,
+          "format_validation": 0,
+          "ledger_open": 0,
+          "load_original": 0,
+          "proof_phases": 0,
+          "provider_send": 0,
+          "resume": 0,
+          "status": 0
+        },
+        "code": "carrier_type",
+        "exception_type": "ControllerContractError",
+        "handle_burn": "unchanged",
+        "new_live_permit": false,
+        "packet_reason": null,
+        "packet_stage": null,
+        "packet_status": null,
+        "private_bytes": false,
+        "resolver_transition": "unchanged",
+        "return": "exception"
+      },
+      "group": "carrier",
+      "id": "C03"
+    },
+    {
+      "action_or_mutation": "runtime artifacts tuple replaced by list via object.__setattr__",
+      "baseline": "unopened trusted-shape fixture",
+      "expected": {
+        "call_deltas": {
+          "application_write": 0,
+          "build_snapshot": 0,
+          "format_validation": 0,
+          "ledger_open": 0,
+          "load_original": 0,
+          "proof_phases": 0,
+          "provider_send": 0,
+          "resume": 0,
+          "status": 0
+        },
+        "code": "carrier_type",
+        "exception_type": "ControllerContractError",
+        "handle_burn": "unchanged",
+        "new_live_permit": false,
+        "packet_reason": null,
+        "packet_stage": null,
+        "packet_status": null,
+        "private_bytes": false,
+        "resolver_transition": "unchanged",
+        "return": "exception"
+      },
+      "group": "carrier",
+      "id": "C04"
+    },
+    {
+      "action_or_mutation": "runtime artifacts tuple replaced by lazy iterator with iteration trap",
+      "baseline": "unopened trusted-shape fixture",
+      "expected": {
+        "call_deltas": {
+          "application_write": 0,
+          "build_snapshot": 0,
+          "format_validation": 0,
+          "ledger_open": 0,
+          "load_original": 0,
+          "proof_phases": 0,
+          "provider_send": 0,
+          "resume": 0,
+          "status": 0
+        },
+        "code": "carrier_type",
+        "exception_type": "ControllerContractError",
+        "handle_burn": "unchanged",
+        "new_live_permit": false,
+        "packet_reason": null,
+        "packet_stage": null,
+        "packet_status": null,
+        "private_bytes": false,
+        "resolver_transition": "unchanged",
+        "return": "exception"
+      },
+      "group": "carrier",
+      "id": "C05"
+    },
+    {
+      "action_or_mutation": "runtime artifacts tuple contains foreign item with attribute trap",
+      "baseline": "unopened trusted-shape fixture",
+      "expected": {
+        "call_deltas": {
+          "application_write": 0,
+          "build_snapshot": 0,
+          "format_validation": 0,
+          "ledger_open": 0,
+          "load_original": 0,
+          "proof_phases": 0,
+          "provider_send": 0,
+          "resume": 0,
+          "status": 0
+        },
+        "code": "carrier_type",
+        "exception_type": "ControllerContractError",
+        "handle_burn": "unchanged",
+        "new_live_permit": false,
+        "packet_reason": null,
+        "packet_stage": null,
+        "packet_status": null,
+        "private_bytes": false,
+        "resolver_transition": "unchanged",
+        "return": "exception"
+      },
+      "group": "carrier",
+      "id": "C06"
+    },
+    {
+      "action_or_mutation": "OwnedRaw.expected_ref tuple replaced by list",
+      "baseline": "unopened trusted-shape fixture",
+      "expected": {
+        "call_deltas": {
+          "application_write": 0,
+          "build_snapshot": 0,
+          "format_validation": 0,
+          "ledger_open": 0,
+          "load_original": 0,
+          "proof_phases": 0,
+          "provider_send": 0,
+          "resume": 0,
+          "status": 0
+        },
+        "code": "carrier_type",
+        "exception_type": "ControllerContractError",
+        "handle_burn": "unchanged",
+        "new_live_permit": false,
+        "packet_reason": null,
+        "packet_stage": null,
+        "packet_status": null,
+        "private_bytes": false,
+        "resolver_transition": "unchanged",
+        "return": "exception"
+      },
+      "group": "carrier",
+      "id": "C07"
+    },
+    {
+      "action_or_mutation": "OwnedRaw.raw replaced by bytearray or memoryview",
+      "baseline": "unopened trusted-shape fixture",
+      "expected": {
+        "call_deltas": {
+          "application_write": 0,
+          "build_snapshot": 0,
+          "format_validation": 0,
+          "ledger_open": 0,
+          "load_original": 0,
+          "proof_phases": 0,
+          "provider_send": 0,
+          "resume": 0,
+          "status": 0
+        },
+        "code": "carrier_type",
+        "exception_type": "ControllerContractError",
+        "handle_burn": "unchanged",
+        "new_live_permit": false,
+        "packet_reason": null,
+        "packet_stage": null,
+        "packet_status": null,
+        "private_bytes": false,
+        "resolver_transition": "unchanged",
+        "return": "exception"
+      },
+      "group": "carrier",
+      "id": "C08"
+    },
+    {
+      "action_or_mutation": "OwnedRaw expected byte count=True or float alias",
+      "baseline": "unopened trusted-shape fixture",
+      "expected": {
+        "call_deltas": {
+          "application_write": 0,
+          "build_snapshot": 0,
+          "format_validation": 0,
+          "ledger_open": 0,
+          "load_original": 0,
+          "proof_phases": 0,
+          "provider_send": 0,
+          "resume": 0,
+          "status": 0
+        },
+        "code": "carrier_type",
+        "exception_type": "ControllerContractError",
+        "handle_burn": "unchanged",
+        "new_live_permit": false,
+        "packet_reason": null,
+        "packet_stage": null,
+        "packet_status": null,
+        "private_bytes": false,
+        "resolver_transition": "unchanged",
+        "return": "exception"
+      },
+      "group": "carrier",
+      "id": "C09"
+    },
+    {
+      "action_or_mutation": "OwnedRaw count mismatch to owned bytes",
+      "baseline": "unopened trusted-shape fixture",
+      "expected": {
+        "call_deltas": {
+          "application_write": 0,
+          "build_snapshot": 0,
+          "format_validation": 0,
+          "ledger_open": 0,
+          "load_original": 0,
+          "proof_phases": 0,
+          "provider_send": 0,
+          "resume": 0,
+          "status": 0
+        },
+        "code": "raw_identity",
+        "exception_type": "ControllerContractError",
+        "handle_burn": "unchanged",
+        "new_live_permit": false,
+        "packet_reason": null,
+        "packet_stage": null,
+        "packet_status": null,
+        "private_bytes": false,
+        "resolver_transition": "unchanged",
+        "return": "exception"
+      },
+      "group": "carrier",
+      "id": "C10"
+    },
+    {
+      "action_or_mutation": "OwnedRaw SHA mismatch; JSON bytes also malformed",
+      "baseline": "unopened trusted-shape fixture",
+      "expected": {
+        "call_deltas": {
+          "application_write": 0,
+          "build_snapshot": 0,
+          "format_validation": 0,
+          "ledger_open": 0,
+          "load_original": 0,
+          "proof_phases": 0,
+          "provider_send": 0,
+          "resume": 0,
+          "status": 0
+        },
+        "code": "raw_identity",
+        "exception_type": "ControllerContractError",
+        "handle_burn": "unchanged",
+        "new_live_permit": false,
+        "packet_reason": null,
+        "packet_stage": null,
+        "packet_status": null,
+        "private_bytes": false,
+        "resolver_transition": "unchanged",
+        "return": "exception"
+      },
+      "group": "carrier",
+      "id": "C11"
+    },
+    {
+      "action_or_mutation": "OwnedRaw over64MiB; supplied SHA or JSON decoder would fail if reached",
+      "baseline": "unopened trusted-shape fixture",
+      "expected": {
+        "call_deltas": {
+          "application_write": 0,
+          "build_snapshot": 0,
+          "format_validation": 0,
+          "ledger_open": 0,
+          "load_original": 0,
+          "proof_phases": 0,
+          "provider_send": 0,
+          "resume": 0,
+          "status": 0
+        },
+        "code": "resource_bound",
+        "exception_type": "ControllerContractError",
+        "handle_burn": "unchanged",
+        "new_live_permit": false,
+        "packet_reason": null,
+        "packet_stage": null,
+        "packet_status": null,
+        "private_bytes": false,
+        "resolver_transition": "unchanged",
+        "return": "exception"
+      },
+      "group": "carrier",
+      "id": "C12"
+    },
+    {
+      "action_or_mutation": "runtime tuple missing/extra/duplicate/unsorted name among exact87",
+      "baseline": "unopened trusted-shape fixture",
+      "expected": {
+        "call_deltas": {
+          "application_write": 0,
+          "build_snapshot": 0,
+          "format_validation": 0,
+          "ledger_open": 0,
+          "load_original": 0,
+          "proof_phases": 0,
+          "provider_send": 0,
+          "resume": 0,
+          "status": 0
+        },
+        "code": "carrier_shape",
+        "exception_type": "ControllerContractError",
+        "handle_burn": "unchanged",
+        "new_live_permit": false,
+        "packet_reason": null,
+        "packet_stage": null,
+        "packet_status": null,
+        "private_bytes": false,
+        "resolver_transition": "unchanged",
+        "return": "exception"
+      },
+      "group": "carrier",
+      "id": "C13"
+    },
+    {
+      "action_or_mutation": "runtime aggregate exceeds64MiB before hashing payloads",
+      "baseline": "unopened trusted-shape fixture",
+      "expected": {
+        "call_deltas": {
+          "application_write": 0,
+          "build_snapshot": 0,
+          "format_validation": 0,
+          "ledger_open": 0,
+          "load_original": 0,
+          "proof_phases": 0,
+          "provider_send": 0,
+          "resume": 0,
+          "status": 0
+        },
+        "code": "resource_bound",
+        "exception_type": "ControllerContractError",
+        "handle_burn": "unchanged",
+        "new_live_permit": false,
+        "packet_reason": null,
+        "packet_stage": null,
+        "packet_status": null,
+        "private_bytes": false,
+        "resolver_transition": "unchanged",
+        "return": "exception"
+      },
+      "group": "carrier",
+      "id": "C14"
+    },
+    {
+      "action_or_mutation": "controller/runtime wire exceeds1MiB before decoding",
+      "baseline": "unopened trusted-shape fixture",
+      "expected": {
+        "call_deltas": {
+          "application_write": 0,
+          "build_snapshot": 0,
+          "format_validation": 0,
+          "ledger_open": 0,
+          "load_original": 0,
+          "proof_phases": 0,
+          "provider_send": 0,
+          "resume": 0,
+          "status": 0
+        },
+        "code": "resource_bound",
+        "exception_type": "ControllerContractError",
+        "handle_burn": "unchanged",
+        "new_live_permit": false,
+        "packet_reason": null,
+        "packet_stage": null,
+        "packet_status": null,
+        "private_bytes": false,
+        "resolver_transition": "unchanged",
+        "return": "exception"
+      },
+      "group": "carrier",
+      "id": "C15"
+    },
+    {
+      "action_or_mutation": "controller wire duplicate/escaped duplicate key or noncanonical encoding",
+      "baseline": "unopened trusted-shape fixture",
+      "expected": {
+        "call_deltas": {
+          "application_write": 0,
+          "build_snapshot": 0,
+          "format_validation": 0,
+          "ledger_open": 0,
+          "load_original": 0,
+          "proof_phases": 0,
+          "provider_send": 0,
+          "resume": 0,
+          "status": 0
+        },
+        "code": "context_schema",
+        "exception_type": "ControllerContractError",
+        "handle_burn": "unchanged",
+        "new_live_permit": false,
+        "packet_reason": null,
+        "packet_stage": null,
+        "packet_status": null,
+        "private_bytes": false,
+        "resolver_transition": "unchanged",
+        "return": "exception"
+      },
+      "group": "carrier",
+      "id": "C16"
+    },
+    {
+      "action_or_mutation": "controller external leakage source mismatch, even if source JSON would parse",
+      "baseline": "unopened trusted-shape fixture",
+      "expected": {
+        "call_deltas": {
+          "application_write": 0,
+          "build_snapshot": 0,
+          "format_validation": 0,
+          "ledger_open": 0,
+          "load_original": 0,
+          "proof_phases": 0,
+          "provider_send": 0,
+          "resume": 0,
+          "status": 0
+        },
+        "code": "raw_identity",
+        "exception_type": "ControllerContractError",
+        "handle_burn": "unchanged",
+        "new_live_permit": false,
+        "packet_reason": null,
+        "packet_stage": null,
+        "packet_status": null,
+        "private_bytes": false,
+        "resolver_transition": "unchanged",
+        "return": "exception"
+      },
+      "group": "carrier",
+      "id": "C17"
+    },
+    {
+      "action_or_mutation": "custody absent path carries nonnull identity or present path has null identity",
+      "baseline": "unopened trusted-shape fixture",
+      "expected": {
+        "call_deltas": {
+          "application_write": 0,
+          "build_snapshot": 0,
+          "format_validation": 0,
+          "ledger_open": 0,
+          "load_original": 0,
+          "proof_phases": 0,
+          "provider_send": 0,
+          "resume": 0,
+          "status": 0
+        },
+        "code": "context_schema",
+        "exception_type": "ControllerContractError",
+        "handle_burn": "unchanged",
+        "new_live_permit": false,
+        "packet_reason": null,
+        "packet_stage": null,
+        "packet_status": null,
+        "private_bytes": false,
+        "resolver_transition": "unchanged",
+        "return": "exception"
+      },
+      "group": "carrier",
+      "id": "C18"
+    },
+    {
+      "action_or_mutation": "raw physical path has NUL/dot/dotdot/backslash/noncanonical spelling",
+      "baseline": "unopened trusted-shape fixture",
+      "expected": {
+        "call_deltas": {
+          "application_write": 0,
+          "build_snapshot": 0,
+          "format_validation": 0,
+          "ledger_open": 0,
+          "load_original": 0,
+          "proof_phases": 0,
+          "provider_send": 0,
+          "resume": 0,
+          "status": 0
+        },
+        "code": "context_schema",
+        "exception_type": "ControllerContractError",
+        "handle_burn": "unchanged",
+        "new_live_permit": false,
+        "packet_reason": null,
+        "packet_stage": null,
+        "packet_status": null,
+        "private_bytes": false,
+        "resolver_transition": "unchanged",
+        "return": "exception"
+      },
+      "group": "carrier",
+      "id": "C19"
+    },
+    {
+      "action_or_mutation": "caller passes unsupported clock/callback/proof/native-object keyword or any unknown keyword to explicit Resolver.open signature; rejected by Python argument binding before entry",
+      "baseline": "unopened trusted-shape fixture",
+      "expected": {
+        "call_deltas": {
+          "application_write": 0,
+          "build_snapshot": 0,
+          "format_validation": 0,
+          "ledger_open": 0,
+          "load_original": 0,
+          "proof_phases": 0,
+          "provider_send": 0,
+          "resume": 0,
+          "status": 0
+        },
+        "code": null,
+        "exception_type": "TypeError",
+        "handle_burn": "unchanged",
+        "new_live_permit": false,
+        "packet_reason": null,
+        "packet_stage": null,
+        "packet_status": null,
+        "private_bytes": false,
+        "resolver_transition": "unchanged",
+        "return": "exception"
+      },
+      "group": "carrier",
+      "id": "C20"
+    },
+    {
+      "action_or_mutation": "consume wrong-class, subclass, dict or serialized permit; do not access foreign properties",
+      "baseline": "ready TB08 resolver unless action explicitly says otherwise",
+      "expected": {
+        "call_deltas": {
+          "application_write": 0,
+          "build_snapshot": 0,
+          "format_validation": 0,
+          "ledger_open": 0,
+          "load_original": 0,
+          "proof_phases": 0,
+          "provider_send": 0,
+          "resume": 0,
+          "status": 0
+        },
+        "code": "permit_type",
+        "exception_type": "PermitContractError",
+        "handle_burn": "unchanged",
+        "new_live_permit": false,
+        "packet_reason": null,
+        "packet_stage": null,
+        "packet_status": null,
+        "private_bytes": false,
+        "resolver_transition": "unchanged",
+        "return": "exception"
+      },
+      "group": "handle",
+      "id": "H01"
+    },
+    {
+      "action_or_mutation": "consume exact permit belonging to another resolver",
+      "baseline": "ready TB08 resolver unless action explicitly says otherwise",
+      "expected": {
+        "call_deltas": {
+          "application_write": 0,
+          "build_snapshot": 0,
+          "format_validation": 0,
+          "ledger_open": 0,
+          "load_original": 0,
+          "proof_phases": 0,
+          "provider_send": 0,
+          "resume": 0,
+          "status": 0
+        },
+        "code": "permit_foreign",
+        "exception_type": "PermitContractError",
+        "handle_burn": "unchanged",
+        "new_live_permit": false,
+        "packet_reason": null,
+        "packet_stage": null,
+        "packet_status": null,
+        "private_bytes": false,
+        "resolver_transition": "unchanged",
+        "return": "exception"
+      },
+      "group": "handle",
+      "id": "H02"
+    },
+    {
+      "action_or_mutation": "consume copy/deepcopy/__new__/pickle/model-copy forged instance, even with matching visible fields",
+      "baseline": "ready TB08 resolver unless action explicitly says otherwise",
+      "expected": {
+        "call_deltas": {
+          "application_write": 0,
+          "build_snapshot": 0,
+          "format_validation": 0,
+          "ledger_open": 0,
+          "load_original": 0,
+          "proof_phases": 0,
+          "provider_send": 0,
+          "resume": 0,
+          "status": 0
+        },
+        "code": "permit_unregistered",
+        "exception_type": "PermitContractError",
+        "handle_burn": "unchanged",
+        "new_live_permit": false,
+        "packet_reason": null,
+        "packet_stage": null,
+        "packet_status": null,
+        "private_bytes": false,
+        "resolver_transition": "unchanged",
+        "return": "exception"
+      },
+      "group": "handle",
+      "id": "H03"
+    },
+    {
+      "action_or_mutation": "consume an exact registered permit already retired by cached-resolve expiry",
+      "baseline": "ready TB08 resolver unless action explicitly says otherwise",
+      "expected": {
+        "call_deltas": {
+          "application_write": 0,
+          "build_snapshot": 0,
+          "format_validation": 0,
+          "ledger_open": 0,
+          "load_original": 0,
+          "proof_phases": 0,
+          "provider_send": 0,
+          "resume": 0,
+          "status": 0
+        },
+        "code": "permit_retired",
+        "exception_type": "PermitContractError",
+        "handle_burn": "unchanged",
+        "new_live_permit": false,
+        "packet_reason": null,
+        "packet_stage": null,
+        "packet_status": null,
+        "private_bytes": false,
+        "resolver_transition": "unchanged",
+        "return": "exception"
+      },
+      "group": "handle",
+      "id": "H04"
+    },
+    {
+      "action_or_mutation": "consume before any successful resolve, with forged handle",
+      "baseline": "ready TB08 resolver unless action explicitly says otherwise",
+      "expected": {
+        "call_deltas": {
+          "application_write": 0,
+          "build_snapshot": 0,
+          "format_validation": 0,
+          "ledger_open": 0,
+          "load_original": 0,
+          "proof_phases": 0,
+          "provider_send": 0,
+          "resume": 0,
+          "status": 0
+        },
+        "code": "permit_unregistered",
+        "exception_type": "PermitContractError",
+        "handle_burn": "unchanged",
+        "new_live_permit": false,
+        "packet_reason": null,
+        "packet_stage": null,
+        "packet_status": null,
+        "private_bytes": false,
+        "resolver_transition": "unchanged",
+        "return": "exception"
+      },
+      "group": "handle",
+      "id": "H05"
+    },
+    {
+      "action_or_mutation": "resolve after successful consume",
+      "baseline": "named terminal state",
+      "expected": {
+        "call_deltas": {
+          "application_write": 0,
+          "build_snapshot": 0,
+          "format_validation": 0,
+          "ledger_open": 0,
+          "load_original": 0,
+          "proof_phases": 0,
+          "provider_send": 0,
+          "resume": 0,
+          "status": 0
+        },
+        "code": "resolver_consumed",
+        "exception_type": "ControllerContractError",
+        "handle_burn": "unchanged",
+        "new_live_permit": false,
+        "packet_reason": null,
+        "packet_stage": null,
+        "packet_status": null,
+        "private_bytes": false,
+        "resolver_transition": "same terminal state",
+        "return": "exception"
+      },
+      "group": "lifecycle",
+      "id": "L01"
+    },
+    {
+      "action_or_mutation": "resolve after failed valid consume",
+      "baseline": "named terminal state",
+      "expected": {
+        "call_deltas": {
+          "application_write": 0,
+          "build_snapshot": 0,
+          "format_validation": 0,
+          "ledger_open": 0,
+          "load_original": 0,
+          "proof_phases": 0,
+          "provider_send": 0,
+          "resume": 0,
+          "status": 0
+        },
+        "code": "resolver_consumed",
+        "exception_type": "ControllerContractError",
+        "handle_burn": "unchanged",
+        "new_live_permit": false,
+        "packet_reason": null,
+        "packet_stage": null,
+        "packet_status": null,
+        "private_bytes": false,
+        "resolver_transition": "same terminal state",
+        "return": "exception"
+      },
+      "group": "lifecycle",
+      "id": "L02"
+    },
+    {
+      "action_or_mutation": "consume again after successful consume",
+      "baseline": "named terminal state",
+      "expected": {
+        "call_deltas": {
+          "application_write": 0,
+          "build_snapshot": 0,
+          "format_validation": 0,
+          "ledger_open": 0,
+          "load_original": 0,
+          "proof_phases": 0,
+          "provider_send": 0,
+          "resume": 0,
+          "status": 0
+        },
+        "code": "resolver_consumed",
+        "exception_type": "PermitContractError",
+        "handle_burn": "unchanged",
+        "new_live_permit": false,
+        "packet_reason": null,
+        "packet_stage": null,
+        "packet_status": null,
+        "private_bytes": false,
+        "resolver_transition": "same terminal state",
+        "return": "exception"
+      },
+      "group": "lifecycle",
+      "id": "L03"
+    },
+    {
+      "action_or_mutation": "consume again after failed valid consume",
+      "baseline": "named terminal state",
+      "expected": {
+        "call_deltas": {
+          "application_write": 0,
+          "build_snapshot": 0,
+          "format_validation": 0,
+          "ledger_open": 0,
+          "load_original": 0,
+          "proof_phases": 0,
+          "provider_send": 0,
+          "resume": 0,
+          "status": 0
+        },
+        "code": "resolver_consumed",
+        "exception_type": "PermitContractError",
+        "handle_burn": "unchanged",
+        "new_live_permit": false,
+        "packet_reason": null,
+        "packet_stage": null,
+        "packet_status": null,
+        "private_bytes": false,
+        "resolver_transition": "same terminal state",
+        "return": "exception"
+      },
+      "group": "lifecycle",
+      "id": "L04"
+    },
+    {
+      "action_or_mutation": "resolve after close",
+      "baseline": "named terminal state",
+      "expected": {
+        "call_deltas": {
+          "application_write": 0,
+          "build_snapshot": 0,
+          "format_validation": 0,
+          "ledger_open": 0,
+          "load_original": 0,
+          "proof_phases": 0,
+          "provider_send": 0,
+          "resume": 0,
+          "status": 0
+        },
+        "code": "resolver_closed",
+        "exception_type": "ControllerContractError",
+        "handle_burn": "unchanged",
+        "new_live_permit": false,
+        "packet_reason": null,
+        "packet_stage": null,
+        "packet_status": null,
+        "private_bytes": false,
+        "resolver_transition": "same terminal state",
+        "return": "exception"
+      },
+      "group": "lifecycle",
+      "id": "L05"
+    },
+    {
+      "action_or_mutation": "consume after close",
+      "baseline": "named terminal state",
+      "expected": {
+        "call_deltas": {
+          "application_write": 0,
+          "build_snapshot": 0,
+          "format_validation": 0,
+          "ledger_open": 0,
+          "load_original": 0,
+          "proof_phases": 0,
+          "provider_send": 0,
+          "resume": 0,
+          "status": 0
+        },
+        "code": "resolver_closed",
+        "exception_type": "PermitContractError",
+        "handle_burn": "unchanged",
+        "new_live_permit": false,
+        "packet_reason": null,
+        "packet_stage": null,
+        "packet_status": null,
+        "private_bytes": false,
+        "resolver_transition": "same terminal state",
+        "return": "exception"
+      },
+      "group": "lifecycle",
+      "id": "L06"
+    },
+    {
+      "action_or_mutation": "resolve while same resolver resolve is busy",
+      "baseline": "busy; operation owner retains resources",
+      "expected": {
+        "call_deltas": {
+          "application_write": 0,
+          "build_snapshot": 0,
+          "format_validation": 0,
+          "ledger_open": 0,
+          "load_original": 0,
+          "proof_phases": 0,
+          "provider_send": 0,
+          "resume": 0,
+          "status": 0
+        },
+        "code": "resolver_busy",
+        "exception_type": "ControllerContractError",
+        "handle_burn": "unchanged",
+        "new_live_permit": false,
+        "packet_reason": null,
+        "packet_stage": null,
+        "packet_status": null,
+        "private_bytes": false,
+        "resolver_transition": "busy owner unchanged; no cancellation",
+        "return": "exception"
+      },
+      "group": "concurrency",
+      "id": "L07"
+    },
+    {
+      "action_or_mutation": "consume while same resolver resolve or consume is busy",
+      "baseline": "busy; operation owner retains resources",
+      "expected": {
+        "call_deltas": {
+          "application_write": 0,
+          "build_snapshot": 0,
+          "format_validation": 0,
+          "ledger_open": 0,
+          "load_original": 0,
+          "proof_phases": 0,
+          "provider_send": 0,
+          "resume": 0,
+          "status": 0
+        },
+        "code": "resolver_busy",
+        "exception_type": "ControllerContractError",
+        "handle_burn": "unchanged",
+        "new_live_permit": false,
+        "packet_reason": null,
+        "packet_stage": null,
+        "packet_status": null,
+        "private_bytes": false,
+        "resolver_transition": "busy owner unchanged; no cancellation",
+        "return": "exception"
+      },
+      "group": "concurrency",
+      "id": "L08"
+    },
+    {
+      "action_or_mutation": "close while same resolver resolve or consume is busy",
+      "baseline": "busy; operation owner retains resources",
+      "expected": {
+        "call_deltas": {
+          "application_write": 0,
+          "build_snapshot": 0,
+          "format_validation": 0,
+          "ledger_open": 0,
+          "load_original": 0,
+          "proof_phases": 0,
+          "provider_send": 0,
+          "resume": 0,
+          "status": 0
+        },
+        "code": "resolver_busy",
+        "exception_type": "ControllerContractError",
+        "handle_burn": "unchanged",
+        "new_live_permit": false,
+        "packet_reason": null,
+        "packet_stage": null,
+        "packet_status": null,
+        "private_bytes": false,
+        "resolver_transition": "busy owner unchanged; no cancellation",
+        "return": "exception"
+      },
+      "group": "concurrency",
+      "id": "L09"
+    },
+    {
+      "action_or_mutation": "resolve/consume/close from another PID",
+      "baseline": "opened in original PID",
+      "expected": {
+        "call_deltas": {
+          "application_write": 0,
+          "build_snapshot": 0,
+          "format_validation": 0,
+          "ledger_open": 0,
+          "load_original": 0,
+          "proof_phases": 0,
+          "provider_send": 0,
+          "resume": 0,
+          "status": 0
+        },
+        "code": "wrong_process",
+        "exception_type": "ControllerContractError",
+        "handle_burn": "unchanged",
+        "new_live_permit": false,
+        "packet_reason": null,
+        "packet_stage": null,
+        "packet_status": null,
+        "private_bytes": false,
+        "resolver_transition": "unchanged",
+        "return": "exception"
+      },
+      "group": "process",
+      "id": "L10"
+    },
+    {
+      "action_or_mutation": "cached resolve observes deadline expiry; retire cached permit without consume burn",
+      "baseline": "TB08 resolved; permit still unconsumed",
+      "expected": {
+        "call_deltas": {
+          "application_write": 0,
+          "build_snapshot": 0,
+          "format_validation": 0,
+          "ledger_open": 0,
+          "load_original": 0,
+          "proof_phases": 0,
+          "provider_send": 0,
+          "resume": 0,
+          "status": 0
+        },
+        "code": null,
+        "exception_type": null,
+        "handle_burn": false,
+        "new_live_permit": false,
+        "packet_reason": "DEADLINE",
+        "packet_stage": "recheck",
+        "packet_status": "UNAVAILABLE",
+        "permit_retired": true,
+        "private_bytes": false,
+        "proof_receipt": null,
+        "return": "ResolutionResult",
+        "selected_current_refs": null
+      },
+      "group": "expiry",
+      "id": "L11"
+    },
+    {
+      "action_or_mutation": "consume exact valid permit: burn first, then fail deadline",
+      "baseline": "TB08 ready permit, deadline now expired",
+      "expected": {
+        "call_deltas": {
+          "application_write": 0,
+          "build_snapshot": 0,
+          "format_validation": 0,
+          "ledger_open": 0,
+          "load_original": 0,
+          "proof_phases": 0,
+          "provider_send": 0,
+          "resume": 0,
+          "status": 0
+        },
+        "code": null,
+        "exception_type": null,
+        "handle_burn": true,
+        "new_live_permit": false,
+        "packet_reason": "DEADLINE",
+        "packet_stage": "consume",
+        "packet_status": "UNAVAILABLE",
+        "permit_retired": true,
+        "private_bytes": false,
+        "proof_receipt": null,
+        "return": "ResolutionFailure",
+        "selected_current_refs": null
+      },
+      "group": "expiry",
+      "id": "L12"
+    },
+    {
+      "action_or_mutation": "consume: second proof completes, then final deadline expires; clear every selected ref/receipt/private byte",
+      "baseline": "TB08 ready permit",
+      "expected": {
+        "call_deltas": {
+          "application_write": 0,
+          "build_snapshot": 1,
+          "format_validation": 4,
+          "ledger_open": 1,
+          "load_original": 1,
+          "proof_phases": 1,
+          "provider_send": 0,
+          "resume": 1,
+          "status": 1
+        },
+        "code": null,
+        "exception_type": null,
+        "handle_burn": true,
+        "new_live_permit": false,
+        "packet_reason": "DEADLINE",
+        "packet_stage": "recheck",
+        "packet_status": "UNAVAILABLE",
+        "permit_retired": true,
+        "private_bytes": false,
+        "proof_receipt": null,
+        "return": "ResolutionFailure",
+        "selected_current_refs": null
+      },
+      "group": "expiry",
+      "id": "L13"
+    },
+    {
+      "action_or_mutation": "consume: previously absent enrolled ledger/cache becomes present",
+      "baseline": "TB08 ready permit",
+      "expected": {
+        "call_deltas": {
+          "application_write": 0,
+          "build_snapshot": 0,
+          "format_validation": 0,
+          "ledger_open": 0,
+          "load_original": 0,
+          "proof_phases": 0,
+          "provider_send": 0,
+          "resume": 0,
+          "status": 0
+        },
+        "code": null,
+        "exception_type": null,
+        "handle_burn": true,
+        "new_live_permit": false,
+        "packet_reason": "INVENTORY_CHANGED",
+        "packet_stage": "consume",
+        "packet_status": "STALE_RESOLUTION",
+        "permit_retired": true,
+        "private_bytes": false,
+        "proof_receipt": null,
+        "return": "ResolutionFailure",
+        "selected_current_refs": null
+      },
+      "group": "custody",
+      "id": "P01"
+    },
+    {
+      "action_or_mutation": "consume: previously present main DB vanishes",
+      "baseline": "TB08 ready permit",
+      "expected": {
+        "call_deltas": {
+          "application_write": 0,
+          "build_snapshot": 0,
+          "format_validation": 0,
+          "ledger_open": 0,
+          "load_original": 0,
+          "proof_phases": 0,
+          "provider_send": 0,
+          "resume": 0,
+          "status": 0
+        },
+        "code": null,
+        "exception_type": null,
+        "handle_burn": true,
+        "new_live_permit": false,
+        "packet_reason": "CUSTODY_MISMATCH",
+        "packet_stage": "consume",
+        "packet_status": "INTEGRITY_ERROR",
+        "permit_retired": true,
+        "private_bytes": false,
+        "proof_receipt": null,
+        "return": "ResolutionFailure",
+        "selected_current_refs": null
+      },
+      "group": "custody",
+      "id": "P02"
+    },
+    {
+      "action_or_mutation": "consume: present main DB replaced, even with byte-identical bytes",
+      "baseline": "TB08 ready permit",
+      "expected": {
+        "call_deltas": {
+          "application_write": 0,
+          "build_snapshot": 0,
+          "format_validation": 0,
+          "ledger_open": 0,
+          "load_original": 0,
+          "proof_phases": 0,
+          "provider_send": 0,
+          "resume": 0,
+          "status": 0
+        },
+        "code": null,
+        "exception_type": null,
+        "handle_burn": true,
+        "new_live_permit": false,
+        "packet_reason": "CUSTODY_MISMATCH",
+        "packet_stage": "consume",
+        "packet_status": "INTEGRITY_ERROR",
+        "permit_retired": true,
+        "private_bytes": false,
+        "proof_receipt": null,
+        "return": "ResolutionFailure",
+        "selected_current_refs": null
+      },
+      "group": "custody",
+      "id": "P03"
+    },
+    {
+      "action_or_mutation": "consume: managed parent/runtime root/store root ancestor identity replaced",
+      "baseline": "TB08 ready permit",
+      "expected": {
+        "call_deltas": {
+          "application_write": 0,
+          "build_snapshot": 0,
+          "format_validation": 0,
+          "ledger_open": 0,
+          "load_original": 0,
+          "proof_phases": 0,
+          "provider_send": 0,
+          "resume": 0,
+          "status": 0
+        },
+        "code": null,
+        "exception_type": null,
+        "handle_burn": true,
+        "new_live_permit": false,
+        "packet_reason": "CUSTODY_MISMATCH",
+        "packet_stage": "consume",
+        "packet_status": "INTEGRITY_ERROR",
+        "permit_retired": true,
+        "private_bytes": false,
+        "proof_receipt": null,
+        "return": "ResolutionFailure",
+        "selected_current_refs": null
+      },
+      "group": "custody",
+      "id": "P04"
+    },
+    {
+      "action_or_mutation": "consume: managed root overlaps protected prefix lexically in either direction",
+      "baseline": "TB08 ready permit",
+      "expected": {
+        "call_deltas": {
+          "application_write": 0,
+          "build_snapshot": 0,
+          "format_validation": 0,
+          "ledger_open": 0,
+          "load_original": 0,
+          "proof_phases": 0,
+          "provider_send": 0,
+          "resume": 0,
+          "status": 0
+        },
+        "code": null,
+        "exception_type": null,
+        "handle_burn": true,
+        "new_live_permit": false,
+        "packet_reason": "CUSTODY_MISMATCH",
+        "packet_stage": "consume",
+        "packet_status": "INTEGRITY_ERROR",
+        "permit_retired": true,
+        "private_bytes": false,
+        "proof_receipt": null,
+        "return": "ResolutionFailure",
+        "selected_current_refs": null
+      },
+      "group": "custody",
+      "id": "P05"
+    },
+    {
+      "action_or_mutation": "consume: endpoint or path ancestor becomes symlink",
+      "baseline": "TB08 ready permit",
+      "expected": {
+        "call_deltas": {
+          "application_write": 0,
+          "build_snapshot": 0,
+          "format_validation": 0,
+          "ledger_open": 0,
+          "load_original": 0,
+          "proof_phases": 0,
+          "provider_send": 0,
+          "resume": 0,
+          "status": 0
+        },
+        "code": null,
+        "exception_type": null,
+        "handle_burn": true,
+        "new_live_permit": false,
+        "packet_reason": "CUSTODY_MISMATCH",
+        "packet_stage": "consume",
+        "packet_status": "INTEGRITY_ERROR",
+        "permit_retired": true,
+        "private_bytes": false,
+        "proof_receipt": null,
+        "return": "ResolutionFailure",
+        "selected_current_refs": null
+      },
+      "group": "custody",
+      "id": "P06"
+    },
+    {
+      "action_or_mutation": "consume: regular file nlink!=1 or managed DB/cache/sidecar aliases protected immutable/runtime file",
+      "baseline": "TB08 ready permit",
+      "expected": {
+        "call_deltas": {
+          "application_write": 0,
+          "build_snapshot": 0,
+          "format_validation": 0,
+          "ledger_open": 0,
+          "load_original": 0,
+          "proof_phases": 0,
+          "provider_send": 0,
+          "resume": 0,
+          "status": 0
+        },
+        "code": null,
+        "exception_type": null,
+        "handle_burn": true,
+        "new_live_permit": false,
+        "packet_reason": "CUSTODY_MISMATCH",
+        "packet_stage": "consume",
+        "packet_status": "INTEGRITY_ERROR",
+        "permit_retired": true,
+        "private_bytes": false,
+        "proof_receipt": null,
+        "return": "ResolutionFailure",
+        "selected_current_refs": null
+      },
+      "group": "custody",
+      "id": "P07"
+    },
+    {
+      "action_or_mutation": "consume: immutable manifest/leaf raw changed under same inode",
+      "baseline": "TB08 ready permit",
+      "expected": {
+        "call_deltas": {
+          "application_write": 0,
+          "build_snapshot": 0,
+          "format_validation": 0,
+          "ledger_open": 0,
+          "load_original": 0,
+          "proof_phases": 0,
+          "provider_send": 0,
+          "resume": 0,
+          "status": 0
+        },
+        "code": null,
+        "exception_type": null,
+        "handle_burn": true,
+        "new_live_permit": false,
+        "packet_reason": "CUSTODY_MISMATCH",
+        "packet_stage": "consume",
+        "packet_status": "INTEGRITY_ERROR",
+        "permit_retired": true,
+        "private_bytes": false,
+        "proof_receipt": null,
+        "return": "ResolutionFailure",
+        "selected_current_refs": null
+      },
+      "group": "custody",
+      "id": "P08"
+    },
+    {
+      "action_or_mutation": "consume: immutable manifest/leaf byte-identical replacement has different inode",
+      "baseline": "TB08 ready permit",
+      "expected": {
+        "call_deltas": {
+          "application_write": 0,
+          "build_snapshot": 0,
+          "format_validation": 0,
+          "ledger_open": 0,
+          "load_original": 0,
+          "proof_phases": 0,
+          "provider_send": 0,
+          "resume": 0,
+          "status": 0
+        },
+        "code": null,
+        "exception_type": null,
+        "handle_burn": true,
+        "new_live_permit": false,
+        "packet_reason": "CUSTODY_MISMATCH",
+        "packet_stage": "consume",
+        "packet_status": "INTEGRITY_ERROR",
+        "permit_retired": true,
+        "private_bytes": false,
+        "proof_receipt": null,
+        "return": "ResolutionFailure",
+        "selected_current_refs": null
+      },
+      "group": "custody",
+      "id": "P09"
+    },
+    {
+      "action_or_mutation": "consume: new published object, new active attempt, changed tip or attempt content",
+      "baseline": "TB08 ready permit",
+      "expected": {
+        "call_deltas": {
+          "application_write": 0,
+          "build_snapshot": 0,
+          "format_validation": 0,
+          "ledger_open": 0,
+          "load_original": 0,
+          "proof_phases": 0,
+          "provider_send": 0,
+          "resume": 0,
+          "status": 0
+        },
+        "code": null,
+        "exception_type": null,
+        "handle_burn": true,
+        "new_live_permit": false,
+        "packet_reason": "INVENTORY_CHANGED",
+        "packet_stage": "consume",
+        "packet_status": "STALE_RESOLUTION",
+        "permit_retired": true,
+        "private_bytes": false,
+        "proof_receipt": null,
+        "return": "ResolutionFailure",
+        "selected_current_refs": null
+      },
+      "group": "custody",
+      "id": "P10"
+    },
+    {
+      "action_or_mutation": "consume: present sidecar is symlink, directory, hardlink or protected alias",
+      "baseline": "TB08 ready permit",
+      "expected": {
+        "call_deltas": {
+          "application_write": 0,
+          "build_snapshot": 0,
+          "format_validation": 0,
+          "ledger_open": 0,
+          "load_original": 0,
+          "proof_phases": 0,
+          "provider_send": 0,
+          "resume": 0,
+          "status": 0
+        },
+        "code": null,
+        "exception_type": null,
+        "handle_burn": true,
+        "new_live_permit": false,
+        "packet_reason": "CUSTODY_MISMATCH",
+        "packet_stage": "consume",
+        "packet_status": "INTEGRITY_ERROR",
+        "permit_retired": true,
+        "private_bytes": false,
+        "proof_receipt": null,
+        "return": "ResolutionFailure",
+        "selected_current_refs": null
+      },
+      "group": "custody",
+      "id": "P11"
+    },
+    {
+      "action_or_mutation": "consume: actual interpreter/module origin or reviewed source bytes differ",
+      "baseline": "TB08 ready permit",
+      "expected": {
+        "call_deltas": {
+          "application_write": 0,
+          "build_snapshot": 0,
+          "format_validation": 0,
+          "ledger_open": 0,
+          "load_original": 0,
+          "proof_phases": 0,
+          "provider_send": 0,
+          "resume": 0,
+          "status": 0
+        },
+        "code": null,
+        "exception_type": null,
+        "handle_burn": true,
+        "new_live_permit": false,
+        "packet_reason": "SOURCE_RUNTIME_MISMATCH",
+        "packet_stage": "consume",
+        "packet_status": "INTEGRITY_ERROR",
+        "permit_retired": true,
+        "private_bytes": false,
+        "proof_receipt": null,
+        "return": "ResolutionFailure",
+        "selected_current_refs": null
+      },
+      "group": "custody",
+      "id": "P12"
+    },
+    {
+      "action_or_mutation": "consume: genuine permission/read/lock availability failure",
+      "baseline": "TB08 ready permit",
+      "expected": {
+        "call_deltas": {
+          "application_write": 0,
+          "build_snapshot": 0,
+          "format_validation": 0,
+          "ledger_open": 0,
+          "load_original": 0,
+          "proof_phases": 0,
+          "provider_send": 0,
+          "resume": 0,
+          "status": 0
+        },
+        "code": null,
+        "exception_type": null,
+        "handle_burn": true,
+        "new_live_permit": false,
+        "packet_reason": "STORAGE_UNAVAILABLE",
+        "packet_stage": "consume",
+        "packet_status": "UNAVAILABLE",
+        "permit_retired": true,
+        "private_bytes": false,
+        "proof_receipt": null,
+        "return": "ResolutionFailure",
+        "selected_current_refs": null
+      },
+      "group": "custody",
+      "id": "P13"
+    },
+    {
+      "action_or_mutation": "consume: lock busy until original deadline, bounded backoff exhausted by deadline",
+      "baseline": "TB08 ready permit",
+      "expected": {
+        "call_deltas": {
+          "application_write": 0,
+          "build_snapshot": 0,
+          "format_validation": 0,
+          "ledger_open": 0,
+          "load_original": 0,
+          "proof_phases": 0,
+          "provider_send": 0,
+          "resume": 0,
+          "status": 0
+        },
+        "code": null,
+        "exception_type": null,
+        "handle_burn": true,
+        "new_live_permit": false,
+        "packet_reason": "DEADLINE",
+        "packet_stage": "consume",
+        "packet_status": "UNAVAILABLE",
+        "permit_retired": true,
+        "private_bytes": false,
+        "proof_receipt": null,
+        "return": "ResolutionFailure",
+        "selected_current_refs": null
+      },
+      "group": "custody",
+      "id": "P14"
+    },
+    {
+      "action_or_mutation": "consume: proof returns, then new published tip detected in final shared snapshot",
+      "baseline": "TB08 ready permit",
+      "expected": {
+        "call_deltas": {
+          "application_write": 0,
+          "build_snapshot": 1,
+          "format_validation": 4,
+          "ledger_open": 1,
+          "load_original": 1,
+          "proof_phases": 1,
+          "provider_send": 0,
+          "resume": 1,
+          "status": 1
+        },
+        "code": null,
+        "exception_type": null,
+        "handle_burn": true,
+        "new_live_permit": false,
+        "packet_reason": "INVENTORY_CHANGED",
+        "packet_stage": "recheck",
+        "packet_status": "STALE_RESOLUTION",
+        "permit_retired": true,
+        "private_bytes": false,
+        "proof_receipt": null,
+        "return": "ResolutionFailure",
+        "selected_current_refs": null
+      },
+      "group": "custody",
+      "id": "P15"
+    },
+    {
+      "action_or_mutation": "consume: accepted status raises core integrity",
+      "baseline": "TB08 ready permit",
+      "expected": {
+        "call_deltas": {
+          "application_write": 0,
+          "build_snapshot": 1,
+          "format_validation": 0,
+          "ledger_open": 1,
+          "load_original": 0,
+          "proof_phases": 1,
+          "provider_send": 0,
+          "resume": 0,
+          "status": 1
+        },
+        "code": null,
+        "exception_type": null,
+        "handle_burn": true,
+        "new_live_permit": false,
+        "packet_reason": "PROOF_INTEGRITY",
+        "packet_stage": "proof",
+        "packet_status": "INTEGRITY_ERROR",
+        "permit_retired": true,
+        "private_bytes": false,
+        "proof_receipt": null,
+        "return": "ResolutionFailure",
+        "selected_current_refs": null
+      },
+      "group": "proof-failure",
+      "id": "E01"
+    },
+    {
+      "action_or_mutation": "consume: status existing then load_original raises integrity; never reinterpret as absence",
+      "baseline": "TB08 ready permit",
+      "expected": {
+        "call_deltas": {
+          "application_write": 0,
+          "build_snapshot": 1,
+          "format_validation": 0,
+          "ledger_open": 1,
+          "load_original": 1,
+          "proof_phases": 1,
+          "provider_send": 0,
+          "resume": 0,
+          "status": 1
+        },
+        "code": null,
+        "exception_type": null,
+        "handle_burn": true,
+        "new_live_permit": false,
+        "packet_reason": "PROOF_INTEGRITY",
+        "packet_stage": "proof",
+        "packet_status": "INTEGRITY_ERROR",
+        "permit_retired": true,
+        "private_bytes": false,
+        "proof_receipt": null,
+        "return": "ResolutionFailure",
+        "selected_current_refs": null
+      },
+      "group": "proof-failure",
+      "id": "E02"
+    },
+    {
+      "action_or_mutation": "consume: readonly storage unavailable at ledger open",
+      "baseline": "TB08 ready permit",
+      "expected": {
+        "call_deltas": {
+          "application_write": 0,
+          "build_snapshot": 1,
+          "format_validation": 0,
+          "ledger_open": 1,
+          "load_original": 0,
+          "proof_phases": 1,
+          "provider_send": 0,
+          "resume": 0,
+          "status": 0
+        },
+        "code": null,
+        "exception_type": null,
+        "handle_burn": true,
+        "new_live_permit": false,
+        "packet_reason": "PROOF_UNAVAILABLE",
+        "packet_stage": "proof",
+        "packet_status": "WAIT_PROOF",
+        "permit_retired": true,
+        "private_bytes": false,
+        "proof_receipt": null,
+        "return": "ResolutionFailure",
+        "selected_current_refs": null
+      },
+      "group": "proof-failure",
+      "id": "E03"
+    },
+    {
+      "action_or_mutation": "consume: resume returns Pending with no Ready vector",
+      "baseline": "TB08 ready permit",
+      "expected": {
+        "call_deltas": {
+          "application_write": 0,
+          "build_snapshot": 1,
+          "format_validation": {
+            "max": 4,
+            "min": 0
+          },
+          "ledger_open": 1,
+          "load_original": 1,
+          "proof_phases": 1,
+          "provider_send": 0,
+          "resume": 1,
+          "status": 1
+        },
+        "code": null,
+        "exception_type": null,
+        "handle_burn": true,
+        "new_live_permit": false,
+        "packet_reason": "PROOF_UNAVAILABLE",
+        "packet_stage": "proof",
+        "packet_status": "WAIT_PROOF",
+        "permit_retired": true,
+        "private_bytes": false,
+        "proof_receipt": null,
+        "return": "ResolutionFailure",
+        "selected_current_refs": null
+      },
+      "group": "proof-failure",
+      "id": "E04"
+    }
+  ],
+  "ownership": {
+    "admission_order": "Bound primitive shape/count/byte sizes, exact87 sorted name inventory and aggregate<=64MiB before payload hashing. Then all required raw count/hash checks before decoding; canonical controller/runtime JSON <=1MiB. Verify exact external reviewed pin sets and raw claim. Own copies of nested ref tuples/models; immutable bytes may be shared safely. Enforce UTF8 byte bounds and no bool/int coercion.",
+    "classes": "Exact frozen owned ControllerInputCarrier/ApprovedInputCarrier/RuntimeInputCarrier/OwnedRaw/NamedOwnedRaw and custody schema types per correctionv2+SG3. No subclasses, arbitrary mappings, lists for tuple fields or implicit iterable coercion. Check exact type before reading fields, nested item type before any comprehensions/deepcopy/hash.",
+    "consumption": "Caller objects never reused after open; internal owned copies revalidated at resolve/consume. Every public projection independently cloned, including nested refs. No public alias can mutate issuer data.",
+    "custody": "No synthetic live inode/PID/runtime values. Proposed fixtures describe transformations symbolically. Future separately approved external enrollment supplies actual path/executable/origin identities; identity-bearing records cannot claim more than cooperative pinned-environment observation."
+  },
+  "protocol": "t9cpu-t1b-engineering-api-negative-vectors-proposal-v1",
+  "remaining_review_choices": [
+    "PM/SCI approve proposed exact open union return and no-IO admission stage, fixed error code inventory, and close-busy rejection. Routine engineering choices resolved here prospectively, not user questions.",
+    "SCI semantic16+3 cases remain separate; merge by pinned case IDs when available.",
+    "Pin actual negative-test hook taxonomy and fixed setup source before live integration; do not add live phases to SG4 443 without prospective review."
+  ],
+  "schema_version": 1,
+  "scope": "ENG2 only. No new implementation, physical fixtures, live identities, DB/worker/proof/native calls. SCI owns exact16+3 semantic case expectations.",
+  "stage_binding": "This proposal freezes semantic actions/error codes/nullability/count deltas only. Independent full runtime-bound packet bytes arrive StageB after exact new3 source/runtime freeze. No fake hashes or live identifiers in precode vectors.",
+  "status": "DESIGN_ONLY_REQUIRES_PM_SCI_GATE"
+}

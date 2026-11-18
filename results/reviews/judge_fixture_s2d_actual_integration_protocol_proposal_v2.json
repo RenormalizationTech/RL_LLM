@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "status": "PM_PROPOSAL_v2_closing_direction_counts_limits_NO_launch_grant",
+  "scope": "One CPU software-only actual S2d end-to-end integration using exact seven manual cases and fixed canonical input; not production calibration or judge quality.",
+  "inputs_sha256": {
+    "results/reviews/judge_fixture_s2d_source_implementation_approval_v1.json": "3edb0214f3acd6afcabdc6c17c9c07c66f30a2dcf024b9699a6c2fe236afc1e7",
+    "results/reviews/judge_fixture_s2d_exact_packet_addendum_v4.json": "ccd80be14f30f3e728aadbf8142fe11d37c694a9b1ba7fc79530e4b8f96b6818",
+    "artifacts/judge-fixtures/s2d/actual-independent-reference-v3/manifest.json": "df79dc4786fe5917ee6614236fbac4c01f321e18b02a2e889ddf44c14e146661",
+    "results/reviews/judge_fixture_s2c_operational_acceptance.json": "b8fca6a4575d0711ee0b367a304f89796dcf91512aea5302c957c49529e95b85"
+  },
+  "prerequisites": [
+    "Corrected S2dV2 source/63+regressions/wheel/newenv accepted after root/SCI source audit; bindexactsource_handoff_ref and all68 actual installed hashes. V1 remains blocked/historical.",
+    "Exact installed harness/supervision source and full fixed budget reviewed before launch; no imported golden constructors/oracles.",
+    "Fresh output and active-work prefixes, exclusive no-overwrite; raw evidence settled before immutable manifest. No SQLite evidence in this experiment."
+  ],
+  "case": {
+    "manual_cases": 7,
+    "catalogs": 49,
+    "nomination_positions": 1183,
+    "primary_groups": 5,
+    "primary_candidates": 845,
+    "input_bytes": 359071,
+    "input_raw_sha256": "1793caca0856a2b2f73548d153ac10db2ad8b66b727cc8c65c44cdd0e8d9c415",
+    "input_domain_sha256": "e3b7e4b7288f30fd5b4dee27e677ab91ca94a90c374d5297439c24ab43804937",
+    "reference_prefix": "artifacts/judge-fixtures/s2d/actual-independent-reference-v3"
+  },
+  "execution": {
+    "attempts": 1,
+    "fresh_original_truth_certifications": 7,
+    "fresh_catalog_constructions": "49 DIRECT supplied constructions +49 reconstructions inside49 validate_pool calls =98 total accepted constructor invocations on complete path",
+    "prepare_calls": 1,
+    "validate_pool_calls_expected": 49,
+    "consumed_prepared_handles": 1,
+    "actual_solve_calls": 1,
+    "actual_check_calls": "1 for nonempty complete bounded delivery;0 only exact legitimate typed early-failure branch; successful acceptance needs independent checked feasible or infeasible result.",
+    "repeat_consume_negative": "At most one immediate replay of consume must reject with AdapterContractError before any second solve/check; never a second run/attempt.",
+    "external_source_pins": "Exact current68 values from reviewed snapshot and independently matching installed code, no self-attestation.",
+    "call_observation": "Propose bounded harness profile/code-object observation of actual pinned solver/checker entrypoints; no semantic callback replacement, no fake result. Source-review exact instrumentation.",
+    "private_certifier_worker_calls_max": 7,
+    "format_worker_calls": 0,
+    "private_grade_calls_expected": 468,
+    "worker_limits_unchanged": {
+      "CPU_seconds": 2,
+      "wall_seconds": 3,
+      "address_space_bytes": 536870912,
+      "source": "accepted _private_truth_worker_entry.main and private_truth_worker._exchange"
+    },
+    "nested_count_basis": "All234 admitted nominations graded once during49 direct pools and once during49 reconstructions, pure in-process private_rubric.grade_private/parse_final. Only7 certify_proposed_truth calls invoke _exchange, one isolated worker each. No G4 format backend in this adapter run."
+  },
+  "proposed_limits": {
+    "parent_wall_seconds": 180,
+    "direct_child_CPU_seconds": 120,
+    "direct_child_address_space_bytes": 536870912,
+    "per_file_output_bytes": 16777216,
+    "aggregate_evidence_bytes": 16777216,
+    "inference_or_HTTP_or_GPU": 0,
+    "semantics": "CPU/AS rlimits are per process/inherited bounds, not a summed process-tree CPU proof. Existing private verifier worker limits unchanged; no cap/seed/quota rescue after failure.",
+    "tree_entries_max": 256,
+    "tree_depth_max": 3,
+    "capture_reserves_each_bytes": 65536
+  },
+  "supervision_to_review": "Use exact helper results/reviews/s2d_outer_mechanism_pm_v1.py SHA71f61794b9a1152f1e462d38005b112050faf042ab504c9eb43aaac03c439a2a; independent direction review confirms18ASTdecls sameacceptedmechanism excepttwo protocolstrings. Fixed16MiB combined output,256entries,depth3,32outstanding+onefailureoverflow,180s singleabsoluteanchor through final receipt/cleanup. Final child/bootstrap/parent/consumer source andeffective CPU/AS/FSIZE readback stillmustfreeze; no launch.",
+  "acceptance": [
+    "Seven live original capabilities match raw audit claims; no captured certificate rehydration.",
+    "All49 source catalogs complete and remain unchanged; preparation validates every position.",
+    "Exact group/joint/plan/input byte equality to frozen independent references; fresh certificates may alter execution digest only.",
+    "Actual checked software_graph_feasible OR checked quota_infeasible with full raw proofs/ref identities/actual return metadata retained. No required feasibility, fallback/refill or new problem.",
+    "If feasible, checked selected rows/map resources/counts match original captured rows and exact quotas; if infeasible, no selection and complete checked proof.",
+    "Real solver/checker input/ref tuples and calls match exact as-applicable rule; repeat handle reject adds zero calls.",
+    "All raw inputs/certificates/catalogs/owned evidence/preparation/solver/checker/outcome/harness failures and clock/exit/cleanup records preserved; no partial usable result on stop."
+  ],
+  "nonclaims": [
+    "No trained adapter, ML update, native restart, model reasoning gain, local judge qualification or production-role access.",
+    "No execution authorized until exact implementation/harness/source/budget gate."
+  ],
+  "predecessor": {
+    "path": "results/reviews/judge_fixture_s2d_actual_integration_protocol_proposal_v1.json",
+    "sha256": "882c92296687c601b17eba63c6537c42f24ebaa19297e60fa81cc492b2b31a09"
+  },
+  "direction_review": {
+    "path": "results/reviews/judge_fixture_s2d_actual_integration_direction_science_review_v1.json",
+    "sha256": "025b8bbb7fb396187751c21d02437297d9c3b566aa5ae42c3dfc83bbbedf60df",
+    "INT_F1": "closedproposal16MiB/256/depth3; exactoutputlayout finalharnesspending",
+    "INT_F2": "directvsnestedcounts and7isolatedworkerlimit source-derived; harnessprofilecounter implementationpending",
+    "INT_F3": "correctedV2acceptance explicitly required; no reliance onblockedV1",
+    "INT_F4": "OPEN exactchild/parent/independentconsumer andactualfull-lifetime exit/receipt/cleanup/sourcegate"
+  }
+}

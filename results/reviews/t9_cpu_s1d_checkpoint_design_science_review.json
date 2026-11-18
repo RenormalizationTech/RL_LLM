@@ -1,0 +1,86 @@
+{
+  "blockers": [],
+  "decision": "clear_narrow_S1d_static_checkpoint_design_and_preimplementation_goldens",
+  "independent_reconstruction": {
+    "fixed_base_semantic_sha256": "38a022759a30f7f3ce76ebf42b833763e3ffe13ff5a771859f1fe54d3386f6ea",
+    "native_imports": false,
+    "packets": [
+      {
+        "leaf_bytes": 113232,
+        "leaves": 8,
+        "manifest_ref": {
+          "bytes": 1258,
+          "object_id": "4a22e99fdc100b91f7e695fe2bd70e32073dbd15b72f33f668600b373b4c221e",
+          "sha256": "048cfc0feed40f27b3e0e9af4e8412c326fba2362dcca7234aa38dbe66a57f7e"
+        },
+        "policy_sha256": "8b4b715efd458397d92476ef9eecd85b768e66b7f95bdd3967b9f78f6d783bba",
+        "producer_refs_resolved": true,
+        "step": 0
+      },
+      {
+        "leaf_bytes": 116690,
+        "leaves": 8,
+        "manifest_ref": {
+          "bytes": 1713,
+          "object_id": "7009624982443b21622e178ca9f00f9bd209610b277359b4d9bd604b5e29d3c5",
+          "sha256": "8e469a82713744fb7f8fe2f138dc5427719115b3e192cb801c4268fcc9debfbc"
+        },
+        "policy_sha256": "2c9f4ab8c784d48918a73a62ca35ca14fdd918601b031d96c53b546ab245fb3b",
+        "producer_refs_resolved": false,
+        "step": 3
+      }
+    ],
+    "product_or_preparer_imports": false,
+    "status": "passed",
+    "untrusted_graph_authority": false
+  },
+  "prerequisite": "Actual S1c acceptance exists, its two source/test pins match, and it binds exact accepted handoff. Design provisional dependency is now satisfied; source approval remains separate.",
+  "reviewed_sha256": {
+    "artifacts/t9-cpu-recovery/checkpoint-reference-v1/step0/adapter.safetensors": "6ba73ee8816e8f13a904e66c653d8055d14b8f15aeedffb24c99047acac98b7a",
+    "artifacts/t9-cpu-recovery/checkpoint-reference-v1/step0/base.safetensors": "a008451a70933347442c686cd6bec5a7590240afc3961b7165f1121c440c89aa",
+    "artifacts/t9-cpu-recovery/checkpoint-reference-v1/step0/checkpoint.json": "048cfc0feed40f27b3e0e9af4e8412c326fba2362dcca7234aa38dbe66a57f7e",
+    "artifacts/t9-cpu-recovery/checkpoint-reference-v1/step0/config.json": "19b47a83f436e68c3ad60ceff51f674e7bafa16306fd96a69138ec7613d3f698",
+    "artifacts/t9-cpu-recovery/checkpoint-reference-v1/step0/cursor.json": "d90b7afbee6e2cb64a0e98857204ecebfa9854c7b15b188522bb20fb22dc6d4e",
+    "artifacts/t9-cpu-recovery/checkpoint-reference-v1/step0/optimizer.json": "c7a87f0dbab8637ac84c58946c40f1e43b0441ef033ab246deaa56a87f5d6c9d",
+    "artifacts/t9-cpu-recovery/checkpoint-reference-v1/step0/optimizer.safetensors": "9bbcbf73561f6bc5d0a17ea6a2081feed2d1304e87602d8c502d9a5c4bd85576",
+    "artifacts/t9-cpu-recovery/checkpoint-reference-v1/step0/rng.json": "9a8d044050390ab7959c5e41938e692f91cc2ec9f35c29d07f0d7e2c9db51afe",
+    "artifacts/t9-cpu-recovery/checkpoint-reference-v1/step0/scheduler.json": "01f03c928c294dbf552f527065a000ae9356edc5b580595afa25ed891ba6c619",
+    "artifacts/t9-cpu-recovery/checkpoint-reference-v1/step3/adapter.safetensors": "015b37b5aa5f3f8e07b967981de1e622643de4b400b5573cff17447578c55475",
+    "artifacts/t9-cpu-recovery/checkpoint-reference-v1/step3/base.safetensors": "a008451a70933347442c686cd6bec5a7590240afc3961b7165f1121c440c89aa",
+    "artifacts/t9-cpu-recovery/checkpoint-reference-v1/step3/checkpoint.json": "8e469a82713744fb7f8fe2f138dc5427719115b3e192cb801c4268fcc9debfbc",
+    "artifacts/t9-cpu-recovery/checkpoint-reference-v1/step3/config.json": "19b47a83f436e68c3ad60ceff51f674e7bafa16306fd96a69138ec7613d3f698",
+    "artifacts/t9-cpu-recovery/checkpoint-reference-v1/step3/cursor.json": "67c6c76ebc3280908fe36adaa9f0b531dae328e9763db8235ba624ce394029dc",
+    "artifacts/t9-cpu-recovery/checkpoint-reference-v1/step3/optimizer.json": "fc87f49e8b861b898baf709248a9216c214afbb21f34e16ff531bb41d1578bb8",
+    "artifacts/t9-cpu-recovery/checkpoint-reference-v1/step3/optimizer.safetensors": "e8fa3553ed9698bcc03c0e8c2214125fb77d405b7dda9cd0a9262f136ef328db",
+    "artifacts/t9-cpu-recovery/checkpoint-reference-v1/step3/rng.json": "9a8d044050390ab7959c5e41938e692f91cc2ec9f35c29d07f0d7e2c9db51afe",
+    "artifacts/t9-cpu-recovery/checkpoint-reference-v1/step3/scheduler.json": "d36ae4717d09b13c4185267a16113f83468101ce725b91bad0b56f57ef9fa7a7",
+    "results/reviews/audit_t9_cpu_checkpoint_reference_science.py": "ecc3d55c7d8c3866ab4a8b25ffcada76a376de3be7c51c49b10d21d9a78252f8",
+    "results/reviews/prepare_t9_cpu_checkpoint_reference.py": "c2edbf724647e07df31cf06dc739c6684374718215450815b4d1d1a369649a20",
+    "results/reviews/t9_cpu_checkpoint_reference.json": "63e21fb9aa6950818c5b2f9a89ef38bad88614b638c46c1f0354512cac236651",
+    "results/reviews/t9_cpu_s1c_acceptance.json": "9e128151e0b3bb24c71526936d0a460c1c68439fb3920125e77363cdda2d8479",
+    "results/reviews/t9_cpu_s1d_checkpoint_design.json": "9e4e9adba2115fc8aee697b0f86df7985ecfaf05383f326b2e1b1dd0af9a6212",
+    "tools/t9_cpu_recovery/config_bytes.py": "69288112f1670b70a143cbdbf2ec429cc33905f35cc2e79a9f725f1708cfd1ca",
+    "tools/t9_cpu_recovery/contracts.py": "d5de3feffcb97a5d1d67923f9863e0cea84cbcfd61b6f6275934983142e68296",
+    "tools/t9_cpu_recovery/leaf_contracts.py": "e459c2b7d2077d13272ffa329ee2100ad0d486030c78af937b4a8d96a0f76ff7",
+    "tools/t9_cpu_recovery/safetensors_bytes.py": "34e3d70b9087f41c605e27f61dc62a36065ce5c6961f063e2a865c10d0913247",
+    "tools/t9_cpu_recovery/state_bytes.py": "740ecaf8d84a2a0984a37975d675419cd602229b36c60cdd2c6426c6a48a33d8"
+  },
+  "schema_version": 1,
+  "scientific_findings": {
+    "golden_independence": "Both canonical manifests, ObjectRefs, every source leaf byte/ref, policy bodies/digests and cursor/RNG metadata independently reconstructed with stdlib only; no preparer/product validator imports or reruns.",
+    "graph_boundary": "Genesis is structurally producer-free. Step3 retains typed but deliberately unresolved prepared/intent references. Static acceptance is permitted only with graph_verification_unassessed=True and all G4/restore/training authority false. No committed head, graph proof or recoverable checkpoint is inferred.",
+    "leaf_contexts": "Three prospective tensor layouts bind fixed base/adapter and step-specific optimizer moments; four state leaves bind independently supplied cursor/step and both5056-byte RNG lengths; config binds fixed profile and external provenance expectations. These establish static compatibility constraints, not historical optimizer trajectory or truth of source/runtime claims.",
+    "policy_identity": "Independent raw tensor semantic recomputation reproduces base38a02275... plus both adapter identities; base and reference fields both equal this fixed base. Policy is exactly SHA256(t9cpu-policy-state-v1+NUL+canonicalASCIIJSON{config_sha256,base_tensor_sha256,adapter_tensor_sha256}); no own-manifest, producer, commit or G4 derivative enters. Manifest domain separately binds complete canonical bytes. No hash cycle found."
+  },
+  "scope": "Design/golden clearance only; not implementation acceptance, complete executable graph validation, native RNG restoration, resumed training or GPU/GRPO qualification.",
+  "source_gate_conditions": [
+    "Exactly one new checkpoint_bytes.py and one test; accepted S0/S1a/S1b/S1c and C0 evidence remain immutable. Pin actual S1c acceptance and accepted source dependencies at source gate, not merely candidate status.",
+    "Snapshot exact manifest bytes, exact8filename/bytes mapping and all strict nested contexts/expected refs before decoder or callback. Validate total including manifest through unchanged S0CHECKPOINT_BYTES; individual config subsequently remains subject to S1c65536B bound. No borrowed aliases or returned mutable mappings.",
+    "Check expected manifest size/SHA/checkpoint-domain ObjectID BEFORE parsing. Unchanged S0closed structure+canonical bytes, exact run/step and producer shape still mandatory; this is not validate_store/validate_chain.",
+    "Hash/size-check ALL8 actual raw leaves against the owned manifest before ANY config/tensor/state validator or actual leaf decoder. Test a last-bad-leaf with all leaf validators trapped. Trusted external expected-cursor context validation may decode that expectation only; it must never substitute an unverified actual leaf as its authority.",
+    "Recompute semantic base from supplied tensor and compare to literal frozen base. Require reference==base and exact three-field policy projection; header claims or recomputed raw manifest alone cannot establish those identities.",
+    "Exact immutable returned raw leaf tuples/scalars only after all checks. Flags fixed init=False: runtime_compatibility_unassessed,graph_verification_unassessed true; G4_proof_verified,restore_authorized,training_authorized false. No serialized return record or Python caller construction is an execution capability.",
+    "Negative cases include rehashed changed base/reference/policy, wrong state/tensor step, copied/mutated contexts and leaf mapping during callbacks, malformed/extraneous manifest fields and canonicality/domain mismatches. Retain all failures.",
+    "Future executable graph, sealed G4 proof, actual runtime/base reconstruction, model/native restoration, tokenizer, rollout and training remain separately gated. No filesystem/native calls in this static matcher."
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "activity": {
+    "GPU": false,
+    "child_launches": 0,
+    "grant_created": false,
+    "native_or_core_imports": false,
+    "production_rows": false,
+    "source_edited": false,
+    "wrapper_or_capture_imported": false
+  },
+  "assessment": [
+    "Both process/capture/clock/FD/lineage/cleanup/raw-stream/budget and consumer mechanics remain exactly unchanged from accepted source.",
+    "Wrapper binds fresh v3 gate/native/audit paths, h5 hash and exact clear_exact_C1_serializer_source_v5 decision; strict existing consumer sourceSHA matches h5.",
+    "Minimal outer root capture uses freshv3 namespace/gate and exact wrapper path; one subprocess.run, DEVNULL stdin, real exit/time/hash observations and no retry retain previously reviewed scope.",
+    "Retained63 mechanism evidence files are historical, not new tests or native compatibility proof. Both prior C1 failed diagnostics remain immutable.",
+    "No model/seed/cap/generation/options or numerical runtime-source changes are introduced by these root wrappers."
+  ],
+  "blockers": [],
+  "created_utc": "2026-11-18T10:00:09.202198+00:00",
+  "decision": "clear_exact_C1_execution_capture_source_v3",
+  "execution_authorized": false,
+  "proposal": {
+    "path": "results/reviews/t9_cpu_c1_outer_audit_proposal_v3.json",
+    "sha256": "da9b9c1abec48461fddb7af023ed3c43764a0745a32027ed628a696cce754037"
+  },
+  "reviewed_handoff": {
+    "path": "artifacts/t9-cpu-recovery/c1-worker-implementation/handoff-v5.json",
+    "sha256": "8674738099ffb915ec354fc0a7760b18f91af6bddb294e4e72bbb72d76a825d2"
+  },
+  "reviewed_serializer_closure": {
+    "path": "results/reviews/t9_cpu_c1_serializer_source_science_review_v5.json",
+    "sha256": "b0745727a77352767a22d854d01f1b02bc1bb2be984043cb1210e508cc8b6ac5"
+  },
+  "schema_version": 1,
+  "scope_conditions": [
+    "Combined exact-source closure only; root separately metadata-preflights exact draft and pins wrapper/capture/proposal/h5/source reviews in a fresh grant. No grant or launch was performed here.",
+    "Minimal root capture still relies on reviewed wrapper bounds, with no added independent timeout/truncation or hard-containment claim.",
+    "Real final outer wrapper exit/elapsed/status and settled owned bytes remain necessary; local provisional outcomes alone never qualify native compatibility.",
+    "No C1 successful train/recovery/GPU acceptance follows from this source review."
+  ],
+  "source_sha256": {
+    "results/reviews/audit_c1_native_original_pm_v3.py": "e207d6462cc840f5cd4fc0d3696cafdb00660e20d1fb52e236acfbf15822f5bb",
+    "results/reviews/capture_c1_native_v3_pm.py": "8ce3801216b0d1eb00b8640f1f53132d307cd69eb65dda54cef96f05a4011388"
+  },
+  "verification": {
+    "capture_exact_doc_gate_output_wrapper_replacements": 4,
+    "current_h5_sources_match": 4,
+    "historical_mechanism_evidence_hashes_match": 63,
+    "new_mechanism_tests_or_native_runs": 0,
+    "normalized_full_AST_equal_to_accepted_predecessors": true,
+    "old_failure_output_files_preserved": 39,
+    "wrapper_exact_literal_replacements": 9
+  }
+}

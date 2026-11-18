@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "decision": "no_remaining_S2a_source_blockers_final_frozen_handoff_audit_pending",
+  "blockers": [],
+  "source_sha256": {
+    "src/cmt_rl/fixture_plan_contracts.py": "70ce46c5bf2d2c96ab1ddd5dc7778b4ab9f768fce349b884713d3212e714bb71",
+    "src/cmt_rl/fixture_plan.py": "b92821e5850abf957985de63664f5b2352eb0e1aab6287bf836257f1b96bbac0"
+  },
+  "installed_sources_match": true,
+  "accepted_S1_modules_unchanged": 58,
+  "reviewed": [
+    "All947lines of2modules read: metadata-only imports, strict lexical UTF8/duplicate/escapedduplicate/float/nonfinite/depth/bytes/intdigits guards before Pydantic JSON mode, arrays->tuples preserved.",
+    "Strict fixedint/flag types and exactliteral roles/protocols; raw inventory pin plus semantic and per-role assignment commitments prevent alternateIDs/count-only substitutes. Always-revalidation and explicit APIstrictness reject copied/nested corruption and strictFalse relaxation.",
+    "Explicit recursive field whitelists prevent unknown/self-dependent fields entering hash; sourceassignment leaves, fixedrepeat domain/ranking and fullplan digest match independentgolden. Record/sourceclaims convey no data authorization.",
+    "Immutable nested models/tuples and MappingProxy constants, complete100group derivation, exactcatalogrequests and fixedrequirements only; no numericaleligibility/publiccases/observations/rowloader/oracle. Public APIs reconstruct prescribed plan before dump/load.",
+    "No filesystem/network/subprocess/transport actions by planner, no private or verifier transitiveimports in installedprobe; canonical serialization and expectedsourcepins bind exact metadata."
+  ],
+  "independent_probe": {
+    "path": "results/reviews/audit_judge_fixture_s2a_science.py",
+    "sha256": "496420e92557d8430dc0d687b3ef265beec60a1ba3b8108a3dfdd5500ebc4d1f",
+    "command": ".venv-judge-fixture-s2a-core/bin/python /tmp/rl_llm_s2a_science_probe.py",
+    "status": "passed",
+    "checks": 11,
+    "coverage": [
+      "fullgolden",
+      "canonicalexactbytes",
+      "roundtrip",
+      "rawsnapshotforgery",
+      "strictFalse",
+      "duplicatekeys",
+      "copiedaccessflag",
+      "copiedrepeatflag",
+      "expectedsourcepin",
+      "floatfixedcount",
+      "boolversion"
+    ],
+    "file_open_traps": true
+  },
+  "recorded_worker_tests": {
+    "path": "artifacts/judge-fixtures/s2a/pytest-expanded.txt",
+    "sha256": "0397a2b1a82c99b7c655b0e73e69ef48532a5e4837088031969a28dc907fc37c",
+    "result": "87 passed in9.90s",
+    "rerun": false
+  },
+  "PM_installed_audit": {
+    "path": "results/reviews/judge_fixture_s2a_pm_audit.json",
+    "sha256": "1163d74dbd5be7ad218406abd7b546d100bc88bf74c7cdcc1cde0d344d77b01a",
+    "status": "passed",
+    "sourcebindings_match": true
+  },
+  "scope": "Preliminarysourceclearance only; finalimmutablehandoff/wheel/input/evidence pin audit remains separate. No S2bc/sourcecatalog/allocator/export/authority or S3row/calibration grant.",
+  "activity": {
+    "product_edits": false,
+    "production_rows": false,
+    "new_physics_groups": 0,
+    "oracles_models_HTTP_GPU": false,
+    "broad_tests": false
+  }
+}

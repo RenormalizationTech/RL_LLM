@@ -1,0 +1,60 @@
+{
+  "activity": {
+    "native_core_DB_worker_calls": false,
+    "product_edits": false,
+    "production_rows_accessed": false
+  },
+  "blockers": [],
+  "decision": "clear_T1_v2_scientific_design_direction_pending_exact_source_gate",
+  "design": {
+    "path": "results/reviews/t9_cpu_t1_transaction_design_v2.json",
+    "sha256": "f75c1587757c230f5bfb51324fdfe6fbf3794d6bdf6527ae36d28864b54adbf5"
+  },
+  "input_pins_verified": 32,
+  "not_a_source_or_execution_grant": true,
+  "predecessor": {
+    "path": "results/reviews/t9_cpu_t1_transaction_design_v1.json",
+    "sha256": "aa9d0bbec87d47206bd05cc61575383c6a94beb96af2af9856acf888f4f69d90"
+  },
+  "recommended_next_step": "PM freezes a small exact T1 source-scope/schema/golden addendum, then separate implementation and actual-core integration gates. No user choice is needed for these routine contracts.",
+  "required_precisions_before_source_approval": [
+    {
+      "acceptance": "Independent literal positive/negative byte/hash vectors, including core->snapshot->prepared ordering, duplicate/bool/float/extra/missing fields and full-profile context mismatch. Do not copy product implementation into oracle.",
+      "id": "T1-SG1",
+      "requirement": "Freeze exact nested closed schemas, strict primitive/null rules, protocol literals, domains and deterministic logical-ID derivations for new original records/trusted context/public views/private permit action kinds; do not implement from prose-only field lists."
+    },
+    {
+      "acceptance": "Known software tests distinguish missing main DB, missing update, unsealed update, format unavailable, corrupt sealed slots/content and foreign expectation. No writes or provider calls; unavailable yields no numbers/permit.",
+      "id": "T1-SG2",
+      "requirement": "Preserve missing/unsealed/unavailable versus corrupt classification through actual accepted APIs. load_original() raises RewardIntegrityError for a missing original snapshot; never catch every RewardIntegrityError and turn corruption into WAIT, or mislabel all missing originals corrupt. Use separately reviewed absence/custody handling and tests."
+    },
+    {
+      "acceptance": "Literal lookalike/copy/foreign process/issuer/stale tip/expired/reused handle rejects; changed tip during out-of-lock G4 verification yields stale. No SQLite write transaction held across format worker.",
+      "id": "T1-SG3",
+      "requirement": "Freeze permit registry lifecycle and bounded single-live-resolution behavior, ownership/revalidation at consumption and explicit expiry/failure semantics. Consuming an object burns it even if later native work fails; a later permitted recovery must re-resolve original durable state, not revive serialized proof."
+    },
+    {
+      "acceptance": "Explicit module/test/source scope, immutable input/evidence inventories, finite operation/byte/deadline bounds, and no original application-file mutation. Actual core proof tests remain a separate stated gate.",
+      "id": "T1-SG4",
+      "requirement": "Keep future byte-only implementation tests distinct from separately authorized actual core/SQLite/format-worker integration and native recovery execution. For SQLite evidence, use :memory:.deserialize when supported or isolated owned verified copies; never inspect immutable originals with a file-backed SQLite connection."
+    }
+  ],
+  "reviewed_source_sha256": {
+    "src/cmt_rl/reward_ledger.py": "8fec20ae0514f49a449af22737874cfdecb892fa945a27442b160b3685388b6a",
+    "src/cmt_rl/reward_ledger_contracts.py": "8c248f16bbc4914fefcc0085593b360bcdf30ebf4b9b3ff32bc46e2fba8c4e2c",
+    "tools/t9_cpu_recovery/checkpoint_bytes_2048.py": "5e9fab93f366a48417f592f4388c7d7bd6e7c1d9e09f208525c22146cb2555f0",
+    "tools/t9_cpu_recovery/contracts.py": "d5de3feffcb97a5d1d67923f9863e0cea84cbcfd61b6f6275934983142e68296",
+    "tools/t9_cpu_recovery/state_bytes_2048.py": "2ac33ee3e6f79833ec12a74a7ce0613d7594010e5fb0542a00a0f7371729efce"
+  },
+  "reviewed_utc": "2026-11-18T10:48:22.002357+00:00",
+  "schema_version": 1,
+  "scientific_closure": {
+    "Pending_RNG": "Generation consumes RNG. Persist stable pre-generation and reserved post-rollout states; Pending preserves the latter. No artificial sampler generator.",
+    "acyclic_DAG": "Core contains only earlier parent/config/provenance and own leaves; G4 binds completed core; prepared/intent/post/commit follow. No future commit or batch derivative enters core.",
+    "crash_semantics": "Incomplete captured original stops without regeneration. Complete uncommitted update replays saved originals from committed parent with reserved RNG. Durable commit selects child and forbids replay of completed logical update. Physical recomputation is permitted and accounted separately.",
+    "limits_of_evidence": "C1 native observations are not executable checkpoints; B1/B2 static checks do not prove numerical trajectory or native restoration.",
+    "original_identity": "All B original token IDs/masks/raw/truncation/task conditioning independently reconstruct snapshot and expectation; full vector required.",
+    "private_authority": "Static evidence remains false-authority; separate process-local issuer registry with consumed-before-disclosure handle and rechecked tip/custody/deadline. Not a hostile-Python sandbox.",
+    "proof_independence": "Actual accepted public read-only G4 API, bound controller custody, fresh parsing and accepted current format/cache checks; no caller ticks or hand-written seal as authority."
+  }
+}

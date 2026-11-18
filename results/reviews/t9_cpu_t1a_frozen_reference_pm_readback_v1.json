@@ -1,0 +1,107 @@
+{
+  "status": "passed",
+  "case_count": 24,
+  "files": 201,
+  "aggregate_bytes": 1320745,
+  "input_pins": 36,
+  "reference_summary_sha256": "361bbd9127a40149bf030a1dc5c0b01b257152dcee009950484e713ade797c37",
+  "product_imports_or_native_or_SQL_calls": false,
+  "cases": [
+    {
+      "case_id": "P00_genesis",
+      "status": "STATIC_TIP"
+    },
+    {
+      "case_id": "P01_intent_only",
+      "status": "STOP_INCOMPLETE_GENERATION"
+    },
+    {
+      "case_id": "P02_partial_rollout",
+      "status": "STOP_INCOMPLETE_GENERATION"
+    },
+    {
+      "case_id": "P03_complete_core_B4",
+      "status": "NEEDS_PREPARATION"
+    },
+    {
+      "case_id": "P04_complete_core_B8",
+      "status": "NEEDS_PREPARATION"
+    },
+    {
+      "case_id": "P05_scripted_short_EOS",
+      "status": "NEEDS_PREPARATION"
+    },
+    {
+      "case_id": "P06_prepared",
+      "status": "NEEDS_PROOF_T1B"
+    },
+    {
+      "case_id": "P07_step_intent",
+      "status": "NEEDS_PROOF_T1B"
+    },
+    {
+      "case_id": "P08_uncommitted_post",
+      "status": "NEEDS_PROOF_T1B"
+    },
+    {
+      "case_id": "P09_commit_before_ack",
+      "status": "NEEDS_PROOF_T1B"
+    },
+    {
+      "case_id": "P10_structural_terminal3",
+      "status": "NEEDS_PROOF_T1B"
+    },
+    {
+      "case_id": "P11_forged_opaque_vector",
+      "status": "NEEDS_PROOF_T1B"
+    },
+    {
+      "case_id": "N00_corrupt_leaf",
+      "status": "INTEGRITY_ERROR"
+    },
+    {
+      "case_id": "N01_missing_published_leaf",
+      "status": "INTEGRITY_ERROR"
+    },
+    {
+      "case_id": "N02_wrong_link",
+      "status": "INTEGRITY_ERROR"
+    },
+    {
+      "case_id": "N03_dangling_link",
+      "status": "INTEGRITY_ERROR"
+    },
+    {
+      "case_id": "N04_cycle_like_identity",
+      "status": "INTEGRITY_ERROR"
+    },
+    {
+      "case_id": "N05_conflicting_commits",
+      "status": "INTEGRITY_ERROR"
+    },
+    {
+      "case_id": "N06_wrong_post_cursor_phase",
+      "status": "INTEGRITY_ERROR"
+    },
+    {
+      "case_id": "N07_wrong_prompt_binding",
+      "status": "INTEGRITY_ERROR"
+    },
+    {
+      "case_id": "N08_wrong_completion_binding",
+      "status": "INTEGRITY_ERROR"
+    },
+    {
+      "case_id": "N09_future_core_field",
+      "status": "INTEGRITY_ERROR"
+    },
+    {
+      "case_id": "N10_foreign_full_profile",
+      "status": "INTEGRITY_ERROR"
+    },
+    {
+      "case_id": "N11_mask_geometry",
+      "status": "INTEGRITY_ERROR"
+    }
+  ]
+}

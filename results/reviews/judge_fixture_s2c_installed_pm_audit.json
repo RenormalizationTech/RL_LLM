@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "scope": "Installed abstract solver only, no actual catalog or custody authority",
+  "handoff_sha256": "a3673dfa675df4b299e610639837351988caca08cda5351ac5418033c090bb43",
+  "checked": [
+    {
+      "case": "five_groups_panel",
+      "packets": 3,
+      "counters": {
+        "candidate_rows_validated": 26,
+        "graph_edge_preprocessing": 102,
+        "feasibility_calls": 47,
+        "matching_edge_visits": 158,
+        "DP_transition_tests": 792,
+        "reconstruct_option_checks": 6,
+        "containers": 200,
+        "serialized_output_bytes": 23371
+      }
+    },
+    {
+      "case": "six_groups_saturation",
+      "packets": 3,
+      "counters": {
+        "candidate_rows_validated": 30,
+        "graph_edge_preprocessing": 120,
+        "feasibility_calls": 50,
+        "matching_edge_visits": 172,
+        "DP_transition_tests": 792,
+        "reconstruct_option_checks": 6,
+        "containers": 232,
+        "serialized_output_bytes": 26947
+      }
+    },
+    {
+      "case": "zero_min",
+      "packets": 3,
+      "counters": {
+        "candidate_rows_validated": 5,
+        "graph_edge_preprocessing": 20,
+        "feasibility_calls": 9,
+        "matching_edge_visits": 38,
+        "DP_transition_tests": 132,
+        "reconstruct_option_checks": 1,
+        "containers": 42,
+        "serialized_output_bytes": 5810
+      }
+    }
+  ],
+  "rehash_and_scope_attacks_rejected": [
+    "five_groups_panel:false_empty_terminal",
+    "five_groups_panel:false_empty_suffix",
+    "five_groups_panel:wrong_actual_unsaturated_count",
+    "five_groups_panel:missing_original_slot",
+    "five_groups_panel:omitted_graph_edge",
+    "five_groups_panel:scope:catalog_metadata:software",
+    "five_groups_panel:scope:abstract_software_graph:judge_rubric_tuning",
+    "five_groups_panel:scope:abstract_software_graph:judge_acceptance",
+    "six_groups_saturation:false_empty_terminal",
+    "six_groups_saturation:false_empty_suffix",
+    "six_groups_saturation:wrong_actual_unsaturated_count",
+    "six_groups_saturation:missing_original_slot",
+    "six_groups_saturation:omitted_graph_edge",
+    "six_groups_saturation:scope:catalog_metadata:software",
+    "six_groups_saturation:scope:abstract_software_graph:judge_rubric_tuning",
+    "six_groups_saturation:scope:abstract_software_graph:judge_acceptance",
+    "zero_min:false_empty_terminal",
+    "zero_min:false_empty_suffix",
+    "zero_min:wrong_actual_unsaturated_count",
+    "zero_min:missing_original_slot",
+    "zero_min:omitted_graph_edge",
+    "zero_min:scope:catalog_metadata:software",
+    "zero_min:scope:abstract_software_graph:judge_rubric_tuning",
+    "zero_min:scope:abstract_software_graph:judge_acceptance"
+  ],
+  "GPU_or_native_model_calls": 0,
+  "hard_CPU_AS_isolation_proven": false
+}

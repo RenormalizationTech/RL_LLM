@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "decision": "accept_v1_positive_continuation_only_negative_final_parameter_claim_needs_correction",
+  "scope": "Tiny random CPU LoRA/AdamW/StepLR/Torch-RNG continuation; not TRL/fullT9/recovery/GPU acceptance. V1 history retained unchanged.",
+  "pins": {
+    "results/reviews/probe_cpu_checkpoint_continuation.py": "0b7d6ec935aa3a8cb1be96b584daca5ec62ddc0ba55ed07e83fe7606ed921ea4",
+    "artifacts/t9-cpu-checkpoint-v1/report.json": "fa501cfc4f29074fc4862ed5a89d640945940886704575753a3a4d06448a0a00",
+    "results/reviews/cpu_checkpoint_continuation_probe.json": "3feb6556c9bcde1f7b3bc4d7d418e764bcc3279a27442fa2ccd48352226c5085",
+    "artifacts/t9-cpu-checkpoint-v1/state.pt": "40c0d82aadb4eced1fad45f3b5fd3c55668e42272cf65fa235c56c1e74caf52e",
+    ".venv-train/lib/python3.13/site-packages/torch/optim/optimizer.py": "71c46defba9abbc4831b328ddcc7db8e7771cc28da7a550c01820da70f7c5dad",
+    ".venv-train/lib/python3.13/site-packages/torch/optim/lr_scheduler.py": "f0ab0a6ec222e2b9352628c7f68b743d9092a8c007d07eb90e46a0f2322be3ed"
+  },
+  "accepted_evidence": "Restored adapter values equal saved values before steps; restored two subsequent losses and every trainable adapter tensor equal uninterrupted run bitwise. Optimizer tensor/scalar state and final LR checked; frozen base unchanged. Single CPU thread, deterministic algorithms/dropout.2, no CUDA context.",
+  "finding": {
+    "id": "CP-V1-1",
+    "severity": "medium",
+    "source": "results/reviews/probe_cpu_checkpoint_continuation.py",
+    "source_sha256": "0b7d6ec935aa3a8cb1be96b584daca5ec62ddc0ba55ed07e83fe7606ed921ea4",
+    "line": 57,
+    "issue": "One torch.load result reused across all branches. AdamW.load_state_dict aliases same-CPU step/moment tensors; restored branch updates mutate checkpoint optimizer state before missing_rng_negative loads it. Final missing-RNG adapter divergence is not isolated to RNG.",
+    "correction": "Load a fresh disk checkpoint or deep-copy optimizer/scheduler state independently per branch; assert recursively that saved checkpoint tensors/scalars remain unchanged after every branch. Preserve v1 and publish a distinct v2.",
+    "independent_reproduction": "One-parameter CPU AdamW check on installed torch: loaded step and exp_avg share data_ptr with input state; one resumed step changes saved step1->2. No model/data/network/GPU used.",
+    "nuance": "Missing-RNG first forward loss differs before optimizer.step, which still demonstrates RNG sensitivity; its reported two-step adapter error0.006300047 is confounded by mutated optimizer moments/step."
+  },
+  "other_limitations": [
+    "Missing optimizer state also omits saved optimizer LR; it tests full optimizer restoration, not moment-only isolation.",
+    "Pristine base, fixed batch/old/reference tensors remain in process memory; this is not a standalone cross-process checkpoint or rollout replay.",
+    "Synthetic reference=old-.1 and fixed GRPO-style loss, not actual TRL Trainer resume or a frozen reference-policy integration.",
+    "Final scheduler/RNG state dictionaries are not comprehensively compared; next two losses/parameters/LR are the observed continuation target.",
+    "Checkpoint publication is not atomic/journaled; no exactly-once optimizer, scheduler, RNG/data-position transaction or hardware portability proof.",
+    "State.pt was not hashed in original report; current state hash recorded in this review; dependency execution manifest is sparse."
+  ],
+  "next": "Review v2 isolated-state correction separately; do not accept whole v1 negative-control claim.",
+  "activity": {
+    "full_probe_or_model_rerun": false,
+    "minimal_one_parameter_CPU_AdamW_alias_check": true,
+    "CUDA_initialized_in_alias_check": false,
+    "production_rows_or_generators_or_real_data": false,
+    "network_or_GPU_calls": false,
+    "existing_probe_or_results_edited": false
+  }
+}

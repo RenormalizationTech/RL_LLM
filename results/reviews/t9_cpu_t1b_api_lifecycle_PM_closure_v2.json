@@ -1,0 +1,6 @@
+{
+  "status": "PM_approved_API_lifecycle_design_v2_pending_SCI_merge_no_source_grant",
+  "proposal_sha256": "fd7d1ba2e6f946cb3b6a4c21c68021f6d7f1876301d6b46c9632189e5f417e55",
+  "delta": "Only api.argument_errors, ControllerContractError code inventory and C20 pre-entry keyword rejection follow normal Python TypeError. The earlier PM note overlooked C20 argument_shape; worker correctly propagated the intended decision to that one vector. Other56negativevectors+10controls unchanged.",
+  "actual_calls": 0
+}

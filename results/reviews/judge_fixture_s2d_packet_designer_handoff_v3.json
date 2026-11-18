@@ -1,0 +1,36 @@
+{
+  "activity": {
+    "core_SQL_worker_native_provider_GPU_calls": false,
+    "self_issued_S2d_acceptance_or_source_grant": false,
+    "source_product_edits": false
+  },
+  "closure_proposed": "Exact no-call versus invocation-started/no-typed-return flags, nullable solver and checker records, state table and exception classification; no fabricated counters/wall or implicit checker_state. All handles stay burned after either exception; no retries.",
+  "failure_wire_reference": {
+    "aggregate_bytes": 72026,
+    "files": 18,
+    "packet_vectors": 6,
+    "path": "results/reviews/judge_fixture_s2d_call_failure_reference_v3.json",
+    "scenarios": 3,
+    "sha256": "1b5c5e231f0f69c40926c6ab852dc79a7d52e14111bc0bab878921c6aa984f06"
+  },
+  "priority_T1a_source_review_completed": {
+    "decision": "accept_T1a_frozen_pure_byte_inspector_source_only",
+    "path": "results/reviews/t9_cpu_t1a_source_science_review_v1.json",
+    "sha256": "cdf008558dbaa4cceefb25bdbeebdee51f0715ac92cb7bf53051831d25deca95"
+  },
+  "proposal": {
+    "adapter_spec_sha256": "79656d6f8573c21bf62d03fea8f47bd276ba69b7ea854d5f55d4a89e34d426e2",
+    "path": "results/reviews/judge_fixture_s2d_exact_packet_addendum_v3.json",
+    "sha256": "c111830a9a2fc1e24d2690fba126e84f121d3f3dc0a9b579f48051096d4b6284"
+  },
+  "recorded_utc": "2026-11-18T11:58:09.488558+00:00",
+  "remaining_actual_reference_gate": {
+    "required": true,
+    "source_manifest": "artifacts/judge-fixtures/s2d/reference-catalog-originals-v1/manifest.json",
+    "source_manifest_sha256": "ca2420a34ec3cd5e5bdbdf275b5884b092f79a4b708d0cb63bae923fd34ad36e",
+    "status": "Not derived yet. Need actual7Group/Joint/Plan and5primary canonical S2c input goldens from captured bytes. These six syntax-only packets do not replace them. No fresh truth/cert/catalog/solver work is needed or authorized here."
+  },
+  "schema_version": 1,
+  "status": "designer_proposal_for_independent_PM_review_NOT_acceptance",
+  "unchanged": "Original7/49/1183 scope, exact quotas, accepted66 baseline, raw certificate FileRefs and evidence separation. V2 proposal and all124 old toy files unchanged."
+}

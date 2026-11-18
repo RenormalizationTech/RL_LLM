@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "decision": "clear_three_original_CPU_inferences_within_original_deadline",
+  "blockers": [],
+  "inference_clearance": true,
+  "scope": "Only this frozen3-observation known-software campaign, not calibration, acceptance-data access, training or retries. Reviewer made no model/HTTP calls.",
+  "native_requests": [
+    {
+      "index": 1,
+      "rendered_bytes": 1522,
+      "rendered_sha256": "937ae95501ed545db02c543fd6d5003fdd858d12eb21ff05b2420ce329efd17f",
+      "token_counts_both_variants": [
+        380,
+        380
+      ],
+      "context_guard_total": 1276,
+      "zero_generated_tokens": true
+    },
+    {
+      "index": 2,
+      "rendered_bytes": 1521,
+      "rendered_sha256": "e25469be22a1c5ff44b691c46d333b6a0101177d08462db82ee952fdfc3b1b24",
+      "token_counts_both_variants": [
+        379,
+        379
+      ],
+      "context_guard_total": 1275,
+      "zero_generated_tokens": true
+    },
+    {
+      "index": 3,
+      "rendered_bytes": 1522,
+      "rendered_sha256": "4d4c9fd379627884759c8b8737ba16a45b5c767368e468e41f656f481d5f2ef0",
+      "token_counts_both_variants": [
+        380,
+        380
+      ],
+      "context_guard_total": 1276,
+      "zero_generated_tokens": true
+    }
+  ],
+  "pins_verified": {
+    "gate_evidence_entries": 92,
+    "input_entries": 32,
+    "runtime_entries": 36,
+    "source_v2_review_pins_match": true,
+    "official_manifest_and_blob_link_targets_sizes_match": true,
+    "full_weight_hashes": "Preparation source hashes every model blob; this runtime audit rechecks pinned preparation/execution metadata and link targets/sizes, without repeating16.8GB hash.",
+    "no_inference_attempts_at_review": true
+  },
+  "process_namespace": {
+    "default_proc_visibility": "Daemon absent in default sandbox namespace; this was not interpreted as daemon loss.",
+    "actual_require_escalated_readonly_check": {
+      "pid": 3319234,
+      "exe": "/usr/local/bin/ollama",
+      "binary_sha256": "ca9f4d3b7538196fab8bad3842bff3aa1352a80bfaaf95391ef7dda28880928b",
+      "start_ticks": "303881223",
+      "command": [
+        "/usr/local/bin/ollama",
+        "serve"
+      ],
+      "verified_environment": {
+        "CUDA_VISIBLE_DEVICES": "-1",
+        "OLLAMA_NO_CLOUD": "1",
+        "OLLAMA_HOST": "127.0.0.1:11435",
+        "OLLAMA_NUM_PARALLEL": "1",
+        "OLLAMA_MAX_LOADED_MODELS": "1",
+        "OLLAMA_MODELS": "/home/angkunwu/Documents/RL_LLM/artifacts/local-judge/models"
+      }
+    },
+    "saved_native_runner_evidence": [
+      {
+        "file": "post-render-qwen-2.ownership.json",
+        "server_pid": 3319234,
+        "runner_pid": 3320267,
+        "runner_port": 35397
+      },
+      {
+        "file": "pre-render-qwen-3.ownership.json",
+        "server_pid": 3319234,
+        "runner_pid": 3320267,
+        "runner_port": 35397
+      },
+      {
+        "file": "post-tokenize-qwen-2-False.ownership.json",
+        "server_pid": 3319234,
+        "runner_pid": 3320267,
+        "runner_port": 35397
+      },
+      {
+        "file": "control-before-1.ownership.json",
+        "server_pid": 3319234,
+        "runner_pid": 3320267,
+        "runner_port": 35397
+      },
+      {
+        "file": "post-render-qwen-3.ownership.json",
+        "server_pid": 3319234,
+        "runner_pid": 3320267,
+        "runner_port": 35397
+      },
+      {
+        "file": "post-tokenize-qwen-2-True.ownership.json",
+        "server_pid": 3319234,
+        "runner_pid": 3320267,
+        "runner_port": 35397
+      },
+      {
+        "file": "post-tokenize-qwen-1-False.ownership.json",
+        "server_pid": 3319234,
+        "runner_pid": 3320267,
+        "runner_port": 35397
+      },
+      {
+        "file": "post-render-qwen-1.ownership.json",
+        "server_pid": 3319234,
+        "runner_pid": 3320267,
+        "runner_port": 35397
+      },
+      {
+        "file": "post-tokenize-qwen-3-False.ownership.json",
+        "server_pid": 3319234,
+        "runner_pid": 3320267,
+        "runner_port": 35397
+      },
+      {
+        "file": "pre-render-qwen-2.ownership.json",
+        "server_pid": 3319234,
+        "runner_pid": 3320267,
+        "runner_port": 35397
+      },
+      {
+        "file": "post-tokenize-qwen-3-True.ownership.json",
+        "server_pid": 3319234,
+        "runner_pid": 3320267,
+        "runner_port": 35397
+      },
+      {
+        "file": "post-tokenize-qwen-1-True.ownership.json",
+        "server_pid": 3319234,
+        "runner_pid": 3320267,
+        "runner_port": 35397
+      }
+    ],
+    "current_residency": "Saved final control1 PS models[] after native unload; do not expect a live native child after unload. Fresh pre/post placement checks remain mandatory on reload/inference."
+  },
+  "budget": {
+    "boot_id": "46602901-3f28-4d73-904d-ae1f2a7a664f",
+    "deadline_monotonic": 3041869.01890111,
+    "start_monotonic": 3038869.018900449,
+    "start_utc": "2026-11-18T01:29:26.392508+00:00",
+    "review_utc": "2026-11-18T01:33:26.807251+00:00",
+    "remaining_seconds_at_record": 2759.5853428719565,
+    "reset_or_extension": false,
+    "condition": "Each call deadline=min(now+900,original deadline); all reviews/loading/controls count toward3000s. If remaining budget expires do not submit/replace/reset. Three full900s allowances are not guaranteed."
+  },
+  "conditions": [
+    "Exactly3original scheduled inferences, original order and unchanged messages/model/settings; no generated warmups, retries or replacement cases.",
+    "Only remaining control2load/control3unload; CPU4/ngl0/no-spec exact model/runtime placement checked before/after each request.",
+    "Strict Decimal final JSON only, length768 or malformed/unavailable retained without score salvage or reference substitution. Unknown execution stops further submissions until independently reconciled; no automatic unload/retry while unknown.",
+    "Preserve all prior failures and interrupted unknown observation. No production views, GPU/shared-daemon operations or calibrated-judge claim."
+  ],
+  "pins": {
+    "results/reviews/local_qwen_thinking768_protocol.json": "eca5e8a065e718d07ecfabcd90e0a91dfc1b55d6a4a9c0f2db25a81495b45b88",
+    "results/reviews/probe_local_qwen_thinking768.py": "f3c56435c62fa2f2549288ef4dbc43f0d8f7ddc329f214e4eaa7d546d716b403",
+    "results/reviews/probe_local_judge_http900.py": "83efe18b9020a0a9f6875caf82b47d310614d9673ef4464fd0b4bd3f1da9ec74",
+    "results/reviews/local_qwen_thinking768_source_v2_review.json": "807714d1f0ae3d3ef27aa06f544e24c52a1beac686cf0f6c3d58fb3957407b8e",
+    "artifacts/local-judge/qwen-thinking-768-v1/execution-pins.json": "a6c2e4e1f2f2b2b3bf9d5823760bb05e52abc7a7bedf91ec770be12ad62d0a10",
+    "artifacts/local-judge/qwen-thinking-768-v1/render-gate.json": "24e661d707233830cb60d315911a1643935a3bb6ecd19fa347bf4735375355e4",
+    "artifacts/local-judge/qwen-thinking-768-v1/campaign-budget.json": "934108aa7192d9a8eedf8ca5ae87eae9ee895d47d8dcc028b6d1eb9c45a63381"
+  },
+  "activity": {
+    "HTTP_or_model_calls": 0,
+    "service_changes": false,
+    "GPU": false,
+    "production_views": false,
+    "source_edits": false,
+    "read_only_escalated_process_identity_check": true
+  }
+}

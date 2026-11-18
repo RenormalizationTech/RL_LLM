@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "handoff_sha256": "536130ffb357574a5a07cf8f22e71fba982904ef7626c2cbd351e2aab43f904f",
+  "verified_declared_paths": 157,
+  "module_source_snapshot_wheel_installed": 64,
+  "accepted_S2a_unchanged": 60,
+  "wheel_entries": 71,
+  "typing_markers": 2,
+  "wheel_sha256": "447e7d26b48039cab01ca26346ed3b8e557c2d0b25f4ec928ff5f2fd26187454",
+  "scope": "Pin audit only; behavioral/scientific source audits pending"
+}

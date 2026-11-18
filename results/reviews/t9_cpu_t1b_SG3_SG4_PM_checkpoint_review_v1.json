@@ -1,0 +1,15 @@
+{
+  "status": "arithmetic_and_source_path_spotcheck_passed_design_only",
+  "SG3": "Readonly managed namespace/no originalSQLite, guardedroot/physicalalias/nlink checks, freshness on every consume, cooperative threat limits explicit; remaining exactcarriers/liveenrollment/faultvectors notclosed.",
+  "SG4": {
+    "setup_formats": 323,
+    "main_resolve_formats": 64,
+    "main_consume_formats": 36,
+    "suffix_formats": 20,
+    "candidate_total": 443,
+    "Mock_sends": 13
+  },
+  "source_spotcheck": "sealed G4 drive validates cardinality/content before workers, then one _validated_ready pass; formatzero revalidate calls inspect once. Judgecache association revalidation also constructs request and looks up winning proof. Full fixedsetup source and actualinstrumentation stillrequired.",
+  "actual_SQL_worker_proof_calls": 0,
+  "source_sha256": "7cc45bda94d74ca426fc05db000ea471795840a34d687c27d6667d0dbf0d0c6d"
+}

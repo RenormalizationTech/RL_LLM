@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "decision": "S2B-D1_D2_resolved_hash_design_clear_before_softwarebinding_and_corpus_golden_gate",
+  "blockers": [],
+  "reviewed_design_file_sha256": "7af8fc4e6dee1f6713c89d4f6ffb85192b64ae478a7fdebb8c618487f02bc188",
+  "reviewed_normative_sha256": "d1733c145eefb5ff64ca96c17b4f81afbe8dffc70cc8603251f596c7c3c388cd",
+  "pins": {
+    "artifacts/judge-fixtures/s2/s2b-catalog-addendum-v2.json": "7af8fc4e6dee1f6713c89d4f6ffb85192b64ae478a7fdebb8c618487f02bc188",
+    "artifacts/judge-fixtures/s2/s2b-catalog-addendum.json": "e37741ac1f47a344b8faf2d9908494e54859ada0609212fc9acb94dde884d5c9",
+    "artifacts/judge-fixtures/s2/s2b-normative-v2.canonical.json": "d1fe3cd0113b4123671b9ccbf4365d28ddae6a70fa442282c2fa944cd8c54e63",
+    "results/reviews/judge_fixture_s2b_hash_reference.json": "ede28705d077487e9a4f09b2a995a6a3c0f2d440ccb1b3601216efc3ad4803ac",
+    "results/reviews/refine_s2b_hash_contract.py": "610ffcc4f6cc16cae20fdec271c453996e4ecc4923d2ac61b0c8c70550f5ddce",
+    "results/reviews/audit_s2b_hash_closure_science.py": "e3c1cac79435e1d3e5bcbec560a456f513c446f75d9b1fa237df83374d4001d5",
+    "results/reviews/judge_fixture_s2b_catalog_design_science_review.json": "8046e3b04e78bc97c48d8aebd20e168a2ec100c95d2649b1fb63ad3958eee2db"
+  },
+  "verified": {
+    "input_pins": 13,
+    "unchanged_accepted_modules": 60,
+    "canonical_normative_bytes": 72123,
+    "canonical_normative_file_sha256": "d1fe3cd0113b4123671b9ccbf4365d28ddae6a70fa442282c2fa944cd8c54e63",
+    "pool_sha256": "d5a2d8b949281778fe0be0ef19ddfb686a8434d853019e0590f867b52e7fc940",
+    "execution_sha256": [
+      "d3933b5d3627ad2e48aec9cd1f3ed75a0bb6a665b03e3c43dbd4676c5e3bb63e",
+      "c385fae68182b6f40c38e830371d89fd4b46757a6987d3ade9614d85d1c271ab"
+    ],
+    "stable_field_vectors_recomputed": 3,
+    "additional_stable_leaf_mutations": 80,
+    "unchanged_literal_descriptor_positions": 169
+  },
+  "resolved_findings": [
+    {
+      "id": "S2B-D1",
+      "status": "resolved",
+      "basis": "Exactsemanticrow/semanticannotation/trace/tier recursivewhitelists now replace fullmodeldump. certificate_sha256 and otherfreshproofderivatives cannot enter content recursively; fullannotation is onlyexecutionbody. Stable rubric/problem/truth/candidate/sourcehash dependencies checked against frozenS1source. Execution points tospec/pool/binding/descriptor/raw/map; no executiondigest entersstablehash orselector."
+    },
+    {
+      "id": "S2B-D2",
+      "status": "resolved",
+      "basis": "SpecID exactSHA256(ASCII fixture-s2b-spec-v1 + literalNUL + canonicalUTF8 entire normative20-keywhitelist). Outertop fields/digest/activity/inputpins excluded; rawfileSHA independent. Savedcanonical72123bytes and d1733c... independentlyreconstructed."
+    }
+  ],
+  "encoding_review": [
+    "Complete map canonical JSON list[key,[n,d]], exactfullcoordinatesincludingzeros, strict signedn/positived/gcd1/zero[0,1]. Explicitv2override takes precedence over inherited{n,d}complete-map prose. Literaldescriptorfactor/delta/value arguments remain their frozen{n,d}objectsyntax; do not globallyrewrite descriptor table.",
+    "Raw/admitted refs use exactimmutableUTF8byte length/SHA; no repr/base64/JSON-string normalization. Null iff absent; rawbound8192 and admitted4096 distinct. Existingduplicate rawlength/hash fields mustbevalidatedforconsistency beforeprojection, notsilentlyignored.",
+    "Semanticannotation containsonlyfixedprimitiveS1semanticfields plus exacttrace8keys; mutable/execution objects prohibited. Fullannotation retains certificateSHA separately. Projectedbyte/mapfields are JSONprimitives, not Pythonbytes/Fraction dumps.",
+    "Both syntheticcertificate-onlyvectors reconstructsamepool d5a2... anddistinctexecutions d393.../c385...; all3suppliedstablemutations plus80independentleafmutations changecontentSHA. These are hash-sensitivity tests, notmathematicallyvalidfixture/authority tests."
+  ],
+  "independent_audit": {
+    "path": "results/reviews/audit_s2b_hash_closure_science.py",
+    "command": ".venv/bin/python results/reviews/audit_s2b_hash_closure_science.py",
+    "status": "passed",
+    "method": "Ownstdlibliteralreconstruction and exactprojection/hash checks; refiner read only, neverexecuted/imported. No product/catalog/grader/oracle call or physical input generated."
+  },
+  "history": "Olddraft and negative science record unchanged; versionedv2 only. Exact v2table169positions unchanged from oldreviewedversion; no adaptivecandidate additions.",
+  "next_gate": "No hashcontract blocker remains. Root may prepare separatelyapproved existingsoftwarebinding allowlist and independent realcorpus conformance vectors. Productsource scope/implementation remains unapproved until those inputs and a concrete source gate are reviewed. No S3roleaccess/authority/productionrows/solver/export/calibration permission follows.",
+  "activity": {
+    "design_and_synthetic_hash_only": true,
+    "product_edits": false,
+    "production_rows": false,
+    "new_physics_groups": 0,
+    "oracles_models_native_HTTP_GPU": false
+  }
+}

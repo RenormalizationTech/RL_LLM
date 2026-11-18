@@ -1,0 +1,19 @@
+{
+  "case_index": 6,
+  "example_id": "d3431a1ce9eb7d9f727c8d25621ef5b6ae4b19efe8728f28a75c3c85bdcb31aa",
+  "family": "sw",
+  "input_sha256": "1832a4240b6d87e92b27fd4077b21dbd269aa97f3e6c2023978497e83a9f3864",
+  "pid": 89,
+  "exit_code": 1,
+  "wall_timeout": false,
+  "parent_measured_fresh_process_wall_seconds": 0.7170299938879907,
+  "parent_measured_fresh_process_cpu_seconds": 0.710061,
+  "stdout_bytes": 0,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_bytes": 1498,
+  "stderr_sha256": "082bde105e9d65d2a95cfcac8506dd6f3a55cbccbffc35a7145c4d47061bf93a",
+  "stdout_file": "results/reviews/private_truth_resource_preflight_evidence/case-6.stdout",
+  "stderr_file": "results/reviews/private_truth_resource_preflight_evidence/case-6.stderr",
+  "status": "failed",
+  "failure": "AssertionError: "
+}

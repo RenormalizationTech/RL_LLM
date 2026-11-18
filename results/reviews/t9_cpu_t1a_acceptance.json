@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "decision": "accept_and_freeze_T1a_static_transaction_inspector_source_only",
+  "created_utc": "2026-11-18T11:58:23.958184+00:00",
+  "input_sha256": {
+    "artifacts/t9-cpu-recovery/t1a-implementation/handoff.json": "92a16ba243e33f61423c781c5d0ee192a7d9ecaaeb22af7823097e2aa62189d6",
+    "results/reviews/t9_cpu_t1a_source_science_review_v1.json": "cdf008558dbaa4cceefb25bdbeebdee51f0715ac92cb7bf53051831d25deca95",
+    "results/reviews/t9_cpu_t1a_product_pm_audit_v1.json": "3fb9b27adf99700c1d1ef9cb37772ecf475c544bcafea09109ddb380930d6183",
+    "results/reviews/t9_cpu_t1a_frozen_reference_pm_readback_v1.json": "b8d48d661a7f495747b109561c5a4a96ca3d358bc3685753a1c6ff6cef205938",
+    "results/reviews/t9_cpu_t1a_selected_refs_pm_readback_v1.json": "07a0d2aa490ef8c7e8c337c6980476a7a26fb9c7dacd14b4f975bb8e0ff3ad4d",
+    "artifacts/t9-cpu-recovery/t1a-implementation/science-source-probes-v1.json": "1bdfd03b56562636558cd5a6d7d8527c57fb819ca9facb10aca6892658720c27",
+    "results/reviews/t9_cpu_t1a_source_implementation_approval_v1.json": "309319544e1331ef6f334f8dddca7c10c57fd83c9c15adfe8c97d74d5ca885ea"
+  },
+  "source_sha256": {
+    "tests/test_t9_cpu_transaction_contracts_2048.py": "2f70c7159a6b27b586de6add43518f125df719d413d439b5bc78a7a9d9b71764",
+    "tests/test_t9_cpu_transaction_inspect_2048.py": "1e16bbad9c601079b34771df8568fefc7fff546098d36e26f04ac683130b3a5e",
+    "tools/t9_cpu_recovery/transaction_contracts_2048.py": "53e90e6fe256b9a83164afa449d3558c8f0740f8ff068b8ac6cd9cabae68e22a",
+    "tools/t9_cpu_recovery/transaction_inspect_2048.py": "54016ad867375667a96f4b03e7d399ab2cb8d9470caca7da45da91dda3f10098"
+  },
+  "verification": {
+    "focused_tests": 105,
+    "Ruff": "passed",
+    "independent_full_literal_views_and_bindings": 24,
+    "PM_IO_socket_SQL_subprocess_native_import_traps": "passed for all24 inspections",
+    "baseline_pins_independently_checked": 205,
+    "handoff_pins": {
+      "source": 4,
+      "snapshot": 4,
+      "input": 7,
+      "evidence": 21
+    },
+    "SCI_blockers": []
+  },
+  "scope": "Exact2newtoolsmodules/2tests: owned bounded immutable bytes/context, hash-first graph/checkpoint/original/token/state inspection. No filesystem loader or installed-core provenance attestation.",
+  "limits": {
+    "logical_input_bytes": 16777216,
+    "nodes": 64,
+    "depth": 32,
+    "operations": 1000000,
+    "cooperative_seconds": 10,
+    "hard_OS_containment_claim": false
+  },
+  "scientific_limits": [
+    "G4 leaves opaque: no real serialization/proof/ticks or numeric partial reward authority.",
+    "dataset_leakage_group_id is a declared opaque64hex tag, not verified canonical dataset provenance. Stronger external custody/provenance remains T1b/controller obligation.",
+    "Structural fixture commits do not establish actual ML updates, native RNG draw/restore or durable-publication correctness.",
+    "No restore/training authority; T1b actual core/status/load_original/resume/one-use permits and native recovery require separate gates."
+  ],
+  "late_timeout_fix": "PM finding fixed and regression tested: any exhaustion after successful inspection clears all selected/visited refs and context/inventory hashes. Initial sources/logs retained.",
+  "GPU_or_provider_or_production_execution": false
+}

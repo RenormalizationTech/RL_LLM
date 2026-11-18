@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "decision": "Direction accepted; refine admission/candidate terminology and dependency cycle; first implementation gate should be metadata-only S2a",
+  "design_sha256": "5ae0dbdc4604a6fa8f999656aaf666f4cd8b4d80928f96691a28c51b6f11b721",
+  "reviewed_input_pins": 12,
+  "unchanged_baseline_modules": 58,
+  "findings": [
+    {
+      "id": "S2-D1",
+      "finding": "finite_bounds candidate_final_bytes8192 appears to exceed accepted final-JSON4096 grammar bound.",
+      "correction": "Distinguish storage-only raw nomination<=8192 from admitted exact final<=4096. Oversized nominations only recorded formatrejected; no admitted cap or grammar relaxation."
+    },
+    {
+      "id": "S2-D2",
+      "finding": "T8b requires qualifiedjudge as input but untouched calibration is what establishes judge qualification, a dependency cycle.",
+      "correction": "Require a frozen feasibility-screened candidate condition and exact transport/runtime/rubric/options/budget/source pins BEFORE calibration. Qualifiedjudge is output only after untouched acceptance passes; T9a remains required before actual calibration."
+    }
+  ],
+  "implementation_staging": {
+    "S2a": "First concrete gate only fixture_plan_contracts.py,fixture_plan.py,newtest_fixture_plan_s2.py; metadata-only schemas/planner and strict original100-ID inventory validation. Exact closed field sets/types/hash whitelists and source grant separation first. No oracle/row/capability/catalog/export execution or production handle minting.",
+    "S2bc": "Catalog/matching/independent annotation/export schema/custody extensions continue as separate concrete design/gates after S2a; no implicit authorization from broad v1."
+  },
+  "allocation_review": "Current85536states/layerx51/35mtransitions is bounded but consider family decomposition because P1panel+P1algebraic,SW25/50+SWalgebraic andnormalalgebraic constraints are independent (66/216/6states) provided no hidden cross-family conflicts. Freeze numeric memory/time counters and unavailable-vs-infeasible distinction. Do not add global final-byte uniqueness acrossdifferent actualproblems.",
+  "accepted_directions": [
+    "Honest separate versioned roletruth capability, no software relabel",
+    "Complete32catalog positions/controltiers including honestfallback",
+    "Opaque public-content-derived IDs and publicsortno semanticlabels",
+    "Independent all-attempt annotation reconstruction and exactmatching",
+    "Stable semantic versusfresh-execution artifact separation and publicloaderindependentofprivate",
+    "Separate real custody policy prerequisite for S3; no typeonlyisolation claim"
+  ],
+  "activity": {
+    "implementation": false,
+    "production_rows": false,
+    "GPU": false
+  }
+}

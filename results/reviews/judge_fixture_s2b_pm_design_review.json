@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "decision": "S2b direction and fixed nomination inventory reviewed; scientific design review and independent goldens still required",
+  "design_sha256": "e37741ac1f47a344b8faf2d9908494e54859ada0609212fc9acb94dde884d5c9",
+  "normative_sha256": "4f1869662c7f2a68d3db00bc2dcace7a2c40c5de7f17b34eeeab0a775cc36c3b",
+  "verified_descriptor_positions": 169,
+  "verified_input_hashes": 11,
+  "source_implementation_authorized": false,
+  "reviewed": [
+    "All7catalog literal positions/counts and fieldsets; exact full/independent coefficient domains, family masks and key ranking",
+    "Fixed8/32/32/32x3 positions, no refill; exact construction reasons, repeated/alternative coincidence retained",
+    "Closed deterministic fraction/JSON spellings and wire/map identities; no crosscatalog candidate privilege",
+    "All32basecontrols retain local eligibility and explicit partial/noncritical/critical tiers; later full matching retains conflicts",
+    "No productionrole relabel or row loader, neworacle, solver/export or calibration authority"
+  ],
+  "remaining": [
+    "Independent science D3 closure and exact descriptor/hash reconstruction",
+    "Freeze exact source scope and independent literal candidate vectors before implementation",
+    "S2c full matching and role custody separate"
+  ]
+}

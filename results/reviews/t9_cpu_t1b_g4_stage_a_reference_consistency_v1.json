@@ -1,0 +1,41 @@
+{
+  "actual_product_imports_or_calls": 0,
+  "manifest_sha256": "54ace9b0ec4016048392ec8cc8c36703fac1db1840c503b2fbd9f7ba402fb9dc",
+  "next_gate": "Independent PM wire-reference review then separate explicit accepted58-core serializer-only capture of frozen4 headers/primitives/snapshots/expectations. No DB/worker/reward/native calls; no rewrite of expected snapshots from captured output.",
+  "profiles": [
+    {
+      "B": 4,
+      "expectation_raw_sha256": "cb0bd2bbd521704fa2aa3e20d7f25653baa4eba3d0f4776aa33f7468309940e5",
+      "profile": "sampled-K1",
+      "snapshot_bytes": 78752,
+      "snapshot_raw_sha256": "effb094e5934f690a428630a5cba972404ab9b89b4aef673394d6f9fb0d1b9e2"
+    },
+    {
+      "B": 8,
+      "expectation_raw_sha256": "121f118b876dd6a12b641cb0da5d26197779f51ebca393f66557216274436a98",
+      "profile": "sampled-K2",
+      "snapshot_bytes": 149410,
+      "snapshot_raw_sha256": "4209a94d4dadce588a746ea94cc40f3c51fec594c03622502b340adf0acd608d"
+    },
+    {
+      "B": 4,
+      "expectation_raw_sha256": "02d21569302a1a4c3b7bf16888365252a2508173eb3a13ede834e9fe0aba5041",
+      "profile": "scripted-K1",
+      "snapshot_bytes": 78754,
+      "snapshot_raw_sha256": "a8ea00679756537502345e3ef6aa42dba2c895858624f096ca6c5b41521bf68d"
+    },
+    {
+      "B": 8,
+      "expectation_raw_sha256": "31c3fdb23900a1133351f0eda8254f5890d5845afc616668c4c1a412a54cbdc9",
+      "profile": "scripted-K2",
+      "snapshot_bytes": 149414,
+      "snapshot_raw_sha256": "ce721c4af792dc2b38514b84c472499888b9d9b4a9ce8f758f017ec0c42ff598"
+    }
+  ],
+  "raw_refs_match": true,
+  "reference_summary_sha256": "85deefb2ced9ae57ea88fba3a14274a5d4d2fc80d59162dffa79b4728906ae9f",
+  "schema_version": 1,
+  "scope_clarification": "ScriptedK2 extension freezes exact profile/config+parent checkpoint+core+all8/6 leaves for G4 header inputs. It is not a new accepted T1a24-case carrier/expected view, and it does not reuse the old K1 context/genesis ref as a validated new context. Full future T1b/T1a carrier/generation-intent binding remains later SG3/4 fixture work; no graph/restore/ML authority.",
+  "static_annotation_order_checks": true,
+  "status": "independent_precode_reference_consistency_checked_NOT_actual_serializer_confirmation"
+}

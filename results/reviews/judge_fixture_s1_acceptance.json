@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "decision": "accepted S1 private fixture software only",
+  "handoff_sha256": "a5e40985c7c684a4802a7e2a3d5675076b5adfdf78050b26bcb0cb205cf741d3",
+  "wheel_sha256": "ccd70acd2d9df9cb7a5873bac85affaf68e60d23907c648a557f92c15afb4fed",
+  "source_snapshot_wheel_installed_modules": 58,
+  "tests": "Final93focused tests and19installedanchors/114slots on finalsource; earlier355integration on prior metadata guards, not falsely claimed rerun. Independent PM25literal/7certified/167transform/15infeasible audit.",
+  "evidence_sha256": {
+    "results/reviews/judge_fixture_s1_science_acceptance.json": "61b74fca5473fd624fcbe3b2e32d0d8e6a1cb13e55157959f7e529f475367d32",
+    "results/reviews/judge_fixture_s1_pm_final_audit.json": "ab45b445ad6fd023a03a6cef33631c3e6058dc4d0ce20d604b8d45f1ef27a03f",
+    "results/reviews/judge_fixture_s1_pm_final_pin_audit.json": "f18364c235027702730a54dc05bf781301289c60fb320a559a410ad99c81f43b",
+    "results/reviews/judge_fixture_s1_p2_closure_science_review.json": "0ff05352d084566336a4241b05c42dffde5869b274468ae2842d526038b477ff",
+    "results/reviews/judge_fixture_s1_candidate_closure_science_review.json": "03fc920883143695a0ebf610fc57a75ad591548e8bbf7e0b01d8c6583c21b361",
+    "results/reviews/judge_fixture_s1_science_pre_review.json": "bb8dd308dae9d05c6ce5c2509ad013218baf807a943177db7c92a081ece488da",
+    "results/reviews/judge_fixture_s1_science_fix_review.json": "26e2ab833515001ebd4f290debfa49833459f76951acceb596324db27ceb23b9"
+  },
+  "blockers": [],
+  "frozen": "58acceptedmodules/tests/wheel/build-source-v3/.venv-judge-fixture-s1-core immutable; new work separatemodules/environment.",
+  "scope": "Fresh bounded supplied-truth certification, private rubric grading and deterministic32attempt transforms on existing excluded/manual software anchors only.",
+  "remaining": [
+    "S2role-restricted fixture planning/export/independent annotation audit",
+    "S3specific production custody authorization before rows",
+    "T9a GPU trainer feasibility before actual judge calibration",
+    "Qualified frozen judge, actual training and both evaluated Hub adapters"
+  ],
+  "production_rows_authorized": false,
+  "qualified_judge": false
+}

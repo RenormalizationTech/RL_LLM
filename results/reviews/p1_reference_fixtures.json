@@ -1,0 +1,494 @@
+{
+  "schema_version": 1,
+  "purpose": "Development acceptance fixtures, not final evaluation data or product verifier results",
+  "oracle_route": "Independent characteristic-polynomial determinant substitution; does not use perturbation coefficient formula",
+  "audit_environment": {
+    "purpose": "Independent specification audit; not product-verifier acceptance",
+    "python": "3.13.3",
+    "isolated_environment": true,
+    "sympy": "1.14.0"
+  },
+  "fixtures": [
+    {
+      "id": "lower_branch",
+      "h0_diagonal": [
+        "0",
+        "2"
+      ],
+      "v": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "1",
+          "0"
+        ]
+      ],
+      "target": 0,
+      "expected_coefficients": [
+        "0",
+        "0",
+        "-1/2"
+      ],
+      "target_root_derivative": "-2",
+      "residual_coefficients": {
+        "4": "1/4"
+      },
+      "correct_through_order_2": true,
+      "mutations": [
+        {
+          "coefficient": 0,
+          "mutation": "+1",
+          "rejected": true
+        },
+        {
+          "coefficient": 1,
+          "mutation": "+1",
+          "rejected": true
+        },
+        {
+          "coefficient": 2,
+          "mutation": "+1",
+          "rejected": true
+        }
+      ]
+    },
+    {
+      "id": "upper_branch",
+      "h0_diagonal": [
+        "0",
+        "2"
+      ],
+      "v": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "1",
+          "0"
+        ]
+      ],
+      "target": 1,
+      "expected_coefficients": [
+        "2",
+        "0",
+        "1/2"
+      ],
+      "target_root_derivative": "2",
+      "residual_coefficients": {
+        "4": "1/4"
+      },
+      "correct_through_order_2": true,
+      "mutations": [
+        {
+          "coefficient": 0,
+          "mutation": "+1",
+          "rejected": true
+        },
+        {
+          "coefficient": 1,
+          "mutation": "+1",
+          "rejected": true
+        },
+        {
+          "coefficient": 2,
+          "mutation": "+1",
+          "rejected": true
+        }
+      ]
+    },
+    {
+      "id": "nonzero_cubic",
+      "h0_diagonal": [
+        "0",
+        "2"
+      ],
+      "v": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "3"
+        ]
+      ],
+      "target": 0,
+      "expected_coefficients": [
+        "0",
+        "1",
+        "-1/2"
+      ],
+      "target_root_derivative": "-2",
+      "residual_coefficients": {
+        "4": "1/4",
+        "3": "1"
+      },
+      "correct_through_order_2": true,
+      "mutations": [
+        {
+          "coefficient": 0,
+          "mutation": "+1",
+          "rejected": true
+        },
+        {
+          "coefficient": 1,
+          "mutation": "+1",
+          "rejected": true
+        },
+        {
+          "coefficient": 2,
+          "mutation": "+1",
+          "rejected": true
+        }
+      ]
+    },
+    {
+      "id": "complex_coupling",
+      "h0_diagonal": [
+        "0",
+        "2"
+      ],
+      "v": [
+        [
+          "1",
+          "1 + I"
+        ],
+        [
+          "1 - I",
+          "3"
+        ]
+      ],
+      "target": 0,
+      "expected_coefficients": [
+        "0",
+        "1",
+        "-1"
+      ],
+      "target_root_derivative": "-2",
+      "residual_coefficients": {
+        "4": "1",
+        "3": "2"
+      },
+      "correct_through_order_2": true,
+      "mutations": [
+        {
+          "coefficient": 0,
+          "mutation": "+1",
+          "rejected": true
+        },
+        {
+          "coefficient": 1,
+          "mutation": "+1",
+          "rejected": true
+        },
+        {
+          "coefficient": 2,
+          "mutation": "+1",
+          "rejected": true
+        }
+      ]
+    },
+    {
+      "id": "opposite_signs",
+      "h0_diagonal": [
+        "-2",
+        "0",
+        "3"
+      ],
+      "v": [
+        [
+          "0",
+          "2",
+          "0"
+        ],
+        [
+          "2",
+          "1",
+          "3"
+        ],
+        [
+          "0",
+          "3",
+          "0"
+        ]
+      ],
+      "target": 1,
+      "expected_coefficients": [
+        "0",
+        "1",
+        "-1"
+      ],
+      "target_root_derivative": "-6",
+      "residual_coefficients": {
+        "6": "-1",
+        "5": "2",
+        "4": "11",
+        "3": "-12"
+      },
+      "correct_through_order_2": true,
+      "mutations": [
+        {
+          "coefficient": 0,
+          "mutation": "+1",
+          "rejected": true
+        },
+        {
+          "coefficient": 1,
+          "mutation": "+1",
+          "rejected": true
+        },
+        {
+          "coefficient": 2,
+          "mutation": "+1",
+          "rejected": true
+        }
+      ]
+    },
+    {
+      "id": "nontarget_degeneracy",
+      "h0_diagonal": [
+        "0",
+        "2",
+        "2"
+      ],
+      "v": [
+        [
+          "0",
+          "1",
+          "2"
+        ],
+        [
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "2",
+          "0",
+          "0"
+        ]
+      ],
+      "target": 0,
+      "expected_coefficients": [
+        "0",
+        "0",
+        "-5/2"
+      ],
+      "target_root_derivative": "4",
+      "residual_coefficients": {
+        "6": "-125/8",
+        "4": "-25/2"
+      },
+      "correct_through_order_2": true,
+      "mutations": [
+        {
+          "coefficient": 0,
+          "mutation": "+1",
+          "rejected": true
+        },
+        {
+          "coefficient": 1,
+          "mutation": "+1",
+          "rejected": true
+        },
+        {
+          "coefficient": 2,
+          "mutation": "+1",
+          "rejected": true
+        }
+      ]
+    },
+    {
+      "id": "four_dimensional",
+      "h0_diagonal": [
+        "0",
+        "1",
+        "3",
+        "5"
+      ],
+      "v": [
+        [
+          "0",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "2",
+          "0"
+        ],
+        [
+          "1",
+          "2",
+          "-2",
+          "3"
+        ],
+        [
+          "0",
+          "0",
+          "3",
+          "0"
+        ]
+      ],
+      "target": 2,
+      "expected_coefficients": [
+        "3",
+        "-2",
+        "-13/6"
+      ],
+      "target_root_derivative": "-12",
+      "residual_coefficients": {
+        "8": "28561/1296",
+        "7": "2197/36",
+        "6": "-2873/72",
+        "5": "-481/3",
+        "4": "97/18",
+        "3": "242/3"
+      },
+      "correct_through_order_2": true,
+      "mutations": [
+        {
+          "coefficient": 0,
+          "mutation": "+1",
+          "rejected": true
+        },
+        {
+          "coefficient": 1,
+          "mutation": "+1",
+          "rejected": true
+        },
+        {
+          "coefficient": 2,
+          "mutation": "+1",
+          "rejected": true
+        }
+      ]
+    },
+    {
+      "id": "diagonal",
+      "h0_diagonal": [
+        "0",
+        "2"
+      ],
+      "v": [
+        [
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "3"
+        ]
+      ],
+      "target": 0,
+      "expected_coefficients": [
+        "0",
+        "1",
+        "0"
+      ],
+      "target_root_derivative": "-2",
+      "residual_coefficients": {},
+      "correct_through_order_2": true,
+      "mutations": [
+        {
+          "coefficient": 0,
+          "mutation": "+1",
+          "rejected": true
+        },
+        {
+          "coefficient": 1,
+          "mutation": "+1",
+          "rejected": true
+        },
+        {
+          "coefficient": 2,
+          "mutation": "+1",
+          "rejected": true
+        }
+      ]
+    }
+  ],
+  "physics_mutation_candidates": [
+    {
+      "fixture_id": "lower_branch",
+      "mutation": "wrong_denominator_sign",
+      "candidate_coefficients": [
+        "0",
+        "0",
+        "1/2"
+      ],
+      "independent_oracle_rejects": true,
+      "expected_product_status": "incorrect"
+    },
+    {
+      "fixture_id": "lower_branch",
+      "mutation": "spurious_half_factor",
+      "candidate_coefficients": [
+        "0",
+        "0",
+        "-1/4"
+      ],
+      "independent_oracle_rejects": true,
+      "expected_product_status": "incorrect"
+    },
+    {
+      "fixture_id": "complex_coupling",
+      "mutation": "discarded_imaginary_coupling",
+      "candidate_coefficients": [
+        "0",
+        "1",
+        "-1/2"
+      ],
+      "independent_oracle_rejects": true,
+      "expected_product_status": "incorrect"
+    },
+    {
+      "fixture_id": "opposite_signs",
+      "mutation": "omitted_summand",
+      "candidate_coefficients": [
+        "0",
+        "1",
+        "2"
+      ],
+      "independent_oracle_rejects": true,
+      "expected_product_status": "incorrect"
+    },
+    {
+      "fixture_id": "opposite_signs",
+      "mutation": "absolute_denominators",
+      "candidate_coefficients": [
+        "0",
+        "1",
+        "5"
+      ],
+      "independent_oracle_rejects": true,
+      "expected_product_status": "incorrect"
+    },
+    {
+      "fixture_id": "lower_branch",
+      "mutation": "wrong_target_branch",
+      "candidate_coefficients": [
+        "2",
+        "0",
+        "1/2"
+      ],
+      "independent_oracle_rejects": true,
+      "expected_product_status": "incorrect"
+    }
+  ],
+  "wrong_branch_control": {
+    "polynomial_order_2_passes": true,
+    "target_identity_fails": true
+  },
+  "summary": {
+    "fixtures": 8,
+    "coefficient_mutations_rejected": 24,
+    "physics_mutations_rejected": 6,
+    "all_passed": true
+  }
+}

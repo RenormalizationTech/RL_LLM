@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "decision": "G3-P1_resolved_no_remaining_source_blocker_identified_final_acceptance_pending",
+  "blockers": [],
+  "resolved_finding": {
+    "id": "G3-P1",
+    "status": "resolved",
+    "source": "src/cmt_rl/judge_observations.py",
+    "source_sha256": "efb913e1a813e9c1812297c85ad3e69581177c3f9e751b217e2ea0725ab03476",
+    "correction": "Known execution now includes the exact reviewed finish_reason length only for executed state=response, matching attempt/model/runtime identity and complete capture. G1 scorer still rejects length; G3 independently forces ticks=None on length, preventing score salvage. Other unknown/incomplete/foreign executions retain uncertainty stops."
+  },
+  "independent_recheck": {
+    "method": "Reran the original /tmp/rl_llm_g3_advisor_probe.py against current source, existing excluded software task and temporary SQLite only.",
+    "length_case": "First unavailable/invalid_response/no ticks; no plan stop; second original scheduled observation valid;2 mock calls.",
+    "malformed_control": "First unavailable/invalid_response/no ticks; no stop; second original observation valid;2 mock calls.",
+    "script_sha256": "e28416c4b91f057dc81233950b6ff22879b72dd7b2100b1974fa2677056a049a",
+    "HTTP_or_model_calls": 0
+  },
+  "regressions_source_and_record_review": {
+    "focused_record": "8 passed,53 deselected in24.39s",
+    "other_pre_final_record": "67 passed in108.08s; read recorded evidence, not independently rerun full suite",
+    "covered_cases": [
+      "Empty and valid-looking score JSON under length, truncated flag true/false, immutable unavailable terminal/raw/finish retention, charge remains spent.",
+      "Reopen exact historical unavailable without resend; next original observation returns valid0; no uncertainty stop.",
+      "Incomplete capture, absent identity attestation, uncertain execution and unreviewed finish continue to latch stop and prevent later sends."
+    ]
+  },
+  "source_scope_checks": {
+    "all46_prior_G2_packaged_sources_unchanged": true,
+    "G3_contracts_and_store_identical_to_pre_review_snapshot": true,
+    "only_G3_runtime_change_since_snapshot": "Execution completion set adds length; length ticks forcedNone; explanatory comments.",
+    "other_source_issues": "No additional actionable source blocker identified in this correction review; earlier full preliminary source assessment remains applicable."
+  },
+  "acceptance_boundary": "This clears the reported source correction, not final G3 acceptance. Frozen combined tests, wheel/source/evidence pins, installed-wheel checks and actual PM independent audit remain required. No claim of real calibration/production operation or full T8 acceptance.",
+  "pins": {
+    "src/cmt_rl/judge_observation_contracts.py": "03e0ef5e75472bfaad9894c47172ca4e84473774409674361a266dc999a14c3b",
+    "src/cmt_rl/judge_observation_store.py": "69ae8f4afe76410b16f9633a519dca7a266c68b873dfdaf9c888d3c9c1382431",
+    "src/cmt_rl/judge_observations.py": "efb913e1a813e9c1812297c85ad3e69581177c3f9e751b217e2ea0725ab03476",
+    "tests/test_judge_observation_store_g3.py": "35ff867347e8335b9e6bc7bcabb572af71d523dba14d8997d75c66c2fd28ba7a",
+    "tests/test_judge_observations_g3.py": "59a63ec548bf87342738f408ba79aae4c908aaedba1b00c3665d8bbba8cc54d0",
+    "artifacts/t8a2/g3/design.json": "90f5ae82b2f56c318955f3bb1c21b4d1ea79347202eeca114af3cd488749de09",
+    "artifacts/t8a2/g3/pytest-science-fixed.txt": "548c891ec14d2976ddccbb020f50cdf056bd8c3cb8505b4f556d503eb9a8aca3",
+    "artifacts/t8a2/g3/pytest-pre-final.txt": "86204363b672d98edc1d2d280f06ad44b529eca45c274b800d0574ba9808d641",
+    "results/reviews/t8a2_g3_science_pre_review.json": "b2b4445c7cc1e67d4e713bbf03da4397afca60c3f1e5396af07866282d5b4bbc"
+  },
+  "activity": {
+    "product_edits": false,
+    "production_views": false,
+    "new_physics_groups": 0,
+    "GPU": false,
+    "inference": false,
+    "HTTP": false,
+    "temporary_SQLite_existing_software_only": true
+  }
+}

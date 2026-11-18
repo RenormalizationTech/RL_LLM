@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "decision": "accepted G3 only",
+  "scope": "Offline generic fresh-observation scheduling and separate durable observation ledger on software fixtures/mocks only. Final scientific source/evidence acceptance, not full T8, real judge calibration, G4, Trainer or production data acceptance.",
+  "handoff_sha256": "84b463279b9ba07892992877e2672efae3e953a48de2e654aba22fb7b524ebad",
+  "wheel_sha256": "38e45673066c069150e090027c70e57119961de6498a2343453457b90e1347be",
+  "tests": "437selected tests,75new G3cases;157isolated-wheel checks;8independent installed PMcases",
+  "source_wheel_installed_modules": 49,
+  "evidence_sha256": {
+    "results/reviews/t8a2_g3_science_acceptance.json": "fa910ba2e5a03ab13dce0d0a924e5106c2c04e1cd4d79ba6875e7f3f10bd5f69",
+    "results/reviews/t8a2_g3_pm_audit.json": "47aa77166d264995b3aa5759400f7ed2ee8d91907b3ce806ac3ff03a15d019c0",
+    "results/reviews/t8a2_g3_pm_pin_audit.json": "d1c714e90ecddb52cc4fe68097a0ed49a0d1469331f802f42b93cf9f58112e93",
+    "artifacts/t8a2/g3/handoff.json": "84b463279b9ba07892992877e2672efae3e953a48de2e654aba22fb7b524ebad"
+  },
+  "blockers": [],
+  "full_T8_accepted": false,
+  "remaining": [
+    "G4 complete original-slot reward barrier",
+    "S1private calibration fixture certification/grading/transforms",
+    "live local transport/envelope codec and qualified frozen judge",
+    "actual calibration and trainer/checkpoint integration"
+  ],
+  "frozen": "49accepted modules, tests, wheel, build snapshot and .venv-t8a2-g3-core remain unchanged; new work uses separate modules/environment."
+}

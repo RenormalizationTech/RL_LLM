@@ -1,0 +1,18 @@
+{
+  "AST_checks": "Removing only new same() helper and replacing its calls by original single== gives exact full consumer v1AST; parent inverse normalization confirms only consumerpathv2+exact-int attemptguard. No quota/proof/inventory/supervision/budget logic change.",
+  "blockers": [],
+  "created_utc": "2026-11-18T13:32:45.851648+00:00",
+  "decision": "clear_INT_SCI_T1_exact_parent_consumer_v2_source_delta_only",
+  "history": "V1 parent/consumer/review/probes frozen; own v2source copies retained separately. No original evidence changed.",
+  "probe_scope": "Import-safe independent stdlib consumer only. Prefix and equality guards are not full integration output acceptance, no actual allocation/checker/core/worker/model/SQL/GPU/provider/launch calls.",
+  "remaining_gate": "Child and final3-source/provenance/budget/actualouterexit-wall capture review required before separate execution grant. No execution clearance from this narrow closure.",
+  "resolved": "Recursive same() compares exact primitive types before nested equality. Invalid bool/float versions now fail at result_protocol; valid integer1 reaches expected later guard. Six nested aliases reject and positive record matches. All exact raw refs/versions/calls/limits/selected positions/ticks equality sites inherit strict type preservation. JSON object keys are strings; trusted sets in comparison are derived string fieldsets.",
+  "reviewed_sha256": {
+    "artifacts/judge-fixtures/s2d/science-parent-consumer-review-v2/probes.json": "1fb0e1c0aafa1053bb1a9d838800c54c75e67add616d01e66ad0f02814ea0026",
+    "results/reviews/audit_s2d_consumer_types_science_v2.py": "820b2a1143312506b442b8972eb533bea94c604800de040d26b3cefbaab521d1",
+    "results/reviews/consume_s2d_actual_pm_v2.py": "56bce064201ac8df04d3f3e1b32a8d621b7225301b07d469645ba8e5639f4601",
+    "results/reviews/judge_fixture_s2d_PM_consumer_type_controls_v2.json": "d2325721e8bc73755c785ff03f4869a27b22cc2d5b6969e28483d592d303b0c7",
+    "results/reviews/run_s2d_actual_pm_v2.py": "dd6b941bd89d4caf2ca2750df7f524944d9523b6c886f365d9c4ce32458c4a87"
+  },
+  "schema_version": 1
+}

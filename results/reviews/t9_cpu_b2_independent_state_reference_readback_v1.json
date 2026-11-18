@@ -1,0 +1,11 @@
+{
+  "borrowed_C0_global_arrays_exact": true,
+  "context_digests_recomputed": 28,
+  "cursor_literals_rechecked": 28,
+  "files_verified": 73,
+  "foreign_context_negative_is_binding_not_standalone_parse": true,
+  "manifest_sha256": "c2bedc26a38e53632ca4e9703e6ad854b8966548d113e3aca5955382e6ec8c23",
+  "native_or_product_imports": false,
+  "status": "passed",
+  "unused_legacy_sampler_removed": true
+}

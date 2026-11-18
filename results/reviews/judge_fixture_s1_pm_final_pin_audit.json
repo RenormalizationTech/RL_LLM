@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "handoff_sha256": "a5e40985c7c684a4802a7e2a3d5675076b5adfdf78050b26bcb0cb205cf741d3",
+  "declared_hash_entries": 178,
+  "source_snapshot_wheel_installed_modules": 58,
+  "unchanged_G4_modules": 53,
+  "typing_markers": 2,
+  "wheel_sha256": "ccd70acd2d9df9cb7a5873bac85affaf68e60d23907c648a557f92c15afb4fed",
+  "scope": "Final immutable handoff pins including matching independent installed PM audit; no behavior rerun."
+}

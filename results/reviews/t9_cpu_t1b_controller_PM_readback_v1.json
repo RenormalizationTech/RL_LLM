@@ -1,0 +1,37 @@
+{
+  "status": "passed_independent_controller_literal_readback",
+  "reference_sha256": "be051325f78b360248b614a49fc3d55f5cab6a3d4a5c10020aa02e6d9e7ebf64",
+  "files": 13,
+  "profiles": [
+    {
+      "profile": "sampled-K1",
+      "controller_sha256": "ac4eee1bae519d1753c143ab39f0fc802da754d4ddf3dcfd399bbdd7e5ef640e",
+      "reward_policy_bytes_exact": true,
+      "external_leakage_claim_bound": true,
+      "runtime_binding": "deferred_until_new_source_freeze"
+    },
+    {
+      "profile": "sampled-K2",
+      "controller_sha256": "390b3635c9f3e1ff0a9ecaf1ead2971466ec9530fe90e228e5904f2e01851835",
+      "reward_policy_bytes_exact": true,
+      "external_leakage_claim_bound": true,
+      "runtime_binding": "deferred_until_new_source_freeze"
+    },
+    {
+      "profile": "scripted-K1",
+      "controller_sha256": "ed1c914bba9a0dfd382f5ccdc01c56306e8ead130b9c1848ebfdd978dee9b899",
+      "reward_policy_bytes_exact": true,
+      "external_leakage_claim_bound": true,
+      "runtime_binding": "deferred_until_new_source_freeze"
+    },
+    {
+      "profile": "scripted-K2",
+      "controller_sha256": "7a6c6fbdbbea7a6651ef5fbeb2d5fcb38690b5645ee37fc474aa60729a6acbdd",
+      "reward_policy_bytes_exact": true,
+      "external_leakage_claim_bound": true,
+      "runtime_binding": "deferred_until_new_source_freeze"
+    }
+  ],
+  "actual_product_SQL_worker_model_calls": 0,
+  "scope": "Semantic controller/reference descriptors only; no physical custody/runtime authority or permits"
+}

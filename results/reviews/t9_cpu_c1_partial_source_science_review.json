@@ -1,0 +1,67 @@
+{
+  "PM_correction_plan": {
+    "assessment": "Proposed ownership, same-snapshottokenvalidation and unconditionalownedgroupcleanup directions address all3findings. No correctedsource reviewed/accepted yet.",
+    "path": "results/reviews/t9_cpu_c1_partial_correction_plan_v2.json",
+    "sha256": "d1d4a65bbf812b2b935b614df3bbee402e5918d6a7794ad92448f3437b05d158"
+  },
+  "blockers": [
+    {
+      "correction": "Accept exact built-in list/tuple, own one bounded immutable tuple and perform all authoritative length/type/range/EOS/decode reads on that SAME snapshot. Reject subclasses; optional preliminary size guard must not replace validation of the final owned snapshot.",
+      "finding": "Token iterable is validated before owning it; isinstance allows list/tuple subclasses. A subclass returning [39,1] to validation and [-1,1] to tuplecopy is accepted with effective_ids(-1,1), violating exact IDrange. Length can likewise change between checks/copy.",
+      "id": "C1-PARTIAL-P1",
+      "line": 32,
+      "reproduction": "audit_c1_partial_v1_science.py: ChangesOnRead; result token_subclass. No native calls.",
+      "severity": "medium",
+      "source": "tools/t9_cpu_recovery/c1_trainer_probe.py",
+      "source_sha256": "3af1a88f33dc1492aea04626c06f0a9a093bbaaafb565bd518a1170b795eb9c3"
+    },
+    {
+      "correction": "Cleanup/check the original owned process group on every exit/exception even after leaderhasexited; unexpected surviving owned descendants cause failed original, not success. Preserve primaryfault, tolerate already-gone group, verify ownership and avoid command-name/global processkill. Reap actual child; report group cleanup honestly before settled artifact accounting.",
+      "finding": "Cleanup is conditional on direct leader still running. A leader exiting0 while a same-owned-PG descendant closes pipes and sleeps produces statuspassed/child_reapedTrue with descendantalive. An artifact symlink failure after leaderexit raises ValueError and ALSO leaves that descendantalive. Direct-child reaping is not owned-group cleanup; final artifact scan may precede later descendantwrites.",
+      "id": "C1-PARTIAL-P2",
+      "line": 138,
+      "reproduction": "normal_exit_descendant and symlink_exception_descendant both retained. In each case original newly-created group/session verified and only that group was SIGKILLed by reviewer cleanup; descendantnotrunning confirmed. No descendantreaping claim.",
+      "severity": "high",
+      "source": "tools/t9_cpu_recovery/run_c1_trainer_probe.py",
+      "source_sha256": "85f3b3073668c0ff25896aa648557d2991e3596a0f3e2476574570ccbee64bc1"
+    },
+    {
+      "correction": "Pin created rootdevice/inode and no-follow directoryfd; create reservation/log relative to ownedfd, verify pathidentity throughout/finalization and fail if replaced/missing/symlinked. Count verified ownedtree without following replacement directories. Never append outcome into a foreign replacementroot; an external durable receipt belongs to later full launcher.",
+      "finding": "Creation grants only initial pathownership; later scans trust the pathname. A harmless child can rename ownedroot and mkdir replacementat samepath. Supervisor then returns passed while original reservation/log live in movedroot and returned output lacks reservation. Accounting is for a different inode.",
+      "id": "C1-PARTIAL-P3",
+      "line": 78,
+      "reproduction": "output_replacement; returned_output_has_original_reservationFalse, moved_output_has_original_reservationTrue, different_root_inodesTrue, statuspassed. Allpaths were private temporaryreviewfixtures.",
+      "severity": "medium",
+      "source": "tools/t9_cpu_recovery/run_c1_trainer_probe.py",
+      "source_sha256": "85f3b3073668c0ff25896aa648557d2991e3596a0f3e2476574570ccbee64bc1"
+    }
+  ],
+  "decision": "reject_partial_C1_v1_boundaries_pending_three_concrete_fixes",
+  "frozen_snapshot": "artifacts/t9-cpu-recovery/c1-partial-source-v1; all4matchcurrentreviewedbytes",
+  "negative_history_preserved": true,
+  "nonfindings_and_limits": [
+    "Both main launchpaths remain explicitlydisabled; no nativeTrainer/generation/G4 source or execution acceptance is claimed.",
+    "The11reportedfocusedtests cover useful normal/deadline/log/sidecar/existing-output cases but omit thesereproducedfailures. No broad rerun needed.",
+    "Regularfile sidecar bytes and bounded log retention work for unchangedownedroot; monitoring is explicitly cooperative, not OS hard diskquota enforcement. Rootidentity/groupcleanup mustbe fixed before accounting can support finalsuccess.",
+    "supervise returns in-memory outcome only in this partialscope; absence of durablepublication is NOT a newfinding. Full launcher stillneeds bounded durable externalreceipt when ownedoutputidentity is lost.",
+    "Only harmless stdlib temporarychildren/probes used. No productedits, model/nativeimports, GPU, network, role rows or newphysics. No permission for full C1/native execution."
+  ],
+  "reproduction_evidence": {
+    "native_imports": false,
+    "owned_probe_descendants_stopped": true,
+    "path": "artifacts/t9-cpu-recovery/c1-partial-science-v1-reproductions.json",
+    "sha256": "717f8aa240692926767671dd645489fad0d4cd87b4ba08295708b55347122bf3",
+    "status": "all3findingsreproduced; 4specificfaultcases including normal+exceptiondescendantpaths"
+  },
+  "reproduction_source": {
+    "path": "results/reviews/audit_c1_partial_v1_science.py",
+    "sha256": "436cbeeb09bd8bf4e9452f51d9b204b27b1b592ff278234e973ccb9a195ef224"
+  },
+  "reviewed_source_test_sha256": {
+    "tests/test_t9_cpu_c1_metadata.py": "99a73332fef5b8eed43e2335b33381e9dda7d3ed062c7e07854dc7dd13b81899",
+    "tests/test_t9_cpu_c1_supervision.py": "7b50e2c80e1669ed3a5b4ef32fc23da0583f356f3e53c6ca24d3675b46250a5b",
+    "tools/t9_cpu_recovery/c1_trainer_probe.py": "3af1a88f33dc1492aea04626c06f0a9a093bbaaafb565bd518a1170b795eb9c3",
+    "tools/t9_cpu_recovery/run_c1_trainer_probe.py": "85f3b3073668c0ff25896aa648557d2991e3596a0f3e2476574570ccbee64bc1"
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "version": "t7-feasibility-v1",
+  "status": "prespecified; execution requires accepted T6 data and available GPU",
+  "scope": "development-only operational screen, not physics improvement or model comparison",
+  "model": {
+    "id": "Qwen/Qwen3-4B",
+    "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "offline_only": true,
+    "cache_audit": "results/reviews/model_cache_audit.json",
+    "tokenizer_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "tokenizer_and_template_file_identities": "Pin SHA256 identities from results/reviews/model_cache_audit.json in the execution manifest before generation"
+  },
+  "selection": {
+    "partition": "ml_development",
+    "role": "model_selection",
+    "seed": 20261121,
+    "ordering": "ascending SHA256 of canonical JSON [selection_version, seed, family, leakage_group_id]",
+    "selection_version": "t7-selection-v1",
+    "p1": {
+      "total": 12,
+      "per_ordinary_predicate": 3
+    },
+    "sw": {
+      "total": 12,
+      "d3": 6,
+      "d4": 6
+    },
+    "normal_order": {
+      "total": 8
+    },
+    "unique_groups": 32,
+    "samples_per_group": 4,
+    "shortfall": "stop without substituting other roles, software pilots or test rows",
+    "ids_and_prompt_hashes_frozen_before_generation": true
+  },
+  "decoding": {
+    "native_chat_template": true,
+    "add_generation_prompt": true,
+    "do_sample": true,
+    "num_beams": 1,
+    "max_prompt_tokens": 4096,
+    "silent_prompt_truncation": false,
+    "max_raw_utf8_bytes": 32768,
+    "preserve_thinking_in_raw": true,
+    "budget_termination": "truncated and invalid even if an earlier final is present",
+    "no_correctness_resampling": true,
+    "record_all_resolved_defaults": true,
+    "seed_derivation": "SHA256 of canonical JSON [t7-sampling-v1, config_id, selection_seed, leakage_group_id, sample_index]; map to supported integer range and record exact seed",
+    "raw_completion_definition": "Decode generated assistant token IDs only, excluding every prompt token; remove only terminal EOS and padding IDs under an explicit recorded rule. Preserve all other text, including thinking and multiple finals."
+  },
+  "configurations": [
+    {
+      "id": "A",
+      "priority": 1,
+      "enable_thinking": false,
+      "temperature": 0.7,
+      "top_p": 0.8,
+      "top_k": 20,
+      "min_p": 0.0,
+      "max_new_tokens": 1024
+    },
+    {
+      "id": "B",
+      "priority": 2,
+      "enable_thinking": true,
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0.0,
+      "max_new_tokens": 2048
+    }
+  ],
+  "gates": {
+    "accounted_slots": 128,
+    "unresolved_infrastructure_or_verifier_failures": 0,
+    "valid_finals_min_total": 116,
+    "valid_finals_min_by_family": {
+      "p1": 41,
+      "sw": 41,
+      "normal_order": 28
+    },
+    "budget_truncated_max_total": 6,
+    "mixed_physics_groups_min_total": 8,
+    "mixed_physics_groups_min_per_family": 2,
+    "mixed_physics_definition": "contains a correct completion and a format-valid incorrect completion; invalid format does not satisfy this gate",
+    "finite_logits_loss_gradients": true,
+    "memory_ooms": 0,
+    "peak_reserved_fraction_max": 0.85,
+    "device_headroom_gib_min": 6
+  },
+  "memory_smoke": {
+    "gpu_count": 1,
+    "minimum_initial_free_gib": 40,
+    "do_not_interrupt_other_jobs": true,
+    "base_dtype": "bfloat16",
+    "quantization": false,
+    "sharding_or_offload": false,
+    "lora": {
+      "r": 8,
+      "alpha": 16,
+      "dropout": 0.0,
+      "bias": "none",
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj"
+      ]
+    },
+    "generation_concurrency": 4,
+    "gradient_accumulation_steps": 1,
+    "gradient_checkpointing_for_backward": true,
+    "optimizer_updates": 0,
+    "preserve_initial_adapter": true,
+    "test_rollout_and_conservative_forward_backward_shapes": true,
+    "record_actual_adapter_dtypes_and_parameter_count": true,
+    "actual_grpo_memory_remains_T9a": true,
+    "use_cache_during_backward": false
+  },
+  "decision": "Hardware unavailable or unresolved infrastructure means incomplete/defer and cannot trigger model/configuration failure or selection of B. Once infrastructure is complete: use A if it passes all behavioral/memory gates; otherwise B if it passes. If neither passes, retain all evidence and version a development revision. Do not select the highest-accuracy configuration. Apply subsequent shared-setting changes to both branches and starting-model evaluation.",
+  "report": [
+    "per-family correct/incorrect/invalid counts",
+    "termination causes",
+    "mixed group counts including all-invalid/all-correct groups in denominator",
+    "token and raw-byte distributions",
+    "allocated/reserved/device memory",
+    "sampling seeds and all resolved generation settings"
+  ],
+  "limitations": [
+    "Small single-seed operational screens do not establish statistical power, learnability or physics gains",
+    "Restricted output budgets are below the model card general reasoning recommendation",
+    "Actual GRPO loss, full-update barrier and durable recovery remain T9a acceptance"
+  ],
+  "source": "https://huggingface.co/Qwen/Qwen3-4B/blob/1cfa9a7208912126459214e8b04321603b3df60c/README.md"
+}

@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "protocol": "t9cpu-c0-native-layout-interop-v1",
+  "status": "proposal_for_review_no_source_or_execution_approval",
+  "scope": "CPU-only random tiny native serialization/layout interop, not Trainer, GRPO, reward or recovery proof. No real policy/tokenizer/teacher/dataset/production/network/GPU/Hub.",
+  "new_source": "results/reviews/probe_t9_cpu_native_layouts.py",
+  "inputs_sha256": {
+    "results/reviews/t9_cpu_s1a_acceptance.json": "8a727c80b9216972b23ba540988fa87ce06988403ddfc6f08b22d963a934d5b2",
+    "results/reviews/t9_cpu_s1b_state_design_science_review.json": "1f35a2de440b9ea6c9d0e112f907b819958c49ede87e65e48ebf0e015eed1344",
+    "results/reviews/t9_cpu_environment_preparation.json": "f00ed0f37162ab6e51fb7a74143dca783b217bf258842a5955b53be07de43f72",
+    "results/reviews/t9a_cpu_compatibility_recovery_design_v2.json": "fdc2849e608ffff7db9d415535cf51743c238cd5c1fafc2e9fea2d2f963154f2"
+  },
+  "gates": [
+    "Wait S1b final source acceptance before implementation/source review",
+    "Independent C0 design review then PM source implementation approval",
+    "Independent final source review then separate concrete CPU execution record; no automatic execution from design"
+  ],
+  "environment": {
+    "python": ".venv-t9-cpu-recovery/bin/python",
+    "fresh_output": "artifacts/t9-cpu-recovery/native-layouts-v1; mkdir exist_ok=False",
+    "threads": 1,
+    "wall_seconds": 180,
+    "max_output_bytes": 16777216,
+    "attempts": 1,
+    "CPU_only": true,
+    "runtime": "Set CUDA_VISIBLE_DEVICES=-1,ROCR_VISIBLE_DEVICES=-1,HF_HUB_OFFLINE=1,TRANSFORMERS_OFFLINE=1,HF_DATASETS_OFFLINE=1,HF_HUB_DISABLE_TELEMETRY=1,TOKENIZERS_PARALLELISM=false and OMP/MKL/OPENBLAS/NUMEXPR thread1 BEFORE numerical imports. Torch CPU build only; set_num_threads1,set_num_interop_threads1,deterministic_algorithmsTrue; assert torch.version.cuda is None and not cuda.is_initialized before/after. Network audit hook blocks socket.connect/getaddrinfo; no downloads/from_pretrained/load external weights.",
+    "preflight": "Verify prepared distribution versions/5pinned runtime sources and Qwen model/config sources via read-only metadata/hashes before native imports; verify accepted S0/S1a/S1b source pins and this executable source hash. No installs/oldenv edits."
+  },
+  "model": "Exactly v2 Qwen3Config hidden32/intermediate64/1layer/4heads/2KVheads/head8/vocab101/maxpos4096/attention_dropout0/tiedembeddings/PAD0/EOS1/BOSNone with eager attention. Instantiate locally seed20261130; no generation in C0.",
+  "LoRA": "get_peft_model LoraConfig(r2,alpha4,dropout0,target_modules[q_proj,v_proj],biasnone,CAUSAL_LM); fill all B matrices.15. Exactly4sortedtrainable names and expected shapes. Freeze base/reference. No save_pretrained release artifact.",
+  "exercise": "Use literal CPU int64 input[[3,4,5,6]], allonesmask, labels identical to input; ordinary next-token crossentropy ONLY as a native AdamW-state exercise, not RL update. 3 deterministic optimizer+scheduler steps, no data fetch/generation/TRL/judge calls. Record finite loss/gradient checks and nonzero adapter change; compare every frozen parameter bitwise after each step.",
+  "optimizer": "Exact v2 AdamW .003,.9/.999,eps1e-8,weightdecay0,alloptionalboolFalse,onegroup sorted4names; native StepLR1/.8. No clip needed here because only layout interop; do not count as training harness mathematical proof.",
+  "tensor_checks": [
+    "Clone pristine prePEFT14keyCPUFP32state incl tiedaliases separatelycontiguous; safetensors.torch.save with metadataNone; pureS1a parser namedbase exactvalues/tiedbytes. Native safetensors.torch.load equality for every key/dtype/shape/value to prove producer-consumer interop on these self-created bytes.",
+    "For genesis andsteps1..3 serialize4adaptertensors and0or12optimizerstate(step/exp_avg/exp_avg_sq) under exactS1anames using explicit mapping from native4params. Require native state keysets/tensordtype/CPU/shape and native step values before serialization; no fabricated padding or missing/native scalar coercion. Native state extra/missing stops.",
+    "Nativegroup exactfieldkeysetincl params/initial_lr; normalize only paramreferences->fixednames and finitefloat->hex per reviewedclosedmetadata. Record full nativekeysets. StepLR exactnative statekeyset; normalize lr floats only. PureS1b validators admit step0..3staticrecords. Save raw safetensorfiles only as probe-* names, never releaseadapter_model."
+  ],
+  "RNG": "Capture Python random.getstate,NumPy legacyMT get_state,torch.get_rng_state and ownCPU Generator(seed20261202). Encode exact primitive states into reviewedrng.jsonschema, save raw and native lengths. Use context pins equal independently observed lengths, reporting runtime compatibility unassessed despite shape match. No RNG restoration/draw predictions/freshprocess claim; no seed retries.",
+  "cursor": "Build labeled synthetic expectedcursor with stable logicalstep, data/sampler0 (no data read), scripted/rolloutcalls0, otherprivate/inputcounters0; pass as externally controlled expectation. This verifies byte schemas only, not any real trainer cursor semantics.",
+  "evidence": "Fresh output retains all savedbytes/nativekeysets/source/runtimehashes/testchecks. Structured report status passed/failed; failures preserved, no limit/seed/source retry. Reportstates ordinaryCE/randomtinyprobe explicitly; no trained projectadapter/modelresults/GRPO/recovery/GPU acceptance. Actual C1/C2/C3 and crashcampaign remain separatelygated.",
+  "independence": "S1aprospectivelayouts and S1bclosedmetadata expectations fixed before model construction. Fail unexpected native layout/keys instead of adapting parser to observed state. Scientific auditor verifies outputhashes/native-to-normalized metadata and scope after one original run."
+}

@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "inventory_sha256": "5c308714dc7b78016df325e1db287988d10ce0538e9225396c44ca9d3efd43c7",
+  "frozen_content_sha256": "bd58dc2e2a271e0c793062cd0f585700eeed3032a3b7f7b24ec6ebe4f89cd7ab",
+  "checked_with": "accepted typed dataset header/content/execution/complete pin verification",
+  "roles": "50tuning+50acceptance, disjoint",
+  "data_access": "metadata only; no question/reference row files opened"
+}

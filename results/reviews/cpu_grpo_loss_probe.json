@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "status": "CPU numerical probe passed; independent review pending",
+  "report_sha256": "71543af2cc6895545d4a3791481671a114e35dd71f7fa70abf9f01cd3b73ab66",
+  "source_sha256": "ac8976c6f6c218777abf7ce997124f41f1895bc4cabbd5c6357a854e5573a419",
+  "cases": [
+    {
+      "name": "clipping_variable_lengths",
+      "beta": 0.0,
+      "actual_loss": 0.1089969128370285,
+      "independent_loss": 0.1089969128370285,
+      "active_tokens": 10,
+      "clipped_active_tokens": 3,
+      "maximum_adapter_gradient_error": 2.2351741790771484e-08,
+      "independent_KL_mean": 0.0027865171432495117
+    },
+    {
+      "name": "clipping_variable_lengths_nonzero_KL",
+      "beta": 0.04,
+      "actual_loss": 0.10916805267333984,
+      "independent_loss": 0.10916803777217865,
+      "active_tokens": 10,
+      "clipped_active_tokens": 3,
+      "maximum_adapter_gradient_error": 1.5832483768463135e-08,
+      "independent_KL_mean": 0.0027865171432495117
+    },
+    {
+      "name": "constant_advantages_variable_lengths",
+      "beta": 0.0,
+      "actual_loss": 0.0,
+      "independent_loss": 0.0,
+      "active_tokens": 10,
+      "clipped_active_tokens": 0,
+      "maximum_adapter_gradient_error": 0.0,
+      "independent_KL_mean": 0.0027865171432495117
+    }
+  ],
+  "completion_lengths": [
+    3,
+    2,
+    4,
+    1
+  ],
+  "loss_type": "grpo",
+  "cuda_context_initialized": false,
+  "optimizer_updates": 0,
+  "project_data_used": false,
+  "historical_harness_issue": "v1 standalone direct compute_loss lacked Transformers-loop current_gradient_accumulation_steps; failed source/log preserved. v2 supplies explicit supported value1 as normally set from len(batch_samples).",
+  "evidence": {
+    "report": "artifacts/t9-cpu-loss-v2/report.json",
+    "source": "results/reviews/probe_cpu_grpo_loss.py",
+    "failed_source": "artifacts/t9-cpu-loss-v1/failed-probe-source.py",
+    "failed_log": "artifacts/t7/cpu-grpo-loss-v1.log",
+    "passed_log": "artifacts/t7/cpu-grpo-loss-v2.log"
+  },
+  "not_proven": [
+    "GPU or actual4B policy feasibility",
+    "sampled-rollout/checkpoint recovery",
+    "full T9a acceptance"
+  ]
+}

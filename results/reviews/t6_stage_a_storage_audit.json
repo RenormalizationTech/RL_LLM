@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "scope": "T6 software-only storage/privacy audit, not model evaluation",
+  "dataset": "artifacts/t6/pilot",
+  "content_sha256": "0c2cbf7c8cdd9db40be39763a8e729685543559ea2ca2d2e10e9be56f54fcf68",
+  "rows": 56,
+  "policy_model_selection_rows": 6,
+  "policy_content_files_opened": [
+    "COMPLETE.json",
+    "content_manifest.json",
+    "execution.json",
+    "public_ml_model_selection.jsonl"
+  ],
+  "cases_passed": [
+    "policy_reads_only_selected_public_view_without_oracle",
+    "wrong_manifest_pin_rejected",
+    "ambiguous_or_foreign_partition_role_rejected",
+    "software_pilot_cannot_be_used_for_T7",
+    "private_corruption_does_not_enter_policy_but_full_audit_rejects",
+    "missing-marker_rejected",
+    "extra-file_rejected",
+    "selected-view-tamper_rejected",
+    "execution-tamper_rejected",
+    "private-field_rejected_even_with_updated_hashes",
+    "prompt-injection_rejected_even_with_updated_hashes"
+  ],
+  "sources": {
+    "/home/angkunwu/Documents/RL_LLM/results/reviews/audit_t6_storage.py": "0d4489b900dc297378056a79d99b9cc6bb9373d80983d4261b617b9cf7b6a63a",
+    "/home/angkunwu/Documents/RL_LLM/.venv-core/lib/python3.13/site-packages/cmt_rl/dataset_io.py": "a435775605c82448e4989425f9b6779a02ffb34f61bab9cb568d5deaf28c8f2d",
+    "src/cmt_rl/dataset_protocol.py": "f08bbabba4bb07472d5493c582845ad9929fe02bcf8b71d25e7be84d1e874abc"
+  }
+}

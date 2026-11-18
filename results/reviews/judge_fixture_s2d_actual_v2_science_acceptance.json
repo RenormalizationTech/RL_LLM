@@ -1,0 +1,34 @@
+{
+  "accepted_evidence": {
+    "allocation": "Exact frozen5primary groups/845candidates; actual checkedfeasible23rows and complete5proofs,137rawrefs resolved. Joint/Plan/Input and all5proofbytes/selected23 identicalV1, executionbinding fresh/different.",
+    "child": "7fresh certifications;49direct catalogs+49validation rebuilds;468grades;prepare1/solve1/check1/consume2 with second rejected before semantic work",
+    "custody": "157childfiles+7auditfiles+externalreceipt content hashes/closedinventory/original recorded and current identities match. Final166entries/2613474bytes. All44fixed+4harness+68installed/workspace sourcepins remain exact.",
+    "limits": "Actual recorded CPU120s/AS512MiB/FSIZE16MiB effective readback; parent/child0 and PM trustedactualoutertool0, final recorded57033592771ns<180s; cleanupdirectchildreaped/no liveowneddescendants/noidentityerrors."
+  },
+  "blockers": [],
+  "created_utc": "2026-11-18T14:11:35.151095+00:00",
+  "decision": "accept_actual_S2d_software_adapter_interoperability_V2_only",
+  "history": "V1 successfulchild evidence remains valid narrow software evidence but V1parent/outer audit remains FAILED. All165V1refs rechecked unchanged. Old reader CandidateRef review miss and all negative history preserved. No retroactive original success.",
+  "independent_report": {
+    "path": "artifacts/judge-fixtures/s2d/science-actual-v2-readonly/report.json",
+    "sha256": "1844741493436a1b92d7a7a86d88b3273edebfe09d4fe6e1be9c2f2298b3e70d"
+  },
+  "next_boundary": "T1b SG3/SG4 design only; no T1b source/proof/DB/worker permission from this acceptance.",
+  "nonclaims": [
+    "No semantic solver/checker/certification/worker/model/GPU/SQL reruns by scientific audit.",
+    "No judge calibration, unseen ML-test/data access, trained model performance, native numerical recovery or GPU feasibility acceptance.",
+    "No aggregate process-tree CPU/hard realtime/escaped-session/hostile-sameuser containment or HF release claim.",
+    "A repeated known-software fixture is not independent ML generalization or judge repeatability evidence."
+  ],
+  "reviewed_pins": {
+    "artifacts/judge-fixtures/s2d/science-actual-v2-readonly/original-inventory.json": "815e0a1c8caf37eab107d2148929d92c7a6d02262c314179e097acf1e9d2019d",
+    "results/reviews/audit_s2d_actual_v2_science.py": "ded39f995ef73b05d4f45ccdbf51e7ef5215647a8d570515530f501ee91763ee",
+    "results/reviews/judge_fixture_s2d_actual_execution_approval_v2.json": "1c345cc9921224eef93316d982e66ef1675fac6b693c220f26c0dd38ae117fde",
+    "results/reviews/judge_fixture_s2d_actual_outer_observation_v2.json": "42acc78d1b37996223dd9d008a7fb5966fc6a497cebd6050fe63478ab0b15526",
+    "results/reviews/judge_fixture_s2d_actual_v1_saved_evidence_science_review.json": "18b25191617b0f0a0331cb2bf637a43aab162988d4488514e3889cfb3c48ac55",
+    "results/reviews/judge_fixture_s2d_actual_v2_PM_audit.json": "a8c1e94e70ea731651085c08d203348a242cacdc5902a4fb941b25925a3fd178",
+    "results/reviews/judge_fixture_s2d_fresh_namespace_source_clearance_v2.json": "00f4aee9087b6a6edf860dbf4713d14b337a28184d8a330c21b2aafd7f0ca064"
+  },
+  "schema_version": 1,
+  "timing_scope": "SCI verifies recorded source/receipt clocks and PM trusted-tool exit observation; SCI did not independently observe or rerun the live process."
+}

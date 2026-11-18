@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "decision": "RC1_accounting_correction_supported_source_gate_blocked_by_failure_log_retention",
+  "preparation_render_clearance": false,
+  "inference_clearance": false,
+  "blockers": [
+    {
+      "id": "LOW-S1",
+      "severity": "medium",
+      "source": "results/reviews/probe_local_qwen_low768.py",
+      "source_sha256": "acbe34fe49daddfd5466bef8d4b67e8238248e98c0231f6b5927d1037586e595",
+      "location": "infer(): per-observation LOG slice after h.call and after-inference placement; overflow assert before h.save",
+      "finding": "Required per-observation backend evidence is saved only on successful HTTP plus successful post-call placement. Timeout/disconnect/capture failure or ownership check error bypasses log capture entirely. A >512KiB segment raises before saving even its bounded prefix. These are precisely the cases needing retained internal-pass/partial-execution evidence under RC-1; full live daemon log is not a substituted immutable per-observation evidence record.",
+      "reproduction": "Source control flow: inject h.call RuntimeError after writing original attempt/raw/outcome, or inject post-call placement error -> backend save unreachable. Make segment length524289 -> assert fires before h.save. No model/API execution required.",
+      "correction": "After capturing initial log offset, put bounded log capture in a failure-safe finally path covering HTTP and ownership checks. Retain exact available prefix<=524288 plus immutable offset/length/hash/completeness/overflow/read-error metadata before halting; preserve original HTTP/placement exception and raw outcome. Overflow/unknown execution stays terminal to further submissions. Never resend, unload automatically while uncertain, extend budgets, silently truncate into complete evidence or admit a score from a failed evidence gate. Refresh source/protocol/smoke pins before preparation/render.",
+      "next_gate": "Small pure offline mock fault checks for HTTP exception, placement exception and log overflow; no server/model needed. Then corrected source review and still separate actual render/runtime gate."
+    }
+  ],
+  "RC1_resolution": {
+    "status": "Prior token semantics corrected in prospective protocol; no remaining RC1 accounting blocker identified apart from evidence-retention fault path above.",
+    "external_observations_max": 3,
+    "internal_passes_per_observation_max": 2,
+    "internal_passes_campaign_max": 6,
+    "N_per_pass": 768,
+    "reported_aggregate_score_admission_max": 768,
+    "provisional_physical_generated_tokens_per_observation_max": 1536,
+    "provisional_campaign_generated_tokens_max": 4608,
+    "limits": "Provisional bound follows reviewed pinned two-pass algorithm, not independent cryptographic source/binary equivalence or a hard cancellation guarantee. Unknown metrics retainedunknown; final admission does not prevent overgeneration.",
+    "context": "Guard max(initialnative counts)+1536+128<=4096 plus explicit no shift/truncation. API prompt_eval_count cannot certify restart prompt size; preserve backend logs for later actual pass/context audit. No new runtime behavior has been established by this source review."
+  },
+  "other_checks": [
+    "All declared source pins match, HTTP900 helper exact83efe... with unchanged absolute900s/shared3000s behavior and duplicate-key hook.",
+    "Exactly three constructed request maps match completed thinking768 with ONLY think:true->low; public formula addendum not combined.",
+    "Low banner constant equals pinned renderer source; exact native expected prefix requires banner plus twoLF in system turn and unchanged remainder/open think block. Actual runtime still untested.",
+    "Aggregate<=1536 hard assertion outside scoretry halts on reported resource/integrity violation; aggregate<=768 inside strict final Decimal admission rejects over-admission without inventing score. Length/refusal/malformed stillunavailable.",
+    "New namespace, original order, three renders/six tokenizers/three controls, no retry/replacement; own CPU4/ngl0/draft0 and no shared11434 path.",
+    "Privacy correctly allows this observation own judge thinking within disclosed internal constrained-finalization stage, never policy reasoning or earlier-observation outputs.",
+    "Old unknown paused attempt and all failed histories retained; no calibration/training/model superiority claim. Offline G4/S1 remainpriority."
+  ],
+  "pins": {
+    "results/reviews/local_qwen_low768_protocol.json": "f4217cefbf97636f9f65d39a3882a2fae4d289376c1fdb00ecaf8128ab03ddef",
+    "results/reviews/probe_local_qwen_low768.py": "acbe34fe49daddfd5466bef8d4b67e8238248e98c0231f6b5927d1037586e595",
+    "results/reviews/local_qwen_low768_source_smoke.json": "b7c162acd12028404d6e7eca21dfdebae6ea91a407e78c535e257660c16a56f5",
+    "results/reviews/probe_local_judge_http900.py": "83efe18b9020a0a9f6875caf82b47d310614d9673ef4464fd0b4bd3f1da9ec74",
+    "results/reviews/local_judge_reasoning_control_science_review.json": "cdc6ca8cd7289fa68b25eda392bbe17c3da3f1bf5f26612bffae0edb6219ac90",
+    "results/reviews/local_judge_compute_budget_correction.json": "ad12b42fc04a29ce5d3bf79b51d640ff888989cc76c717edb035233edad9d39a"
+  },
+  "verified_source_pin_count": 39,
+  "activity": {
+    "service_preparation_render_inference": false,
+    "HTTP_models_GPU_downloads": false,
+    "production_rows": false,
+    "product_source_edits": false,
+    "pure_readonly_source_and_existing_request_mapping_checks": true
+  }
+}

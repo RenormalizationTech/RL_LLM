@@ -1,0 +1,323 @@
+{
+  "schema_version": 1,
+  "decision": "completed_protocol_audit_pass_both_configurations_fail_required_final_availability",
+  "training_or_calibration_accepted": false,
+  "scope": "Six scheduled CPU software judgments on variants of ONE already-excluded P1 problem. No broad model accuracy/comparison or generalization inference.",
+  "observations": [
+    {
+      "member": "gemma",
+      "case": 1,
+      "status": "unavailable",
+      "reason": "length_stop_empty_final",
+      "finish": "length",
+      "score_decimal": null,
+      "private_expected_decimal": "1",
+      "matches_private_expectation": null,
+      "final_content_exact": "",
+      "thinking_bytes": 1092,
+      "prompt_tokens": 387,
+      "cached_prompt_tokens": 0,
+      "generated_tokens_total": 512,
+      "wall_seconds": 436.82475460274145,
+      "prompt_eval_seconds": 139.268924,
+      "generation_seconds": 297.549502,
+      "CPU_size_vram_before_after": [
+        0,
+        0
+      ]
+    },
+    {
+      "member": "gemma",
+      "case": 2,
+      "status": "unavailable",
+      "reason": "length_stop_empty_final",
+      "finish": "length",
+      "score_decimal": null,
+      "private_expected_decimal": "0",
+      "matches_private_expectation": null,
+      "final_content_exact": "",
+      "thinking_bytes": 1178,
+      "prompt_tokens": 386,
+      "cached_prompt_tokens": 0,
+      "generated_tokens_total": 512,
+      "wall_seconds": 429.5214399569668,
+      "prompt_eval_seconds": 132.824695,
+      "generation_seconds": 295.910002,
+      "CPU_size_vram_before_after": [
+        0,
+        0
+      ]
+    },
+    {
+      "member": "gemma",
+      "case": 3,
+      "status": "unavailable",
+      "reason": "length_stop_empty_final",
+      "finish": "length",
+      "score_decimal": null,
+      "private_expected_decimal": "0.75",
+      "matches_private_expectation": null,
+      "final_content_exact": "",
+      "thinking_bytes": 1167,
+      "prompt_tokens": 387,
+      "cached_prompt_tokens": 0,
+      "generated_tokens_total": 512,
+      "wall_seconds": 408.1047382140532,
+      "prompt_eval_seconds": 106.990518,
+      "generation_seconds": 300.446516,
+      "CPU_size_vram_before_after": [
+        0,
+        0
+      ]
+    },
+    {
+      "member": "qwen",
+      "case": 1,
+      "status": "scored",
+      "reason": "strict_exact_anchor",
+      "finish": "stop",
+      "score_decimal": "1",
+      "private_expected_decimal": "1",
+      "matches_private_expectation": true,
+      "final_content_exact": "{\"score\": 1}",
+      "thinking_bytes": 939,
+      "prompt_tokens": 380,
+      "cached_prompt_tokens": 0,
+      "generated_tokens_total": 382,
+      "wall_seconds": 412.7379608908668,
+      "prompt_eval_seconds": 112.381401,
+      "generation_seconds": 299.351804,
+      "CPU_size_vram_before_after": [
+        0,
+        0
+      ]
+    },
+    {
+      "member": "qwen",
+      "case": 2,
+      "status": "scored",
+      "reason": "strict_exact_anchor",
+      "finish": "stop",
+      "score_decimal": "0",
+      "private_expected_decimal": "0",
+      "matches_private_expectation": true,
+      "final_content_exact": "{\"score\": 0}",
+      "thinking_bytes": 1326,
+      "prompt_tokens": 379,
+      "cached_prompt_tokens": 0,
+      "generated_tokens_total": 507,
+      "wall_seconds": 499.6360044721514,
+      "prompt_eval_seconds": 108.05421,
+      "generation_seconds": 390.79347,
+      "CPU_size_vram_before_after": [
+        0,
+        0
+      ]
+    },
+    {
+      "member": "qwen",
+      "case": 3,
+      "status": "unavailable",
+      "reason": "length_stop_empty_final",
+      "finish": "length",
+      "score_decimal": null,
+      "private_expected_decimal": "0.75",
+      "matches_private_expectation": null,
+      "final_content_exact": "",
+      "thinking_bytes": 1070,
+      "prompt_tokens": 380,
+      "cached_prompt_tokens": 0,
+      "generated_tokens_total": 512,
+      "wall_seconds": 308.1953813522123,
+      "prompt_eval_seconds": 89.09156,
+      "generation_seconds": 218.752469,
+      "CPU_size_vram_before_after": [
+        0,
+        0
+      ]
+    }
+  ],
+  "availability": {
+    "gemma": {
+      "valid": 0,
+      "scheduled": 3,
+      "unavailable_length": 3
+    },
+    "qwen": {
+      "valid": 2,
+      "scheduled": 3,
+      "unavailable_length": 1
+    },
+    "combined": {
+      "valid": 2,
+      "scheduled": 6,
+      "unavailable_length": 4
+    }
+  },
+  "scores": "Only Qwen case1 Decimal1 and case2 Decimal0 exist as valid final scores and match private expectations. No .75 final score from either member. Four length-capped empty finals have no score; no extraction from own thinking or substitution.",
+  "agreement": {
+    "scheduled_case_pairs": 3,
+    "both_valid_pairs": 0,
+    "coverage": "0/3",
+    "exact_anchor_agreement_rate": null,
+    "binary_agreement_rate": null,
+    "interpretation": "Undefined with zero valid pairs; never100percent and unavailable is not a wrong-label/zero vote."
+  },
+  "conditions_and_checks": {
+    "all_input_protocol_runtime_request_and172_render_pins_reverified": true,
+    "official_qwen_manifest": "25b843619e944cd0ae6069f94ff4e5e26a16e109ccbc0a66a0f05979ed70098e",
+    "Qwen_installed2213_not_used": true,
+    "same_daemon_PID": 3229711,
+    "namespace": "Saved actual-runtime-namespace attestation/ownership used; default sandbox invisibility not daemon death. No runtime restart/reset asserted.",
+    "CPU_and_no_draft": "All12 before/after ownership records: exact resident digest, size_vram0, -ngl0, four threads, no spec flags, owned loopback command/child.",
+    "native_context": "Gemma387/386/387 and Qwen380/379/380 prompt tokens match render add_specialfalse; all12 native counts satisfy max+512+128<=4096. All six prompt cache counts0.",
+    "termination_and_token_budget": "512 total reasoning+final tokens is binding for four outcomes. Length termination remains unavailable even with thinking. Response capture complete HTTP200 in all6, each<600s.",
+    "request_and_control_counts": {
+      "judgments": 6,
+      "native_renders": 6,
+      "tokenizations": 12,
+      "administrative_controls": 6,
+      "PS_metadata": 49
+    },
+    "administrative_controls": [
+      {
+        "control": 1,
+        "operation": "unload",
+        "model": "gemma4:31b",
+        "zero_generation": true,
+        "wall_seconds": 0.0019254977814853191
+      },
+      {
+        "control": 2,
+        "operation": "unload",
+        "model": "qwen3.8:27b-q4_K_M",
+        "zero_generation": true,
+        "wall_seconds": 0.00160920899361372
+      },
+      {
+        "control": 3,
+        "operation": "load",
+        "model": "gemma4:31b",
+        "zero_generation": true,
+        "wall_seconds": 47.87993070995435
+      },
+      {
+        "control": 4,
+        "operation": "unload",
+        "model": "gemma4:31b",
+        "zero_generation": true,
+        "wall_seconds": 0.001966044306755066
+      },
+      {
+        "control": 5,
+        "operation": "load",
+        "model": "qwen3.8:27b-q4_K_M",
+        "zero_generation": true,
+        "wall_seconds": 26.73070738464594
+      },
+      {
+        "control": 6,
+        "operation": "unload",
+        "model": "qwen3.8:27b-q4_K_M",
+        "zero_generation": true,
+        "wall_seconds": 0.0010362430475652218
+      }
+    ],
+    "final_project_resident_state": {
+      "models": []
+    },
+    "no_concurrency_or_retry": "Exact prescribed member/case order; inference time intervals nonoverlapping; six original exclusive intents, no replacements/warmups/ref feedback/cache reuse.",
+    "campaign_budget": "Original4200s anchor/pins unchanged; all inference/control completion times within budget. Review/load/control time remains included.",
+    "elapsed_to_last_control_seconds": 2936.121677,
+    "sum_inference_wall_seconds": 2495.020279488992
+  },
+  "relation_to_prior_versions": {
+    "gemma_no_thinking_v1": "Recorded1,0,1 vs1,0,.75; completed but failed graded rubric.",
+    "gemma_thinking_v2": "USER_PAUSED uncertain first attempt retained; not auto-retried, scored or counted as a fresh observation here.",
+    "M1_changes": "New explicit campaign with both members, thinkingtrue,512 total output and draft_num_predict0; fixed original messages/labels. No isolated thinking/budget/model-family causal claim."
+  },
+  "scientific_interpretation": [
+    "These four unavailable outcomes demonstrate final-output budget/termination infeasibility in the declared condition, not incorrect candidate-truth labels.",
+    "Qwen produced two expected valid finals while Gemma produced none; Qwen is more promising for a further bounded operational screen only, not a qualified or proven more accurate judge.",
+    "Neither configuration satisfies all three required final anchors or untouched graded calibration, so neither qualifies for training.",
+    "Do not salvage thought text, lower expected anchors, silently raise token/deadline caps, repeat cases or use private physics labels as RLAIF rewards."
+  ],
+  "pins": {
+    "results/reviews/local_multi_judge_m1_protocol.json": "5619c778380313a363da47e0cca7486d57655ea6b834faefed19cf7aab7b46ad",
+    "results/reviews/probe_local_multi_judge.py": "669c71339d6cf057d1ef65a3144290e4a8a0b2784c2f9a66a8b3500db5b32f8d",
+    "artifacts/local-judge/multi-m1-v1/execution-pins.json": "c47c4c7e48f84d8e737e074d89ca0ac4d7c853d20453dec47e5b97641d5fd0e1",
+    "artifacts/local-judge/multi-m1-v1/render-gate.json": "d809531afde02bb71b51b7227a8c8e11ebff86cf4910233ac0b2ec86cda534d6",
+    "artifacts/local-judge/multi-m1-v1/campaign-budget.json": "f218e0758a09436e7dd2ce05b4f1c08b3db695f5f148c3728a18479ccee43f1b",
+    "artifacts/local-judge/multi-m1-v1/observations.json": "c446da776c51f70edd1d8c85f845f3a728416c10bd751d9a9ea79e9902a95cf9",
+    "artifacts/local-judge/multi-m1-v1/control-placement-6.raw.json": "a6fe9ec6e26a38d99fca418b69826e0238b7a2bb319ff05eb153a6fcfd1fa28d",
+    "results/reviews/local_multi_judge_m1_runtime_recheck.json": "776637d44aff91aaeb24fc5e0041f8dfcd81f8b85f6ef9d3dc080d9531327438",
+    "artifacts/local-judge/cpu-feasibility-v2-thinking/USER_PAUSED.json": "5e1ecd485509527502345ac90e8ee418ede131b6326eeb6811ef615ac068b527",
+    "artifacts/local-judge/multi-m1-v1/before-inference-gemma-1.raw.json": "efc455286e7ce2bd05323d4b5a3fd4adfff444de382b5a2907c606af5c0e2b2a",
+    "artifacts/local-judge/multi-m1-v1/before-inference-gemma-1.ownership.json": "a6a145e5b1d566884826da4a0d1825202f852134f6441e1177e4577549a38faf",
+    "artifacts/local-judge/multi-m1-v1/after-inference-gemma-1.raw.json": "c5fcd1f0eeb66508fe659924d13d1a3687e28818123b2ef023ef75d45d7fdbc1",
+    "artifacts/local-judge/multi-m1-v1/after-inference-gemma-1.ownership.json": "1708b0b51fa3bb254e4ae3ea5ad4eade684b6cfa24adb19e22e3fe3ff4190666",
+    "artifacts/local-judge/multi-m1-v1/inference-gemma-1.attempt.json": "ba60d68b78c86dd234837a85597130ede74d3acd376131c6ab31b8d79f7915d8",
+    "artifacts/local-judge/multi-m1-v1/inference-gemma-1.raw.json": "666acb3b2d3fb1066c856b9d26ae1f83a3456386c92466c05b8af3e209f32cbb",
+    "artifacts/local-judge/multi-m1-v1/inference-gemma-1.outcome.json": "b893a6d961f6694a421dcbd2008a25fc86d69ff545261c4f01d7548960252222",
+    "artifacts/local-judge/multi-m1-v1/before-inference-gemma-2.raw.json": "c5fcd1f0eeb66508fe659924d13d1a3687e28818123b2ef023ef75d45d7fdbc1",
+    "artifacts/local-judge/multi-m1-v1/before-inference-gemma-2.ownership.json": "1708b0b51fa3bb254e4ae3ea5ad4eade684b6cfa24adb19e22e3fe3ff4190666",
+    "artifacts/local-judge/multi-m1-v1/after-inference-gemma-2.raw.json": "9fa213323e34e14eb4af71559f22dd344e383b1648d8ef4d02fd1ca3983bbd37",
+    "artifacts/local-judge/multi-m1-v1/after-inference-gemma-2.ownership.json": "94857f3fc0603c0a763b17e8ea8561bec1ce96c8b2ba01367927e73eb3244155",
+    "artifacts/local-judge/multi-m1-v1/inference-gemma-2.attempt.json": "54daff88fb7a380b3a18b520fe64ab4d549459ac5c2063d84fb22825953fb7bd",
+    "artifacts/local-judge/multi-m1-v1/inference-gemma-2.raw.json": "91c735500f6c430d2278b601ab1c0f36aad6cc9098ca222f369e0738d374d2a8",
+    "artifacts/local-judge/multi-m1-v1/inference-gemma-2.outcome.json": "fe72646a39834ecfd1179aa44ead1fec430d9bfcc515fe98ee4fa924f75dbd78",
+    "artifacts/local-judge/multi-m1-v1/before-inference-gemma-3.raw.json": "9fa213323e34e14eb4af71559f22dd344e383b1648d8ef4d02fd1ca3983bbd37",
+    "artifacts/local-judge/multi-m1-v1/before-inference-gemma-3.ownership.json": "7be79b3a4a846666f3681748cb355e61c99f1f60ce24c10950d203821c65d198",
+    "artifacts/local-judge/multi-m1-v1/after-inference-gemma-3.raw.json": "0b60f479328b40ba571fa34251d2b5a2f47b7d7e1dc2e43f4bb8e0347d7c08dc",
+    "artifacts/local-judge/multi-m1-v1/after-inference-gemma-3.ownership.json": "15af3476e2b3aeb6510b561e7baf368139641340d6d331b93b2272b3c761f7ae",
+    "artifacts/local-judge/multi-m1-v1/inference-gemma-3.attempt.json": "d7e056fd3df288e76b3251463e12ae9fc2f0e1ad7dd6189d51bf9cf146fb4e97",
+    "artifacts/local-judge/multi-m1-v1/inference-gemma-3.raw.json": "7f94133ff2209477bc9067bb490e25bbbeae43b6ab58c137a25703d6bc0d5884",
+    "artifacts/local-judge/multi-m1-v1/inference-gemma-3.outcome.json": "e7ba462833af846528dee593677a8c4d079bf2a4011c27cb6a699c1dce85234a",
+    "artifacts/local-judge/multi-m1-v1/before-inference-qwen-1.raw.json": "6b83ac5546ef770e3afb5c3bd3b8721267e0274e6e6264a95e5de3ae33ad3142",
+    "artifacts/local-judge/multi-m1-v1/before-inference-qwen-1.ownership.json": "57a5a89ab4b52dc6120f6ace5bc5a8559f4582fc76966a0df40246ec933f1572",
+    "artifacts/local-judge/multi-m1-v1/after-inference-qwen-1.raw.json": "8d10d3791bd41847e17843373324c7b574cc5332aa66fa2b6358703e72f6fe20",
+    "artifacts/local-judge/multi-m1-v1/after-inference-qwen-1.ownership.json": "3c5ecdbcda2849f1f9ebd4fbd95d01070b91be55f750e1c8fb1f87becbb65a56",
+    "artifacts/local-judge/multi-m1-v1/inference-qwen-1.attempt.json": "01f30a6dd434c55f9cc8b54d446a2562bc2bb60246ba88f83214e2763752e38e",
+    "artifacts/local-judge/multi-m1-v1/inference-qwen-1.raw.json": "ccdecbbd5c555aa4ce1587d6aa7ee118c87bf937ea9c916949fcd2cb4ce16145",
+    "artifacts/local-judge/multi-m1-v1/inference-qwen-1.outcome.json": "9616601f617d3162ce67d6aca97d83935147b7bdab34b87064bb620df0cc99b7",
+    "artifacts/local-judge/multi-m1-v1/before-inference-qwen-2.raw.json": "8d10d3791bd41847e17843373324c7b574cc5332aa66fa2b6358703e72f6fe20",
+    "artifacts/local-judge/multi-m1-v1/before-inference-qwen-2.ownership.json": "3c5ecdbcda2849f1f9ebd4fbd95d01070b91be55f750e1c8fb1f87becbb65a56",
+    "artifacts/local-judge/multi-m1-v1/after-inference-qwen-2.raw.json": "df0a555a2e9f599a7af9a259d24dbef14854bb25cc0dd3a7ff65f50c6bcb6114",
+    "artifacts/local-judge/multi-m1-v1/after-inference-qwen-2.ownership.json": "1240ebc1e6e5eab2954f1aec92318abeb85f2b788ee0798f1e60e9782af72a56",
+    "artifacts/local-judge/multi-m1-v1/inference-qwen-2.attempt.json": "0a9446ca043823e922c5ea129b0806e00df04f3d9792a584cb61d15bcf60b97b",
+    "artifacts/local-judge/multi-m1-v1/inference-qwen-2.raw.json": "dcdbd63b724b0aa43a2fa16e9e79efd87c22dcb2c4823d9f477f3fdc03cc077a",
+    "artifacts/local-judge/multi-m1-v1/inference-qwen-2.outcome.json": "f8a902e741b02fdb8e4940192797037e7dc59e3ff6f114a7d1ad3368585af200",
+    "artifacts/local-judge/multi-m1-v1/before-inference-qwen-3.raw.json": "df0a555a2e9f599a7af9a259d24dbef14854bb25cc0dd3a7ff65f50c6bcb6114",
+    "artifacts/local-judge/multi-m1-v1/before-inference-qwen-3.ownership.json": "7e057c233675b3c97aee2d12ac2d5661e141e3cd7f4d723e20ff6ba9544f6d2f",
+    "artifacts/local-judge/multi-m1-v1/after-inference-qwen-3.raw.json": "111794fb662c45c12ce549aade505d8cac3b22e42c146d6cb711500145055be1",
+    "artifacts/local-judge/multi-m1-v1/after-inference-qwen-3.ownership.json": "e1fac0134c27265fe7d08aee1cc4ea5b41f27279eea791dff712e1be0b440979",
+    "artifacts/local-judge/multi-m1-v1/inference-qwen-3.attempt.json": "987749d04d69cde6fe3948955ecdd820a87b1a692b5bffcefd209a6e7f0d3b9a",
+    "artifacts/local-judge/multi-m1-v1/inference-qwen-3.raw.json": "b2cfca90ffa021f2e1904bd7cd0a31d0a3d30b8eff014408b118092f3946db4a",
+    "artifacts/local-judge/multi-m1-v1/inference-qwen-3.outcome.json": "319959e34232ea9edb88f9b6d68d8222c19fe1a219454f2db60b67e29f455578",
+    "artifacts/local-judge/multi-m1-v1/control-1-unload.attempt.json": "167daed6236eb8bcc690df81bb3a846a52bbd6bff1a5fb9be8621059c755218e",
+    "artifacts/local-judge/multi-m1-v1/control-1-unload.raw.json": "5b3effbc0b39dd0eb2b8ef95980f538f05ef368be04065bec69f56caf7a0feb9",
+    "artifacts/local-judge/multi-m1-v1/control-1-unload.outcome.json": "06007aae798bc9ce58a3bbefc575242546f59bad2b6e42434d1dabb8056ec40b",
+    "artifacts/local-judge/multi-m1-v1/control-2-unload.attempt.json": "14e1d6eed69a7f101874cd41944446895dc3a82f57d3bf76f7b1869cf392a9a8",
+    "artifacts/local-judge/multi-m1-v1/control-2-unload.raw.json": "89360e751cbcec4701431af3c491c65bb948c64642cc6bdcb5ce543bee44e82d",
+    "artifacts/local-judge/multi-m1-v1/control-2-unload.outcome.json": "021a13af9b455fa71b21e01c579a7433fcb2a83da79a32d0baff3d19fe9a4414",
+    "artifacts/local-judge/multi-m1-v1/control-3-load.attempt.json": "c29f912a7689882bed8fdcff2885fdb46fd737081140be3ac11926798e6b5c24",
+    "artifacts/local-judge/multi-m1-v1/control-3-load.raw.json": "8d865fd5a01f4221546e25616577ff86aa9ae996e8bc0e7dd60ab944ee150a76",
+    "artifacts/local-judge/multi-m1-v1/control-3-load.outcome.json": "206aed5be23dcc8fd51f3ccd5f23663ee00c9f6f8fc7edf893a335c06b463b28",
+    "artifacts/local-judge/multi-m1-v1/control-4-unload.attempt.json": "86857fa8aebe3ce2f77d6675292b7550e4829e59a507b091fdc8f289a5ec6e54",
+    "artifacts/local-judge/multi-m1-v1/control-4-unload.raw.json": "b9903028e9f8cf42d93a96b8bd07b0018b85fefdb33784bbc27a965d080b85bd",
+    "artifacts/local-judge/multi-m1-v1/control-4-unload.outcome.json": "892c63f4c9e9a1139dee43675f38cbc923cde08797d8b5c8b4c2346fda7d3a6f",
+    "artifacts/local-judge/multi-m1-v1/control-5-load.attempt.json": "a0a676570f2b23b121e6995e49759a0ada243882aa5a4f12e36fba681b15edf2",
+    "artifacts/local-judge/multi-m1-v1/control-5-load.raw.json": "82b272725477cdf5fb42041da83d6189869d3b7124b0bc44831e69c5086395c6",
+    "artifacts/local-judge/multi-m1-v1/control-5-load.outcome.json": "dd31eeeb07859934881966dac4c944fdab89b816fb07ac0bf24c72a50d253246",
+    "artifacts/local-judge/multi-m1-v1/control-6-unload.attempt.json": "f681a58a3466a94b889c6cdcb968dd42516309259a6a5580a949579a1d483739",
+    "artifacts/local-judge/multi-m1-v1/control-6-unload.raw.json": "804bc3e62b18f002615de528d183d5b5e577eb478bf50be5cfca984e764696bc",
+    "artifacts/local-judge/multi-m1-v1/control-6-unload.outcome.json": "e8c6255b2c4a4f045cd6bbc0d17310d53382af34d7e67f1c81c3ac78ceae62e4"
+  },
+  "activity": {
+    "inference_network_or_GPU_calls": false,
+    "process_or_server_changes": false,
+    "production_views_opened": false,
+    "new_physics_groups": 0,
+    "existing_protocol_or_evidence_edited": false
+  }
+}

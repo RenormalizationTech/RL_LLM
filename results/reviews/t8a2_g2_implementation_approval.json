@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "decision": "authorize CPU-only G2 storage/cache implementation",
+  "scope": [
+    "three new G2 modules and isolated tests",
+    "STRICT SQLite WAL/FULL/FK immutable cache and attempt evidence",
+    "atomic budgets/claims/fences/deadlines and default-stop uncertainty",
+    "scripted mocks, bounded retries and crash/restart recovery"
+  ],
+  "input_sha256": {
+    "results/reviews/t8a2_g2_design_science_review.json": "86c7fbb480ec01d7f361a912e55aa0e903bbab25d2f1d64e348d481bb9229827",
+    "artifacts/t8a2/g2/design.json": "3a6cece1cccce1d2543d9f071a51a64f183310a7c5268142900d37736dc26823",
+    "results/reviews/t8a2_g1_acceptance.json": "3d60d6e689b554a22592a0ca3a9974f76a02e539a525e68dcdc158ad59d532f2",
+    "artifacts/t8a2/g1/handoff.json": "ca877dcdbf9125435b9d091fc6b85e80a01cdc2d33a92824054864a46195b818"
+  },
+  "mandatory_conditions": [
+    "Instrument fresh G1 validator and scorer/worker/transport to assert no SQLite write transaction is active; slow validation must not hold writer lock. Validate packet outside transaction, compare immutable bytes/digests inside.",
+    "Race two connections AND fresh processes for last per-request and last parent-budget units; at most one durable permit/charge/send. Rollback fault at every reservation write must leave complete old/new state.",
+    "Default expired/unknown old intent blocks across restart/new run/new parent; idempotent_replay rejected before call. Explicit bounded_duplicate fixture retains all root/descendant ambiguous charges and cannot reset caps by branching or new parents.",
+    "Reject direct/replayed/rehashed raw/content or execution contradictions and bare ticks injection. Preserve malformed returned raw evidence even if fresh format/request revalidation fails or becomes unavailable.",
+    "Late receive/local commit after attempt deadline but before lease expiry cannot win; stale A cannot close B. Retain all delivered raw/usage with correct complete/prefix hash scope.",
+    "Cache-only hit/miss/inflight must have zero application writes/claims/calls and no missing-file creation. Corrupt proof fails closed; committed success after caller crash is reused.",
+    "Verify WAL/FULL/FK per connection, bounded busy/operation deadlines, immutable UPDATE/DELETE and claim-reset rejection. Do not use INSERT OR REPLACE on immutable facts.",
+    "G1 six modules/tests/wheel/environments and earlier accepted baselines remain hash-identical; no production views/generators/network/models/GPU in tests."
+  ],
+  "additional_acceptance_cases": [
+    "Executed judge score0 is cached and returned as ready ticks0, never mistaken for a miss.",
+    "Identical final/request from different raw prefixes/slot IDs within one parent shares one logical resolution and budget. Shared resolution binding must not encode per-slot/raw identity; original input remains independently checked per call.",
+    "No synchronous parser/process/scorer/transport inside SQLite write transaction."
+  ],
+  "status_clarification": "G1 PM and scientific acceptance complete; obsolete pending text in proposal is historical.",
+  "preserve": "All43 G1 source/wheel/installed modules, new-test baselines and .venv-t8a2-core stay unchanged; also preserve earlier accepted baselines.",
+  "packaging": "Use a new source snapshot and .venv-t8a2-g2-core for clean-wheel checks; no dependency changes beyond reviewed core lock.",
+  "deferred": [
+    "G3 calibration plan/observation schedules",
+    "G4 full original-slot update barrier",
+    "real HTTP/provider-envelope extraction",
+    "GPU work and actual model training"
+  ],
+  "handoff": "artifacts/t8a2/g2/handoff.json"
+}

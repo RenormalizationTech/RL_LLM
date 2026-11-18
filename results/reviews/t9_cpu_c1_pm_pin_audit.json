@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "status": "pin_audit_passed_source_review_pending",
+  "handoff_sha256": "7a90fa5b1e3e56e122f40a6a6e6f1c0fd92fcf624eb7c4cba104009eb3015e28",
+  "handoff_maps_verified": {
+    "input_sha256": 73,
+    "source_sha256": 4,
+    "source_snapshot_sha256": 4,
+    "runtime_source_sha256": 19,
+    "evidence_sha256": 34
+  },
+  "baseline_paths_rechecked": 132,
+  "installed58core_unchanged": true,
+  "C0_26files_unchanged": true,
+  "native_or_GPU_calls": 0,
+  "scope": "Metadata/filehashes only; no native Trainer source/execute acceptance implied"
+}

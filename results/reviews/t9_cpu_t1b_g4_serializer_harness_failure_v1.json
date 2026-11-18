@@ -1,0 +1,9 @@
+{
+  "status": "failed_harness_before_first_build_snapshot",
+  "actual_exit_code": 1,
+  "script_sha256": "035d07f8857006ccb65cacc075896004f02a4575467fcefc86ce05bcfc98f68d",
+  "cause": "Capture harness passed decoded JSON lists into strict Python PublicTask.model_validate; supported model_validate_json API admits JSON arrays as tuple fields. Expected wire bytes and product unchanged.",
+  "actual_build_snapshot_calls": 0,
+  "partial_output_preserved": "artifacts/t9-cpu-recovery/t1b-g4-serializer-readback-v1",
+  "correction": "New version use PublicTask.model_validate_json and FormatRequest.from_json; new output/grant. No expectation modification."
+}

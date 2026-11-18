@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "id": "C1-PM-D1",
+  "decision": "freeze tokenizer input names before source execution",
+  "finding": "Plain PreTrainedTokenizerFast inherits input_ids/token_type_ids/attention_mask; pinnedFastTokenizer emits token_type_ids by default and pinnedTRL forwards entire tokenizer output to model.generate. C1design lacks explicit model_input_names constructor setting.",
+  "source_basis": {
+    "transformers/tokenization_utils_base.py": "line1417 inherited3inputnames",
+    "transformers/tokenization_utils_fast.py": "lines326-330 return_token_type_ids depends on model_input_names",
+    "trl/trainer/grpo_trainer.py": "regular generate passes **generate_inputs atline1293"
+  },
+  "required_source_choice": "Set tokenizer.model_input_names exactly [input_ids,attention_mask] at construction; assert tokenization returnkeyset/promptIDs/mask andno token_type_ids before generate. This is prospective compatible-tokenizer configuration, not postfailure option retry or changedpublicprompt.",
+  "native_calls": false,
+  "scope": "C1-only source-gate precision; old4023Bconfig profile/acceptedcode untouched"
+}

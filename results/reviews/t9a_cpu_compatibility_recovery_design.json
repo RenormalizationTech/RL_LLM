@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "status": "prospective_CPU_only_design_for_PM_discussion_not_implementation_or_acceptance",
+  "scope": "Random locally instantiated tiny Qwen3/LoRA; standalone new harness/tests and new environment. No real base/policy/teacher weights, production rows, inference service, GPU, downloads, publication or changes to accepted58core modules/probe environments.",
+  "inputs_sha256": {
+    "results/reviews/t9_cpu_recovery_pm_requirements.json": "7a31c5e812e263f9bd1f861848587825a40277f3ff55bc94657f02d8e58d4d72",
+    "results/reviews/cpu_probe_wheels.txt": "b176adcecccf5d69ea13d5d372aa7fc3d31d41225cc01191d26acfebb7c56237",
+    "results/reviews/probe_cpu_grpo_loss.py": "ac8976c6f6c218777abf7ce997124f41f1895bc4cabbd5c6357a854e5573a419",
+    "results/reviews/cpu_grpo_loss_science_review.json": "ca4d515b6fe05d6dd9bbfe0ad00cc3e6fc6fe32ba49385627fa25aa91d577a01",
+    "results/reviews/cpu_grpo_loss_acceptance.json": "897256e3463b2aa4b9e2c26b90b482e22addd258f76739f77bc21d2121c4d0d5",
+    "results/reviews/probe_cpu_checkpoint_continuation_v2.py": "ad15aca29dd468dae45bac51075cdd6491b42cbde994328bac8c32ba28fca3ba",
+    "results/reviews/cpu_checkpoint_continuation_v2_science_review.json": "a04fe150a8ffbce046a5893d76501f5110798a96baf9fef7be5399b4b054e3ed",
+    "results/reviews/cpu_checkpoint_continuation_acceptance.json": "e89972dcb3e61040c6e4e988c339f835c6420351501483c0c5e5e0ceac087dc6",
+    "results/reviews/judge_fixture_s1_science_acceptance.json": "61b74fca5473fd624fcbe3b2e32d0d8e6a1cb13e55157959f7e529f475367d32",
+    "results/reviews/judge_fixture_s1_acceptance.json": "69d058b16d492f727d0f6a0cfb98efa9800902b614540d90d823d8eafcb12cb0",
+    "artifacts/judge-fixtures/s1/implementation/handoff.json": "a5e40985c7c684a4802a7e2a3d5675076b5adfdf78050b26bcb0cb205cf741d3",
+    "src/cmt_rl/reward_ledger.py": "8fec20ae0514f49a449af22737874cfdecb892fa945a27442b160b3685388b6a",
+    "src/cmt_rl/reward_ledger_contracts.py": "8c248f16bbc4914fefcc0085593b360bcdf30ebf4b9b3ff32bc46e2fba8c4e2c",
+    "results/reviews/t8a2_g4_acceptance.json": "b205fe6701ec1303e644a731e9cb1c972fd78083b6f18a353e1d4c2a27b4327a",
+    ".venv-train-probe/lib/python3.13/site-packages/trl/trainer/grpo_trainer.py": "bb6905182acf2ec426f1dc9ffc37e5210d58ee47d2764f7cf12dbb90a4a28954",
+    ".venv-train-probe/lib/python3.13/site-packages/transformers/trainer.py": "c3eac8fa28bda6330fd4dee131e7fe7d9bdc0fa35d9de944fce52cb97b379bab",
+    ".venv-train-probe/lib/python3.13/site-packages/trl-0.24.0.dist-info/METADATA": "351c5b78dcea3e968b39ebadac53d728aa4e7310e113fff55626af5bf6eec333",
+    ".venv-train-probe/lib/python3.13/site-packages/transformers-4.57.6.dist-info/METADATA": "91601044a74fe02571a825356754dbbaa9e1d3e3dd3c2237254c15e903e421e3"
+  },
+  "PM_reconciliation": "All12 requirements adopted. Generation legitimately consumes RNG; pre-generation and post-rollout states are distinct persisted boundaries. Compatibility smoke, controlled transaction proof, scripted rollouts and actual sampling remain explicitly separate.",
+  "environment": {
+    "new_path_proposal": ".venv-t9-cpu-recovery",
+    "dependency_input": "results/reviews/cpu_probe_wheels.txt",
+    "pinned_CPU_wheels": 49,
+    "core_wheel": "artifacts/judge-fixtures/s1/implementation/dist-v3/cmt_rl-0.1.0-py3-none-any.whl",
+    "core_wheel_sha256": "ccd70acd2d9df9cb7a5873bac85affaf68e60d23907c648a557f92c15afb4fed",
+    "install_gate": "Separate later approval/source gate; use verified locally available49wheels and core wheel, --no-index/--no-deps where applicable. If cache incomplete stop rather than fetch. Freeze resolved distribution versions/source hashes and pip check before execution. Never mutate .venv-train-probe/.venv-train/accepted core envs.",
+    "runtime": {
+      "use_cpu": true,
+      "CUDA_VISIBLE_DEVICES": "-1",
+      "HF_HUB_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1",
+      "HF_DATASETS_OFFLINE": "1",
+      "threads": 1,
+      "torch_deterministic_algorithms": true,
+      "dtype": "float32",
+      "network": "none",
+      "torch_cuda_initialized_required": false
+    }
+  },
+  "fixed_model_and_training_proposal": {
+    "architecture": "Qwen3ForCausalLM from Qwen3Config only, no from_pretrained base or tokenizer",
+    "model": {
+      "hidden_size": 32,
+      "intermediate_size": 64,
+      "num_hidden_layers": 1,
+      "num_attention_heads": 4,
+      "num_key_value_heads": 2,
+      "head_dim": 8,
+      "attention_dropout": 0.0,
+      "max_position_embeddings": 4096
+    },
+    "tokenizer": "Locally constructed bounded ASCII-character tokenizer (WordLevel+character split+Fuse decoder or independently tested equivalent); explicit distinct PAD/EOS/UNK IDs, canonical bytes/hash and exact decode roundtrip fixtures. No trained tokenizer/download. Required public task must fit1024prompt tokens before any rollout; fail preflight if not.",
+    "vocab_max": 256,
+    "LoRA": {
+      "r": 2,
+      "alpha": 4,
+      "dropout": 0.0,
+      "target_modules": [
+        "q_proj",
+        "v_proj"
+      ],
+      "bias": "none",
+      "test_initial_B": "Set deterministically nonzero in this random test model so reference-KL is nontrivial; record all initial tensors."
+    },
+    "group_size_G": 4,
+    "group_count_K_primary": 1,
+    "group_count_K_barrier_test": 2,
+    "B_max": 8,
+    "max_prompt_tokens": 1024,
+    "max_completion_tokens": 256,
+    "sampled_smoke_completion_cap": 8,
+    "train_updates": 3,
+    "gradient_accumulation_steps": 1,
+    "steps_per_generation": 1,
+    "num_iterations": 1,
+    "processes": 1,
+    "asynchronous_rollouts": false,
+    "vllm": false,
+    "loss_type": "grpo",
+    "scale_rewards": "group",
+    "epsilon": 0.2,
+    "importance_sampling_level": "token",
+    "temperature": 1.0,
+    "beta_primary": 0.04,
+    "beta_controls": [
+      0.0,
+      0.04
+    ],
+    "optimizer": "AdamW lr0.003, weight_decay0, explicit eps/betas/defaults pinned before implementation",
+    "scheduler": "StepLR step_size1 gamma0.8",
+    "max_grad_norm": 1.0,
+    "reference": "Frozen random base with adapters disabled, matching this pinned TRL PEFT route; verify exact base/logps before and after every update. This is an explicit harness reference choice, not approval of final experiment reference policy."
+  },
+  "tracks": [
+    {
+      "id": "C1_actual_Trainer_compatibility",
+      "purpose": "Actual pinned GRPOTrainer.train happy path, random tiny sampled tokens, two steps; train invocation and callbacks/optimizer counters independently observed. Not transactional resume.",
+      "hooks": "Use normal pinned Trainer and normal generation initially. Reward callback is a G4 adapter operating on the complete generated batch, never an oracle/private grader. Instrument _generate_and_score_completions/_calculate_rewards boundaries without changing core math; record exact returned IDs/masks and callback completeness.",
+      "honesty": "Tiny random output normally format-invalid: G4 policy-zero every invalid slot, even if all rewards constant. No fake nonzero scores for invalids. Report actual strings/tokens and outcomes; no requirement that random sampling produce structured finals or adapter changes. An unexpected Pending exits this smoke; do not catch-and-continue stock train.",
+      "limits": "Does not establish stock Trainer resume, checkpoint atomicity, pause-safe dataloader or production generation quality."
+    },
+    {
+      "id": "C2_scripted_token_transaction",
+      "purpose": "Controlled outer loop invokes pinned training_step/compute_loss on admitted complete G4 vectors. Three updates with fresh-process crash/recovery branches. This is the recoverable harness proof; not stock Trainer.train resume.",
+      "generation": "Explicit test-only scripted _generate_single_turn-compatible provider supplies tokenizer-roundtripping known excluded P1 valid finals (exact/critical/secondary-magnitude) and invalid control, with real token IDs/EOS masks. These are not naturally sampled completions or on-policy rollout evidence. JudgeTransport mocks use frozen request-identity keyed responses1/0/.75; invalid control remains format-policy-zero without transport. No private grader/ref answer enters the mock request; scores are synthetic known software fixture responses.",
+      "genuine_varied_path": "Assert admitted G4 vector contains at least2different values, independent sample-std advantages nonzero, every trainable gradient finite and some nonzero, actual AdamW update changes at least one adapter tensor, frozen base/reference remain unchanged. Do not infer this from C1 or bypass format validation.",
+      "G4_calls": "Construct allB BatchPrimitive originals then build_snapshot -> register_snapshot -> require_complete_rewards or resume. Catch only PendingRewards as the expected barrier; integrity errors fail closed. Convert only CompleteRewardVector.trainer_floats after verifying snapshot/parent/policy/batch seal.",
+      "subclass_boundary": "A new local HarnessGRPOTrainer._prepare_inputs accepts ONLY already-sealed, hash-bound prepared tensor inputs and delegates device placement without TRL generation/shuffle; it must fail if no prepared capability. _generate and _generate_and_score_completions forbidden during replay. Outer loop owns indexed data/sampler and step counters; configure current_gradient_accumulation_steps=1 explicitly, optimizer/accelerator initialization equivalent to Trainer path. Invoke training_step only after allready, then clipping/optimizer/scheduler in inspected Trainer order. Private hooks require exact source-pin guard and separate design/code review."
+    },
+    {
+      "id": "C3_sampled_RNG_replay",
+      "purpose": "At least one full real tiny-sampling rollout persisted and then replayed through a pending/ready mock-storage scenario or invalid-zero path; compare post-rollout and next-generation RNG/tokens to uninterrupted.",
+      "guard": "Do not force these sampled malformed outputs through judged-score mocks. To test Pending itself use C2 admitted structured originals; C3 verifies actual generator RNG transitions and token replay independently. No additional generation after a persisted complete rollout on recovery."
+    }
+  ],
+  "source_findings_and_hooks": [
+    {
+      "source": "trl/trainer/grpo_trainer.py:983-1015",
+      "finding": "_prepare_inputs calls generate_and_score if buffer None, then shuffle_sequence_dict and increments _step; ordinary resumed empty buffer regenerates. Cannot be durable replay authority.",
+      "design": "C2 explicitly bypasses this generation/shuffle path; persist slot ordering and trainer counters. C1 records native behavior separately."
+    },
+    {
+      "source": "trl/trainer/grpo_trainer.py:1019-1070,1474-1509",
+      "finding": "_calculate_rewards maps None toNaN; rewards nansum(dim1) can silently produce zero; groups use contiguous G, sample std plus1e-4.",
+      "design": "G4 Pending must throw before any reward tensor/advantages and outside stock train. Never return None/NaN/partial list. Compare independent advantage construction against actual happy-path result, not supplied-only advantage fixtures."
+    },
+    {
+      "source": "trl/trainer/grpo_trainer.py:1312-1349,1350-1482",
+      "finding": "_generate mutates token metrics before reward resolution; generation/scoring does no-grad policy/reference forwards before rewards. Conversational completion processing may pop assistant prefix.",
+      "design": "Text-only immutable plain prompts first; record generation metrics once in rollout artifact, not committed data advancement. Avoid helper _generate for C2 durable generation or snapshot/restore its counters; call provider without hidden metric mutation. Compute/reuse old/ref stats before post-rollout RNG freeze. Do not use callbacks alone as a barrier."
+    },
+    {
+      "source": "trl/trainer/grpo_trainer.py:1413-1475,1642-1742",
+      "finding": "Native aligned oneiteration/oneaccumulation uses oldlogpsNone -> current.detach; beta reference disables adapters; grpo sequence-average loss normalized by current accumulation.",
+      "design": "Persist actual no-grad old-policy logps/reference stats with original tokens. In deterministic dropout0 oneiteration compare explicit old vs native None ratio1 equivalence; synthetic .6/1.4 oldratio fixtures are numerical tests only, not genuine synchronous sampling. Compare full-softmax selected logps/independent every-adapter gradients."
+    },
+    {
+      "source": "transformers/trainer.py:2618-2621,2674,2731-2757,3981-4072",
+      "finding": "Stock loop fetches batch before training_step; sets accumulation count; training_step calls _prepare_inputs then backward; optimizer/scheduler/global_step follow with callbacks.",
+      "design": "No callback-only claim. C2 manual indexed outer loop disables prefetch/workers and calls training_step only after durable fullready barrier. C1 tests actual train path separately; neither implies unsupported private-loop resume."
+    },
+    {
+      "source": "transformers/trainer.py:3312-3370;trl/trainer/grpo_trainer.py:1837",
+      "finding": "Native checkpoint writes model then optimizer/scheduler/RNG/trainer files sequentially; GRPO wraps with model card. No all-files transactional manifest.",
+      "design": "C2 own bounded immutable local transaction; do not infer atomic checkpoint or rollout replay from stock save/resume."
+    }
+  ],
+  "RNG_and_cursor_contract": {
+    "pre_generation": "Before actual generation persist pristine parent checkpoint pointer, exact input selection, Python/NumPy/Torch CPU RNG and every explicitly used generator state, sampler seed/counters/cursor and nextupdate ID. Base/model/tokenizer construction consumes RNG; rebuild first, then restore recorded state.",
+    "post_rollout": "Persist BOTH pre-generation and post-rollout states, seed/counter and fullB original token/raw/termination/mask data before reward work. Post-rollout freeze occurs after any permitted no-grad old/ref computation; dropout0 makes it RNG-neutral but assert this. Actual generation must change/consume RNG normally; no cross-generation no-change assertion.",
+    "pending": "Require bitwise equality to post-rollout training RNG, tensors, optimizer, scheduler, all actually used generator states and finite cursor/step counters after each Pending. No advantage construction/backward/clip/zero_grad/step/scheduler/training_step/nextdata fetch. G4 ledger/diagnostic time may advance but must not borrow training RNG. No hidden random update IDs; deterministic names or separate non-training source.",
+    "resume": "Restore verified parent/base/adapter and optimizer/scheduler, then exact post-rollout RNG and cursors. Load original tokens/masks/raw directly; decoding may verify bytes but no retokenization/regeneration as authority. Compare full final Python/NumPy/Torch/usedgenerator state, optimizer, scheduler, model, cursors/counters and nextupdate actual sampled tokens with uninterrupted flow.",
+    "copy_isolation": "Every optimizer/scheduler/RNG container loaded into each branch is deeply copied and saved checkpoint guard recursively compared after every branch. Fresh-process tests reconstruct pristine tiny base from frozen config+initialization seed and verify exact base tensor digest; never retain pristine base in parent memory as recovery authority."
+  },
+  "durable_artifact_protocol": {
+    "state_machine": [
+      "PARENT_COMMITTED",
+      "GENERATION_INTENT",
+      "ROLLOUT_DURABLE",
+      "REWARDS_READY",
+      "STEP_INTENT",
+      "POST_STAGING",
+      "COMMITTED"
+    ],
+    "root": "Fresh owned local directory, no symlinks/overwrite; exact whitelist/size/hash/closed-version validation and single-writer fenced lock. No modifications to G2/G3/G4 schemas.",
+    "pre_update": "Durable immutable parent model+optimizer+scheduler+state checkpoint, both RNG boundaries and sampler metadata, fullB rollout/token stats, G4 snapshot expectation and artifacts. Old/ref stats, rng-bundle and sampler-bundle use existing3 G4 ArtifactRef roles; token/fullrollout manifest pinned in header.run_metadata_json.",
+    "publication": "Persist files via exclusive tmp writes+fsync; canonical manifest last inside staged bundle; fsync directory; rename to unique content/transaction-addressed final bundle and fsync parent. Append/exclusively publish atomic commit record containing parent/update/batch/sealed-vector/postmanifest hashes and logical nextstep/cursor; fsync its parent. Stable head advances only from verified committed chain, not highest filename. Reference/pointer is recoverable metadata, never independent authority.",
+    "cross_database": "G4 sealed vector is immutable precondition; reward DB may be ahead of training commit. No atomic transaction across filesystem and reward DB claimed. Reconcile by exact hashes/idempotent parent/update binding. Commit-record-before-status/ack gap repairs status only; never reapply committed step.",
+    "crash_recovery": "If no training commit, restore pre-update parent + post-rollout RNG and exact originals/sealed vector, quarantine uncommitted staged/post files and recompute optimizer path. Physical backward/step may repeat; one durable logical committed child per parent/update is the only claim. If commit exists validate/load post bundle and never reapply this update. Missing/corrupt required pre/post/seal/lineage fails closed; no heuristic newestcheckpoint fallback.",
+    "incomplete_generation": "Crash before fullB rollout durable is explicit incomplete-generation stop, no judge/reward and no claim of saved originals. Automatic resampling/replacement is unsupported in first harness.",
+    "storage_bounds_proposal": {
+      "JSON_per_file_bytes": 1048576,
+      "tensor_file_bytes": 33554432,
+      "checkpoint_files_max": 16,
+      "checkpoint_bundle_bytes": 67108864,
+      "rollout_bundle_bytes": 2097152,
+      "slots_max": 8,
+      "prompt_tokens_max": 1024,
+      "completion_tokens_max": 256,
+      "token_integer": "closed finite nonnegative vocab-bounded int; bool/float invalid"
+    },
+    "deserialization": "Only own trusted finite closed-schema artifacts; safetensors for adapter/base arrays or weights_only=True tensor/container payload with post-load shape/dtype/finite/key/size checks; no arbitrary pickle classes/code/import. Hashes and physical byte bounds checked first. Python/NumPy RNG encoded as closed primitive schemas with tensor/array shape limits. No arbitrary checkpoint paths supplied by persisted metadata."
+  },
+  "minimal_acceptance_cases": [
+    "Environment preflight49pinnedCPUwheels/current58corewheel; source hashes, CUDA-1/use_cpu and torch.cuda.is_initialized=False before/after; no network/realweights; reject unsupported config before run.",
+    "C1 actualTrainer.train two steps with actual tiny sampling and honest formatinvalid0, allBbefore reward; record returned masks/IDs/metrics/globalstep/optimizer/scheduler. May be constant, no spurious gradient claim.",
+    "C2 known software valid finals through formatG4 plus mocked responses produce genuine varied sealedvector, nonzero finite adaptergradient/update; invalid fourthslot forced0 without transport; wrongoriginal/policy/tokenbytes/masks/hash rejected.",
+    "Independent group mean/sample std+1e-4, multiK adjacency and slot permutation negative; constantgroups beta0 give exactzero advantages/loss/gradient. Ready constantgroups are retained, never resampled; optimizer state/momentum may still move parameters, so do not assert universal no-update. Constantgroups beta>0 may retain nonzero KL gradient.",
+    "Full-softmax independent loss/alladaptergradients with lengths3/2/4/1 and synthetic ratios.6/1.4; beta0/.04, nonzeroKL, clipping bothsigns; frozen base/ref logps unchanged. Existing tolerances loss atol1e-7/rtol1e-5, gradients atol2e-6/rtol2e-4 prospectively; exact equality for boolean/counters/zero controls.",
+    "EOS inclusive mask/padding/earlyEOS/length truncation roundtrip and actual truncated flag bound; G4 truncationinvalid still0. Empty/allmasked completions retained as invalid originals but explicitly unsupported training-mask case halts update, no drop/resample or denominator fantasy.",
+    "B8 K2G4 barrier: sevenready onePending produces no numeric vector/backward/step/dataadvance, including storage-fault path and unknownintent defaultstop. Same frozen postrollout RNG/cursors after repeated Pending and freshprocess resume; no generationcalls on replay. Cacheonly mode no SQLwrites/transport and requires existing sealedvector.",
+    "Freshprocess crash injection after fullrollout publish, G4ready, STEP_INTENT, backward, optimizerstep, schedulerstep, postfilesbeforecommit and commitbeforestatus/ack. Compare committed child, allstate and next2updates to uninterrupted. Record physicalexecution attempt counts separately from logicalcommit count.",
+    "Tampered/missing optimizer or actually-used RNG, wrongbase/config/reference/policy/update/lineage/rewardseal, truncatedmanifest/tensor, duplicateJSONkeys, fileoversize/symlink and concurrentparent conflict reject. Negative numerical branches intentionally omitting optimizer/RNG demonstrate divergence without corrupting shared checkpoint; never accepted as resumable positives.",
+    "Restart repeat loads completed update as historical committed state, no regeneration/rewardrequery/optimizer replay; all intermediate failures and quarantine inventories retained, accepted58sources/envs unchanged."
+  ],
+  "unsupported_initial_features": [
+    "Stock Trainer.train transactional pause/resume or resume_from_checkpoint recovery claim",
+    "GPU/BF16/FP16/quantizedweights/GradScaler",
+    "Distributed/DDP/FSDP/DeepSpeed/accelerator sharding or async/vLLM/speculation",
+    "Accumulation>1,steps_per_generation>1,num_iterations>1,multiple update owners",
+    "Multimodal/conversational mutable prompt processing/packed sequences",
+    "Dataloader workers/prefetch/streaming dataset/automatic skip-data resume",
+    "Compiled/Liger/fusedloss/entropyfilters/sequenceimportance/alternative GRPO losses",
+    "Live judges or private reference fallback; production datasets/actual policy weights",
+    "Nonzero training dropout in first transaction profile (separate reviewed stochastic extension if needed)",
+    "Exactly-once physical optimizer execution, external provider execution, filesystem-wide/distributed durability or scientific RL claims"
+  ],
+  "gates": [
+    "PM/science discuss and freeze this proposal plus explicit optimizer defaults, exact bounded checkpoint schema, tokenizer and crashmatrix before implementation. This file does not authorize implementation.",
+    "Review standalone harness source/private-hook assumptions and test-only scripted generation before CPU execution; preserve all baselines.",
+    "Only after scoped CPU evidence is audited may narrow CPUcompatibility/recovery software acceptance be considered. T7andT9GPU/model/recovery acceptance, realjudge calibration/training and publication remain separate; GPUwaits useravailability.",
+    "S2design review takes priority when available; no productionrole access or fixture materialization in this work."
+  ],
+  "activity": {
+    "new_design_only": true,
+    "implementation_or_model_execution": false,
+    "production_rows": false,
+    "GPU_or_HTTP": false,
+    "accepted_source_or_env_edits": false
+  }
+}

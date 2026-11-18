@@ -1,0 +1,407 @@
+{
+  "schema_version": 1,
+  "scope": "Synthetic byte/layout vectors only; no tensor runtime/model",
+  "parser_design_sha256": "db3a9272731f85c67a3b8625297d5cfa659ef206056aaa733634033d734d74ab",
+  "parent_design_sha256": "ea4ed67af74d19c4e5c8d5500ff604aced7736e14d2586b210a9bd7b59a89ffc",
+  "preparation_source_sha256": "077eb8a37918b1aab5fafcded632aac78866cd0093c02055eb99627c4cb1a7ef",
+  "vectors": [
+    {
+      "name": "same_values_order_a",
+      "path": "artifacts/t9-cpu-recovery/tensor-reference-v1/same_values_order_a.safetensors",
+      "bytes": 152,
+      "sha256": "1042d7205ce40e09b7961850de4780e82422f102a0a442950ad95e22f67bbfda",
+      "expected_layout": {
+        "protocol": "t9cpu-tensor-layout-v1",
+        "purpose": "synthetic_parser_test",
+        "role": "synthetic",
+        "tensors": [
+          {
+            "name": "alpha",
+            "dtype": "F32",
+            "shape": [
+              2
+            ],
+            "value_rule": "finite",
+            "exact_step": null,
+            "zero_ranges": []
+          },
+          {
+            "name": "mask",
+            "dtype": "I64",
+            "shape": [
+              2
+            ],
+            "value_rule": "binary_mask",
+            "exact_step": null,
+            "zero_ranges": []
+          }
+        ],
+        "equal_pairs": [],
+        "logical_step": null,
+        "B": null,
+        "P": null,
+        "C": null,
+        "generation_mode": null
+      },
+      "expected_accept": true,
+      "expected_semantic_sha256": "dad47cf586937d72e8a1bd0758e47cba8d4edf7fd7d7d3e4b27711d529240e65",
+      "rejection_class": null
+    },
+    {
+      "name": "same_values_order_b",
+      "path": "artifacts/t9-cpu-recovery/tensor-reference-v1/same_values_order_b.safetensors",
+      "bytes": 152,
+      "sha256": "7418404deb44f9dfcae83f939706a17ad6ec55bf57c284f7e1c581a4d632f298",
+      "expected_layout": {
+        "protocol": "t9cpu-tensor-layout-v1",
+        "purpose": "synthetic_parser_test",
+        "role": "synthetic",
+        "tensors": [
+          {
+            "name": "alpha",
+            "dtype": "F32",
+            "shape": [
+              2
+            ],
+            "value_rule": "finite",
+            "exact_step": null,
+            "zero_ranges": []
+          },
+          {
+            "name": "mask",
+            "dtype": "I64",
+            "shape": [
+              2
+            ],
+            "value_rule": "binary_mask",
+            "exact_step": null,
+            "zero_ranges": []
+          }
+        ],
+        "equal_pairs": [],
+        "logical_step": null,
+        "B": null,
+        "P": null,
+        "C": null,
+        "generation_mode": null
+      },
+      "expected_accept": true,
+      "expected_semantic_sha256": "dad47cf586937d72e8a1bd0758e47cba8d4edf7fd7d7d3e4b27711d529240e65",
+      "rejection_class": null
+    },
+    {
+      "name": "empty_genesis_optimizer",
+      "path": "artifacts/t9-cpu-recovery/tensor-reference-v1/empty_genesis_optimizer.safetensors",
+      "bytes": 16,
+      "sha256": "9bbcbf73561f6bc5d0a17ea6a2081feed2d1304e87602d8c502d9a5c4bd85576",
+      "expected_layout": {
+        "protocol": "t9cpu-tensor-layout-v1",
+        "purpose": "prospective_tiny",
+        "role": "optimizer",
+        "tensors": [],
+        "equal_pairs": [],
+        "logical_step": 0,
+        "B": null,
+        "P": null,
+        "C": null,
+        "generation_mode": null
+      },
+      "expected_accept": true,
+      "expected_semantic_sha256": "cc35ae44c7a0875d7130fb010488115dba13fa0137e5837d1370d0382b89febb",
+      "rejection_class": null
+    },
+    {
+      "name": "scalar_step_two",
+      "path": "artifacts/t9-cpu-recovery/tensor-reference-v1/scalar_step_two.safetensors",
+      "bytes": 68,
+      "sha256": "d28c2e8a3be1f30750538b7ffefa9ad1b9c3367100a0f15f33ea5bd69a1dd233",
+      "expected_layout": {
+        "protocol": "t9cpu-tensor-layout-v1",
+        "purpose": "synthetic_parser_test",
+        "role": "synthetic",
+        "tensors": [
+          {
+            "name": "step",
+            "dtype": "F32",
+            "shape": [],
+            "value_rule": "exact_step",
+            "exact_step": 2,
+            "zero_ranges": []
+          }
+        ],
+        "equal_pairs": [],
+        "logical_step": null,
+        "B": null,
+        "P": null,
+        "C": null,
+        "generation_mode": null
+      },
+      "expected_accept": true,
+      "expected_semantic_sha256": "561a4ebf93c5c28a0ba80229344c53e4dd5064407ab8b7ff93bec58d5086ab2e",
+      "rejection_class": null
+    },
+    {
+      "name": "nan_value",
+      "path": "artifacts/t9-cpu-recovery/tensor-reference-v1/nan_value.safetensors",
+      "bytes": 152,
+      "sha256": "f89f38a98ad9b3376fdd1f24f2aa96d9eef99a35d856986ccc93f39c1aa9813a",
+      "expected_layout": {
+        "protocol": "t9cpu-tensor-layout-v1",
+        "purpose": "synthetic_parser_test",
+        "role": "synthetic",
+        "tensors": [
+          {
+            "name": "alpha",
+            "dtype": "F32",
+            "shape": [
+              2
+            ],
+            "value_rule": "finite",
+            "exact_step": null,
+            "zero_ranges": []
+          },
+          {
+            "name": "mask",
+            "dtype": "I64",
+            "shape": [
+              2
+            ],
+            "value_rule": "binary_mask",
+            "exact_step": null,
+            "zero_ranges": []
+          }
+        ],
+        "equal_pairs": [],
+        "logical_step": null,
+        "B": null,
+        "P": null,
+        "C": null,
+        "generation_mode": null
+      },
+      "expected_accept": false,
+      "expected_semantic_sha256": null,
+      "rejection_class": "nonfinite_value"
+    },
+    {
+      "name": "invalid_binary_mask",
+      "path": "artifacts/t9-cpu-recovery/tensor-reference-v1/invalid_binary_mask.safetensors",
+      "bytes": 152,
+      "sha256": "782c9abad3d44dfb2c57fd349132c02b7914b9b504640d80b9c4846b4bf1fc3e",
+      "expected_layout": {
+        "protocol": "t9cpu-tensor-layout-v1",
+        "purpose": "synthetic_parser_test",
+        "role": "synthetic",
+        "tensors": [
+          {
+            "name": "alpha",
+            "dtype": "F32",
+            "shape": [
+              2
+            ],
+            "value_rule": "finite",
+            "exact_step": null,
+            "zero_ranges": []
+          },
+          {
+            "name": "mask",
+            "dtype": "I64",
+            "shape": [
+              2
+            ],
+            "value_rule": "binary_mask",
+            "exact_step": null,
+            "zero_ranges": []
+          }
+        ],
+        "equal_pairs": [],
+        "logical_step": null,
+        "B": null,
+        "P": null,
+        "C": null,
+        "generation_mode": null
+      },
+      "expected_accept": false,
+      "expected_semantic_sha256": null,
+      "rejection_class": "value_range"
+    },
+    {
+      "name": "bool_dimension",
+      "path": "artifacts/t9-cpu-recovery/tensor-reference-v1/bool_dimension.safetensors",
+      "bytes": 152,
+      "sha256": "869415fee635bfd06305dd808ae872bbc242c8f227a4617af64ae51862d9cfcb",
+      "expected_layout": {
+        "protocol": "t9cpu-tensor-layout-v1",
+        "purpose": "synthetic_parser_test",
+        "role": "synthetic",
+        "tensors": [
+          {
+            "name": "alpha",
+            "dtype": "F32",
+            "shape": [
+              2
+            ],
+            "value_rule": "finite",
+            "exact_step": null,
+            "zero_ranges": []
+          },
+          {
+            "name": "mask",
+            "dtype": "I64",
+            "shape": [
+              2
+            ],
+            "value_rule": "binary_mask",
+            "exact_step": null,
+            "zero_ranges": []
+          }
+        ],
+        "equal_pairs": [],
+        "logical_step": null,
+        "B": null,
+        "P": null,
+        "C": null,
+        "generation_mode": null
+      },
+      "expected_accept": false,
+      "expected_semantic_sha256": null,
+      "rejection_class": "strict_header_type"
+    },
+    {
+      "name": "hole_in_payload",
+      "path": "artifacts/t9-cpu-recovery/tensor-reference-v1/hole_in_payload.safetensors",
+      "bytes": 156,
+      "sha256": "00f61209fc6f2bb3f934a7a8f038f73de164b3827ca184c3594efc8f2a4e63b4",
+      "expected_layout": {
+        "protocol": "t9cpu-tensor-layout-v1",
+        "purpose": "synthetic_parser_test",
+        "role": "synthetic",
+        "tensors": [
+          {
+            "name": "alpha",
+            "dtype": "F32",
+            "shape": [
+              2
+            ],
+            "value_rule": "finite",
+            "exact_step": null,
+            "zero_ranges": []
+          },
+          {
+            "name": "mask",
+            "dtype": "I64",
+            "shape": [
+              2
+            ],
+            "value_rule": "binary_mask",
+            "exact_step": null,
+            "zero_ranges": []
+          }
+        ],
+        "equal_pairs": [],
+        "logical_step": null,
+        "B": null,
+        "P": null,
+        "C": null,
+        "generation_mode": null
+      },
+      "expected_accept": false,
+      "expected_semantic_sha256": null,
+      "rejection_class": "payload_partition"
+    }
+  ],
+  "semantic_order_a_and_b": [
+    {
+      "name": "alpha",
+      "dtype": "F32",
+      "shape": [
+        2
+      ],
+      "data_sha256": "0cd40d287b3669a987311a242f957a55c86c626a988a6f0136e0b627684c9fdb"
+    },
+    {
+      "name": "mask",
+      "dtype": "I64",
+      "shape": [
+        2
+      ],
+      "data_sha256": "4cbbd8ca5215b8d161aec181a74b694f4e24b001d5b081dc0030ed797a8973e0"
+    }
+  ],
+  "prospective_named_keys_shapes": {
+    "base.safetensors": {
+      "model.embed_tokens.weight": [
+        101,
+        32
+      ],
+      "model.norm.weight": [
+        32
+      ],
+      "lm_head.weight": [
+        101,
+        32
+      ],
+      "model.layers.0.self_attn.q_proj.weight": [
+        32,
+        32
+      ],
+      "model.layers.0.self_attn.k_proj.weight": [
+        16,
+        32
+      ],
+      "model.layers.0.self_attn.v_proj.weight": [
+        16,
+        32
+      ],
+      "model.layers.0.self_attn.o_proj.weight": [
+        32,
+        32
+      ],
+      "model.layers.0.self_attn.q_norm.weight": [
+        8
+      ],
+      "model.layers.0.self_attn.k_norm.weight": [
+        8
+      ],
+      "model.layers.0.mlp.gate_proj.weight": [
+        64,
+        32
+      ],
+      "model.layers.0.mlp.up_proj.weight": [
+        64,
+        32
+      ],
+      "model.layers.0.mlp.down_proj.weight": [
+        32,
+        64
+      ],
+      "model.layers.0.input_layernorm.weight": [
+        32
+      ],
+      "model.layers.0.post_attention_layernorm.weight": [
+        32
+      ]
+    },
+    "adapter.safetensors": {
+      "base_model.model.model.layers.0.self_attn.q_proj.lora_A.default.weight": [
+        2,
+        32
+      ],
+      "base_model.model.model.layers.0.self_attn.q_proj.lora_B.default.weight": [
+        32,
+        2
+      ],
+      "base_model.model.model.layers.0.self_attn.v_proj.lora_A.default.weight": [
+        2,
+        32
+      ],
+      "base_model.model.model.layers.0.self_attn.v_proj.lora_B.default.weight": [
+        16,
+        2
+      ]
+    }
+  },
+  "named_layouts_sha256": "d87643f8ede69b483d3797e54048a77c1e39baed37474918b300e174709f8cd1",
+  "actual_model_layout_compatibility": false,
+  "model_GPU_calls": 0,
+  "production_rows": false
+}

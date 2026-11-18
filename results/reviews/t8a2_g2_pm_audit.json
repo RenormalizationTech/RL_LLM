@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "environment": "/home/angkunwu/Documents/RL_LLM/.venv-t8a2-g2-core",
+  "zero_is_ready_and_reusable": true,
+  "duplicate_prefixes_share_one_charge": true,
+  "cache_only_no_application_writes": true,
+  "missing_cache_no_file_created": true,
+  "unknown_blocks_restart_and_new_parent": true,
+  "oversized_envelope_never_ready": true,
+  "diagnostic_raw_and_record_exact_sizes": [
+    60000,
+    65536
+  ],
+  "maximum_admitted_raw_cache_replay": 32768,
+  "success_update_rejected": true,
+  "production_rows_read": false,
+  "new_physics_groups": 0,
+  "model_calls": 0,
+  "source_sha256": "90a720d3ad87c78d462590cc1dfbff17569de20d9d599c874759a6d3701824e1"
+}

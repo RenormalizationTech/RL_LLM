@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "decision": "authorize local CPU-only standalone staging tool and synthetic tests",
+  "science_review_sha256": "cb1b3ae50f53f63e4fd9d5cc618a5c2a32dcdc63a28b7bc043b1adf739eb6f83",
+  "design_sha256": "3993ef7012a61f5449df655df04b4b1a9db0b65b8024f2a071c2c7c908e9a664",
+  "limits": {
+    "manifest_bytes": 262144,
+    "metadata_bytes": 1048576,
+    "adapter_bytes": 2147483648,
+    "copy_chunk_bytes": 1048576,
+    "LoRA_rank_max": 256,
+    "target_modules_max": 64,
+    "target_module_ascii_bytes_max": 128
+  },
+  "scope": "No HF imports/network/credentials/real trained artifacts/model loading or upload. Keep accepted package modules/tests/envs untouched; local_staging_only never release readiness.",
+  "conditions": [
+    "Freeze finite numeric size/stream bounds in initial implementation/source or explicit config before any real artifact staging; test exact and one-over. Routine suggested defaults: manifest256KiB, each text/JSON metadata1MiB, adapter2GiB, copy chunk1MiB, with finite rank/target-list/string bounds. These are review suggestions, not values already specified by the design; record chosen values and unsupported-feature policy for final audit.",
+    "Inspect symlink components with lstat before resolving; resolving first can erase evidence of symlinks. Reject equal/nested/aliased directory relationships before destination creation. Use explicit names and regular no-follow/exclusive handles, not recursive copy/globs.",
+    "Treat no additional PEFT state as a checked feature policy: test bias=all/lora_only, modules_to_save, DoRA/lora_bias/trainable-token or other unsupported state-bearing extensions; reject unsupported values clearly rather than assuming modules_to_save alone covers them. Preserve supported metadata bytes; no silent stripping or rewriting.",
+    "Revalidate copied hashes and exact manifest bytes, all7regular filenames and declared counts before success. A source/destination mutation observed during the deterministic test window must fail with retained partial evidence; copied bytes must match the reviewed manifest.",
+    "Keep local_staging_only status unconditional on success. Do not infer tensor integrity, scientific performance, provenance authenticity, license compliance, both-branch completion or Hub readiness from matching declared file hashes.",
+    "Threat model stays honest: lstat/no-follow and rehash guard common mistakes but do not prove security against malicious parent rename, hardlinks or mutation after the final check. Actual release requires exclusive custody and independent audit; no adversarial-race-proof claim.",
+    "Use dummy synthetic bytes only for tests, marked not trained/not uploaded. Verify no network/credential/base-loading code/imports. Staging report must be outside source and destination and itself exclusively created."
+  ]
+}

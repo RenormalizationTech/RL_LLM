@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "generator_version": "operator-python-mt19937-v1",
+  "seed": 20261119,
+  "count": 48,
+  "tasks": ["normal_order", "hp_plus", "hp_minus"],
+  "max_word_length": 4,
+  "max_input_terms": 2,
+  "coefficient_bound": 3,
+  "max_denominator": 4
+}

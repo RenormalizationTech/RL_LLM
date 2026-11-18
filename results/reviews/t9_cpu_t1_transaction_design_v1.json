@@ -1,0 +1,412 @@
+{
+  "DAG": {
+    "cycle_rule": "Resolve declared backward ObjectRefs only; detect visiting cycles, wrong kind/run/update/version, duplicate conflicting IDs and bounded fanout. A postcheckpoint produced_by references earlier prepared/intent/vector, not its future commit. Commit references post plus all original lineage. G4 header refers core raw/domain identity and parent; core and its leaves contain no G4/batch/expected.identity_json/prepared/intent/post/commit fields or hashes.",
+    "edges": {
+      "CommitRecord": "Parent/post checkpoint refs + prepared/core/G4expectation/sealedvector/intent refs + logical position. No own ID/head pointer.",
+      "G4header": "RolloutCoreManifest object_id/rawsha/bytes in exact run_metadata whitelist; prior parent checkpoint file SHA and policy identity; independent stats/RNG/sampler leaves.",
+      "G4snapshot": "Accepted build_snapshot of all original primitives and header, no prepared-update reference.",
+      "ParentCheckpointManifest": "Past produced_by prepared/intent/reward identities only for postcheckpoint; no future update. Genesis produced_by=null. Does NOT bind its own future commit.",
+      "PostCheckpointManifest": "Its own state leaves plus produced_by prepared+intent+sealedvector hashes, all earlier; no commit/head/directory/own ID.",
+      "PreparedUpdateManifest": "RolloutCoreManifest ref + G4snapshot/expectation leaves + parent ref, all earlier.",
+      "RolloutCoreManifest": "ParentCheckpointManifest; fixed config/tokenizer/source hashes and six own leaf file hashes only. No G4header/snapshot/batch/expectation/prepared/intent/post/commit ID or derivative anywhere.",
+      "StepIntent": "PreparedUpdateManifest ref and sealed G4 vector leaf SHA, parent/update/step.",
+      "nextupdate": "Next core may reference prior postcheckpoint and prior commit as past lineage through its parent metadata only if whitelisted; never changes a previously hashed object."
+    },
+    "logical_order": "Start only at externally trusted genesis. Derive s from validated unique commit chain, not directory sorting/manifest self-declared counters. Validate parent->core before deriving expected post cursor and validating child B2 checkpoint. Read-only never repairs HEAD or promotes a valid uncommitted post.",
+    "ordered": [
+      "trusted genesis/prior committed checkpoint",
+      "full original rollout core",
+      "G4 complete original snapshot+expectation",
+      "prepared update",
+      "genuine sealed vector+durable step intent",
+      "stable post-checkpoint",
+      "commit"
+    ]
+  },
+  "G4_authority": {
+    "actual_API": "Future adapter: RewardLedger.open(trusted_ledger_path, trusted_CacheLocation, global_cache_only=True); load_original(reconstructed SnapshotExpectation); resume(expectation,transport=None). All original IDs/parent/policy/batch/snapshot expected from independently rebuilt complete core. Compare exact original snapshot bytes and actual returned canonical CompleteRewardVector bytes.",
+    "custody": "Ledger/cache namespace and nofollow owned file identities are trusted controller bindings, not fields chosen by checkpoint. Recheck identities around proof reads. Public serialized proof receipts are audit evidence only and must be freshly revalidated on restart. This is cooperating-writer/same-account custody, not cryptographic authenticity against a hostile Python/FS adversary.",
+    "failure": "Actual unavailable format/cache proof, missing original or unsealed state =>non-numeric WAIT; corrupt sealed cardinality/identity/content or conflicting proof =>INTEGRITY_ERROR, never Pending/0. Genuinely executed score0 remains ready0; malformed admitted original zero only from current bound format-invalid proof; truncated/unavailable never guessed by T1.",
+    "freshness": "Source-pinned installed accepted58core and module origins; immutable registry-defined core handoff/wheel. Reparse canonical bytes into fresh accepted models, never caller-forged existing instances. Do not accept caller callbacks returning ready, caller ScoreValidation or a caller CompleteRewardVector as proof.",
+    "read_only": "No create/register/recover/seal/claim/attempt/send calls. Missing main DB does not get created; no immutable=1 with liveWAL. Existing SQLite-managed WAL/SHM bookkeeping allowed under accepted clarification. Current proof adapter MAY launch accepted bounded CPU format workers; read-only does not mean worker-free. Those tests/calls need separate approval; no worker/DB/core imports executed by this design task.",
+    "what_it_checks": "Accepted _drive checks sealed structural cardinality/order first; _validated_ready revalidates every current original via fresh bounded format proof. Judge-cache associations require actual G2 success lookup/executed raw outcome, codec/score anchors/spec+wire/currentrequest/immutable winning pointer+parent link. _sealed binds ticks/IDs/association set/content/seal. Use public API only, no private _sealed shortcut or handwritten SQL certificate."
+  },
+  "activity": {
+    "DB_or_worker_calls": false,
+    "GPU_API_or_production_access": false,
+    "accepted_source_changes": false,
+    "design_only": true,
+    "native_or_core_imports": false
+  },
+  "control_nodes": {
+    "checkpoint_leaves": [
+      "config.json",
+      "base.safetensors",
+      "adapter.safetensors",
+      "optimizer.safetensors",
+      "optimizer.json",
+      "scheduler.json",
+      "rng.json",
+      "cursor.json"
+    ],
+    "domains": "Exact rl-llm/t9cpu/{checkpoint|rollout-core|prepared-update|step-intent|commit}/v2 + literalNUL + raw canonical manifest, unchanged S0. Filenames/fields whitelists only; no recursive directory hashing, mutable HEAD/status/timestamps, own IDs or future-object-derived fields.",
+    "fields": {
+      "checkpoint": [
+        "schema_version",
+        "kind",
+        "run_id",
+        "logical_step",
+        "policy_snapshot_sha256",
+        "frozen_base_tensor_sha256",
+        "reference_tensor_sha256",
+        "files",
+        "produced_by"
+      ],
+      "commit": [
+        "schema_version",
+        "kind",
+        "run_id",
+        "update_id",
+        "parent_checkpoint",
+        "post_checkpoint",
+        "rollout_core",
+        "prepared_update",
+        "g4_snapshot_sha256",
+        "g4_expectation_sha256",
+        "reward_vector",
+        "step_intent",
+        "logical_step",
+        "committed_cursor_sha256"
+      ],
+      "prepared_update": [
+        "schema_version",
+        "kind",
+        "run_id",
+        "update_id",
+        "parent_checkpoint",
+        "rollout_core",
+        "g4_snapshot",
+        "g4_expectation",
+        "batch_sha256",
+        "policy_snapshot_sha256",
+        "logical_next_step"
+      ],
+      "rollout_core": [
+        "schema_version",
+        "kind",
+        "run_id",
+        "update_id",
+        "parent_checkpoint",
+        "policy_snapshot_sha256",
+        "config_sha256",
+        "tokenizer_sha256",
+        "source_sha256",
+        "generation_mode",
+        "K",
+        "G",
+        "files"
+      ],
+      "step_intent": [
+        "schema_version",
+        "kind",
+        "run_id",
+        "update_id",
+        "parent_checkpoint",
+        "prepared_update",
+        "reward_vector",
+        "logical_next_step"
+      ]
+    },
+    "intent_leaves": [
+      "reward-vector.json"
+    ],
+    "prepared_leaves": [
+      "g4-snapshot.json",
+      "g4-expectation.json"
+    ],
+    "rollout_leaves": [
+      "tasks.json",
+      "tokens.safetensors",
+      "completions.json",
+      "stats.safetensors",
+      "rng-boundaries.json",
+      "sampler-boundaries.json"
+    ],
+    "schema": "Exactly accepted S0 schema_version2/kind and fields below; recursive primitive/ref checks unchanged. ObjectRef={bytes,sha256,object_id}; FileRef={bytes,sha256}. Canonical ASCII sort_keys compact allow_nanFalse, duplicates/nonfinite/floats forbidden in control nodes."
+  },
+  "crash_acceptance": [
+    {
+      "case": "intent or partial rollout before complete core",
+      "expected": "STOP_INCOMPLETE_GENERATION, preserve partial bytes/parent, zero reward/training/re-generation and zero new commit for failed original. Readonly recovery audit may confirm stop. NOT required/allowed to finish3updates.",
+      "points": [
+        "01",
+        "02"
+      ]
+    },
+    {
+      "case": "published full core before G4 metadata or Pending",
+      "expected": "Resolve from saved originals only. Missing association/ready proof waits; future authorized writable metadata bridge may finish without generation. While Pending no advancement/numeric vector. Once genuine ready+intent complete, recover3logical updates in comparative campaign.",
+      "points": [
+        "03",
+        "04"
+      ]
+    },
+    {
+      "case": "sealed vector/intent/backward/optimizer/scheduler/uncommitted post gaps",
+      "expected": "Publish missing intent only through explicit writer ifneeded; restore committed parent+post-rollout bytes and recompute. Physical work may repeat, one durable logical commit. Compare3committed updates/full states/next actual sampled IDs against uninterrupted.",
+      "points": [
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11"
+      ]
+    },
+    {
+      "case": "commit durable before HEAD/status/ack",
+      "expected": "Load committed child; NO replay of completed update. Derived metadata repair only authorized writer; remaining updates finish3, exact full states/next sample equality.",
+      "points": [
+        "12"
+      ]
+    }
+  ],
+  "created_utc": "2026-11-18T10:27:44.731204+00:00",
+  "hash_projections": {
+    "G4_artifact_refs": "Exactly old_policy_stats->stats.safetensors, rng->rng-boundaries.json, sampler->sampler-boundaries.json, each actual raw SHA/count. No redefinition of accepted G4 canonical batch digest.",
+    "G4_batch": "Call accepted build_snapshot on all B primitives, which reconstructs canonical reward-batch-input-v1 projection including identity_without_batch/task/request/raw length+SHA/truncated. All nested batch-dependent packets/hashes/expected.identity_json excluded by accepted whitelist. Compare serialized snapshot+expectation byte-for-byte to prepared leaves.",
+    "G4_run_metadata_keys": [
+      "harness_protocol",
+      "generation_mode",
+      "rollout_core_object_id",
+      "rollout_core_file_sha256",
+      "rollout_core_bytes",
+      "config_sha256",
+      "tokenizer_sha256",
+      "source_sha256"
+    ],
+    "file_ref": "SHA256 exact admitted raw bytes + exact bytes count; hash all checkpoint8 leaves before any actual leaf decoding, per B2.",
+    "policy_snapshot": "Unchanged SHA256(t9cpu-policy-state-v1\\0 + canonical({config_sha256:actual config rawFileSHA,base_tensor_sha256:validated neutral base semanticSHA,adapter_tensor_sha256:validated neutral adapter semanticSHA})). Base/reference pristine38a022...; source/runtime/mode differences remain bound by actual config bytes.",
+    "profile_context": "Accepted B1 exact protocol/mode/K/source_sha256/runtime_sha256 projection and domain, unchanged.",
+    "reward_vector": "Only accepted actual read-only ledger result; compare canonical model_bytes(vector) exactly to reward-vector leaf. Self-consistent content_sha/seal_id or bare ticks never suffice.",
+    "source_sha256": "Proposed frozen SHA256(t9cpu-source-claims2048-v1\\0 + canonical({source_sha256:full profile source map,runtime_sha256:full profile runtime map,core_handoff_sha256:trusted immutable core handoff rawSHA})). No live directory or mutable status.",
+    "state_context": "Accepted B2 exact protocol/phase/logical_step/full profile_context/decoded canonical expected_cursor projection and domain, unchanged.",
+    "tokenizer_sha256": "Accepted B1 canonical tokenizer metadata SHA, not a guessed backend path or a re-tokenized completion. Future native source gate verifies actual tokenizer against it."
+  },
+  "input_sha256": {
+    "artifacts/t9-cpu-recovery/b1-implementation/handoff.json": "be1057352da46b9cf60bab6806aa62ea452025d19aebda9c58d05baf29d21a83",
+    "artifacts/t9-cpu-recovery/b1-implementation/source-review-v1/tests/test_t9_cpu_profile_2048.py": "170b7cc02888195c6a789442e8270aa75802bd4de0d899428b4d58ab937b0963",
+    "artifacts/t9-cpu-recovery/b1-implementation/source-review-v1/tests/test_t9_cpu_token_bytes_2048.py": "67a1d296a8a17d0eface8dfea2117115525f8211638010402627532aab342fb9",
+    "artifacts/t9-cpu-recovery/b1-implementation/source-review-v1/tools/t9_cpu_recovery/profile_2048.py": "f3b007a0be26155bad93d5eba160ed4524723148cc4091a01051ddb15d96f677",
+    "artifacts/t9-cpu-recovery/b1-implementation/source-review-v1/tools/t9_cpu_recovery/token_bytes_2048.py": "46d7c6caf91569afa4a9111ac56d92e62500e86044ec44e7ff11853d68aa363e",
+    "artifacts/t9-cpu-recovery/b2-implementation/handoff.json": "1783478a27b5f40d93fa2646b5e268b4910840a6e5773a02a8dfd6222463ab48",
+    "artifacts/t9-cpu-recovery/b2-implementation/source-review-v1/tests/test_t9_cpu_checkpoint_bytes_2048.py": "1efeb1ca915f7210a565161b0639c9ca8752b9e93385259549144c0bde12a105",
+    "artifacts/t9-cpu-recovery/b2-implementation/source-review-v1/tests/test_t9_cpu_state_bytes_2048.py": "caec8c3028153462b5e64a6139d8ceb01b4b316990c4e6641c79070de093afd3",
+    "artifacts/t9-cpu-recovery/b2-implementation/source-review-v1/tools/t9_cpu_recovery/checkpoint_bytes_2048.py": "5e9fab93f366a48417f592f4388c7d7bd6e7c1d9e09f208525c22146cb2555f0",
+    "artifacts/t9-cpu-recovery/b2-implementation/source-review-v1/tools/t9_cpu_recovery/state_bytes_2048.py": "2ac33ee3e6f79833ec12a74a7ce0613d7594010e5fb0542a00a0f7371729efce",
+    "artifacts/t9-cpu-recovery/c1-worker-implementation/handoff-v5.json": "8674738099ffb915ec354fc0a7760b18f91af6bddb294e4e72bbb72d76a825d2",
+    "artifacts/t9-cpu-recovery/c1-worker-implementation/source-final-serializer-v2/tests/test_t9_cpu_c1_metadata.py": "b688d184705db1240e3e502aac6c6e8daa90f71e694a491f99c485b4c96b9a4a",
+    "artifacts/t9-cpu-recovery/c1-worker-implementation/source-final-serializer-v2/tests/test_t9_cpu_c1_supervision.py": "342f0cdab775e74d88f264d8915c7ed8b1612cce3d055a7c41c61843be1094a3",
+    "artifacts/t9-cpu-recovery/c1-worker-implementation/source-final-serializer-v2/tools/t9_cpu_recovery/c1_trainer_probe.py": "b334d41e99ae26994b3d22ebe6c481bd2f555e7ec984777d17bd24d4e53c500e",
+    "artifacts/t9-cpu-recovery/c1-worker-implementation/source-final-serializer-v2/tools/t9_cpu_recovery/run_c1_trainer_probe.py": "edd85ac2e1f03ba130d90097a139104e786cc3b704bedb2042dd326d4c786a77",
+    "results/reviews/t9_cpu_b1_acceptance.json": "0456a72d5a8f3166d35ae9d757f98d13de350e22cdd4f6915e2b4c02eb096d01",
+    "results/reviews/t9_cpu_b2_acceptance.json": "02f0f66bed95cf8b24e343c694d534b0efab3e8555ad5a5a0c3bed0d3784b3df",
+    "results/reviews/t9_cpu_c2_c3_extension_design_v2.json": "5470e39c04517567d02f3f5b958d8aed899888575e3412fca4e2e5ce15a4314d",
+    "results/reviews/t9_cpu_s0_acceptance.json": "2af4a2b0ecdd63ce5c28ba950ebe139862ac0f6ec85ea52f54a17f840cbfd188",
+    "results/reviews/t9_cpu_s1a_acceptance.json": "8a727c80b9216972b23ba540988fa87ce06988403ddfc6f08b22d963a934d5b2",
+    "results/reviews/t9_cpu_s1b_acceptance.json": "362a380cb7e950dbe435c36a0274d032e8799cc5e7ee38382dad3e53fe1d78c0",
+    "results/reviews/t9_cpu_s1c_acceptance.json": "9e128151e0b3bb24c71526936d0a460c1c68439fb3920125e77363cdda2d8479",
+    "results/reviews/t9_cpu_s1d_acceptance.json": "00ec53aa09410dfe36f945703b510f57102d3de5fc2ec37087502ae76f404c45",
+    "results/reviews/t9a_cpu_compatibility_recovery_design_v2.json": "fdc2849e608ffff7db9d415535cf51743c238cd5c1fafc2e9fea2d2f963154f2",
+    "src/cmt_rl/judge_backend.py": "5fee509953778a5fb335093b1b6dcaa4abc913a234b55ed42ef6bc95cc5af03c",
+    "src/cmt_rl/judge_cache.py": "dc927ba2279c980dc9f051b60515d1b98c3a8f2cf9852c0df40f5a8d0a643639",
+    "src/cmt_rl/judge_store.py": "d8777d9666606faea914889fbfd0634cf5f0e2762b038dc5834938e93041b7e8",
+    "src/cmt_rl/reward_ledger.py": "8fec20ae0514f49a449af22737874cfdecb892fa945a27442b160b3685388b6a",
+    "src/cmt_rl/reward_ledger_contracts.py": "8c248f16bbc4914fefcc0085593b360bcdf30ebf4b9b3ff32bc46e2fba8c4e2c",
+    "src/cmt_rl/reward_ledger_store.py": "03613af7b947dcb9a0217ade7d32e5bf1e548641115cd5a556c709cd06a8dfe9",
+    "tools/t9_cpu_recovery/artifacts.py": "2fa39af2a1c5c3dd373b608877a9cf3a5877321832cc2ee7962a0c791960a159",
+    "tools/t9_cpu_recovery/contracts.py": "d5de3feffcb97a5d1d67923f9863e0cea84cbcfd61b6f6275934983142e68296"
+  },
+  "new_closed_original_records": {
+    "completions.json": {
+      "fields": [
+        "schema_version",
+        "kind",
+        "slots"
+      ],
+      "kind": "t9cpu_completions_v3",
+      "rules": "Directly match B1 original rectangular/effective IDs/masks/raw text. generated_length means active prefix length including first EOS, NOT rectangle C or text bytes. EOS-only empty text remains a captured original. Only eos|length allowed; short noEOS/zero-width/allmasked unsupported, not repaired/appended/retokenized. Truncated bool exact, length only at declared8/256cap.",
+      "schema_version": 3,
+      "slot_fields": [
+        "slot_index",
+        "raw_ascii",
+        "truncated",
+        "termination",
+        "generated_length"
+      ]
+    },
+    "generation_intent": {
+      "fields": [
+        "schema_version",
+        "kind",
+        "run_id",
+        "update_id",
+        "parent_checkpoint",
+        "profile_context_sha256",
+        "config_sha256",
+        "policy_snapshot_sha256",
+        "tokenizer_sha256",
+        "source_sha256",
+        "generation_mode",
+        "K",
+        "G",
+        "reserved_indices",
+        "pre_generation_rng_ref"
+      ],
+      "kind": "t9cpu_generation_intent_v1",
+      "location": "owned attempt namespace outside S0 STORE.json root, exclusive intent before generation",
+      "rules": "No future core/snapshot/batch hash. Deterministic logical IDs; diagnostic physical PID/time outside identity. Pre-generation RNG bytes separately durable. No complete core for this original =>STOP_INCOMPLETE_GENERATION, never regenerate.",
+      "schema_version": 1
+    },
+    "rng-boundaries.json": {
+      "fields": [
+        "schema_version",
+        "kind",
+        "pre_generation",
+        "post_rollout"
+      ],
+      "kind": "t9cpu_rng_boundaries_v3",
+      "rules": "Both full RNGv3 objects, validated via B2 using stable_s pre and rollout_reserved_s post expected contexts. Pre matches parent RNG at generation boundary; post is captured after actual old/ref stats. Do not infer draw count or enforce equality/no-change from syntax.",
+      "schema_version": 3
+    },
+    "sampler-boundaries.json": {
+      "fields": [
+        "schema_version",
+        "kind",
+        "pre_generation",
+        "post_rollout",
+        "reserved_indices",
+        "next_commit_cursor"
+      ],
+      "kind": "t9cpu_selection_boundaries_v3",
+      "rules": "Pre/post full cursorv3; reserved_indices exact K copies of fixed schedule[s]=0, not a shuffling RNG. Next_commit_cursor is planned stable_s+1 with independently derived token total; no authority until durable commit. Filename/accepted G4 artifact role remains sampler; no fake Generator state.",
+      "schema_version": 3
+    },
+    "tasks.json": {
+      "fields": [
+        "schema_version",
+        "kind",
+        "slots"
+      ],
+      "kind": "t9cpu_tasks_v3",
+      "rules": "Exact B=K*4 positional slots/unique slot-request-sample IDs; contiguous distinct runtimegroups, identical actual public problem/promptUTF8/answercontract per group. Runtime group differs from leakage group. Exact approved software task/provenance bytes only. Fresh accepted closed PublicTask/FormatRequest parsing, no private reference/oracle/role loader.",
+      "schema_version": 3,
+      "slot_fields": [
+        "slot_index",
+        "update_id",
+        "slot_id",
+        "request_id",
+        "problem_id",
+        "group_id",
+        "sample_id",
+        "public_task",
+        "format_request",
+        "dataset_leakage_group_id"
+      ]
+    },
+    "token_stats": "Unchanged accepted B1 typed contexts/strict keysets/layouts/ranges/offsets/finite/masks plus semantic prompt/raw binding. P<=2048, no prompt truncation; C2scripted<=256/C3sampled<=8, B4or8. Prompt active IDs decode to exact approved public prompt. Active PAD0/UNK2 completion IDs retained even when text loses them."
+  },
+  "phase_and_counts": {
+    "Pending": "No training/data selection/advantage/_prepare_inputs/backward/zero_grad/clip/optimizer/scheduler or extra generation; preserve exact reserved POST-rollout state, not pre-generation. Diagnostics/DB time may advance without borrowing training RNG. Fresh-process Pending resolution is byte/proof inspection only, no native construction.",
+    "RNG": "Full actual Python/NumPy/globalTorchCPU5056 plus explicit no-sampler roles. Fixed indexed schedule, no DataLoader/iterator/native shuffle or unused Generator. Generation may consume globalTorch; T1 verifies bindings and source custody, not historical random draws. Dynamic C3 next-sample/full-state comparison remains a later native evidence gate.",
+    "derive_contexts": "Genesis expected stable cursor is external fixed zero. Thereafter derive post expected cursor from verified preceding chain+current actual original masks, never construct expected values by copying the untrusted post cursor. B2 constructor and consumption still enforce phase equations.",
+    "reserved_s": "s0..2 only after complete original core is durable; selection/global/private/optimizer/scheduler remain s; rollout=s+1; scripted_provider=s+1 scripted else0. num_input_tokens_seen still parent committed T. K2/B8 is one logical complete-batch event, not2groups or8slots.",
+    "restore_order": "Future executor rebuilds pristine base/LoRA/tokenizer/Trainer/accelerator and scheduler before optimizer/scheduler load; deep-owned states/sorted4params, preserve both native constructor seed resets. Restore saved parent parameters/optimizer/scheduler and reserved POST-rollout RNG/cursor LAST; immediate exact readback; no later warmup/iterator/shuffle/reseed. No half-step checkpoint qualification.",
+    "stable_s": "s0..3; selection/update/global/private/optimizer/scheduler=s; rollout=s; scripted_provider=s scripted else0. num_input_tokens_seen=T derived from prior committed originals. Stable3 terminal: no fourth fetch/reservation.",
+    "token_delta": "Delta=sum_B(sum(prompt_mask)+sum(completion_mask)); include active generated PAD/UNK and inclusive EOS; exclude left padding/postEOS tail. Planned stable_s+1 committed total T+Delta exactly once. Never raw text length or physical retry counts."
+  },
+  "protocol": "t9cpu-semantic-transaction-design-v1",
+  "read_only_and_conflicts": {
+    "inventory": "No newest-folder/mtime/highest-step inference. Scan bounded expected S0 namespaces and declared references from trusted genesis. All committed branches/run/update conflicts reject; disconnected commits reject. Multiple distinct complete cores for one parent/update reject. Duplicate identical content-addressed objects are idempotent. Partial/orphan/uncommitted posts remain diagnostics, never promoted.",
+    "locks": "Snapshot graph under brief shared owned store lock; release during accepted G4 proof workers/DB reads. Before mint/consume recheck store identities/tip/object identities under shared lock. Changed revision =>stale/no permit, not silent adoption. No worker inside SQLite write transaction.",
+    "publication": "Future native step occurs outside FS lock; publish post bytes then S0 commit under existing writer lock+parent/update conflict checks. Concurrent loser discards local model/post authority, cannot continue next update. Identical committed record is idempotent; differing committed child/update is integrity conflict. Guarantee one durable logical commit, not one physical backward/optimizer across crashes.",
+    "readonly_side_effects": "No head repair, staging cleanup/quarantine move, new folders/lockfiles/application SQL writes/registration/transport. Existing read locks and allowed SQLite sidecars only. Persisted report is outside pure readonly resolver and needs explicit audit-output ownership."
+  },
+  "remaining_gates": [
+    "PM/science exact semantic design review and finite authority/API tests before T1 source authorization.",
+    "Separate authorization for accepted-core/SQLite/format-worker proof integration; none executed here.",
+    "T2 exact native API/restore/campaign source and execution gates remain deferred; no native recovery accepted from C1 observations."
+  ],
+  "resolution_and_permits": {
+    "bound_resolver_API": "open_readonly_resolver(reviewed_context,trusted_custody)->private Resolver; resolver.resolve(update_id)->typed STOP_INCOMPLETE|NEEDS_G4_PREPARATION|WAIT_PROOF|NEEDS_STEP_INTENT|RESTORE_COMMITTED|REPLAY_SAVED_ORIGINALS|TERMINAL|INTEGRITY_ERROR. No numeric partial result or caller proof callback.",
+    "committed": "Unique durable validated commit =>restore validated post checkpoint only; do not replay generation, request rewards, backward or optimizer for that completed update. Historical proof revalidation may read cached bytes/launch format validation but makes zero judge submissions. Missing historical proof blocks authority until available. Genesis has no historical score proof obligation.",
+    "complete_core_gaps": "Missing G4 original/association/prepared metadata =>recoverable NEEDS_G4_PREPARATION/WAIT, no training permit. Readonly returns a descriptor, never writes. Separately authorized future T2 writable bridge reconstructs from saved originals and idempotently registers/associates/seals using accepted core budget/uncertainty semantics. No generation or new runID reset.",
+    "consume": "Private consumer rechecks trusted store identity/current unique committed tip and conflict state, then removes capability BEFORE returning privately owned restore inputs to separately execution-granted native executor. One use; failure burns it. No training supplied by T1 itself. Repeated resolve of same unchanged unconsumed resolution reuses one live object; no cumulative lifetime PID/permit counters invented.",
+    "missing_core": "A reserved original intent/partial prefix without complete matching published rollout =>STOP_INCOMPLETE_GENERATION. Return diagnostic parent/core refs only, no permit to regenerate, continue next update, or treat crash as successful3updates.",
+    "private_capability": "Exact opaque object keyed by identity in private issuer registry, bound to issuer/PID/run/genesis/profile+claims/tip/currentcore/prepared/seal/allowed action/deadline. No public constructing fields, serialization, pickle, model_validate or model_copy authority. Copied/deserialized/lookalike/foreign-process/stale/used objects reject. Same-process disclosure view contains audit refs/phase only, not Pending ticks.",
+    "public_inspection_API": "inspect_transaction_bytes(frozen_context, immutable_node_and_leaf_inventory)->GraphEvidence2048; pure stdlib/static B1/B2, no IO/core/DB/workers, flags restore/training false.",
+    "ready_without_intent": "Actual sealed vector but no durable matching StepIntent =>NEEDS_STEP_INTENT; future writer publishes immutable intent first. G2success-before-G4association or G4seal-before-filesystem-intent is an explicit recoverable cross-store gap, not cross-DB/filesystem ACID.",
+    "replay_ready": "Only after full original+prepared+actual G4seal+durable StepIntent verification may mint private ReplayPermit2048: verified committed parent checkpoint bytes, reserved post-rollout RNG/cursor, exact tokens/masks/raw/stats and full accepted vector. Uncommitted post/half-step state ignored as authority; restore parent and physically recompute.",
+    "threat_limit": "Registry is a cooperating API boundary, not a sandbox against arbitrary Python introspection or same-user malicious writes. Restore capability means verified authorized byte/lineage selection, not proof the numerical postweights equal an optimizer computation; dynamic native arithmetic/replay tests remain necessary."
+  },
+  "resources": {
+    "B_max": 8,
+    "G": 4,
+    "actual_CPU_execution": "Not authorized; later prospective case list, absolute deadlines, bounded captures and active-process supervision reviewed separately. No hard fsync/parent-death/OS aggregate disk guarantee.",
+    "checkpoint_bytes_max": 67108864,
+    "expected_cursor_bytes_max": 4096,
+    "frozen_campaign_bytes_ceiling": 1073741824,
+    "object_graph_depth_max": 32,
+    "object_graph_nodes_max": 64,
+    "rollout_bytes_max": 2097152,
+    "state_JSON_bytes_max": 1048576,
+    "updates_max": 3
+  },
+  "routine_decisions": {
+    "durability": "Retain S0 schema2 nodes/domains/publication/flock. No new commit kind or self/future IDs. Generation intent is an external original-attempt record, not a new entry in the strictly closed S0 store root.",
+    "layers": "Pure byte inspection returns evidence only, never permits. Private bound-run resolver combines semantic graph+trusted existing G4 proof and mints same-process one-use restore/replay permits. No arbitrary caller verification callback or ticks argument.",
+    "modules": [
+      "tools/t9_cpu_recovery/transaction_2048.py (stdlib byte graph/phase resolution/private registry)",
+      "tools/t9_cpu_recovery/g4_proof_2048.py (separately gated pinned installed-core read-only proof adapter)"
+    ],
+    "new_tests": [
+      "tests/test_t9_cpu_transaction_2048.py",
+      "tests/test_t9_cpu_g4_proof_2048.py"
+    ],
+    "pending": "No permit for replay/training until current ready vector AND durable step intent exist. Pure recovery Pending does not construct a model. Complete-core missing metadata is recoverable-needs-preparation, distinct from incomplete-rollout STOP.",
+    "permits": "Private exact object identity/issuer/PID/registry/one-use capability. Not serializable, not an authentication scheme against hostile Python or same-account filesystem tampering. Runtime/source/outer execution grants remain independent prerequisites.",
+    "proof_source": "Use actual accepted public RewardLedger read-only API with original expectations, never hand-rolled SQL seal acceptance or a caller-created CompleteRewardVector. No new core/exported-proof authority format."
+  },
+  "schema_version": 1,
+  "scope": "New semantic layer above accepted S0 opaque DAG and accepted B1/B2 byte evidence. Known excluded/manual software cases only. No production/data generation, model/API/GPU/native/DB/worker calls while drafting. C1 observed files are not checkpoints; partial native C1 and wrapper failures provide no restore/Trainer resume authority.",
+  "scoped_acceptance_tests": [
+    "Independent canonical node/leaf/domain/hash whitelist goldens and mutation closure; self/future/batch recursive fields rejected. B1/B2 contexts/profile provenance mismatches and all8rawhash-before-decode enforced.",
+    "Trusted genesis only; dangling/cycle/disconnected/conflicting commit/duplicate original core/foreign parent-policy-ref-source-role/prompt-contract-group-slot-token-mask-raw-truncation errors; never choose newest valid post.",
+    "Actual accepted G4 read-only integration in later authorized software-only tests: forged self-consistent vector/ticks/seal/association fields fail against real ledger/cache proof; malformed foreign-zero receipt cannot zero; true cached0 stays ready. Proof/worker unavailable waits, structural corrupt seal errors.",
+    "Snapshot/expected/parent/fullB recomputation equals stored bytes. All group constant rewards retained. Duplicate requests share winningcache proof but retain every original slot and bound current identity.",
+    "K2 sevenready/onecurrent-format-unavailable =>no vector/permit/advancement. For controlled pending tests use cache-only miss or per-original format fault, then existing known proof; do not consume an uncertain G2 attempt then pretend default retry is authorized.",
+    "Gap descriptors never grant training before genuine ready+intent. Cache-only zero writes/claims/attempts/sends; missing mainDB no create, existing SQLite sidecars allowed. No unsafe immutable=1.",
+    "Private capability lookalike/copy/serialization/foreign issuer/process/stale tip/expired/used failures; successful consume onlyonce before native mutation, no permit minted by public static evidence or caller callbacks.",
+    "Crash points01/02 verify honestSTOP only;03..12 separate later original/recovery gates compare3updates, actual optimizer/RNG/token/cursor equality. No extra seed/cap/refill/retry; physical work/reward budget accounting distinct from logical commits."
+  ],
+  "status": "frozen_prospective_design_draft_only_no_implementation_or_execution_authority",
+  "trusted_context_rules": "Construct from reviewed controller inputs outside untrusted artifacts. Exact frozen owned types; full accepted B1 profile external source/runtime claims, not normative profileSHA alone; fixed schedule[0,0,0], G4/K1or2, <=3updates. Explicit trusted genesis raw/domain ref. Public task bindings pin exact task/prompt/answercontract/provenance bytes and IDs from approved excluded/manual fixtures. Paths/DB locations are controller custody inputs, never artifact-supplied executable paths or import names. All source/runtime/core origin assertions checked by separately reviewed preflight, not inferred from SHA claims inside files.",
+  "trusted_run_context_fields": [
+    "protocol",
+    "run_id",
+    "expected_genesis_object_ref",
+    "profile_context",
+    "approved_software_tasks",
+    "fixed_selection_schedule",
+    "core_handoff_ref",
+    "trusted_core_origin_pins",
+    "custody_store_identity",
+    "custody_ledger_location",
+    "custody_cache_location",
+    "cache_namespace",
+    "expected_reward_policy_bytes",
+    "source_claims_sha256",
+    "absolute_attempt_deadline"
+  ]
+}

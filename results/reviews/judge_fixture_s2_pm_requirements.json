@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "status": "PM invariants for prospective S2 design; no implementation or role access authorization",
+  "baseline_acceptance_sha256": "69d058b16d492f727d0f6a0cfb98efa9800902b614540d90d823d8eafcb12cb0",
+  "requirements": [
+    "Preserve58accepted source modules/tests/wheel/coreenv; new software-only modules/environment, no production loaders invoked by import/plan/test.",
+    "Metadata-only planning verifies exact fixed50+50 inventory/content/assignment hashes/disjointness/counts without opening problem/reference rows. No model-selection/train/test views.",
+    "S1truth identity is explicitly software-only. Production certification must have honest versioned role/content/group/assignment/grant binding and separateS3capability; never relabel production rows as manual/excluded software.",
+    "Separate actor roles and access logs; acceptance content/labels unavailable to method selectors until frozen acceptance procedure, describe same-account operational limits honestly. Do not claim cryptographic access isolation from Python records alone.",
+    "Public exports contain opaque IDs, allowed provenance and exact public problem/final bytes only. Slot category, requested target, expected score/class, masks, truth/certs and diagnostic transforms stay private; no semantic category encodings in public IDs or paths.",
+    "Freeze cross-slot/panel distinctness and deterministic allocation before rows. Partial quotas and5algebraic-equivalences/family checked; all32attempts/rejections/shortages retained, no refill/newseed/newgroup. Base noncritical fallback must record actual critical/spurious semantics privately and never claim noncritical when critical.",
+    "Production and software identities remain separate. Existing manual/excluded examples only for implementation tests; no new physics groups or production content even for quick integration checks.",
+    "Independent annotation route recomputes values/masks/critical predicates/grade without calling constructor/S1grade as oracle; actual truth certification remains freshbounded independentaccepted oracle. Any disagreement blocks export, no vote/repair.",
+    "Closed artifact schemas validate all nested types/counts/digests/orders/repeat links/category-target relationships, including false rejections/false feasibility, and revalidate copied instances. Process-local authority cannot be recreated from persisted certificates.",
+    "Write fresh atomic immutable public/private bundles with completion manifest last; no partial output treated usable, no overwritten preexisting bundle, no mutable tracking paths in frozen evidence. Plan/role/content/source/rubric/limits pins bound throughout.",
+    "S2software acceptance is notS3data authorization, actualcalibration, live transport or qualifiedjudge. Actual calibration stays behind T9aGPUcompatibility; GPUtasks wait usernotice."
+  ],
+  "activity": {
+    "source_implementation": false,
+    "production_rows": false,
+    "models_GPU": false
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "status": "passed21file_19semantictemplate_shape_reference_readback",
+  "template_count": 19,
+  "all_file_refs_verified": 21,
+  "closed_symbolic_selector_occurrences": 291,
+  "cases": [
+    {
+      "case_id": "TB00_genesis",
+      "status": "RESTORE_COMMITTED",
+      "obligations": 0,
+      "permit": true
+    },
+    {
+      "case_id": "TB01_intent_only",
+      "status": "STOP_INCOMPLETE_GENERATION",
+      "obligations": 0,
+      "permit": false
+    },
+    {
+      "case_id": "TB02_partial_after_commit",
+      "status": "STOP_INCOMPLETE_GENERATION",
+      "obligations": 0,
+      "permit": false
+    },
+    {
+      "case_id": "TB03_core_without_preparation",
+      "status": "NEEDS_G4_PREPARATION",
+      "obligations": 0,
+      "permit": false
+    },
+    {
+      "case_id": "TB04_forged_opaque_preparation",
+      "status": "INTEGRITY_ERROR",
+      "obligations": 0,
+      "permit": false
+    },
+    {
+      "case_id": "TB05_absent_managed_ledger",
+      "status": "NEEDS_G4_PREPARATION",
+      "obligations": 1,
+      "permit": false
+    },
+    {
+      "case_id": "TB06_absent_update_existing_ledger",
+      "status": "NEEDS_G4_PREPARATION",
+      "obligations": 1,
+      "permit": false
+    },
+    {
+      "case_id": "TB07_unsealed_current",
+      "status": "WAIT_PROOF",
+      "obligations": 1,
+      "permit": false
+    },
+    {
+      "case_id": "TB08_sealed_format_zeros",
+      "status": "REPLAY_SAVED_ORIGINALS",
+      "obligations": 1,
+      "permit": true
+    },
+    {
+      "case_id": "TB09_sealed_scripted_cache_K2",
+      "status": "REPLAY_SAVED_ORIGINALS",
+      "obligations": 1,
+      "permit": true
+    },
+    {
+      "case_id": "TB10_all3_ancestral_seals",
+      "status": "TERMINAL",
+      "obligations": 3,
+      "permit": false
+    },
+    {
+      "case_id": "TB11_forged_earlier_vector_valid_final",
+      "status": "INTEGRITY_ERROR",
+      "obligations": 3,
+      "permit": false
+    },
+    {
+      "case_id": "TB12_corrupt_sealed_cardinality",
+      "status": "INTEGRITY_ERROR",
+      "obligations": 1,
+      "permit": false
+    },
+    {
+      "case_id": "TB13_last_slot_format_unavailable_K2",
+      "status": "WAIT_PROOF",
+      "obligations": 1,
+      "permit": false
+    },
+    {
+      "case_id": "TB14_corrupt_cached_winning_proof",
+      "status": "INTEGRITY_ERROR",
+      "obligations": 1,
+      "permit": false
+    },
+    {
+      "case_id": "TB15_uncertain_unsealed_no_retry",
+      "status": "WAIT_PROOF",
+      "obligations": 1,
+      "permit": false
+    },
+    {
+      "case_id": "TS00_TB08_without_step_intent",
+      "status": "NEEDS_STEP_INTENT",
+      "obligations": 1,
+      "permit": false
+    },
+    {
+      "case_id": "TS01_TB08_stable1_no_active",
+      "status": "RESTORE_COMMITTED",
+      "obligations": 1,
+      "permit": true
+    },
+    {
+      "case_id": "TS02_TB08_uncommitted_post",
+      "status": "REPLAY_SAVED_ORIGINALS",
+      "obligations": 1,
+      "permit": true
+    }
+  ],
+  "runtime_or_live_fixture_identity_bound": false,
+  "actual_product_SQL_workers_calls": 0,
+  "remaining": "Companion role/op translation +exact setup/capture/binder source before actualgoldens/campaign. This audit does not instantiate actualruntimepackets."
+}

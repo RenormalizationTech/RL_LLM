@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "decision": "accept T9 CPU S0 opaque contracts/storage only",
+  "science_acceptance_sha256": "9831520ed4c0fd4d7c0fcc3aa875ef09e3fc951f4e1f16db2854227a46f28c5c",
+  "handoff_sha256": "544f5086ada62a8e5d852f07cfef713bac36c1e4947860321621ce2dda8a1377",
+  "source_sha256": {
+    "tools/__init__.py": "487d5ec596b3fcd9e7f8fcca0342660b962f480570b72486b96964bd2ab90f90",
+    "tools/t9_cpu_recovery/__init__.py": "317fcb56a0aaa788cb6a4ae3a28bc97679fb653583f0328155193cf07461edca",
+    "tools/t9_cpu_recovery/contracts.py": "d5de3feffcb97a5d1d67923f9863e0cea84cbcfd61b6f6275934983142e68296",
+    "tools/t9_cpu_recovery/artifacts.py": "2fa39af2a1c5c3dd373b608877a9cf3a5877321832cc2ee7962a0c791960a159"
+  },
+  "tests": "39 focused tests passed independently by PM/science; lint clean; originalmutationprobe resolved",
+  "accepted_core_modules_unchanged": 58,
+  "scope": [
+    "Opaque leaf bytes only; no tensor/RNG/config leaf semantics, actual G4reward proof or safe training capability.",
+    "No model/generation/training/recovery/cursor numerical correctness or exactly-once execution claim.",
+    "Owned local filesystem, cooperating flock writers; no hostile external filesystem actor, hardlink/rename security or distributed/powerloss-test claim.",
+    "Original negative source/probe/history preserved; no mutable status tracking pinned.",
+    "Source remains standalone tools; not added to accepted58module wheel or oldenvs."
+  ],
+  "training_or_checkpoint_recovery_accepted": false,
+  "GPU_tasks_authorized": false,
+  "next": "Separate leafschema/tensor validation and tiny/trainer source+CPUexecution gates. S2a metadata planner implements independently; oldS0source/tests frozen."
+}

@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "status": "PM_PROPOSAL_for_future_source_and_execution_review_NO_execution_grant",
+  "scope": "One CPU software-only actual S2d end-to-end integration using exact seven manual cases and fixed canonical input; not production calibration or judge quality.",
+  "inputs_sha256": {
+    "results/reviews/judge_fixture_s2d_source_implementation_approval_v1.json": "3edb0214f3acd6afcabdc6c17c9c07c66f30a2dcf024b9699a6c2fe236afc1e7",
+    "results/reviews/judge_fixture_s2d_exact_packet_addendum_v4.json": "ccd80be14f30f3e728aadbf8142fe11d37c694a9b1ba7fc79530e4b8f96b6818",
+    "artifacts/judge-fixtures/s2d/actual-independent-reference-v3/manifest.json": "df79dc4786fe5917ee6614236fbac4c01f321e18b02a2e889ddf44c14e146661",
+    "results/reviews/judge_fixture_s2c_operational_acceptance.json": "b8fca6a4575d0711ee0b367a304f89796dcf91512aea5302c957c49529e95b85"
+  },
+  "prerequisites": [
+    "Exact2newS2dmodules/2tests accepted after root/SCI source review;68module wheel/installed/source pins match external source map; accepted66 unchanged.",
+    "Exact installed harness/supervision source and full fixed budget reviewed before launch; no imported golden constructors/oracles.",
+    "Fresh output and active-work prefixes, exclusive no-overwrite; raw evidence settled before immutable manifest. No SQLite evidence in this experiment."
+  ],
+  "case": {
+    "manual_cases": 7,
+    "catalogs": 49,
+    "nomination_positions": 1183,
+    "primary_groups": 5,
+    "primary_candidates": 845,
+    "input_bytes": 359071,
+    "input_raw_sha256": "1793caca0856a2b2f73548d153ac10db2ad8b66b727cc8c65c44cdd0e8d9c415",
+    "input_domain_sha256": "e3b7e4b7288f30fd5b4dee27e677ab91ca94a90c374d5297439c24ab43804937",
+    "reference_prefix": "artifacts/judge-fixtures/s2d/actual-independent-reference-v3"
+  },
+  "execution": {
+    "attempts": 1,
+    "fresh_original_truth_certifications": 7,
+    "fresh_catalog_constructions": 49,
+    "prepare_calls": 1,
+    "validate_pool_calls_expected": 49,
+    "consumed_prepared_handles": 1,
+    "actual_solve_calls": 1,
+    "actual_check_calls": "1 for nonempty complete bounded delivery;0 only exact legitimate typed early-failure branch; successful acceptance needs independent checked feasible or infeasible result.",
+    "repeat_consume_negative": "At most one immediate replay of consume must reject with AdapterContractError before any second solve/check; never a second run/attempt.",
+    "external_source_pins": "Exact current68 values from reviewed snapshot and independently matching installed code, no self-attestation.",
+    "call_observation": "Propose bounded harness profile/code-object observation of actual pinned solver/checker entrypoints; no semantic callback replacement, no fake result. Source-review exact instrumentation."
+  },
+  "proposed_limits": {
+    "parent_wall_seconds": 180,
+    "direct_child_CPU_seconds": 120,
+    "direct_child_address_space_bytes": 536870912,
+    "per_file_output_bytes": 16777216,
+    "aggregate_evidence_bytes": 33554432,
+    "inference_or_HTTP_or_GPU": 0,
+    "semantics": "CPU/AS rlimits are per process/inherited bounds, not a summed process-tree CPU proof. Existing private verifier worker limits unchanged; no cap/seed/quota rescue after failure."
+  },
+  "supervision_to_review": "Owned child cleanup/actual parent elapsed and exit captured; use already reviewed bounded process-identity mechanism where descendant tracking required. Do not reuse32 cumulative-identity cap or blindly kill a numeric PGID. No entire-child-history claim. Exact helper reuse/namespace/pins remain to be frozen.",
+  "acceptance": [
+    "Seven live original capabilities match raw audit claims; no captured certificate rehydration.",
+    "All49 source catalogs complete and remain unchanged; preparation validates every position.",
+    "Exact group/joint/plan/input byte equality to frozen independent references; fresh certificates may alter execution digest only.",
+    "Actual checked software_graph_feasible OR checked quota_infeasible with full raw proofs/ref identities/actual return metadata retained. No required feasibility, fallback/refill or new problem.",
+    "If feasible, checked selected rows/map resources/counts match original captured rows and exact quotas; if infeasible, no selection and complete checked proof.",
+    "Real solver/checker input/ref tuples and calls match exact as-applicable rule; repeat handle reject adds zero calls.",
+    "All raw inputs/certificates/catalogs/owned evidence/preparation/solver/checker/outcome/harness failures and clock/exit/cleanup records preserved; no partial usable result on stop."
+  ],
+  "nonclaims": [
+    "No trained adapter, ML update, native restart, model reasoning gain, local judge qualification or production-role access.",
+    "No execution authorized until exact implementation/harness/source/budget gate."
+  ]
+}

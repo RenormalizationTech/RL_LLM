@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "cases": [
+    {
+      "counter": "candidate_rows_validated",
+      "cap": 8450,
+      "stage": "input",
+      "verified_input": false,
+      "outcome": "allocation_unavailable"
+    },
+    {
+      "counter": "graph_edge_preprocessing",
+      "cap": 76800,
+      "stage": "local_matching",
+      "verified_input": true,
+      "outcome": "allocation_unavailable"
+    },
+    {
+      "counter": "feasibility_calls",
+      "cap": 77200,
+      "stage": "local_matching",
+      "verified_input": true,
+      "outcome": "allocation_unavailable"
+    },
+    {
+      "counter": "matching_edge_visits",
+      "cap": 88934400,
+      "stage": "local_matching",
+      "verified_input": true,
+      "outcome": "allocation_unavailable"
+    },
+    {
+      "counter": "DP_transition_tests",
+      "cap": 83928,
+      "stage": "family_dp",
+      "verified_input": true,
+      "outcome": "allocation_unavailable"
+    },
+    {
+      "counter": "reconstruct_option_checks",
+      "cap": 400,
+      "stage": "reconstruct",
+      "verified_input": true,
+      "outcome": "allocation_unavailable"
+    }
+  ],
+  "unchanged_success_default_none": true,
+  "native_model_imports": false,
+  "scope": "Fault injection at fixed actual counters; no constants changed, retries or proof authority"
+}

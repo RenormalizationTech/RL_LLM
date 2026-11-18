@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "status": "passed development-source preliminary PM probe",
+  "source_sha256": "4bb0f2821a999bbafee58836851b5f94454559e83eebb19ab2623493abf825da",
+  "cases": 14,
+  "decimal_context_precision": 2,
+  "rejected": [
+    "near0.75 numeric rounded by float",
+    "tiny nonzero1e-9999",
+    "near1 numeric rounded by float",
+    "huge non-anchor exponent",
+    "boolean",
+    "string",
+    "NaN",
+    "escaped duplicate score key",
+    "unrepresentable exponent"
+  ],
+  "accepted_ticks": {
+    "0.25": 1,
+    "5e-1": 2,
+    "0.7500": 3,
+    "1.0": 4,
+    "-0": 0
+  },
+  "activity": {
+    "pure_score_inputs_only": true,
+    "physics_problems_generated": 0,
+    "production_views_read": false,
+    "model_inference": false
+  },
+  "scope": "Preliminary source probe; final G1 installed-wheel acceptance still pending."
+}

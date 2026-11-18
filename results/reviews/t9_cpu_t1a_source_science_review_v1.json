@@ -1,0 +1,60 @@
+{
+  "activity": {
+    "T1a_stdlib_product_byte_functions_invoked_in_narrow_probes": true,
+    "core_native_SQL_worker_calls": false,
+    "product_edits_or_accepted_environment_changes": false,
+    "production_rows": false,
+    "runtime_socket_filesystem_subprocess_calls": false,
+    "test_or_preparer_imports": false
+  },
+  "blockers": [],
+  "decision": "accept_T1a_frozen_pure_byte_inspector_source_only",
+  "evidence": {
+    "PM_all24_full_expected_views_bindings": "passed per pinned PM audit under runtime operation traps",
+    "historical_broad_suite_rerun": false,
+    "independent_reference_unchanged": true,
+    "new_physical_cases": 0,
+    "reviewer_narrow_probes": "artifacts/t9-cpu-recovery/t1a-implementation/science-source-probes-v1.json",
+    "worker_Ruff": "passed",
+    "worker_focused_tests": 105
+  },
+  "remaining_gates": [
+    "PM final T1a acceptance can bind this exact handoff/source/evidence.",
+    "T1b actual accepted serializers/status/load_original/resume, managed SQLite custody and private one-use permits require separate source/integration approvals.",
+    "T2/C2/C3 native restore/recovery arithmetic and execution remain unqualified."
+  ],
+  "reviewed_sha256": {
+    "artifacts/t9-cpu-recovery/t1a-implementation/handoff.json": "92a16ba243e33f61423c781c5d0ee192a7d9ecaaeb22af7823097e2aa62189d6",
+    "artifacts/t9-cpu-recovery/t1a-implementation/science-source-probes-v1.json": "1bdfd03b56562636558cd5a6d7d8527c57fb819ca9facb10aca6892658720c27",
+    "results/reviews/audit_t9_cpu_t1a_science_v1.py": "0b75cc17c6b3db9e11391d71ca1d88673a8497fcd8ffb038ddb6bad41d05e3c1",
+    "results/reviews/t9_cpu_t1a_exact_packet_addendum_v2.json": "ecac8720584cfc28c0df8b3fa15ca8c9019f4bf828a22c486e30301de6b6db3e",
+    "results/reviews/t9_cpu_t1a_fixture_schema_proposal_v1.json": "c571bee3581236729c9c41e16f57d96c2e0467d0f879fbd7a39410a003a05f1b",
+    "results/reviews/t9_cpu_t1a_independent_reference_v1.json": "361bbd9127a40149bf030a1dc5c0b01b257152dcee009950484e713ade797c37",
+    "results/reviews/t9_cpu_t1a_product_pm_audit_v1.json": "3fb9b27adf99700c1d1ef9cb37772ecf475c544bcafea09109ddb380930d6183",
+    "results/reviews/t9_cpu_t1a_source_implementation_approval_v1.json": "309319544e1331ef6f334f8dddca7c10c57fd83c9c15adfe8c97d74d5ca885ea"
+  },
+  "reviewed_utc": "2026-11-18T11:56:37.647522+00:00",
+  "schema_version": 1,
+  "scope": "Two new stdlib tools modules/two tests; immutable byte/context/schema/graph/original/B1B2 inspection only. No actual G4 wire/model serialization/proof, live capability/permit, DB/filesystem loader or native restore/training authority.",
+  "source_review": {
+    "budgets": "Fixed16MiB logical input/64nodes/32depth/1e6cooperative operations/10s cooperative clock; oversize before hashing and final post-inspection tick redacts all selected/visited refs and context/inventory hashes. No hard OS cancellation claim.",
+    "context_failures": "Seven independent malformed trusted JSON/UTF8 controls raise InspectionContractError, including duplicate escaped keys and nonobject payload. Dataclass object.__setattr__ bypass is caught on consumption.",
+    "geometry_and_states": "Full approved prompt and B=K*4; actual token/EOS/PAD/UNK masks and raw text bound; delta6487/12974 derived from mask counts; accumulated committed totals and stable/reserved cursor equations are independently constructed. No artificial selection RNG.",
+    "graph": "Raw identity for every manifest before parsing, every actual published leaf identity before semantics, all8 checkpoint hashes before leaf decoders. Closed backward links/parent-policy/update IDs/producers, unique original stages and competing/disconnected commit checks; only unique trusted-genesis commit chain selects tip. Uncommitted post never adopted.",
+    "leakage_tag_limit": "dataset_leakage_group_id is an opaque declared 64hex tag checked for syntax and separation from runtime group ID only. A changed valid tag can pass static inspection after raw refs repinned; no canonical leakage-group registry/provenance verification is claimed. PublicTask lacks that field. T1b/future controller custody must externally supply any stronger provenance obligation.",
+    "opaque_G4": "Only exact positive raw FileRefs and declared backlinks. Forged internally hash-bound vector yields NEEDS_PROOF_T1B; no ticks extracted or G4 bytes decoded.",
+    "ownership_and_closed_types": "Exact immutable carriers/refs/bytes; constructor and consumption revalidation; strict canonical known records and typed primitive comparisons. No caller callback/path authority."
+  },
+  "source_sha256": {
+    "tests/test_t9_cpu_transaction_contracts_2048.py": "2f70c7159a6b27b586de6add43518f125df719d413d439b5bc78a7a9d9b71764",
+    "tests/test_t9_cpu_transaction_inspect_2048.py": "1e16bbad9c601079b34771df8568fefc7fff546098d36e26f04ac683130b3a5e",
+    "tools/t9_cpu_recovery/transaction_contracts_2048.py": "53e90e6fe256b9a83164afa449d3558c8f0740f8ff068b8ac6cd9cabae68e22a",
+    "tools/t9_cpu_recovery/transaction_inspect_2048.py": "54016ad867375667a96f4b03e7d399ab2cb8d9470caca7da45da91dda3f10098"
+  },
+  "verified_handoff_pin_counts": {
+    "evidence_sha256": 21,
+    "input_sha256": 7,
+    "source_sha256": 4,
+    "source_snapshot_sha256": 4
+  }
+}

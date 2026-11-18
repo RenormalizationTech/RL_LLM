@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "decision": "approve_narrow_candidate3_source_and_isolated_packaging",
+  "scientific_source_review": "results/reviews/judge_fixture_s2c_science_source_review.json",
+  "review_sha256": "0a977eee5b0fe1f22e3d0b012153b867f70c0dab7b685e89c897acffedb539eb",
+  "fix": "CheckResult observational operational_stop; operation_limit returns unavailable, empty refs, verified identity only after _input completes. EarlyFailure and canonical proof schemas unchanged.",
+  "frozen_predecessor": "artifacts/judge-fixtures/s2c/implementation/handoff.json",
+  "predecessor_sha256": "a3673dfa675df4b299e610639837351988caca08cda5351ac5418033c090bb43",
+  "new_environment": ".venv-judge-fixture-s2c-core-v3",
+  "native_model_execution": false,
+  "GPU": false
+}

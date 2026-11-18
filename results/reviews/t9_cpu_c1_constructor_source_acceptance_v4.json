@@ -1,0 +1,20 @@
+{
+  "Ruff": "passed",
+  "decision": "accept_exact_C1_constructor_source_v4_only",
+  "input_sha256": {
+    "artifacts/t9-cpu-recovery/c1-worker-implementation/handoff-v4.json": "742b2c62a7abb23f083622dc8b880c03750d9b37eb5b22fb2e2dc2d677a1f743",
+    "results/reviews/t9_cpu_c1_constructor_pm_AST_review.json": "2db8fe13fab32880c605d60691ac6858b2e801d9d352840d0d2671ac6c2dd942",
+    "results/reviews/t9_cpu_c1_constructor_pm_pin_audit_v4.json": "0ddc3b95cf89245b64f67d3de2e50bb7fa61631d88c5b51bd08f8483855dc8b8",
+    "results/reviews/t9_cpu_c1_constructor_source_science_review_v4.json": "49bf09a16ad5d2df57439387408c877cc0a7e63dac4b2ba3ed1365278b90d13c"
+  },
+  "native_execution_authorized": false,
+  "schema_version": 1,
+  "scope": "Single mock stream=False correction via shared metadata factory; installed58core preflight; freshv2paths. No originalv1 retry or compatibility claim.",
+  "scoped_tests": 37,
+  "source_sha256": {
+    "tests/test_t9_cpu_c1_metadata.py": "2d561dc1f8750442bb15c1391f65c3426ffa71d6510abb6c39f75b3758f90df3",
+    "tests/test_t9_cpu_c1_supervision.py": "342f0cdab775e74d88f264d8915c7ed8b1612cce3d055a7c41c61843be1094a3",
+    "tools/t9_cpu_recovery/c1_trainer_probe.py": "70565b65055b211a41de3d9ee40755d747c9c1ad645b9473c8dd372a2e5a27d7",
+    "tools/t9_cpu_recovery/run_c1_trainer_probe.py": "70a2e9fa6ccb6f48c7fa4a1dbabd4b2949b54141947130099a96ed8636a42008"
+  }
+}

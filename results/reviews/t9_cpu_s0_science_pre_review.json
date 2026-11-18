@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "decision": "one_medium_S0_availability_blocker_no_false_acceptance_or_training_claim",
+  "source_sha256": {
+    "tools/t9_cpu_recovery/contracts.py": "36d9d3a5a5bcffcfa4e8219966dc88107d3a2bd28e1c044750b7505dbee3b851",
+    "tools/t9_cpu_recovery/artifacts.py": "1ab9d94719fb346c84e490797e1d3bf9395dd28fd0a9c128699b19972bb04e0d",
+    "tests/test_t9_cpu_recovery_contracts.py": "826976ff6fae3acd85fe8675a6b6d56fd3b9379ee29ecc05953b4059b3d7c6a9",
+    "tests/test_t9_cpu_recovery_artifacts.py": "a6aec94214ac464d17a04d1d9dd74047b0ed48ac4966554f96b64a09b406c8d8"
+  },
+  "findings": [
+    {
+      "id": "T9-S0-P1",
+      "severity": "medium",
+      "file": "tools/t9_cpu_recovery/artifacts.py",
+      "source_sha256": "1ab9d94719fb346c84e490797e1d3bf9395dd28fd0a9c128699b19972bb04e0d",
+      "lines": [
+        283,
+        290,
+        297,
+        309,
+        317,
+        322
+      ],
+      "finding": "publish validates caller-owned files dict before acquiring writer lock but later writes from same mutable dict. Concurrent mutation during wait changes payload after validation; postpublication check rejects, but corrupt bundle already occupies immutable final identity and correct original retry cannot repair it.",
+      "reproduction": "Pure dummy checkpoint bytes; hold own .writer.lock, start publish thread and observe entry to _writer after payload validation, mutate files[rng.json], release lock. publish raises ContractError; final object directory exists with original manifest/wrong leaf; correct original publish also raises. No tensor/model/oracle/data or hostile filesystem needed.",
+      "result": {
+        "publish": "ContractError: Missing or inaccessible regular artifact",
+        "published_final_exists": true,
+        "correct_original_retry": "ContractError: Missing or inaccessible regular artifact"
+      },
+      "correction": "At API entry snapshot caller manifest and exact files mapping before validation; payload values must be immutable bytes. Validate and write ONLY private snapshots, including exact filename set and hashes. contracts.validate_manifest should validate its owned snapshot rather than validate original then copy late. Verify staged manifest/leaves before final rename as extra fail-closed publication guard; preserve partial staging on failure. Do not overwrite/quarantine a committed valid object.",
+      "regressions": "Deterministic lockwait mutation of payload value/keyset and manifest after snapshot; must either use original validated snapshot successfully or reject before final publication. Correct retry must not be blocked by a corrupt immutable object created from postvalidation mutable inputs."
+    }
+  ],
+  "independent_evidence": {
+    "probe": "artifacts/t9-cpu-recovery/science-review/s0_payload_mutation_probe.py",
+    "sha256": "95b260e38f3fce29904bb116df46c69bbbd3b7a4193c49beb17af9ae75172103",
+    "command": "PYTHONPATH=. .venv/bin/python /tmp/rl_llm_t9_s0_mutation_probe.py",
+    "scope": "Opaque synthetic bytes/temp owned store and one thread only."
+  },
+  "focused_tests": {
+    "command": ".venv/bin/python -m pytest -q -p no:cacheprovider tests/test_t9_cpu_recovery_contracts.py tests/test_t9_cpu_recovery_artifacts.py",
+    "result": "32 passed in 3.21s",
+    "exit_code": 0
+  },
+  "reviewed_boundaries": [
+    "Stdlib-only source; no Torch/model/tensor decode, G4writes or production imports.",
+    "Local load intentionally checks blob bytes only; validate_graph adds transitive run/update/parent/policy/config/step/producer/seal-hash/cursor relationships. These declarations do not certify real G4proofs/tensors.",
+    "Explicitgenesis chain, bounded3logicalsteps, immutableobjects/parent-child conflicts, local flock cooperation, readonlyinspection and postpublication hash checks covered by source/tests. No full training recovery/physicalstep acceptance."
+  ],
+  "activity": {
+    "product_edits": false,
+    "production_rows": false,
+    "new_physics_groups": 0,
+    "model_HTTP_GPU": false,
+    "broad_tests": false
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "status": "passed",
+  "cases": [
+    {
+      "raw": "{\"score\":0}",
+      "accepted": true
+    },
+    {
+      "raw": "{\"score\":0.25}",
+      "accepted": true
+    },
+    {
+      "raw": "{\"score\":0.5}",
+      "accepted": true
+    },
+    {
+      "raw": "{\"score\":0.75}",
+      "accepted": true
+    },
+    {
+      "raw": "{\"score\":1}",
+      "accepted": true
+    },
+    {
+      "raw": "{\"score\":0,\"score\":1}",
+      "accepted": false
+    },
+    {
+      "raw": "{\"score\":0,\"sc\\u006fre\":1}",
+      "accepted": false
+    },
+    {
+      "raw": "{\"score\":true}",
+      "accepted": false
+    },
+    {
+      "raw": "{\"score\":\"1\"}",
+      "accepted": false
+    },
+    {
+      "raw": "{\"score\":0.750000000000000000001}",
+      "accepted": false
+    },
+    {
+      "raw": "{\"score\":1e-9999}",
+      "accepted": false
+    }
+  ],
+  "helper_sha256": "83efe18b9020a0a9f6875caf82b47d310614d9673ef4464fd0b4bd3f1da9ec74",
+  "model_or_HTTP_calls": 0
+}

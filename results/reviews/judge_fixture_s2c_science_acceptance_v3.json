@@ -1,0 +1,80 @@
+{
+  "activity": {
+    "C1_active_worker_files_touched": false,
+    "native_or_model_imports": false,
+    "new_physics_or_generator": false,
+    "only_fixed_abstract_literals_and_two_counter_faults_executed": true,
+    "product_source_edits": false,
+    "role_or_production_content": false
+  },
+  "blockers": [],
+  "decision": "accept_S2c_candidate3_abstract_software_solver_only",
+  "handoff_sha256": "8a4b021379289571c65531bb380f9cbbf6cb28ad93acc0f84331c11e8cafe4dd",
+  "history": {
+    "candidate2_failure_and_environment_preserved": true,
+    "candidate3_intermediate_type_E501_logs_preserved": true,
+    "earlier_review_pin_note": "Initial source-review reviewed_sha256 contained some checkout files already changing during root candidate3 work. Its explicit final_candidate2/sourcehash/installed failure history remains authoritative for that finding. This acceptance binds exact handoff-v3 and its explicit source/build/wheel/installed pins; earlier records are not rewritten.",
+    "initial_W1_relaxed_model_validation_negative_preserved": true
+  },
+  "pin_and_evidence_review": {
+    "PM_independent_cap_probe_cases": 6,
+    "PM_installed_cases_packets_rehash_scope_attacks": [
+      3,
+      9,
+      24
+    ],
+    "PM_reported_type_lint_pass": true,
+    "all_primary_handoff_pin_maps_plus_packaging_links_checked": 170,
+    "candidate2_handoff_wheel_and66installed_sources_verified_unchanged": true,
+    "no_hard_CPU_AS_isolation_claim": true,
+    "old_accepted_S2b_sources_unchanged": 64,
+    "science_exact_literal_cases": 3,
+    "science_exact_output_packets": 9,
+    "source_build_wheel_installed_modules": 66,
+    "typing_markers": 2,
+    "wheel_entries_and_RECORD_rows_checked": 73,
+    "worker_focused_tests_reported": 107
+  },
+  "resolved_finding": {
+    "actual_installed_cap_rechecks": [
+      {
+        "cap": 88934400,
+        "counter": "matching_edge_visits",
+        "expected": "allocation_unavailable,verified inputhash,emptyproofrefs,failureNone,Stop(local_matching,operation_limit,None,None)"
+      },
+      {
+        "cap": 8450,
+        "counter": "candidate_rows_validated",
+        "expected": "allocation_unavailable,inputhashNone,emptyproofrefs,failureNone,Stop(input,operation_limit,None,None)"
+      }
+    ],
+    "both_passed": true,
+    "delta": "CheckResult adds defaultNone operational_stop:Stop|None as observermetadata. check_abstract tracks inputhash only after complete _input return and handles operation_limit without _failure/EarlyFailure or fakeproof/summary.",
+    "id": "S2C-SCI-P1",
+    "schema_preservation": "Input/LocalProof/FamilyProof/Summary/EarlyFailure classASTs identical to candidate2. No widening of EarlyFailure.reason. Existing9canonicalproof outputbytes remain exact.",
+    "status": "resolved",
+    "successful_checker_operational_stop": null
+  },
+  "reviewed_sha256": {
+    "artifacts/judge-fixtures/s2c/implementation/handoff-v3.json": "8a4b021379289571c65531bb380f9cbbf6cb28ad93acc0f84331c11e8cafe4dd",
+    "artifacts/judge-fixtures/s2c/implementation/science-closure-v3.json": "2e3b2411f1ad7c9638a19f001dbe7f3d290b3c10613d769017b0685c16222c47",
+    "results/reviews/audit_s2c_candidate3_science.py": "abdb6e6b464d4d9b02da1dba031677c5f76c3bcd424df7d67a0608c31ba441b6",
+    "results/reviews/judge_fixture_s2c_checker_stop_pm_v3.json": "ff3b6389b54cf0bc7028375bab3f166b4c7d93d01323a27d1aaa3cb102302fea",
+    "results/reviews/judge_fixture_s2c_installed_pm_audit_v3.json": "c23747e7f686e9b4a5d112fac01bd37c076185d13d35337863f1f07dabdd88ae",
+    "results/reviews/judge_fixture_s2c_pm_pin_audit_v3.json": "5220cd1e0d76f5a792ac4ed1c5bc27754abe621cd3bde5f2144d6ffa441bcf59",
+    "results/reviews/judge_fixture_s2c_science_source_review.json": "0a977eee5b0fe1f22e3d0b012153b867f70c0dab7b685e89c897acffedb539eb",
+    "src/cmt_rl/fixture_solver.py": "21ccb9d103d76abd1c02fdd0172cb32cd9d52bdb975c223f3c4387a995d338a5",
+    "src/cmt_rl/fixture_solver_contracts.py": "0b347049700ef5ad761bd764fe064061bc5b36a600c127217b4aeabf5a7baa36",
+    "tests/test_fixture_solver.py": "98d64b90bb05100c4022cf4c69acd418e1fed4606515a764215c89689969afff",
+    "tests/test_fixture_solver_contracts.py": "167f5fe33f215c606b80c16d19d8df276a8b6cd8fd096792379b216294c45040"
+  },
+  "schema_version": 1,
+  "source_scope": [
+    "Only abstract_software_graph/software raw/hash entrypoints and metadata matching/DP/proofchecking accepted. Catalogmetadata/production roles remain rejected before innercontextinterpretation.",
+    "Complete matching/canonicalprefix/Hall, physicalID-free context+actualprompt/contract identity, activecontroltier preservation, separatefamilyDP, exactpanels/suffix saturation, minimum0 and actualunsaturatedcounts retain prior reviewed behavior.",
+    "Checker shares lowlevelmatcher/DP helpers explicitly; independent literal/exhaustive/PM evidence remains separate. It is not a scientifictruth oracle or liveauthority.",
+    "No catalogadapter, ordered7catalog commitment authority, rolecustody/rowloader, realpoolfeasibility/export/publication, judgecalibration, runtime reward fallback, training/GPU/model scope granted.",
+    "Inprocess byte/lexical/operation/monotonic checks accepted only; hardOS CPU/AS enforcement and executionwrapper remain separate gates."
+  ],
+  "wheel_sha256": "dcc0b28f8d487f0a28d9dab9920ecab8280f27a2ea69559823a430ec04ce9224"
+}

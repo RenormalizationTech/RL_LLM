@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "scope": "Independent P1 development fixtures, not model evaluation",
+  "correct_fixture_checks": [
+    "lower_branch",
+    "upper_branch",
+    "nonzero_cubic",
+    "complex_coupling",
+    "opposite_signs",
+    "nontarget_degeneracy",
+    "four_dimensional",
+    "diagonal"
+  ],
+  "coefficient_mutations_rejected": 24,
+  "physics_mutations_rejected": [
+    "wrong_denominator_sign",
+    "spurious_half_factor",
+    "discarded_imaginary_coupling",
+    "omitted_summand",
+    "absolute_denominators",
+    "wrong_target_branch"
+  ],
+  "end_to_end_service_checks": 14,
+  "public_prompts_match_public_inputs_only": true,
+  "source_hashes": {
+    "src/cmt_verifier/p1_contracts.py": "d7b0b80043adafa3aec00590cd8e90353d29f4b557a58ac6762b28d3e75dc326",
+    "src/cmt_verifier/perturbation.py": "48d6d108afa414568a66801cf17b3b3995124a439d7dcfa7948ecf01f17e9f2d",
+    "src/cmt_verifier/p1_oracle.py": "7b3702bcfecff417c73de455fcffd158027f8fbf1e5c76bb26dc190204418943"
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "decision": "accept_narrow_CPU_loss_and_adapter_gradient_probe_evidence",
+  "unresolved_blockers": [],
+  "scope": "Read-only audit of recorded three-case CPU toy probe and installed primary library source. No probe/model rerun; not T9a, recovery, rollout, GPU or actual-policy acceptance.",
+  "pins": {
+    "results/reviews/cpu_grpo_loss_probe.json": "380aeefedecb57deb92054a500a1d85d1d58912b7a8dde92b2ef0cdb50c6af08",
+    "artifacts/t9-cpu-loss-v2/report.json": "71543af2cc6895545d4a3791481671a114e35dd71f7fa70abf9f01cd3b73ab66",
+    "results/reviews/probe_cpu_grpo_loss.py": "ac8976c6f6c218777abf7ce997124f41f1895bc4cabbd5c6357a854e5573a419",
+    "artifacts/t7/cpu-grpo-loss-v2.log": "71543af2cc6895545d4a3791481671a114e35dd71f7fa70abf9f01cd3b73ab66",
+    "artifacts/t9-cpu-loss-v1/failed-probe-source.py": "d4d7e7c69dcc07bb3feb641e5274d4488652890e64568f9840b2ead93549ee16",
+    "artifacts/t7/cpu-grpo-loss-v1.log": "ccbe6c3258064e6e2eb0f3564ffb2d94dc14beb0d8e03c1fd6667749f4e9eab3",
+    ".venv-train/lib/python3.13/site-packages/trl/trainer/grpo_trainer.py": "bb6905182acf2ec426f1dc9ffc37e5210d58ee47d2764f7cf12dbb90a4a28954",
+    ".venv-train/lib/python3.13/site-packages/transformers/trainer.py": "c3eac8fa28bda6330fd4dee131e7fe7d9bdc0fa35d9de944fce52cb97b379bab",
+    ".venv-train/lib/python3.13/site-packages/trl-0.24.0.dist-info/METADATA": "351c5b78dcea3e968b39ebadac53d728aa4e7310e113fff55626af5bf6eec333",
+    ".venv-train/lib/python3.13/site-packages/transformers-4.57.6.dist-info/METADATA": "91601044a74fe02571a825356754dbbaa9e1d3e3dd3c2237254c15e903e421e3"
+  },
+  "evidence_integrity": "Summary source/report hashes match actual files; full passed log equals report; three cases match summary. Failed v1 harness source/log remain preserved.",
+  "primary_source_findings": {
+    "versions": "Installed TRL0.24.0 and Transformers4.57.6 metadata match report; GRPO/Trainer source hashes also match .venv-train-probe copies. Execution report uses Torch2.9.1+cu128, while older separate probe environment has2.9.1+cpu. CPU execution is not the same claim as a CPU-only wheel.",
+    "GRPO_probability_route": "_get_per_token_logps_and_entropies shifts logits to completion positions, temperature-scales and selects completion-token log probabilities; probe independently uses full-vocabulary log_softmax/gather on a separate forward, not trainer probability helpers.",
+    "surrogate": "Installed _compute_loss uses exp(current-old), token-level clamp[1-epsilon_low,1+epsilon_high], min(r*A,clamp(r)*A), and negative sign; fixture epsilon.2 yields[.8,1.2].",
+    "normalization": "loss_type grpo computes each sequence masked sum divided by its own active length, then averages sequences and divides by current_gradient_accumulation_steps. Probe uses lengths3,2,4,1 with10 active tokens and the same per-sequence weighting.",
+    "KL": "Installed estimator exp(ref-current)-(ref-current)-1 is matched independently; frozen reference logps are computed with adapters disabled under no_grad. Nonzero LoRA_B and nonzero recorded KL make beta.04 case nontrivial.",
+    "advantages": "Probe manually computes contiguous two-sample-group rewards[1,0] with sample std plus1e-4, matching TRL group-scaling source. Advantages are supplied directly to compute_loss; this does not exercise TRL rollout/reward-to-advantage pipeline.",
+    "accumulation_fix": "Transformers trainer.py:2621 sets current_gradient_accumulation_steps=len(batch_samples). Explicit1 is consistent with supported gradient_accumulation_steps1 standalone compute_loss test. It fixes missing harness state, not a demonstrated trainer/library defect."
+  },
+  "numerical_results": {
+    "cases": [
+      {
+        "name": "clipping_variable_lengths",
+        "beta": 0.0,
+        "actual_loss": 0.1089969128370285,
+        "independent_loss": 0.1089969128370285,
+        "active_tokens": 10,
+        "clipped_active_tokens": 3,
+        "maximum_adapter_gradient_error": 2.2351741790771484e-08,
+        "independent_KL_mean": 0.0027865171432495117
+      },
+      {
+        "name": "clipping_variable_lengths_nonzero_KL",
+        "beta": 0.04,
+        "actual_loss": 0.10916805267333984,
+        "independent_loss": 0.10916803777217865,
+        "active_tokens": 10,
+        "clipped_active_tokens": 3,
+        "maximum_adapter_gradient_error": 1.5832483768463135e-08,
+        "independent_KL_mean": 0.0027865171432495117
+      },
+      {
+        "name": "constant_advantages_variable_lengths",
+        "beta": 0.0,
+        "actual_loss": 0.0,
+        "independent_loss": 0.0,
+        "active_tokens": 10,
+        "clipped_active_tokens": 0,
+        "maximum_adapter_gradient_error": 0.0,
+        "independent_KL_mean": 0.0027865171432495117
+      }
+    ],
+    "maximum_absolute_loss_difference": 1.4901161193847656e-08,
+    "maximum_adapter_gradient_difference": 2.2351741790771484e-08,
+    "coverage": "Three active clipped tokens of10, with positive-advantage high clipping and negative-advantage low clipping plus unclipped ratios. Separate independent forward/autograd calculations compare every requires_grad parameter; finite gradients checked. Constant-advantage beta0 yields exact zero loss/gradient.",
+    "recorded_tolerances": {
+      "loss_atol": 1e-07,
+      "loss_rtol": 1e-05,
+      "gradient_atol": 2e-06,
+      "gradient_rtol": 0.0002
+    },
+    "unchanged_parameters": "Script snapshots all parameters and asserts bitwise equality afterward; no optimizer step and no trainer.train call. Report records no CUDA context initialization."
+  },
+  "limitations": [
+    "Tiny random FP32 CPU LoRA model and synthetic old-policy logps; clipping deliberately activated outside naturally synchronous one-iteration ratios. Does not prove a realizable old-policy snapshot or checkpoint replay.",
+    "No sampled generation/reward callback, actual trainer training_step, advantage construction integration, optimizer/scheduler update, data/RNG/old-logp persistence, atomic pending-batch recovery or resume equivalence.",
+    "Temperature is1; non-unit sampling/logprob temperature, BF16/GPU kernels, actual4B memory/runtime, distributed/accumulation modes and alternative GRPO loss variants are not covered.",
+    "Completion lengths are all positive; empty/all-masked/truncated completion policy and EOS/mask construction are supplied fixtures, not tested generation behavior.",
+    "Constant-advantage test uses beta0 only; it does not establish the expected remaining KL gradient when beta>0.",
+    "Independent formula uses the same PyTorch autograd backend/model architecture as TRL; independence is implementation-route independence, not a separate numerical framework.",
+    "Source/log/report audited without rerunning; no saved raw tensor/gradient arrays were independently recomputed in this review."
+  ],
+  "actionable_nonblocking_clarification": [
+    {
+      "topic": "KL diagnostic denominator",
+      "correction": "Document independent_KL_mean as token-weighted masked diagnostic. Actual loss averages per-sequence KL means, so this value need not equal (loss_beta04-loss_beta0)/.04. Keep this clarification in review/reporting; do not reinterpret a denominator difference as failed KL agreement."
+    }
+  ],
+  "future_gate": "Retain these cases as evidence for later T9 numerical integration; actual trainer/recovery and GPU acceptance remain mandatory and GPU work stays paused.",
+  "activity": {
+    "model_or_probe_rerun": false,
+    "inference_or_GPU_calls": false,
+    "physics_or_project_data_used": false,
+    "production_views_opened": false,
+    "source_or_existing_artifacts_edited": false
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "blockers": [],
+  "candidate_pin_audit": {
+    "accepted_C0_input_baseline_pins_unchanged": 86,
+    "all_declared_evidence_pins_match": true,
+    "focused_test_log_matches": true,
+    "source_and_test_match_snapshot": true
+  },
+  "decision": "accept_narrow_S1c_fixed_config_byte_matcher",
+  "evidence": {
+    "golden_configs": 2,
+    "golden_context_hashes": 2,
+    "golden_profile_bytes": 4023,
+    "independent_narrow_stdlib_checks": 19,
+    "maximum_legal_context_config_bytes": 16732,
+    "native_imports": false,
+    "reported_focused_tests": 24,
+    "reported_scalar_mutations": 250
+  },
+  "negative_history": "No new product blocker or failing reproduction. Existing earlier stage histories and accepted source/env baselines preserved.",
+  "reviewed_sha256": {
+    "artifacts/t9-cpu-recovery/s1c-handoff-v1.json": "26b5c387c97d90607fe25a044cdfa14a23a89807d4c5e7615c02488ca033d6eb",
+    "artifacts/t9-cpu-recovery/s1c-pytest-v1.txt": "4a3740b682df952dc3a0434b69721ae92a3136c299026f88a1c92d557ac4da46",
+    "results/reviews/audit_t9_cpu_s1c_science.py": "c12f7c1bd084dea04916d0ea49443f95d55bbee7e1fa6a3cb17c826dd4674ade",
+    "results/reviews/t9_cpu_config_reference.json": "e0729eb4715326696f3f5cc9e0b0261b460312f485567c6de7e64a3ccd59f847",
+    "results/reviews/t9_cpu_s1c_config_design_science_review.json": "f3a1153ad4cd9fd60522428326cd014e0b9d70cd206805fb2f4da3d02918257a",
+    "results/reviews/t9_cpu_s1c_implementation_approval.json": "e8e454b78379da43e9ff45ca804403156b2a13db0bcad409c714eaea8c0b995b",
+    "tests/test_t9_cpu_config_bytes.py": "7637cbe7f84b233eace2ba54ab6347511487a8d76977503dc077cce00d09ab90",
+    "tools/t9_cpu_recovery/config_bytes.py": "69288112f1670b70a143cbdbf2ec429cc33905f35cc2e79a9f725f1708cfd1ca"
+  },
+  "schema_version": 1,
+  "scope_limits": [
+    "Only fixed prospective CPU configuration bytes and externally supplied immutable expected provenance.",
+    "No tokenizer, native config construction, model execution, source/runtime attestation, restoration, training, G4 proof or checkpoint-bundle qualification.",
+    "No full suite, native imports, runtime/model reruns or production content access during review."
+  ],
+  "source_findings": {
+    "binding": "Both independent config/context vectors and fixed profile match. Runtimeclaim mutation changes external context/config identities only. Returned fields are bytes/ints/strings/bools; all authority flags fixed false or unassessed.",
+    "context": "Exact frozen slots class and tuple/tuple/string types, sorted unique bounded ASCII pin labels and lowercase64hex. Public consumption reconstructs owned context, preventing stale/copy/forged nested values from bypassing validation. Max64entries fits16732B, below65536. No path/file attestation or IO.",
+    "fixed_template": "Embedded exact4023B reviewed constant checked by hash and length; json.loads only that immutable fixed constant, never raw caller config. Whole byte comparison rejects coercion/duplicates/extras/noncanonical floats and structure without interpreting untrusted payload.",
+    "hash_first": "Exact immutable raw bytes/size and owned closed FileRef are validated before context consumption/template construction; independent trap confirms bad SHA and oversize rejection precede _own_context.",
+    "limitations": "ValidatedConfigLeaf is a metadata value, not a capability. Python caller construction/copies/hashclaims cannot authorize restoration or execution; later integration must independently verify actual runtime/source and closed leaf expectations."
+  }
+}

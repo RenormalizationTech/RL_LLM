@@ -1,0 +1,7 @@
+{
+  "decision": "authorize exactly3original CPU thinking768 inferences after scientific source/runtime clearance",
+  "runtime_review_sha256": "c834ab9980173830ffbee5fccbc96ae2c52514e5cb0200566e7a71f42937c763",
+  "GPU_use": false,
+  "budget": "Persisted original3000s anchor, percall900s shortened by remainingtime; no resets/retries/replacements",
+  "condition": "Stop further calls on uncertainty; never salvage thinking or length-truncated scores"
+}

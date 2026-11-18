@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "protocol": "t9cpu-s1c-fixed-config-bytes-v1",
+  "status": "proposal_for_science_review_no_source_or_execution_approval",
+  "scope": "One fixed prospective CPU harness configuration profile, canonicalbyte matching only. No general configuration interpreter, fileopens/nativeimports/execution/restore/tokenization/GRPO/G4/role data. Fullleafbundle/tasks/completions still separate.",
+  "inputs_sha256": {
+    "results/reviews/t9_cpu_leaf_validation_stage_design.json": "ea4ed67af74d19c4e5c8d5500ff604aced7736e14d2586b210a9bd7b59a89ffc",
+    "results/reviews/t9_cpu_config_reference.json": "e0729eb4715326696f3f5cc9e0b0261b460312f485567c6de7e64a3ccd59f847",
+    "results/reviews/prepare_t9_cpu_config_reference.py": "b4f1cf958082fc63732d91aa49a2ed8d5fafe82ed27cc23b5fbbe89bc0eb60f4",
+    "results/reviews/t9_cpu_c0_pm_audit.json": "24cc24f24ef6448bd2200e7d68497fc713f697da32204290dbcfa4eae05e014c"
+  },
+  "new_sources": [
+    "tools/t9_cpu_recovery/config_bytes.py"
+  ],
+  "new_tests": [
+    "tests/test_t9_cpu_config_bytes.py"
+  ],
+  "fixed_profile": "Embed exact4023canonicalprofile bytes from config-reference-v1/profile.canonical.json as immutable sourceconstant, expectedprofileSHA8b1109cd... fullreferencepin. Contains exactv2architecture/defaults/LoRA/AdamW/StepLR/GRPO/tokenizer/seeds plus reviewedgeneration addendum; source/runtime maps filled only from externalfrozencontext. No caller-supplied numeric/profile overrides.",
+  "API": [
+    "expected_config_bytes(context:FrozenConfigContext)->bytes",
+    "validate_config_bytes(raw:bytes,expected_file_ref:dict,context:FrozenConfigContext)->ValidatedConfigLeaf"
+  ],
+  "context": "Exact frozenslots dataclass protocol=t9cpu-config-context-v1; source_pins/runtime_pins are immutable canonical sortedtuples of(name,sha256) pairs, each1..32, names ASCII1..128 regex[A-Za-z0-9_./-]+, SHA lowercase64hex. No duplicate names, no paths everdereferenced. Recreate each pair/context at publicconsumption; reject bools/subclasses/extra types.",
+  "context_identity": "sha256(ASCII t9cpu-config-context-v1 +NUL+canonicalASCII JSON exact{protocol,source_sha256:{...},runtime_sha256:{...}}), matching two independentpreimplementation contextgoldens. Labels/hashes externallyfrozen provenanceexpectations only, no fileattestation/permission. Future executable loader mustindependentlycompareactualsource/runtime underitsgate.",
+  "validation_algorithm": [
+    "Exact rawbytes1..65536 and owned two-key FileRef checked against rawsize/SHA before anyuntrustedconfig interpretation or context/template expansion. Wronghash never reaches expected_config_bytes.",
+    "Own strictcontext, parse only fixedtrustedprofileconstant (hashbound, no filesystem), constructfreshowned canonicalJSON with EXACT2source/runtime maps added. Trustedprofile topkeys fixed by frozenreference; do not mutate shared dict/global returnedobjects.",
+    "Require raw == expected canonicalbytes. This exactmatch rejects everyextra/missing/wrong/coerced/noncanonical/duplicate/floatlexeme/deep/large/string payload without decoding untrusted JSON. Expectedtemplate bounded by4023profile+64entries(names128hash64); assertfinal<=65536. No untrustedJSONdecoder or numeric configuration interpretation needed.",
+    "Returnimmutable originalbytes/filehash/profileSHA/contextSHA and fixed runtime_compatibility_unassessedTrue,restore_authorizedFalse,training_authorizedFalse,G4_proof_verifiedFalse. No returnedmutable maps or nativeconfig objects. Constructors/copies/hashclaims grantnoauthority."
+  ],
+  "strictness_note": "Canonical whole-file byteidentity, not Python deepequality (True==1), enforces exact types/fieldsets/profile across arbitrarily nested JSON. Trustedconstantparse uses stdlib only; no originalrawjsonloads.",
+  "goldens": "Two configs differing ONLY external runtimeclaim, expectedraw/contextSHA differ; fixedprofileunchanged. 4023Bbody constructedbeforeproductsource, actualC0modelkwargs matchpredefinedmodelportion; no claim tokenizer/Trainer/generation profile nativeinteroperability tested. Floats storedcanonicalhexstring, allothernativeknownvalues exact.",
+  "tests": [
+    "Both independentraw/context/profilevectors; immutableoutputs/no nativeimports/IO traps",
+    "RawbadSHA/oversize before expectedtemplate/context helper trap; exact65536cap",
+    "Systematically mutate eachscalar ofknownprofile True/int/floathex/string/null/list/hash; each wrongrawrehashed mustreject, source/runtime changes requirematching externalcontext; no decoder(raw)",
+    "Malformed/duplicate/escapedduplicate/JSONfloat/deep/stringchaff allreject via fixedbytecomparison without parsecall",
+    "Forged/copied/mutable context/type/pair/order/hash/name/entry limits; owned snapshot survives caller mutation beforetemplateencode",
+    "Sameprofile externalcontextdifferent alterscontext+filehash notprofileSHA; allflagsremainfalseauthority"
+  ],
+  "frozen": "AllS0/S1a/S1bsource/tests and60core/env unchanged; newmodule/test only. No config source installation needed for stdlibtests.",
+  "gate": "Independent design/profile reconstruction then separatePMsourceapproval; no native/model execution in thisstage."
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "decision": "accept narrow three-case CPU local-judge feasibility evidence",
+  "science_review_sha256": "a732ebf6037d662f7ce2983c29e1fd7c6fa9fa920888886448bcb03d01e350a0",
+  "results_sha256": "13cf088ca47020116d44f47557bc2890b38c49be8058d43ed449827d0e9193fa",
+  "scores": [
+    1,
+    0,
+    0.75
+  ],
+  "expected": [
+    1,
+    0,
+    0.75
+  ],
+  "unavailable": 0,
+  "mean_wall_seconds": 383.4054053697425,
+  "external_original_observations": 3,
+  "observed_internal_completion_passes": 6,
+  "reported_aggregate_tokens": [
+    346,
+    448,
+    509
+  ],
+  "training_judge_qualified": false,
+  "production_calibration_rows_opened": false,
+  "service": "Own3399743 unloaded and closed after knowncomplete originals; other-project services/GPUs untouched.",
+  "limits": "Three known variants of one excluded P1 problem; no family-wide quality, independent sample size, untouched calibration or training acceptance. Prior failed/paused profiles remain preserved."
+}

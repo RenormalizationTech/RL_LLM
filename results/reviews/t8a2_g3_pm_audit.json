@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "checks": [
+    "distinct fresh repeated requests; valid zero and malformed middle retained",
+    "historical replay zero calls or writes",
+    "global cache-only override and missing path no creation",
+    "maximum admitted original raw32768",
+    "exact60000/65536 byte unavailable raw evidence retained",
+    "completed output-cap response unavailable without plan halt or score salvage; reopen no resend",
+    "unknown durable intent restart stops plan without replacement",
+    "pre-attempt clock stop persists with zero attempts/charges/calls"
+  ],
+  "source_sha256": "f812c848ad61b8c8681b97ae8c73352d1f8e0028e1dc7b7d7f7c1cdea46217ce",
+  "scope": "Independent installed-wheel CPU mocks on existing excluded public software tasks only. No real judge, production rows, new groups or GPU."
+}

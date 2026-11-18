@@ -1,0 +1,60 @@
+{
+  "activity": {
+    "design_only": true,
+    "native_GPU_provider_production_access": false,
+    "product_edits": false,
+    "source_imports_or_behavioral_execution": false,
+    "truth_oracle_solver_worker_calls": false
+  },
+  "baseline_sources_verified": 66,
+  "blockers": [
+    {
+      "concrete_correction": "Publish a versioned normative packet addendum: exact protocol literals and field types/bounds, reduced full-map coordinate/[n,d] arrays, exact Group/Joint/Plan/Execution/Outcome nested projections, sort/duplicate rules, accepted catalog execution ref mappings and source-map whitelist. Keep certificate raw bytes in an owned separately referenced private evidence bundle and hash only their FileRef, or explicitly freeze a lossless alternate representation and remove the contradictory bytes-only-by-ref rule. Freeze small literal source-independent projection/input/hash vectors and fresh-certificate stable-vs-execution mutation vectors before source approval. No hash self-reference or product-produced expected fixture.",
+      "id": "S2D-D1",
+      "issue": "Field-name arrays do not fully freeze the nested wire contract or protocol literals, while ExecutionBinding explicitly lists truth_certificate_raw but hash_projection says bytes in hashed records are represented ONLY by FileRef. It is unclear whether raw certificate JSON is embedded as text/base64/object or retained exclusively in a separate evidence bundle. Joint.groups, exact fullmap encoding, outcome selection/failure/proof-ref records and per-case validation vector projection also need exact wire types, nullability and ordering before independent bytes/hashes can be fixed.",
+      "locations": [
+        "closed_contracts",
+        "hash_projection.whitelists",
+        "closed_contracts.execution_case_fields"
+      ],
+      "severity": "high/source-gate"
+    },
+    {
+      "concrete_correction": "Freeze a closed preparation-failure envelope and exact stage/status/nullability table. Capture bounded immutable supplied inventories and their audit raw refs before semantic calls; retain reached per-catalog results with exactly checked/unavailable/not_checked statuses keyed by binding+catalog order. Before complete validated joint/plan/input exists, their identifiers must be explicitly absent/null and no solver/check call or partial selection is permitted. Keep reached rebuilt-unavailable diagnostics separate from original supplied catalog bytes/certificate evidence; never overwrite them with an invented checked pool. Specify integrity versus operational unavailable/overflow mapping and bounded refusal when input cannot safely be captured. Complete prepared/solve outcomes may retain strict nonnull identities.",
+      "id": "S2D-D2",
+      "issue": "Preparation can fail during inventory/type/authority checks or any of 49 validations, before a valid joint commitment, adapter plan, input or issued handle exists. AdapterFailure is not closed, and ExecutionBinding/AdapterOutcome currently require joint_pool_sha256, adapter_plan_sha256, solver_input_ref (and outcome execution_sha256) without specifying early-null rules. The design therefore leaves no precise truthful record for incomplete validation; using zero hashes or a pretend complete joint/plan would violate its own authority gate.",
+      "locations": [
+        "authority_and_public_context.unavailable",
+        "closed_contracts.ExecutionBinding",
+        "closed_contracts.execution_validation",
+        "closed_contracts.AdapterOutcome",
+        "API_and_source_proposal.signatures"
+      ],
+      "severity": "high/source-gate"
+    }
+  ],
+  "decision": "hold_S2d_source_gate_for_exact_wire_and_early_failure_schema_closure",
+  "design": {
+    "path": "results/reviews/judge_fixture_s2d_software_adapter_design_v1.json",
+    "sha256": "c3cfb1a322be937ad32b793f00ff1670227097d6074114a367a8fb273cca48ca"
+  },
+  "input_pins_verified": 21,
+  "next_step": "PM/worker supplies exact packet/failure addendum and small independent software-only golden vectors; then review that closure before granting the two new modules/two tests.",
+  "nonblocking_source_conditions": [
+    "Revalidate issued handle identity and original authority immediately before solve; define whether consuming a handle is one-shot and how repeat/reentrant calls behave. Do not create implicit solver calls during serialization or property access.",
+    "Preserve actual raw solver delivery and independent checker execution metadata separately from semantic proof identity; operational_stop after input validation must retain verified input identity and no counterfeit packet/summary.",
+    "Declare bounded full-evidence capture and its overflow disposition explicitly; in-process limits do not establish hard OS CPU/AS/disk containment.",
+    "Keep original seven private bindings/cases and frozen quota plan unchanged; no additional physical cases are required to close these details."
+  ],
+  "reviewed_utc": "2026-11-18T11:39:20.814616+00:00",
+  "schema_version": 1,
+  "science_and_scope_clearance": {
+    "allocation": "Prespecified 2P1/1SW/2normal quotas and algebraic minimum0 are honest for fewer-than-five-group families. Require unchanged solver and independent checker on same exact input/proof bytes; no retry, refill, alias padding or lower-tier fallback. Operational stop remains unavailable, not infeasible.",
+    "authority": "Original process-local VerifiedTruth and unchanged validate_pool remain mandatory. Stored certificates/serialized pools/caller tick records cannot supply live truth authority. No new certification in adapter.",
+    "candidate_semantics": "Full 3/12/15/30-coordinate rational maps, exact admitted bytes, original annotation ticks/predicates and all rejection/tier flags are preserved. Different critical classes do not create distinct negative-map resources. Highest active control tier cannot be downgraded to repair joint infeasibility.",
+    "coverage": "Exactly seven approved cases, seven catalogs each, 1183 positions. Five primary groups produce 845 solver candidates. HP plus/minus remain demonstrations, excluded from normal_order quotas while both are fully joint-bound.",
+    "private_result_only": "No judge reward fallback, production export, calibrated judge or public fixture authority follows software_graph_feasible.",
+    "public_identity": "SoftwareTaskProjection avoids fake PublicTask dataset provenance. Original S1 problem bytes remain untouched; public copy receives accepted opaque ID. Physical body removes only top-level problem_id, full-byte collision checks and exact rendered prompt/contract consistency apply. Duplicate physical primary aliases reject rather than silently merge.",
+    "stable_vs_execution": "Stable joint/plan/input identities correctly exclude fresh certificate nonce; execution preserves full original certificate/annotation/source bindings. Old pools cannot be relabeled with a new certificate."
+  }
+}

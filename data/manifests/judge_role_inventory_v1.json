@@ -1,0 +1,831 @@
+{
+  "schema_version": 1,
+  "version": "judge-role-inventory-v1",
+  "dataset_content_sha256": "bd58dc2e2a271e0c793062cd0f585700eeed3032a3b7f7b24ec6ebe4f89cd7ab",
+  "content_manifest_sha256": "bd58dc2e2a271e0c793062cd0f585700eeed3032a3b7f7b24ec6ebe4f89cd7ab",
+  "roles": {
+    "judge_rubric_tuning": {
+      "family_counts": {
+        "p1": 20,
+        "sw": 20,
+        "normal_order": 10
+      },
+      "groups": [
+        {
+          "development_role": "judge_rubric_tuning",
+          "example_id": "1265f3dab63a6bb7d849f7e4f95bf9ca17750fe7086778c7d744f8eb8b4ec82a",
+          "family": "p1",
+          "leakage_group_id": "039e23851dec309ee499d67cc33df3510e43185fcdf96b2725415274ca7ed97e",
+          "partition": "ml_development",
+          "predicate": "p1_d3_interior"
+        },
+        {
+          "development_role": "judge_rubric_tuning",
+          "example_id": "19e2c055f8393630f73d1d062b770f58b42902c617f4596e61d32c73ceaf72ab",
+          "family": "sw",
+          "leakage_group_id": "616fb46f3c2a4e7e99c86dcc5d693532b5d4da83c78f16328f9a01069cc131c1",
+          "partition": "ml_development",
+          "predicate": "sw_ordinary"
+        },
+        {
+          "development_role": "judge_rubric_tuning",
+          "example_id": "2812e21aecbb468c4ac20ae67c1c31dac43251ee7fa58c5c96cdf93c6b736bdf",
+          "family": "p1",
+          "leakage_group_id": "aa2cd43bc7c5a903f58a4d133c3d3b7cf4c5d41df764e1d7fa9aa13ca193510c",
+          "partition": "ml_development",
+          "predicate": "p1_d3_interior"
+        },
+        {
+          "development_role": "judge_rubric_tuning",
+          "example_id": "3616dea949b62f0f61d53d83cc97ac144d7920ce60c28781787fe722f08ccbc6",
+          "family": "normal_order",
+          "leakage_group_id": "2217291453fa659f740429b483d2da8ed7087d8f70123d81118fcaa03a0a94a3",
+          "partition": "ml_development",
+          "predicate": "normal_ordinary"
+        },
+        {
+          "development_role": "judge_rubric_tuning",
+          "example_id": "3676412a0e109874027e37dfca015032572e7f4e88fa793bd93626c29258beed",
+          "family": "p1",
+          "leakage_group_id": "d0ac6d3f891518ae69813a889105fddbc0a845febac9fdaaa6d87e23459dad84",
+          "partition": "ml_development",
+          "predicate": "p1_d2"
+        },
+        {
+          "development_role": "judge_rubric_tuning",
+          "example_id": "38a762321e936ef68e7f3e43e8500b4dfdf53dd3dd2d545bbb6e9b1135291fca",
+          "family": "sw",
+          "leakage_group_id": "c9d517ed1f15a800ed73c90949c238227aa18b789849c3a58afe3b9b70fe04fe",
+          "partition": "ml_development",
+          "predicate": "sw_ordinary"
+        },
+        {
+          "development_role": "judge_rubric_tuning",
+          "example_id": "3a7ac2a1042fe45617d5508458258997d9c1758c32e502931d2b14cbb1ba2fad",
+          "family": "normal_order",
+          "leakage_group_id": "3d2b4695317c6a13ff4e6f394d2165e0651953e8c5fbb7d5dd3eba2a8d9eb292",
+          "partition": "ml_development",
+          "predicate": "normal_ordinary"
+        },
+        {
+          "development_role": "judge_rubric_tuning",
+          "example_id": "3b3327e3ab664fad5ba77db6dfd7566e4ab9a251201439910f71b4c384392c64",
+          "family": "p1",
+          "leakage_group_id": "ed4b9215596eec439b09358a9e780e0f0b0ea5f902f4726d89c036ea31f4dc95",
+          "partition": "ml_development",
+          "predicate": "p1_d3_interior"
+        },
+        {
+          "development_role": "judge_rubric_tuning",
+          "example_id": "3eca9b77e1f7ef6db9ff65fecfb158169dbe7d03805e7c06d3a23a51ee88ae02",
+          "family": "sw",
+          "leakage_group_id": "00d1d7aa172ff6b6564172ae305d0b1f549aa125b73abe3f60a67b2807a3c45a",
+          "partition": "ml_development",
+          "predicate": "sw_ordinary"
+        },
+        {
+          "development_role": "judge_rubric_tuning",
+          "example_id": "4183373a2dc6b8bffdfd04dfa510e1337f0f87d1312471b96ecc864541e03076",
+          "family": "normal_order",
+          "leakage_group_id": "660b461c5b3e35c018da803551ed0f213277d0a69631ea8d3d4a3c574209f51d",
+          "partition": "ml_development",
+          "predicate": "normal_ordinary"
+        },
+        {
+          "development_role": "judge_rubric_tuning",
+          "example_id": "42426321b972801f353b05eccbdd4e336536c914ff42eafc743e1e07b09c6f56",
+          "family": "p1",
+          "leakage_group_id": "606234184bf27c52c6b1a8b779d7086056d71222240c7a89e516bc0bd6bdc816",
+          "partition": "ml_development",
+          "predicate": "p1_d2"
+        },
+        {
+          "development_role": "judge_rubric_tuning",
+          "example_id": "42aed6c4d3d76f88448ddd673e5fd3437f375731161c00fdc0611f955df42b1a",
+          "family": "sw",
+          "leakage_group_id": "0493ee417c45ad9ccc9c849d53348919df43759fe149986b689e139fb1bd6574",
+          "partition": "ml_development",
+          "predicate": "sw_ordinary"
+        },
+        {
+          "development_role": "judge_rubric_tuning",
+          "example_id": "45f02243869776fea7d077c418de50d791211665e2400f0533192aec0c96d597",
+          "family": "p1",
+          "leakage_group_id": "d7722c5cfe90b553b339a0f6b6ebc9b845539d6f78c4b6e25b83928a640a7ed0",
+          "partition": "ml_development",
+          "predicate": "p1_d3_interior"
+        },
+        {
+          "development_role": "judge_rubric_tuning",
+          "example_id": "4661e828011bbc9402c6fb674ea8d45cd02f3625fedfd05edaca372da03524cc",
+          "family": "normal_order",
+          "leakage_group_id": "3c40de6447de77e23969eda2024b3766b06a86f1e41985c9e42b24a83e161f26",
+          "partition": "ml_development",
+          "predicate": "normal_ordinary"
+        },
+        {
+          "development_role": "judge_rubric_tuning",
+          "example_id": "48ca43bc33c9f3c6e5ba65d76f2cdd4fd25302f3034a1949f64965e56c987d96",
+          "family": "sw",
+          "leakage_group_id": "8155b8a8ef83f290694916cbe177c8607d8cff722563547319157960b174a0de",
+          "partition": "ml_development",
+          "predicate": "sw_ordinary"
+        },
+        {
+          "development_role": "judge_rubric_tuning",
+          "example_id": "4993e391f69d523b676d95cd1eee150704035c5b294f921beb396e68d63f245f",
+          "family": "sw",
+          "leakage_group_id": "083554f380a8eb43b24bcf81ed73803669cb2e4f762532b2793f8e519c456df1",
+          "partition": "ml_development",
+          "predicate": "sw_ordinary"
+        },
+        {
+          "development_role": "judge_rubric_tuning",
+          "example_id": "5e79b526b62e2ce4ea92ce01aed63c11a81e618285e5339ad02ad06c23c38754",
+          "family": "sw",
+          "leakage_group_id": "0c837268a9c06812713ba1e50433569174cd45f1f9f2fe9bfad6aa61f0c14f3f",
+          "partition": "ml_development",
+          "predicate": "sw_ordinary"
+        },
+        {
+          "development_role": "judge_rubric_tuning",
+          "example_id": "6993c03427f69b533872586774f1e78a4fc75e4e7a6a846d8a3ebb339e130a61",
+          "family": "sw",
+          "leakage_group_id": "4c1d1d72f7287f20a1d5bac95e3192ff29d58596662560583b095c6f0a5d4de3",
+          "partition": "ml_development",
+          "predicate": "sw_ordinary"
+        },
+        {
+          "development_role": "judge_rubric_tuning",
+          "example_id": "74c7852892f8e42bcae67791755704f4eae42d5338409bdb6a7beba175919546",
+          "family": "p1",
+          "leakage_group_id": "a592007a70dc4cdde7d9bde8132655744f1d057c026d62d44a10096998070646",
+          "partition": "ml_development",
+          "predicate": "p1_d3_extreme"
+        },
+        {
+          "development_role": "judge_rubric_tuning",
+          "example_id": "767bff3c938bdca1d523572a98c926acdad9c275b99e84e26eb0ca6b384ed38f",
+          "family": "sw",
+          "leakage_group_id": "47adda15534d39e725f148e69ae6ddef1346c9900cc21ac1ab23c38ba6e3c6c3",
+          "partition": "ml_development",
+          "predicate": "sw_ordinary"
+        },
+        {
+          "development_role": "judge_rubric_tuning",
+          "example_id": "7979cf599320acc4ec9418b7e0a8352fb90447ce6f7a74beb4f5827fc8809433",
+          "family": "p1",
+          "leakage_group_id": "7fe5717beab6d6474d3ebd27b8a86588dc5125d76fb122f6403c6f65e788d69d",
+          "partition": "ml_development",
+          "predicate": "p1_d4_extreme"
+        },
+        {
+          "development_role": "judge_rubric_tuning",
+          "example_id": "7a617b237d2d796499fa50cd09d16c54ed37003234685a574656068390274b4d",
+          "family": "p1",
+          "leakage_group_id": "41d0a0181d882978f6397c1f3394634e4aa26764823ddf6082e7cdf84cbb41a1",
+          "partition": "ml_development",
+          "predicate": "p1_d4_extreme"
+        },
+        {
+          "development_role": "judge_rubric_tuning",
+          "example_id": "84c49f62ba56addf99723a8c14268f2829b01fa9d4b447e01ef7250b3b0680ed",
+          "family": "sw",
+          "leakage_group_id": "05e793211afbe32e7dd18a6ca4273ba376084d078178177dab5e34089456bb4b",
+          "partition": "ml_development",
+          "predicate": "sw_ordinary"
+        },
+        {
+          "development_role": "judge_rubric_tuning",
+          "example_id": "84e79eec71342f092951a91b64c6b749549ed077d94acb187ca367f779e64044",
+          "family": "p1",
+          "leakage_group_id": "7349b27a64455936205d7c13df4a3210a3a559872a53850b5ac8e263ba6691d3",
+          "partition": "ml_development",
+          "predicate": "p1_d3_interior"
+        },
+        {
+          "development_role": "judge_rubric_tuning",
+          "example_id": "8a54ec0458474fd554af3e61a07b4d2efe0dbdff9c58d504ce517d6af425fe0e",
+          "family": "sw",
+          "leakage_group_id": "826c6b4666f8c2a7cd7966835fb9884121543f16cb2e0d72cbd907891f17e17a",
+          "partition": "ml_development",
+          "predicate": "sw_ordinary"
+        },
+        {
+          "development_role": "judge_rubric_tuning",
+          "example_id": "8b0d60643c03636799bffe9857b5b590214cf8bbf2187e28a771aeba3d9a0046",
+          "family": "sw",
+          "leakage_group_id": "cad73a42cf63712cf32b0b7246ad09a3e1d201d638ec9e8a702f63738d466332",
+          "partition": "ml_development",
+          "predicate": "sw_ordinary"
+        },
+        {
+          "development_role": "judge_rubric_tuning",
+          "example_id": "8bc3926e15324defe233a758e3a2b1abf05852083ae32f5cb59cb94f697079b2",
+          "family": "normal_order",
+          "leakage_group_id": "deaf756027799d389b061a7664277b80a916742ad0eb78a71c617c327799bce8",
+          "partition": "ml_development",
+          "predicate": "normal_ordinary"
+        },
+        {
+          "development_role": "judge_rubric_tuning",
+          "example_id": "8ce1c85fdd21070114d6505f17ac14963afddaf4fa5201fd4a26e5570e29ca65",
+          "family": "normal_order",
+          "leakage_group_id": "a29cae1735e001791da332a5afde2e77195bf63e8c33e987602ae53efe3d6707",
+          "partition": "ml_development",
+          "predicate": "normal_ordinary"
+        },
+        {
+          "development_role": "judge_rubric_tuning",
+          "example_id": "9576558ba78760d35fa4345056a7ad914395ddd99649831b042a5380f3cacdb1",
+          "family": "sw",
+          "leakage_group_id": "c963003803c942fd7f69d98c93c09d89d47c6589385d96851fde12bef16321ed",
+          "partition": "ml_development",
+          "predicate": "sw_ordinary"
+        },
+        {
+          "development_role": "judge_rubric_tuning",
+          "example_id": "9d354538d9faae36a8dbaafbb68f7f5dacf2acffbae1d72fb6804ea389a20b9f",
+          "family": "p1",
+          "leakage_group_id": "7608d466121a54785f31db9658ee9ff3ef960ff69297b39fe71af13d7309ec53",
+          "partition": "ml_development",
+          "predicate": "p1_d2"
+        },
+        {
+          "development_role": "judge_rubric_tuning",
+          "example_id": "9ec220e8cc958c5b35c9fa993e31b30ea4247cb621e58405e25a61ad5a891fb9",
+          "family": "normal_order",
+          "leakage_group_id": "d7897056b3ce4d66635205f49847e7d71bdd46cf64b2f131af1355ba67394dcb",
+          "partition": "ml_development",
+          "predicate": "normal_ordinary"
+        },
+        {
+          "development_role": "judge_rubric_tuning",
+          "example_id": "a1cc9e017acb006735fceb45d36b5d7af7415ebb5f169e9d7980a4498ea3de1b",
+          "family": "normal_order",
+          "leakage_group_id": "f4c2b3402dc195bea0e7dd9cd01c020eecbc25026fa8ff41fcc9515aa40bb4eb",
+          "partition": "ml_development",
+          "predicate": "normal_ordinary"
+        },
+        {
+          "development_role": "judge_rubric_tuning",
+          "example_id": "a304cd77472ed813c1b1601217911f06b1fd0863e88b2acfa27b2ef4ed64b6fd",
+          "family": "sw",
+          "leakage_group_id": "c438458f9bd14f8f576a77c2fd39e31fe6f179c9a306a09746586142970ddb3d",
+          "partition": "ml_development",
+          "predicate": "sw_ordinary"
+        },
+        {
+          "development_role": "judge_rubric_tuning",
+          "example_id": "ad3b0cd7cc373e60ff5814f870fed00a6b806222d78cc29fc441c173c9bf1144",
+          "family": "p1",
+          "leakage_group_id": "5601cf2fa7078601fbe16f8c09e4b39a6bb600f8f0208851be62eedd9d40d332",
+          "partition": "ml_development",
+          "predicate": "p1_d2"
+        },
+        {
+          "development_role": "judge_rubric_tuning",
+          "example_id": "afacff0751855a3a2260f4abda3f7c099e43194f9cdcdaa39e930098e8e60c6e",
+          "family": "p1",
+          "leakage_group_id": "ada1bfda21e7b8c885b7e42d0fc65569ce2caa529d8d9049fefc338df0dc5bd3",
+          "partition": "ml_development",
+          "predicate": "p1_d4_extreme"
+        },
+        {
+          "development_role": "judge_rubric_tuning",
+          "example_id": "b4eb1c363a06e44956cba2ece8d4bc493eb431dd57f40f057de640392c5fc98a",
+          "family": "p1",
+          "leakage_group_id": "72ef04e313abc4973c1a3be06ae1bcafd2d76e87573d0e1b936454699dff1222",
+          "partition": "ml_development",
+          "predicate": "p1_d2"
+        },
+        {
+          "development_role": "judge_rubric_tuning",
+          "example_id": "b682d1ad29d3c7e486d690df3d844ac066607c6f43e97fca753c476589f8509d",
+          "family": "sw",
+          "leakage_group_id": "63b8ae13a53df08a69a103e1de42a921bfd674b30ced539296b919765ae0d9ae",
+          "partition": "ml_development",
+          "predicate": "sw_ordinary"
+        },
+        {
+          "development_role": "judge_rubric_tuning",
+          "example_id": "b7c01f9e3acf081c3cb3e13bfcfaefcda3fd43a702fe14380f1f88962a488568",
+          "family": "p1",
+          "leakage_group_id": "cc80f9ff1c844cc2732385e2f4ff14c934761af64dcc976b139fa2786e902eab",
+          "partition": "ml_development",
+          "predicate": "p1_d3_interior"
+        },
+        {
+          "development_role": "judge_rubric_tuning",
+          "example_id": "c071cb4081120000953f72ab119cb4dc62be451babf9a6d9060b698129adffd8",
+          "family": "p1",
+          "leakage_group_id": "17c3cb135f9f1b6de071c04bc4288fe5ed28b98ef7008efa8645a6059b936ada",
+          "partition": "ml_development",
+          "predicate": "p1_d3_extreme"
+        },
+        {
+          "development_role": "judge_rubric_tuning",
+          "example_id": "cbe1754eb255d414c21402731e6582f4a552042d91ea5e430144df8e80b919bd",
+          "family": "p1",
+          "leakage_group_id": "9e2a787e49aa418e83cf02047026578038233d4a7f6e05e26961f5fc7b154718",
+          "partition": "ml_development",
+          "predicate": "p1_d2"
+        },
+        {
+          "development_role": "judge_rubric_tuning",
+          "example_id": "ce9edb1da4fbce3a1df9d9ef2d63f4a0b4a86b869ccf45f3a64a7eca06765593",
+          "family": "sw",
+          "leakage_group_id": "9bb62dab37eb99891286916d417691b7ec51f96f77927cccfcc90cf63fd398b0",
+          "partition": "ml_development",
+          "predicate": "sw_ordinary"
+        },
+        {
+          "development_role": "judge_rubric_tuning",
+          "example_id": "d0a9f4639ac8099d5b50a4a535c2ff93bc6cd921858e9cf1bb241a6933d1aef8",
+          "family": "p1",
+          "leakage_group_id": "81828e6d92f767076c662dcf5e3ff837ed371fe6c429c212f1f5a5a440429479",
+          "partition": "ml_development",
+          "predicate": "p1_d2"
+        },
+        {
+          "development_role": "judge_rubric_tuning",
+          "example_id": "d4086ec70598d23c5c89b529b48a33a01276dabc95674dffeca93b0d1eede9c1",
+          "family": "sw",
+          "leakage_group_id": "debf780533b77a58b66a973fe325ccc8e46fc3ad9e315770332ffea65783d873",
+          "partition": "ml_development",
+          "predicate": "sw_ordinary"
+        },
+        {
+          "development_role": "judge_rubric_tuning",
+          "example_id": "dcf950daf0f0e9de23b955b7f1b38336ac3357f539e0828158895d96435f4837",
+          "family": "p1",
+          "leakage_group_id": "a74eba03f726adee9e5b8387488ed34a005724a0908fe25b405538d0e34a5a55",
+          "partition": "ml_development",
+          "predicate": "p1_d3_extreme"
+        },
+        {
+          "development_role": "judge_rubric_tuning",
+          "example_id": "e70be2f5f49432c38a6d5f9d88795e67ae4754702105f758c2c34447099923e4",
+          "family": "sw",
+          "leakage_group_id": "eba940ac17095ca5fef66f721b5afba20c50fd6daa7622ce7bfacf156fe16b4d",
+          "partition": "ml_development",
+          "predicate": "sw_ordinary"
+        },
+        {
+          "development_role": "judge_rubric_tuning",
+          "example_id": "f0540d663d1cccc2089d1435737901ce381f6605e2083e9cd7604f680dfbb43e",
+          "family": "normal_order",
+          "leakage_group_id": "17eaef1e126de170a00bc521b19ca021870f56ca173f0bca250ce3bd590dac55",
+          "partition": "ml_development",
+          "predicate": "normal_ordinary"
+        },
+        {
+          "development_role": "judge_rubric_tuning",
+          "example_id": "f5cc2c4cf61d03e0de757ae3af6231e6943880a99f3cc26603d668b4291192cf",
+          "family": "p1",
+          "leakage_group_id": "1b1dab5b7e0481f8a0bb788f6b2180135bd7384264f9f67f9a822e1108e9517f",
+          "partition": "ml_development",
+          "predicate": "p1_d4_extreme"
+        },
+        {
+          "development_role": "judge_rubric_tuning",
+          "example_id": "fbf79a9e7de960a6c57c58eef7494a2430465e5e75f40b9d12bfc93749739658",
+          "family": "sw",
+          "leakage_group_id": "18f3396d9de98d8d4b6df3ff6a1f9a437d0fd5871d487e291a76d9fe4bde37f2",
+          "partition": "ml_development",
+          "predicate": "sw_ordinary"
+        },
+        {
+          "development_role": "judge_rubric_tuning",
+          "example_id": "fc788035ca4b4e82732a5b2318584f216253e7054aa02a0acf16923b856a4347",
+          "family": "normal_order",
+          "leakage_group_id": "914d8959b577544491af3304925e3d7f86f346bfed0e253ea22edfe2d235e3de",
+          "partition": "ml_development",
+          "predicate": "normal_ordinary"
+        },
+        {
+          "development_role": "judge_rubric_tuning",
+          "example_id": "fd295fb933d3aa07b8c936096e1f03c078801c4df5fe95ab04055963298bfcad",
+          "family": "sw",
+          "leakage_group_id": "b2790658fef0961686444e14b91bd39fecc591f679cf9b7ff2c6352e30304877",
+          "partition": "ml_development",
+          "predicate": "sw_ordinary"
+        }
+      ]
+    },
+    "judge_acceptance": {
+      "family_counts": {
+        "p1": 20,
+        "sw": 20,
+        "normal_order": 10
+      },
+      "groups": [
+        {
+          "development_role": "judge_acceptance",
+          "example_id": "0262b946a6a43f3cc3db7de31a64a97610de757903cb6ee55c3733a6ea1d69a2",
+          "family": "p1",
+          "leakage_group_id": "d4e980a0806b1c1ece7b2a5db6128f2cbbd3384e9e38259b0b15e4917de9611e",
+          "partition": "ml_development",
+          "predicate": "p1_d3_interior"
+        },
+        {
+          "development_role": "judge_acceptance",
+          "example_id": "0eba2246b5b4b29678e005ae43cecbbaaf0cd9aa9e68b7d9a1aee3fdd5f207a1",
+          "family": "sw",
+          "leakage_group_id": "498223e36f67f542427ce66e2227092cbc9ef0cf719e34f504bf072e0616f7e9",
+          "partition": "ml_development",
+          "predicate": "sw_ordinary"
+        },
+        {
+          "development_role": "judge_acceptance",
+          "example_id": "0fa42871297478f40b15825f9d48f3dd42995865159bd4a8fc9d9a2a1a663071",
+          "family": "sw",
+          "leakage_group_id": "63267e2c8967cdcf539c5c46bab16998b915036590230b6e6a351c6a562500b0",
+          "partition": "ml_development",
+          "predicate": "sw_ordinary"
+        },
+        {
+          "development_role": "judge_acceptance",
+          "example_id": "1cfed11638834b3085eb7a01d69747c7889a39d3533c0767be7b006e96dd4412",
+          "family": "p1",
+          "leakage_group_id": "c6475f723554f231032438f649f361dae994bb3056c8d2da3afd69f166c6a839",
+          "partition": "ml_development",
+          "predicate": "p1_d3_extreme"
+        },
+        {
+          "development_role": "judge_acceptance",
+          "example_id": "1d032aec129dae0cc22b0f3cd98363e7a18f45391f2826da43e076696f52adc4",
+          "family": "sw",
+          "leakage_group_id": "30ff75e269e722c723b350b01a6aed522082a8f00f27644b75f1eb549cc1507b",
+          "partition": "ml_development",
+          "predicate": "sw_ordinary"
+        },
+        {
+          "development_role": "judge_acceptance",
+          "example_id": "1d941b8b7fdd85d79010a03e40d67d00a6ef96406ea8c29c8c8e399f4b3503cf",
+          "family": "sw",
+          "leakage_group_id": "46805f6a1a0c46118319de8afbde18bd798c686a6d7ebb985c6ae83ee018e44a",
+          "partition": "ml_development",
+          "predicate": "sw_ordinary"
+        },
+        {
+          "development_role": "judge_acceptance",
+          "example_id": "1edbdfd4ccffa80b15bd9e43dc4c723e130fac8970e9c1985a9c59f59b20e4d1",
+          "family": "sw",
+          "leakage_group_id": "3024887989c62345b84e1d910948bffbbeff47e384f344963d1aca9f8a895112",
+          "partition": "ml_development",
+          "predicate": "sw_ordinary"
+        },
+        {
+          "development_role": "judge_acceptance",
+          "example_id": "249085f7ea8cfc84e1a91b249ee7c98a26f219161fe4e008486f1a86e012aff2",
+          "family": "normal_order",
+          "leakage_group_id": "9cb6b6b3d61dc55b84ee8bee7874b2c472c738da7dbc0aaaa65176de25ac8cc5",
+          "partition": "ml_development",
+          "predicate": "normal_ordinary"
+        },
+        {
+          "development_role": "judge_acceptance",
+          "example_id": "2d2830bd17e5555f62db2e4bb1c68d690508193ea1e25cf1054d4d96b51c0597",
+          "family": "sw",
+          "leakage_group_id": "27e55565b897fd359f7ad043b0ac4400421101156077e04c29941c98a2249663",
+          "partition": "ml_development",
+          "predicate": "sw_ordinary"
+        },
+        {
+          "development_role": "judge_acceptance",
+          "example_id": "3a9b006e804467d50f874a3d27f1db567c0d33ec299c0f0f44e97bcb49c7fefe",
+          "family": "p1",
+          "leakage_group_id": "16779ffe6b6fe45935bd399af46606670c93e35554457d59d1169735cb952100",
+          "partition": "ml_development",
+          "predicate": "p1_d4_extreme"
+        },
+        {
+          "development_role": "judge_acceptance",
+          "example_id": "410559b4bdf061c18b7005d94d37d4a07a6037247c0b2f6e4160ea34939acce7",
+          "family": "sw",
+          "leakage_group_id": "bd2bba085b6fc96958910d9dbb74ff5fb0283f7b578e3df7b498e6142a464b6b",
+          "partition": "ml_development",
+          "predicate": "sw_ordinary"
+        },
+        {
+          "development_role": "judge_acceptance",
+          "example_id": "4de9499e4379320f6eb2a6c6ba05c1762fc11bf7ef27811b49848eeb81e9e76e",
+          "family": "sw",
+          "leakage_group_id": "d590e9ecd5636485fb2829560574a246b5d4e825f06c278d621b83a203473e28",
+          "partition": "ml_development",
+          "predicate": "sw_ordinary"
+        },
+        {
+          "development_role": "judge_acceptance",
+          "example_id": "512d94443457e955dc8193660b024bca2abd5cb1330168e3377ac3e4f7236245",
+          "family": "sw",
+          "leakage_group_id": "da809a1121f2e89c746fdf6d413f9d34c289c3655b0665ffaa622429195495c5",
+          "partition": "ml_development",
+          "predicate": "sw_ordinary"
+        },
+        {
+          "development_role": "judge_acceptance",
+          "example_id": "53132c49d63ab1d3d3f22d56d2714534cd51619a2bbb7ba53224c198603662cb",
+          "family": "sw",
+          "leakage_group_id": "b3ddb05e834bf8a4b891bde210ed1bafb14122971f5b5beb0fcb8358ba53d53a",
+          "partition": "ml_development",
+          "predicate": "sw_ordinary"
+        },
+        {
+          "development_role": "judge_acceptance",
+          "example_id": "54d0bc64f5f47816e3f732d77c81e50f0677d0d0eafb13f004262752396cdcc9",
+          "family": "sw",
+          "leakage_group_id": "2944dd7be761f83f22a0ae7ae65ac9cfc37b1d0c9e4db388dc8aafeb8844c59a",
+          "partition": "ml_development",
+          "predicate": "sw_ordinary"
+        },
+        {
+          "development_role": "judge_acceptance",
+          "example_id": "54d38ac49eec123554fe56133aecd2e51f4d5ee608453781a6e66e0de05944d1",
+          "family": "sw",
+          "leakage_group_id": "90016f52f6c31b560f46448cddc55e165847e672fa2de4c7b9f9120ca676eb77",
+          "partition": "ml_development",
+          "predicate": "sw_ordinary"
+        },
+        {
+          "development_role": "judge_acceptance",
+          "example_id": "66321ec7833ec6ae5841989fc1e0bc4049ff5bf0096ecc58674f1625455af78a",
+          "family": "sw",
+          "leakage_group_id": "477eb1880b387cd06930d17b6eb24dd4bb1c74dfc3c4a89af13deba541e79a32",
+          "partition": "ml_development",
+          "predicate": "sw_ordinary"
+        },
+        {
+          "development_role": "judge_acceptance",
+          "example_id": "67fd68aed7f141e6311c97addd36313649c09cdc76184b9b46a71b580ab53bad",
+          "family": "p1",
+          "leakage_group_id": "5de1971ca53ab19b3dd1dcff95b9e596a02dcdcb0f63b750001232913f7292b5",
+          "partition": "ml_development",
+          "predicate": "p1_d4_extreme"
+        },
+        {
+          "development_role": "judge_acceptance",
+          "example_id": "6cf477570a47597664b0d4732cd0da414cf88fa8de97ff8236452f0259a7e421",
+          "family": "sw",
+          "leakage_group_id": "574cdf6588689acf3c0b8651d1069e403daca49304f51892e1dc19a13be03800",
+          "partition": "ml_development",
+          "predicate": "sw_ordinary"
+        },
+        {
+          "development_role": "judge_acceptance",
+          "example_id": "72c0d7895824fcc255256fe186a040dbc7e2ff285b20d113e329d211aca815ee",
+          "family": "p1",
+          "leakage_group_id": "6ff5d2ccc2e0fe095be0a34f0bef4ec0c36987bd1a73c500b2d0d7a807283e84",
+          "partition": "ml_development",
+          "predicate": "p1_d3_interior"
+        },
+        {
+          "development_role": "judge_acceptance",
+          "example_id": "769393da1f7360e547d14d01ff19958589b52d906288186c5f54d47c3b98fdda",
+          "family": "p1",
+          "leakage_group_id": "e98ee9b70c3ba6744da1bbfdaf70ae49fc49f7eb29b8d1fca1e5110a00a13fd9",
+          "partition": "ml_development",
+          "predicate": "p1_d4_extreme"
+        },
+        {
+          "development_role": "judge_acceptance",
+          "example_id": "794980425ba1d1a5e8fdb77667e96ec5d79e3de8640295f45094ef00470db246",
+          "family": "p1",
+          "leakage_group_id": "18051262338c3a2bbd9ed93dc6dfd1d2f4186b00da2ddc169b5916400c6c7830",
+          "partition": "ml_development",
+          "predicate": "p1_d3_extreme"
+        },
+        {
+          "development_role": "judge_acceptance",
+          "example_id": "825d97c5600ff9beb24b2aa090da994e62361b73bb5ba75b9ba170f6705c3543",
+          "family": "p1",
+          "leakage_group_id": "6023fda4bfc52299ea8f8ea08b5004d9016c806dffe5100517dd390da0965dde",
+          "partition": "ml_development",
+          "predicate": "p1_d3_interior"
+        },
+        {
+          "development_role": "judge_acceptance",
+          "example_id": "90b288f5f84c39a04b4a8fe2dd303bb922eb309255b4b16c7bec82264296db2a",
+          "family": "p1",
+          "leakage_group_id": "52e71665f16691fac59a0530e6ed15bb3c5f86a11f82441c06afc5cbc57fe0ab",
+          "partition": "ml_development",
+          "predicate": "p1_d2"
+        },
+        {
+          "development_role": "judge_acceptance",
+          "example_id": "927371a4e5f8a50db6ad928306f0671a7358c58619476b6fe3760c39f5a78ab7",
+          "family": "normal_order",
+          "leakage_group_id": "2859b98fd4be616b88bef7751edab3299a3af44ae68375d0267f40864d3f4149",
+          "partition": "ml_development",
+          "predicate": "normal_ordinary"
+        },
+        {
+          "development_role": "judge_acceptance",
+          "example_id": "95c4f5d5a2be7af5db294afb74ba2859be60fa77bfab313bc6f7f6f536ac78e4",
+          "family": "normal_order",
+          "leakage_group_id": "bb5c754d6d54a63f5c4d33ce12c515013b9931816e534258e95789fd1942afbf",
+          "partition": "ml_development",
+          "predicate": "normal_ordinary"
+        },
+        {
+          "development_role": "judge_acceptance",
+          "example_id": "9700a2168691d4a71986902d6cc3fd7636730cd39e5e9998628a46910393b4c2",
+          "family": "sw",
+          "leakage_group_id": "b2a9d8788c913f37b40e198b6e7a59a3ae435d0aeb4fd1b0f5be01b8d55f04e4",
+          "partition": "ml_development",
+          "predicate": "sw_ordinary"
+        },
+        {
+          "development_role": "judge_acceptance",
+          "example_id": "a22873d29cee4ce10f6a75405ffb9d364539146462838a8b0feba2b8dbf05600",
+          "family": "normal_order",
+          "leakage_group_id": "ff4b7ae8c3d453486c28e34ca15f1ba73637760c0e8e8429542835f4904feb4d",
+          "partition": "ml_development",
+          "predicate": "normal_ordinary"
+        },
+        {
+          "development_role": "judge_acceptance",
+          "example_id": "a574694bbde4c2e2551844f58d601b9d7fde1fa90056a613c4e43064b85d85ab",
+          "family": "p1",
+          "leakage_group_id": "dd612ec5269f18291486a8d9f27e0c9824f0a6b3c770956bce22f63c55c9ac3d",
+          "partition": "ml_development",
+          "predicate": "p1_d2"
+        },
+        {
+          "development_role": "judge_acceptance",
+          "example_id": "afdf5f0dab9d708018e770979f531334c853154022dab3c2f9786afcc60b2d35",
+          "family": "p1",
+          "leakage_group_id": "77437868318e2d8b2072691a267c5acee41eac9356448a0f7d403bf78c6c5a07",
+          "partition": "ml_development",
+          "predicate": "p1_d3_interior"
+        },
+        {
+          "development_role": "judge_acceptance",
+          "example_id": "b5b7a195a1fad16478eb604f7e2899fc130d2695772d33d50460a826c6a1d220",
+          "family": "normal_order",
+          "leakage_group_id": "33ebd4e2360c07481b43c2a0d0481ebae20fcd193459567e1888a6c9bdbd7e8a",
+          "partition": "ml_development",
+          "predicate": "normal_ordinary"
+        },
+        {
+          "development_role": "judge_acceptance",
+          "example_id": "b66a1ca7e38d9236681ef2c8ce021da43e94fb36529e84c62d059504b6d50d4c",
+          "family": "p1",
+          "leakage_group_id": "4c907b1890e755aa86a8f181699708e44d76cafcd45be78ea9768802f87e345c",
+          "partition": "ml_development",
+          "predicate": "p1_d4_extreme"
+        },
+        {
+          "development_role": "judge_acceptance",
+          "example_id": "b7710558d906f5c3b5b3a2620447e75fb6b51729a0a46d953752b4e191e35eb5",
+          "family": "sw",
+          "leakage_group_id": "4672d900ba54bac2c2d3d48690442f5cf36de1d90c2095590806882fab3c910d",
+          "partition": "ml_development",
+          "predicate": "sw_ordinary"
+        },
+        {
+          "development_role": "judge_acceptance",
+          "example_id": "c436f6a20a8d9af8cc04e282081ec1e0ed2ee55d4471b5a6ec5e5cfc4c746512",
+          "family": "p1",
+          "leakage_group_id": "34e15551b52514603451d91cf4bf7923211d9ff72aed62a7bacc816d2777243a",
+          "partition": "ml_development",
+          "predicate": "p1_d2"
+        },
+        {
+          "development_role": "judge_acceptance",
+          "example_id": "c5669a74b837e6aa00a9ff7d3d979219cdba0a1d1c1ff6e18185f118fa7c323e",
+          "family": "normal_order",
+          "leakage_group_id": "871223f019a4c63565e6d5aca008e9ef9c24ede4235e3a6cf95daaba3a33d193",
+          "partition": "ml_development",
+          "predicate": "normal_ordinary"
+        },
+        {
+          "development_role": "judge_acceptance",
+          "example_id": "c71e65a3b0b9331ce187c0847ca2da55ff770ce8e1ca35f748c6e31483c3ac01",
+          "family": "p1",
+          "leakage_group_id": "34c62470e233627d94c328f3c89536d428fff3c1d9003caeb7aed9f56472649a",
+          "partition": "ml_development",
+          "predicate": "p1_d2"
+        },
+        {
+          "development_role": "judge_acceptance",
+          "example_id": "c7b5709744c525d30cf1d6281fc1b132cb8d7a3c5558fdca7a212a07401023fc",
+          "family": "p1",
+          "leakage_group_id": "e42a0dcc7b14530be2b4a24ada2d29541ef7307d07868f713572caba93a5877f",
+          "partition": "ml_development",
+          "predicate": "p1_d2"
+        },
+        {
+          "development_role": "judge_acceptance",
+          "example_id": "c98e3e17ceb9779d469c628a2796080ea0afc07cdd17cdbb3d552781706fe48a",
+          "family": "p1",
+          "leakage_group_id": "fba64a216821dee19694c8b0993821640f864bfb553caf5659fb89c499ec5034",
+          "partition": "ml_development",
+          "predicate": "p1_d4_extreme"
+        },
+        {
+          "development_role": "judge_acceptance",
+          "example_id": "cf2533ea32955196397a630c98532e797371669067fa4dace89b7b1f2d0f7bc6",
+          "family": "p1",
+          "leakage_group_id": "f794e9ee14418ba954b91dcf3d0b703226ce095fa447f78cbff38409a0fb7556",
+          "partition": "ml_development",
+          "predicate": "p1_d3_interior"
+        },
+        {
+          "development_role": "judge_acceptance",
+          "example_id": "cf8929815553109224a11e8cc99352817d4f4152af6ad07e3c0cb20d2b80189a",
+          "family": "sw",
+          "leakage_group_id": "fab892a6e2e3c0ff46c3d61081d9f6d82993c3a80b2a88b3e571be9c958780c2",
+          "partition": "ml_development",
+          "predicate": "sw_ordinary"
+        },
+        {
+          "development_role": "judge_acceptance",
+          "example_id": "d55d2f24c6d483b431cb64954133526b54e8cabbb54bdac6702db40516cad756",
+          "family": "p1",
+          "leakage_group_id": "dc3e7a546b812c9684e3385d84ccdcd49665a9ec5a43b08e81e03f34584ab31b",
+          "partition": "ml_development",
+          "predicate": "p1_d4_extreme"
+        },
+        {
+          "development_role": "judge_acceptance",
+          "example_id": "d5b77e2b02f927d527260a25e16d589ad5a899d6d2d259d6bd2f9ac91b4d7452",
+          "family": "sw",
+          "leakage_group_id": "21f292c863ba9ef0bcb31e180bd48bb7d11f50f60ead72ba56526215319ee9df",
+          "partition": "ml_development",
+          "predicate": "sw_ordinary"
+        },
+        {
+          "development_role": "judge_acceptance",
+          "example_id": "dbb31f73b6ba9d60a0a1f1647e2b9e503732eee2925e8e1593663935c1805a72",
+          "family": "normal_order",
+          "leakage_group_id": "1a56e8172f81db214a5ead9c46a54386789bac288bad90989d3a125e95d56573",
+          "partition": "ml_development",
+          "predicate": "normal_ordinary"
+        },
+        {
+          "development_role": "judge_acceptance",
+          "example_id": "de06c17fa5b206cc0dc2417ef9fd85d0de833342b124c9fd1a054b7b744b2daf",
+          "family": "sw",
+          "leakage_group_id": "0f4dcdee135e2d1d255a597caf51fa9dbaba121742bdf31b881f106727a6bd80",
+          "partition": "ml_development",
+          "predicate": "sw_ordinary"
+        },
+        {
+          "development_role": "judge_acceptance",
+          "example_id": "e85de13fd5e632ff5708d5a2e6cd6927c0d1abdf6ae0500a179d18b97908ebd8",
+          "family": "sw",
+          "leakage_group_id": "d910ae600d454b83a651bbcb5a3d304f4d736816f85a2f81e2d5eb331c270f7f",
+          "partition": "ml_development",
+          "predicate": "sw_ordinary"
+        },
+        {
+          "development_role": "judge_acceptance",
+          "example_id": "ec6993568bce855c32f2ac7be494543edf3364e15a40b9d11ce61ef05b5f519e",
+          "family": "normal_order",
+          "leakage_group_id": "159db3be6da4fe074e003b1e17c2ac6a451027ea79bb6ba4b71c891167771e2b",
+          "partition": "ml_development",
+          "predicate": "normal_ordinary"
+        },
+        {
+          "development_role": "judge_acceptance",
+          "example_id": "f3cfc8b448fb4fc0f6e0b49a3ff75b921ab8a96eee25e87996edb08a4d3006e0",
+          "family": "p1",
+          "leakage_group_id": "b6d43062c7c92167a5e1542d83f6a945ed7c1dc036774cb1c62b48162abc9816",
+          "partition": "ml_development",
+          "predicate": "p1_d2"
+        },
+        {
+          "development_role": "judge_acceptance",
+          "example_id": "f532ebd7112a5aa63eb1d76bfeae62ab8f4db2fdd0e0df682372ee65fecefafb",
+          "family": "normal_order",
+          "leakage_group_id": "f7f124838b4b2bb8e63fd46edd4463b7a1cac9765fdbf1e43476801f87f39ef0",
+          "partition": "ml_development",
+          "predicate": "normal_ordinary"
+        },
+        {
+          "development_role": "judge_acceptance",
+          "example_id": "f856198d4e7a37212d8a99db8f7b295e69d4faddd0d62db6714f19529958b521",
+          "family": "normal_order",
+          "leakage_group_id": "c0521e9c2f248bbf04cac7a68c1f13bd48b999d2ecb4a72d3285da7b56b9ee46",
+          "partition": "ml_development",
+          "predicate": "normal_ordinary"
+        },
+        {
+          "development_role": "judge_acceptance",
+          "example_id": "fa4509f39f2294b0843b9acff6aabcea6715b8b63337ec310865cfd3e64a58f0",
+          "family": "p1",
+          "leakage_group_id": "5541145ad0a7fec904bb2e6a4d12b0be24087873c96b412d866e364e43dfb1ba",
+          "partition": "ml_development",
+          "predicate": "p1_d3_extreme"
+        }
+      ]
+    }
+  },
+  "role_groups_disjoint": true,
+  "model_selection_examples_disjoint": true,
+  "data_access": "COMPLETE and content_manifest metadata only; no public/private row files opened",
+  "acceptance_status": "identifiers visible; acceptance problem content, labels and judge outcomes untouched",
+  "fixture_generation": false
+}

@@ -1,0 +1,309 @@
+{
+  "activity": "Design/stdlib metadata only. No product/SQL/workers/models/native/provider calls.",
+  "bases": [
+    {
+      "Mock_sends": 0,
+      "base": "ZERO3_GOOD",
+      "derivation": "3updates*4slots*4zero validations; prefix/suffix/terminal copies",
+      "setup_formats": 48
+    },
+    {
+      "Mock_sends": 0,
+      "base": "ZERO3_FORGED_DECLARED_VECTOR1",
+      "derivation": "Separate3updates*4slots*4; actual3seals genuine, first declared vector wrong and descendant hashes/headers repinned",
+      "setup_formats": 48
+    },
+    {
+      "Mock_sends": 8,
+      "base": "JUDGE8_FRESH",
+      "derivation": "8distinct valid finals*15fresh-judged validations",
+      "setup_formats": 120
+    },
+    {
+      "Mock_sends": 4,
+      "base": "JUDGE4_FRESH",
+      "derivation": "4distinct valid finals*15; private copy then corrupt winning cacheproof",
+      "setup_formats": 60
+    },
+    {
+      "Mock_sends": 1,
+      "base": "UNKNOWN4_MIXED",
+      "derivation": "first valid uncertain slot6validations+3invalid slots*3; final validation/seal skipped on errors",
+      "setup_formats": 15
+    },
+    {
+      "Mock_sends": 0,
+      "base": "ZERO8_FORMAT_FAULT",
+      "derivation": "Existing TB13 isB8zero-proof, requiring8slots*4zero validations; not interchangeable with B4proof",
+      "setup_formats": 32
+    }
+  ],
+  "count_correction": "Prior SG3candidate291 omitted32validations for requiredB8zero base. The old291and480 remain historical provisional planning; no execution happened. New323/443 ceilings still require actual fixed setup-source review and instrumentation.",
+  "count_units": "validate_original_format invocations, subprocess launches<=invocations. No new physical tasks; all same excluded public task. TB13negative-only infrastructure fault can return Unavailable at last validator boundary, so actual workers<=7of8 calls. Successful proof tests unpatched.",
+  "created_utc": "2026-11-18T13:48:39.313262+00:00",
+  "fresh_judged_chain": [
+    "drive inspect1",
+    "backend inspect1",
+    "cache.prepare1",
+    "dispatch validate1",
+    "Mock.send validate1",
+    "capture scorer validate1",
+    "backend post-success prepare1",
+    "associate revalidate4",
+    "final-seal revalidate4"
+  ],
+  "harness_note": "Earlier in-memory SG4preparer typo else0 caused SyntaxError before any SG4artifact write; corrected to else0 with separating space. No product failure or altered references.",
+  "input_pins": {
+    "results/reviews/t9_cpu_t1b_SG3_custody_checkpoint_v1.json": "76c36dd3671ba0894a95e889d02d4e6974f83edb477dce9056ebd9d153bbe3ac",
+    "results/reviews/t9_cpu_t1b_controller_reference_v1.json": "be051325f78b360248b614a49fc3d55f5cab6a3d4a5c10020aa02e6d9e7ebf64",
+    "src/cmt_rl/judge_backend.py": "5fee509953778a5fb335093b1b6dcaa4abc913a234b55ed42ef6bc95cc5af03c",
+    "src/cmt_rl/judge_cache.py": "dc927ba2279c980dc9f051b60515d1b98c3a8f2cf9852c0df40f5a8d0a643639",
+    "src/cmt_rl/judge_transport.py": "6aa156401c2cf27f53736503d6dcd72c67c50e38088f8c31a079d27c8fbfad9f",
+    "src/cmt_rl/reward_ledger.py": "8fec20ae0514f49a449af22737874cfdecb892fa945a27442b160b3685388b6a"
+  },
+  "main_cases": [
+    {
+      "B": 4,
+      "case_id": "TB00_genesis",
+      "consume_calls_max": 1,
+      "consume_validations_max": 0,
+      "declared_committed_steps": 0,
+      "expected_status": "RESTORE_COMMITTED",
+      "format_validations_max": 0,
+      "load_calls_max": 0,
+      "resume_calls_max": 0,
+      "status_calls_max": 0
+    },
+    {
+      "B": 4,
+      "case_id": "TB01_intent_only",
+      "consume_calls_max": 0,
+      "consume_validations_max": 0,
+      "declared_committed_steps": 0,
+      "expected_status": "STOP_INCOMPLETE_GENERATION",
+      "format_validations_max": 0,
+      "load_calls_max": 0,
+      "resume_calls_max": 0,
+      "status_calls_max": 0
+    },
+    {
+      "B": 4,
+      "case_id": "TB02_partial_after_commit",
+      "consume_calls_max": 0,
+      "consume_validations_max": 0,
+      "declared_committed_steps": 1,
+      "expected_status": "STOP_INCOMPLETE_GENERATION",
+      "format_validations_max": 0,
+      "load_calls_max": 0,
+      "resume_calls_max": 0,
+      "status_calls_max": 0
+    },
+    {
+      "B": 4,
+      "case_id": "TB03_core_without_preparation",
+      "consume_calls_max": 0,
+      "consume_validations_max": 0,
+      "declared_committed_steps": 0,
+      "expected_status": "NEEDS_G4_PREPARATION",
+      "format_validations_max": 0,
+      "load_calls_max": 0,
+      "resume_calls_max": 0,
+      "status_calls_max": 0
+    },
+    {
+      "B": 4,
+      "case_id": "TB04_forged_opaque_preparation",
+      "consume_calls_max": 0,
+      "consume_validations_max": 0,
+      "declared_committed_steps": 0,
+      "expected_status": "INTEGRITY_ERROR",
+      "format_validations_max": 0,
+      "load_calls_max": 0,
+      "resume_calls_max": 0,
+      "status_calls_max": 0
+    },
+    {
+      "B": 4,
+      "case_id": "TB05_absent_managed_ledger",
+      "consume_calls_max": 0,
+      "consume_validations_max": 0,
+      "declared_committed_steps": 0,
+      "expected_status": "NEEDS_G4_PREPARATION",
+      "format_validations_max": 0,
+      "load_calls_max": 0,
+      "resume_calls_max": 0,
+      "status_calls_max": 1
+    },
+    {
+      "B": 4,
+      "case_id": "TB06_absent_update_existing_ledger",
+      "consume_calls_max": 0,
+      "consume_validations_max": 0,
+      "declared_committed_steps": 0,
+      "expected_status": "NEEDS_G4_PREPARATION",
+      "format_validations_max": 0,
+      "load_calls_max": 0,
+      "resume_calls_max": 0,
+      "status_calls_max": 1
+    },
+    {
+      "B": 4,
+      "case_id": "TB07_unsealed_current",
+      "consume_calls_max": 0,
+      "consume_validations_max": 0,
+      "declared_committed_steps": 0,
+      "expected_status": "WAIT_PROOF",
+      "format_validations_max": 0,
+      "load_calls_max": 1,
+      "resume_calls_max": 0,
+      "status_calls_max": 1
+    },
+    {
+      "B": 4,
+      "case_id": "TB08_sealed_format_zeros",
+      "consume_calls_max": 1,
+      "consume_validations_max": 4,
+      "declared_committed_steps": 0,
+      "expected_status": "REPLAY_SAVED_ORIGINALS",
+      "format_validations_max": 4,
+      "load_calls_max": 1,
+      "resume_calls_max": 1,
+      "status_calls_max": 1
+    },
+    {
+      "B": 8,
+      "case_id": "TB09_sealed_scripted_cache_K2",
+      "consume_calls_max": 1,
+      "consume_validations_max": 32,
+      "declared_committed_steps": 0,
+      "expected_status": "REPLAY_SAVED_ORIGINALS",
+      "format_validations_max": 32,
+      "load_calls_max": 1,
+      "resume_calls_max": 1,
+      "status_calls_max": 1
+    },
+    {
+      "B": 4,
+      "case_id": "TB10_all3_ancestral_seals",
+      "consume_calls_max": 0,
+      "consume_validations_max": 0,
+      "declared_committed_steps": 3,
+      "expected_status": "TERMINAL",
+      "format_validations_max": 12,
+      "load_calls_max": 3,
+      "resume_calls_max": 3,
+      "status_calls_max": 3
+    },
+    {
+      "B": 4,
+      "case_id": "TB11_forged_earlier_vector_valid_final",
+      "consume_calls_max": 0,
+      "consume_validations_max": 0,
+      "declared_committed_steps": 3,
+      "expected_status": "INTEGRITY_ERROR",
+      "format_validations_max": 4,
+      "load_calls_max": 1,
+      "resume_calls_max": 1,
+      "status_calls_max": 1
+    },
+    {
+      "B": 4,
+      "case_id": "TB12_corrupt_sealed_cardinality",
+      "consume_calls_max": 0,
+      "consume_validations_max": 0,
+      "declared_committed_steps": 0,
+      "expected_status": "INTEGRITY_ERROR",
+      "format_validations_max": 0,
+      "load_calls_max": 1,
+      "resume_calls_max": 1,
+      "status_calls_max": 1
+    },
+    {
+      "B": 8,
+      "case_id": "TB13_last_slot_format_unavailable_K2",
+      "consume_calls_max": 0,
+      "consume_validations_max": 0,
+      "declared_committed_steps": 0,
+      "expected_status": "WAIT_PROOF",
+      "format_validations_max": 8,
+      "load_calls_max": 1,
+      "resume_calls_max": 1,
+      "status_calls_max": 1
+    },
+    {
+      "B": 4,
+      "case_id": "TB14_corrupt_cached_winning_proof",
+      "consume_calls_max": 0,
+      "consume_validations_max": 0,
+      "declared_committed_steps": 0,
+      "expected_status": "INTEGRITY_ERROR",
+      "format_validations_max": 4,
+      "load_calls_max": 1,
+      "resume_calls_max": 1,
+      "status_calls_max": 1
+    },
+    {
+      "B": 4,
+      "case_id": "TB15_uncertain_unsealed_no_retry",
+      "consume_calls_max": 0,
+      "consume_validations_max": 0,
+      "declared_committed_steps": 0,
+      "expected_status": "WAIT_PROOF",
+      "format_validations_max": 0,
+      "load_calls_max": 1,
+      "resume_calls_max": 0,
+      "status_calls_max": 1
+    }
+  ],
+  "remaining": [
+    "Freeze exact setup/copy/backup/corruption source under later source approval, with no hidden extra resume or validator calls.",
+    "Retain good original managed bases; all mutation in owned managed copies, never immutable evidence SQL.",
+    "Freeze finite handle/custody negative-unit vectors separately; no new live proof phases silently added to443 ceiling.",
+    "Bind actual new3tool/runtime identities after source freeze; exactAttemptLocation basenames/live custody enrollment still pending.",
+    "Separate actual DB/proof/worker grant and campaign outerlimits; same absolute300s resolver lifetime and96phase/192resolve+consume bound unchanged."
+  ],
+  "same_core_suffixes": [
+    {
+      "base": "TB08_sealed_format_zeros",
+      "consume_formats": 0,
+      "resolve_formats": 4,
+      "status": "NEEDS_STEP_INTENT",
+      "suffix": "without_StepIntent"
+    },
+    {
+      "base": "TB08_sealed_format_zeros",
+      "consume_formats": 4,
+      "resolve_formats": 4,
+      "status": "RESTORE_COMMITTED",
+      "suffix": "stable1_no_active"
+    },
+    {
+      "base": "TB08_sealed_format_zeros",
+      "consume_formats": 4,
+      "resolve_formats": 4,
+      "status": "REPLAY_SAVED_ORIGINALS",
+      "suffix": "uncommitted_post"
+    }
+  ],
+  "schema_version": 1,
+  "source_formula": {
+    "cached_judged_slot": 13,
+    "fresh_judged_slot": 15,
+    "fresh_unknown_first_slot": 6,
+    "fresh_zero_slot": 4,
+    "invalid_slot_before_error_finalphase_skip": 3,
+    "readonly_judged_slot": 4,
+    "readonly_zero_slot": 1
+  },
+  "status": "SOURCE_DERIVED_SG4_COUNT_DESIGN_CHECKPOINT_NOT_MEASURED_OR_EXECUTION_GRANT",
+  "total_bounds": {
+    "all_formats": 443,
+    "main_consume_formats": 36,
+    "main_resolve_formats": 64,
+    "provider_calls": 0,
+    "setup_Mock_sends": 13,
+    "setup_formats": 323,
+    "suffix_consume_formats": 8,
+    "suffix_resolve_formats": 12
+  }
+}

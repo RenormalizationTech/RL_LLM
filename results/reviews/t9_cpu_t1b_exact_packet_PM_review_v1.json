@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "status": "PM_changes_requested_before_T1b_schema_or_serializer_gate",
+  "reviewed_proposal_sha256": "396484ac42482dbd576df934e741604d75f5afa3ca1b4611bcbc1906df5c0aaf",
+  "cleared": [
+    "All required ancestral proofs, explicit external leakage claim, actual accepted G4 serializers/status/load_original/resume, no rawSQL/caller tick authority.",
+    "Burn before fresh consume-time G4 proof revalidation; 96format validations per proof phase and192resolve+consume correctly separated.",
+    "TERMINAL has no byte-plan handle, no fourth rollout. Genesis vacuous receipt and stable1 restore/saved-parent replay controls are appropriate.",
+    "NativeRestore/Training flags remain false; byte-plan selection is not native execution permission."
+  ],
+  "findings": [
+    {
+      "id": "TB-PM1",
+      "issue": "RewardPolicy is described as exact mock-only/frozen with one attempt but no fixed mock spec/retry/cache namespace/total-submissions bytes or deterministic closed derivation are pinned. Header snapshot cannot be uniquely frozen yet.",
+      "correction": "Freeze actual accepted model-valued mock JudgeSpec/RetryPolicy/RewardPolicy literals and canonical raw/hash perK as needed, exact cache namespace, submissions budget and no-retry uncertainty settings. Derive K1/K2 values explicitly; preserve actual accepted serializers, no hand-written replacement."
+    },
+    {
+      "id": "TB-PM2",
+      "issue": "domains values contain printable backslash-zero notation while digest_rule requires a literal NUL; exact machine byte mapping remains ambiguous. FlatASCII also says no dot without clarifying config.json filenames.",
+      "correction": "Use domain prefix strings without marker plus explicit prefix+singleNUL hex (or exact byte arrays), and hash the bytes from that encoding. Flat names forbid complete . and .., not every dot character."
+    },
+    {
+      "id": "TB-PM3",
+      "issue": "RuntimePinContext requires actual new3tool hashes after source freeze, but preimplementation receipt/view/plan golden hash requirements need runtime_sha256. Carrier byte availability for refs versus wire projections should be explicit.",
+      "correction": "Stage independent reference: freeze source-independent controller/G4 serializer inputs/output bytes and unbound semantic receipt expectations before source; after candidate source freezes independently bind actual new3 hashes and compute full runtime-dependent expected packets without invoking new wrapper as oracle. No fabricated runtime pins. Define exact Python owned-byte carriers for every ref that must be checked before decode (approved public bytes, leakage-source bytes, runtime artifacts); wire refs alone do not supply those bytes. SG3 may own actual filesystem binding, but SG1 object/API ownership must be unambiguous."
+    }
+  ],
+  "activity": "Read-only design/source review, no source edits/imports/core SQL/workers/native/provider/GPU calls.",
+  "remaining": "SG3 custody and SG4 exact setup counts/fixture campaign remain separate. No source/serializer execution grant yet."
+}

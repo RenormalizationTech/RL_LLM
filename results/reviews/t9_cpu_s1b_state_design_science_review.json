@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "decision": "clear_narrow_S1b_state_JSON_design_and_independent_golden_gate",
+  "blockers": [],
+  "pins": {
+    "results/reviews/t9_cpu_s1b_state_design.json": "e33a671b86bea1ee5eae877b5225efbdf7f49ba8ecfd2c0ef7e6ec24f045903b",
+    "results/reviews/t9_cpu_state_reference.json": "af658bfbdac894c7e0783c8672c7adc78c1799949de2149324860a12451cd245",
+    "results/reviews/prepare_t9_cpu_state_reference.py": "d27b2d76d665499b5eaf566d5b088684ae68973ae7ee689f681f2ae8c006f36e",
+    "results/reviews/audit_t9_cpu_state_reference_science.py": "38a9059f3d101d3bc2d1bb93fcd88df5e901a12d1b210149443d7aceffc0cbfa",
+    "results/reviews/t9_cpu_s1a_science_review.json": "36e3a8b1dcc0071fef41b5972bb02f661960cfc45164db378d3739bfef798c00",
+    "artifacts/t9-cpu-recovery/state-reference-v1/optimizer-step0.json": "c7a87f0dbab8637ac84c58946c40f1e43b0441ef033ab246deaa56a87f5d6c9d",
+    "artifacts/t9-cpu-recovery/state-reference-v1/scheduler-step0.json": "01f03c928c294dbf552f527065a000ae9356edc5b580595afa25ed891ba6c619",
+    "artifacts/t9-cpu-recovery/state-reference-v1/cursor-step0.json": "d90b7afbee6e2cb64a0e98857204ecebfa9854c7b15b188522bb20fb22dc6d4e",
+    "artifacts/t9-cpu-recovery/state-reference-v1/optimizer-step1.json": "0fa228be1fb0b43101e5f0187313cc4842d1e7a06352c41239a25f00ba69adfd",
+    "artifacts/t9-cpu-recovery/state-reference-v1/scheduler-step1.json": "df8b41a49a368e3757b9d6113e51a09f12645c8ee18eeef103a683300eacb9cd",
+    "artifacts/t9-cpu-recovery/state-reference-v1/cursor-step1.json": "43d479ee6c32c48a1a33a25ea741506c06520824cbcc2a980a6b1027561e7a0f",
+    "artifacts/t9-cpu-recovery/state-reference-v1/optimizer-step3.json": "fc87f49e8b861b898baf709248a9216c214afbb21f34e16ff531bb41d1578bb8",
+    "artifacts/t9-cpu-recovery/state-reference-v1/scheduler-step3.json": "d36ae4717d09b13c4185267a16113f83468101ce725b91bad0b56f57ef9fa7a7",
+    "artifacts/t9-cpu-recovery/state-reference-v1/cursor-step3.json": "77920fc8101e2645363998515d26e4840132d828e1d57576b3e5b814feda28c0",
+    "artifacts/t9-cpu-recovery/state-reference-v1/rng-synthetic.json": "4b187209a86a74fb4f5c835d8914b17a0fac3624d23c2279e3c11d4ae9cda5d7"
+  },
+  "verified": {
+    "literal_files": 10,
+    "optimizer_steps": [
+      0,
+      1,
+      3
+    ],
+    "scheduler_steps": [
+      0,
+      1,
+      3
+    ],
+    "cursor_steps": [
+      0,
+      1,
+      3
+    ],
+    "RNG_vectors": 1,
+    "all_canonical_bytes_sizes_hashes_and_closed_fields_match": true,
+    "step2_lr_hex": "0x1.f75104d551d6ap-10",
+    "step3_iterative_lr_hex": "0x1.92a737110e455p-10",
+    "step3_closed_form_lr_hex": "0x1.92a737110e456p-10"
+  },
+  "independent_method": "Read/preparer source audited without import/execution; own stdlib JSON/Decimal script reconstructs all10full literal objects from fixed schema/flags/paramnames and exactbinaryfloat products rounded at each step, then compares canonicalbytes/SHA. No product state parser/native optimizer/RNG was instantiated.",
+  "accepted": [
+    "Exactly1newstate_bytes.py+1newtest under separatePMapproval;4suppliedJSONkinds only. S0/S1a/60core/envs immutable; config/tasks/completion/bundle/model/G4execution deferred.",
+    "Expectedraw size/SHA checked before any untrustedJSONdecoder; context owns strictboundedcanonicalcursorbytes and immutablelengthpin fields, no file/path/native object. Entirelayout/context/fileref consumed via owned revalidation, not shallowfrozen trust.",
+    "Closed canonicalUTF8 lexical/schema/types/floathex/depth/intdigit/strings/objectcount/arraybounds reject bool/floatcoercion/duplicates/nonfinite/unknowns. Completefile canonicalrepresentation unique, no implicitdefault repair.",
+    "Optimizer4sortedS1aadapter names and exactflags/eps/betas/step; StepLR nativeinitializer counts and repeatedfloat multiplication match source. This is static normalizedschema, not loading native state_dict.",
+    "Fullcursorrecord equals externally supplied expectedcanonicalbytes; onlystablefixedstep relationships prescribed. No arbitrary universal assertion data/sampler/private cursor equalsstep; correctness of that expected trajectory is laterindependentharness/context responsibility.",
+    "RNG shape/range/device/length validation is structuralonly. Synthetic4byteTorch arrays are accepted onlyasbytes under matching4orNonepins; no claim capturedseed/nativevalidity/restoration. Evenreal-lengthmatch keeps runtime_compatibility_unassessed true; no random/NumPy/Torch import or globalstate mutation.",
+    "Contextdigest explicitfivefieldwhitelist stores parsedclosedcursorrecord and explicitnull lengths, independent of leaf bytes/ownSHA; evidence binds cursor/pins separately from rawfileidentity and confers no executionauthority."
+  ],
+  "context_golden_examples": [
+    {
+      "context_digest_input": {
+        "protocol": "t9cpu-state-context-v1",
+        "logical_step": 0,
+        "expected_cursor": {
+          "data_cursor": 0,
+          "kind": "t9cpu_cursor_v2",
+          "next_update_index": 0,
+          "num_input_tokens_seen": 0,
+          "optimizer_steps": 0,
+          "rollout_calls": 0,
+          "sampler_cursor": 0,
+          "scheduler_steps": 0,
+          "schema_version": 2,
+          "scripted_provider_calls": 0,
+          "trainer_global_step": 0,
+          "trainer_private_step": 0
+        },
+        "torch_rng_bytes": 4,
+        "sampler_rng_bytes": 4
+      },
+      "context_sha256": "14b428fc5edf2a4dd14921eff93b8c24a276927f0803be25dac1b4ee6945ad24"
+    },
+    {
+      "context_digest_input": {
+        "protocol": "t9cpu-state-context-v1",
+        "logical_step": 0,
+        "expected_cursor": {
+          "data_cursor": 0,
+          "kind": "t9cpu_cursor_v2",
+          "next_update_index": 0,
+          "num_input_tokens_seen": 0,
+          "optimizer_steps": 0,
+          "rollout_calls": 0,
+          "sampler_cursor": 0,
+          "scheduler_steps": 0,
+          "schema_version": 2,
+          "scripted_provider_calls": 0,
+          "trainer_global_step": 0,
+          "trainer_private_step": 0
+        },
+        "torch_rng_bytes": null,
+        "sampler_rng_bytes": null
+      },
+      "context_sha256": "8958f24997d5e5362b085a3c7d5c7c4eeb97bfd55c16e6cbdbe8d0aaed55bc79"
+    },
+    {
+      "context_digest_input": {
+        "protocol": "t9cpu-state-context-v1",
+        "logical_step": 3,
+        "expected_cursor": {
+          "data_cursor": 3,
+          "kind": "t9cpu_cursor_v2",
+          "next_update_index": 3,
+          "num_input_tokens_seen": 0,
+          "optimizer_steps": 3,
+          "rollout_calls": 0,
+          "sampler_cursor": 3,
+          "scheduler_steps": 3,
+          "schema_version": 2,
+          "scripted_provider_calls": 3,
+          "trainer_global_step": 3,
+          "trainer_private_step": 3
+        },
+        "torch_rng_bytes": null,
+        "sampler_rng_bytes": null
+      },
+      "context_sha256": "7ed3434b8aa5edecd871693fd5d5f9defccd29257fe5dc2c6853ecc6a015db0b"
+    }
+  ],
+  "source_gate_conditions": [
+    "exact FrozenStateContext type/fieldset and strictNone/intlengths revalidated at eachpublicAPI; expectedcursor separatelyclosedvalidated before hash, same logicalstep, max4096bytes. Dataclasscopies/constructors/status cannotbeauthority.",
+    "For optional1-of2 RNGlengthpins, check whichever exists; rng_length_constraints_checked=True onlyforRNGwhenBOTHpins supplied andmatched. Neither flag nor4bytegolden establishes nativecompatibility.",
+    "Returnimmutableboundedraw/canonicalbytes/scalars withfixedfalseexecutionflags, no mutableJSONtree or deserializednative object. Preservefullwronghash/unavailable evidence; wronghash mustnot reachrawJSONdecoder."
+  ],
+  "scope": "Scienceproposal+goldenclearance only, not implementation or executionapproval. Root may approve exact1module/1test separately. Future model/actualoptimizerRNG restore/G4/tensorcrossleaf/bundle/data/RNGprogress proofs remain independent gates.",
+  "activity": {
+    "product_edits": false,
+    "production_rows": false,
+    "new_physics_groups": 0,
+    "native_Torch_NumPy_models_GPU_HTTP": false,
+    "preparer_execution": false
+  }
+}

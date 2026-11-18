@@ -1,0 +1,57 @@
+{
+  "blockers": [],
+  "created_utc": "2026-11-18T13:27:26.341399+00:00",
+  "decision": "clear_exact_S2d_v3_source_correction_only",
+  "delta_AST_check": "Exactly1 compare expression replaced; reverse-normalized full module AST equals frozen before-P3 source. Contracts unchanged.",
+  "history": "V1/V2 sources/snapshots/wheels/env/logs and failed P3 evidence remain historical. No normative v4/schema/math/quotas/golden changes.",
+  "mock_source_origin": "Explicit importlib load from frozen v3/source-review-v3/src/cmt_rl/fixture_adapter.py with SHA8910210bef1f00a2d7be11d78103e865c9b482ddea86b56be5513b529acde8bb; dependency imports from hash-verified unchanged67 in v2env. No V3 installed/wheel acceptance implied.",
+  "pin_evidence": "All declared v3 evidence hashes and current4source/tests match. Remaining67 installed/source modules identical to v2 frozen pins; baseline66 unchanged. V2installed adapter NOT treated as v3.",
+  "probe_refs": {
+    "/home/angkunwu/Documents/RL_LLM/results/reviews/close_s2d_science_source_v3.py": "48dd56fefcf76d77d382d83d3172c8e1ef653a196fd93529ae65cce19fc8345c",
+    "artifacts/judge-fixtures/s2d/science-source-audit-v3/AST-harness-history.json": "c5232a51f68f63b2899c3e779f27cc945c77899502b3b950a6e2dc7ebf67eaf7",
+    "artifacts/judge-fixtures/s2d/science-source-audit-v3/p3-targeted.json": "04a03b895e59dbf6c524eda969d38e26cdb12b815c0001f6cc6cd231db59135f",
+    "artifacts/judge-fixtures/s2d/science-source-audit-v3/probes.json": "b3d0c3380d51e8d6231a3bf889eccc336279e404d8b1f5489cc0226b8be30cf7",
+    "results/reviews/audit_s2d_p3_diagnostic_science_v3.py": "7c1f5c3cbf2b5332d57c625f5b281f1f6bcb33c3e45eb7338211ab8097e7d594",
+    "results/reviews/audit_s2d_source_science_v3.py": "4eb23d5118082b6bee4fd114728948a9b7a401a63821c25834d042e4a1e4e1f2"
+  },
+  "probe_scope": "Private injected registry state and seven mocked authority positions, solver/checker fully mocked. No fixture rebuild/live authority mint/certification/actual semantic solve/check/formatworkers/SQL/native/model/GPU/provider calls.",
+  "remaining": "Packaging/wheel/installed provenance and final handoff separate pending; actual semantic integration requires exact reviewed child/parent/consumer sources and separate execution grant.",
+  "resolved": {
+    "P1_P2": "Eight routing controls preserve wrong-ref/count+aggregate integrity, invalid solver observation null, malformed checker observation null, valid integrity checker observation admitted, ordinary resource overcap unavailable.",
+    "P3": "Combined foreign checker input +10**5000 byte count now input_integrity_error/invalid_proof, checker=null, no selection. Seven numeric diagnostic boundary controls retained/null exactly; no huge integer string conversion."
+  },
+  "reviewed_snapshot": {
+    "path": "artifacts/judge-fixtures/s2d/implementation-v3/source-review-v3.json",
+    "sha256": "3b468df150d091741a374d2f7b66980eb2a27843d0e4eb7471a66bad9ca0edad"
+  },
+  "reviewed_source_and_tests_sha256": {
+    "src/cmt_rl/fixture_adapter.py": "8910210bef1f00a2d7be11d78103e865c9b482ddea86b56be5513b529acde8bb",
+    "src/cmt_rl/fixture_adapter_contracts.py": "0a9cd472905d2451fbcc9f0a53689eae86b102359b01ff64a8516a654fc6b059",
+    "tests/test_fixture_adapter.py": "8d3df67ae75bf0311fb399c38f72f3fb83c8c62b794790df9bb1fd6af7753e6d",
+    "tests/test_fixture_adapter_contracts.py": "4ca4603d9448fff680cfcbcbc97430feb56ba6418070d505a86759c871e54f98"
+  },
+  "schema_version": 1,
+  "verification_evidence": {
+    "focused_after": {
+      "command": ".venv/bin/python -m pytest -q tests/test_fixture_adapter.py -k \"test_p3_ or frozen_eight_mock_routes or three_no_call_or_raised_before_result or sci_p2 or unadmitted_checker_raw\"",
+      "exit_code": 0,
+      "log": "artifacts/judge-fixtures/s2d/implementation-v3/pytest-focused.txt",
+      "passed": 23,
+      "seconds": 17.0
+    },
+    "mypy": {
+      "exit_code": 0,
+      "files": 4,
+      "log": "artifacts/judge-fixtures/s2d/implementation-v3/mypy.txt"
+    },
+    "reproduction_before": {
+      "command": ".venv/bin/python -m pytest -q tests/test_fixture_adapter.py -k test_p3_",
+      "log": "artifacts/judge-fixtures/s2d/implementation-v3/p3-before-fix.txt",
+      "result": "1failed,7passed in0.65s"
+    },
+    "ruff": {
+      "exit_code": 0,
+      "log": "artifacts/judge-fixtures/s2d/implementation-v3/ruff-final.txt"
+    }
+  }
+}

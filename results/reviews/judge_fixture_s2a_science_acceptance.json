@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "decision": "accept_S2a_metadata_only_planner_software",
+  "blockers": [],
+  "handoff_sha256": "bfc44960b03a168e8d3beefe2dbae8881d75d069481443fc4614ae75905a3fd0",
+  "wheel_sha256": "17f4fa580a1c182326d33baac8ec862a9e27d311450d78ecde1ddf033e07ac93",
+  "new_source_sha256": {
+    "src/cmt_rl/fixture_plan_contracts.py": "70ce46c5bf2d2c96ab1ddd5dc7778b4ab9f768fce349b884713d3212e714bb71",
+    "src/cmt_rl/fixture_plan.py": "b92821e5850abf957985de63664f5b2352eb0e1aab6287bf836257f1b96bbac0"
+  },
+  "verified": {
+    "declared_hashes": 103,
+    "source_snapshot_wheel_installed_modules": 60,
+    "full_wheel_entries": 67,
+    "typing_markers": 2,
+    "accepted_S1_modules_unchanged": 58,
+    "focused_tests_recorded": 87,
+    "installed_worker_checks_recorded": 34,
+    "independent_science_installed_checks_previously_passed": 11,
+    "PM_behavioral_audit": "passed_actual_installed_source_bindings_match"
+  },
+  "scope": "Puremetadata100-IDinventory+plan contracts/derivation/validation/canonical serialization. Exact reviewed roles/assignments/repeats/requirements/hashwhitelists and raw/semantic commitments; no numericaleligibility, candidate/catalog/solver/export, role data/capability or request/observation implementation.",
+  "evidence_pins": {
+    "results/reviews/judge_fixture_s2a_pm_audit.json": "1163d74dbd5be7ad218406abd7b546d100bc88bf74c7cdcc1cde0d344d77b01a",
+    "results/reviews/judge_fixture_s2a_pm_pin_audit.json": "b674df045629ba26d87f1284b7d6adfdae50e1eabe7fad313b9fc1d218c7e119",
+    "results/reviews/judge_fixture_s2a_science_pre_review.json": "beb4162f956c0548f24d4200ba4320cc42a452d175d42e728cd28f3befd92cb8",
+    "results/reviews/judge_fixture_s2a_metadata_reference_science_review.json": "fce031c322f199e92e3a3e8fe0b5efc3ad0ed1d0f276d2042af550682360cf85",
+    "artifacts/judge-fixtures/s2/s2a-addendum.json": "b525f19342754ea77f558a6c5570a7b836870641159ff4bb8d7c7ad3fba7aa16",
+    "results/reviews/judge_fixture_s2a_implementation_approval.json": "69c0739bdb7798445136a23b4c677d89121ba52d8161dd1d7b34626be4fa7c45"
+  },
+  "source_reuse": "Current2sources exactlymatch preliminary fullread and independent installed11case source review; no new behavior rerun needed/performed. Originalindependentgolden50,583bytes/acf14fac... and87focused/34installed/PMactualaudit evidence pinned; dummysourceclaims remain provenance-only.",
+  "hash_and_authority": "103input/source/test/evidence hashes and all67actualwheelentryhashes verified; fullsnapshot/installed60modules+2markers match. PlanID binds acyclicexplicitbodywhitelists; sourceclaims/hashes do not attest filesystem or grant row/calibration access. All access/calibration flags remainfalse and feasibilityunassessed.",
+  "remaining_gates": [
+    "S2bc exactcatalog/independentannotation/matching/solver/bundle/custody designs and implementations require separate review.",
+    "S3role-scoped materialization with realcustody and access grant remains separate; no productionquestion/reference views inspected.",
+    "Actualcalibration/qualifiedjudge/training/GPU/T9acceptance remains separate."
+  ],
+  "activity": {
+    "behavioral_rerun": false,
+    "product_edits": false,
+    "production_rows": false,
+    "new_physics_groups": 0,
+    "model_oracle_HTTP_GPU": false
+  }
+}

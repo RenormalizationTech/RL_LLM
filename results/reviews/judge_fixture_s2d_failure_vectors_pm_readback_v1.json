@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "mock_routing_cases": 8,
+  "source_pin_cases": 5,
+  "files": 3,
+  "aggregate_bytes": 55801,
+  "summary_sha256": "6d80418d637f69a221befde6f9a29ecabc9f44fa532c03cfb5c0837156f225b6",
+  "product_adapter_or_solver_checker_calls": false,
+  "PM_interpretation": [
+    "Null count/null SolverObservation on invalid return means no validated result was admitted; original invalid mock tuple remains captured evidence. It is not an assertion about its raw tuple length.",
+    "Complete delivery means all as-returned bounded raw packets captured, not mathematical proof completeness. Only accepted checker establishes semantic proof validity.",
+    "All provided timings/counters/results are literal mocks, not executed performance or live authority."
+  ]
+}

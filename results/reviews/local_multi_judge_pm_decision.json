@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "decision": "accept prospective local multi-judge strategy",
+  "plan_sha256": "12b61a5d9b4766fffe96aea8db427e2ecef7d4987420c9da5c3663acbb3d5fd1",
+  "user_constraints": {
+    "cpu_work": "Continue until user response is needed",
+    "gpu_work": "Paused until user explicitly announces availability; do not pause or use other project jobs",
+    "models": "Gemma4 and Qwen3.8 may be compared; download another model only if needed"
+  },
+  "main_condition": "Compare using software/tuning evidence; freeze one scored judge before untouched acceptance. Cross-model agreement is diagnostic. An ensemble needs its own predefined aggregation and calibration.",
+  "gates": "M0 provenance and complete local hashes; M1 fixed CPU software experiment; M2 tuning; frozen selection then untouched acceptance after upstream trainer gates.",
+  "existing_evidence": "Gemma v1 failed partial-credit screen; v2 interrupted without completed outcomes. Preserve both; no implicit retries or relabeling.",
+  "cpu_implementation": "G1 authorized separately in t8a2_g1_implementation_approval.json; G2 storage follows G1 acceptance",
+  "no_inference_authorized_by_this_record": "Concrete M1 runtime/request/render review is still required within existing user authorization."
+}

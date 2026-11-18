@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "handoff_sha256": "a3673dfa675df4b299e610639837351988caca08cda5351ac5418033c090bb43",
+  "declared_paths_verified": 151,
+  "matching_source_build_wheel_installed_modules": 66,
+  "wheel_entries_and_RECORD_checked": 73,
+  "baseline_sources_unchanged": 64,
+  "baseline_tests_unchanged": 45,
+  "baseline_environment_module_counts": {
+    ".venv-core": 32,
+    ".venv-t8-core": 37,
+    ".venv-t8a2-core": 43,
+    ".venv-t8a2-g2-core": 46,
+    ".venv-t8a2-g3-core": 49,
+    ".venv-t8a2-g4-core": 53,
+    ".venv-judge-fixture-s1-core": 58,
+    ".venv-judge-fixture-s2a-core": 60,
+    ".venv-judge-fixture-s2b-core": 64
+  },
+  "wheel_sha256": "cf15e11450bd8cacf44ed21fb607c74bcfd880b94ad9596dbb8e25f2512668c8",
+  "GPU_calls": 0,
+  "model_calls": 0
+}

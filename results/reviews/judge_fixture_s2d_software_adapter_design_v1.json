@@ -1,0 +1,439 @@
+{
+  "schema_version": 1,
+  "protocol": "fixture-s2d-software-adapter-design-v1",
+  "status": "DESIGN ONLY; separate PM/science source gate required. No implementation, constructor, solver, grader, oracle or worker executed.",
+  "inputs_sha256": {
+    "results/reviews/judge_fixture_s2b_acceptance.json": "fe0005653b51362500018ddec1ef9f5800378f6386753bb373451456b6c4b162",
+    "results/reviews/judge_fixture_s2b_science_acceptance.json": "0754b747dc71b4fbdc9053ba34b694b26d287e20e189d16293a42832c44b2756",
+    "artifacts/judge-fixtures/s2b/implementation/handoff.json": "536130ffb357574a5a07cf8f22e71fba982904ef7626c2cbd351e2aab43f904f",
+    "results/reviews/judge_fixture_s2c_acceptance.json": "f5e7e61dca119a4c330d6e8aa4b72c78307e52ef844f43dd248e43c0dcec4db0",
+    "results/reviews/judge_fixture_s2c_science_acceptance_v3.json": "8a1561daaa9bf4086ed74bce6ea832c77c78bbb1d10f40a583c07d4b100ee6b9",
+    "artifacts/judge-fixtures/s2c/implementation/handoff-v3.json": "8a4b021379289571c65531bb380f9cbbf6cb28ad93acc0f84331c11e8cafe4dd",
+    "results/reviews/judge_fixture_s2c_solver_design_v2.json": "dd22cc9bc7c6d7201ecc48731075236faa0cb258bc6c9821ff39ec0582029903",
+    "results/reviews/judge_fixture_s2c_packet_spec_v2.json": "ac46f8a294fa05e4a9ad90ed36efa3b21724584d4177a942718457a709116a52",
+    "src/cmt_rl/fixture_catalog_spec.py": "f99db2a8056d4ab2ce09375db5f920fc65c9a9b14f2864c2f46f00b7954f6008",
+    "src/cmt_rl/fixture_catalog_contracts.py": "4718c4546903389932b38f0cb1324efedba0387a46de382a85c53ac1d982714b",
+    "src/cmt_rl/fixture_catalog_construct.py": "74baa810abff267101a15b0568ca7784b78f0e8fdc88006e039a9b147de3a299",
+    "src/cmt_rl/fixture_catalog.py": "38a5fae984664ee2c8c67463015683b97bbcd5db064e7377552daed9871bd7f2",
+    "src/cmt_rl/fixture_solver_contracts.py": "0b347049700ef5ad761bd764fe064061bc5b36a600c127217b4aeabf5a7baa36",
+    "src/cmt_rl/fixture_solver.py": "21ccb9d103d76abd1c02fdd0172cb32cd9d52bdb975c223f3c4387a995d338a5",
+    "src/cmt_rl/private_rubric_contracts.py": "6844b2f49460c71bb1865c6965e5f5830d978efb3a0a0ccb225609be3dfdaabc",
+    "src/cmt_rl/private_rubric.py": "6bf8324235e60715d0848fd33e4c9bbab49b7b16f02f7b8c56f8468f36e3e4e3",
+    "src/cmt_rl/private_truth_worker.py": "98381d4e03cb1879c9d91f93f22a0636ea0681ec8370f4788061661f49698376",
+    "src/cmt_rl/public_tasks.py": "be7563d02807deda7f0f6a6fdfe4319b94a4126c9e710a8ae8cde408598344bc",
+    "src/cmt_rl/dataset_pool.py": "e85668f665815db7884a979f5b361ac38d8d42f428a368ee4a1b2e59e327101c",
+    "src/cmt_rl/dataset_keys.py": "f4914abc2e70281b4011b9f8bb60262669e542b3d2918c1e202c497af093ce51",
+    "results/reviews/t9_cpu_t1a_fixture_schema_proposal_v1.json": "c571bee3581236729c9c41e16f57d96c2e0467d0f879fbd7a39410a003a05f1b"
+  },
+  "baseline": {
+    "accepted_distribution_modules": 66,
+    "all_packaged_source_sha256": {
+      "src/cmt_rl/__init__.py": "9a2aeb23ad8eb39ca02f18e4459cc653ddf830106682d099497a7a272190c0f0",
+      "src/cmt_rl/_private_truth_worker_entry.py": "ed10aae4433df0ea71a5cdb99488824d984c71be3d78afba7830be7f52b6038b",
+      "src/cmt_rl/config.py": "20267c5f0e6d8e605f3a2910d8f205aa834e8576c9bfb7dbb7df5a47525451d9",
+      "src/cmt_rl/dataset_build.py": "94f9698c1d4367211e12abb49dcfda239bfad07259ef20f2a26f533af3d22cb0",
+      "src/cmt_rl/dataset_exclusions.py": "0273fc52ad19eee8bc84619339312e813c017e1cb5bf011068fcdb98390dbd71",
+      "src/cmt_rl/dataset_identity.py": "90ea6abd11d2fbf92268e278bf82c930c245e02e8d669bd32e0f2738ea466228",
+      "src/cmt_rl/dataset_io.py": "a435775605c82448e4989425f9b6779a02ffb34f61bab9cb568d5deaf28c8f2d",
+      "src/cmt_rl/dataset_keys.py": "f4914abc2e70281b4011b9f8bb60262669e542b3d2918c1e202c497af093ce51",
+      "src/cmt_rl/dataset_pool.py": "e85668f665815db7884a979f5b361ac38d8d42f428a368ee4a1b2e59e327101c",
+      "src/cmt_rl/dataset_protocol.py": "753db4159d496407190b62181fce0b0ab2d572f12896290a0c85723a2bcf96b1",
+      "src/cmt_rl/dataset_sealed.py": "e1003bcb2fd239bcf8f8f72da93cf9acca0540fa383660448672e5fff538afdc",
+      "src/cmt_rl/dataset_sealed_freeze.py": "2834c0fa25ef41f43b6cf32df5bd6218e9306c8695911eef876b556e1a544df6",
+      "src/cmt_rl/dataset_sealed_protocol.py": "a32af65164118abc83c1c55465efaedd49e51b67f95d15c48ea943f2f3d79517",
+      "src/cmt_rl/dataset_stage_a.py": "5f28e5c8cf7b8c2c4c6585a27354d3d2171519078ae796172cc71812568eab60",
+      "src/cmt_rl/dataset_stage_b.py": "6fb1791a99f66fe18e856c7c1cd343187e5e746edf765bd9635b5ff7e5e8d154",
+      "src/cmt_rl/fixture_catalog.py": "38a5fae984664ee2c8c67463015683b97bbcd5db064e7377552daed9871bd7f2",
+      "src/cmt_rl/fixture_catalog_construct.py": "74baa810abff267101a15b0568ca7784b78f0e8fdc88006e039a9b147de3a299",
+      "src/cmt_rl/fixture_catalog_contracts.py": "4718c4546903389932b38f0cb1324efedba0387a46de382a85c53ac1d982714b",
+      "src/cmt_rl/fixture_catalog_spec.py": "f99db2a8056d4ab2ce09375db5f920fc65c9a9b14f2864c2f46f00b7954f6008",
+      "src/cmt_rl/fixture_plan.py": "b92821e5850abf957985de63664f5b2352eb0e1aab6287bf836257f1b96bbac0",
+      "src/cmt_rl/fixture_plan_contracts.py": "70ce46c5bf2d2c96ab1ddd5dc7778b4ab9f768fce349b884713d3212e714bb71",
+      "src/cmt_rl/fixture_solver.py": "21ccb9d103d76abd1c02fdd0172cb32cd9d52bdb975c223f3c4387a995d338a5",
+      "src/cmt_rl/fixture_solver_contracts.py": "0b347049700ef5ad761bd764fe064061bc5b36a600c127217b4aeabf5a7baa36",
+      "src/cmt_rl/judge_backend.py": "5fee509953778a5fb335093b1b6dcaa4abc913a234b55ed42ef6bc95cc5af03c",
+      "src/cmt_rl/judge_binding.py": "f67c6a207eeb8a7ce247ed34a9a4997cdc3973c842ba687b0670bcbb3ba6bdef",
+      "src/cmt_rl/judge_cache.py": "dc927ba2279c980dc9f051b60515d1b98c3a8f2cf9852c0df40f5a8d0a643639",
+      "src/cmt_rl/judge_cache_contracts.py": "87ca46286b9f1639150423fb6d015983007a03766150a8df341e9d44721ea3b9",
+      "src/cmt_rl/judge_contracts.py": "52a8459c483787a17ceddfab3fad9496da4a8c9f6a0dc49da059006d184ba58b",
+      "src/cmt_rl/judge_observation_contracts.py": "03e0ef5e75472bfaad9894c47172ca4e84473774409674361a266dc999a14c3b",
+      "src/cmt_rl/judge_observation_store.py": "69ae8f4afe76410b16f9633a519dca7a266c68b873dfdaf9c888d3c9c1382431",
+      "src/cmt_rl/judge_observations.py": "efb913e1a813e9c1812297c85ad3e69581177c3f9e751b217e2ea0725ab03476",
+      "src/cmt_rl/judge_request.py": "cc2fac3abfe591ea0e00b82d21982da831cc857b93bdba7fc838327b4f504d1f",
+      "src/cmt_rl/judge_rubric.py": "4cca44ad9b08b57c283d092ecc445a8ca500bfa5900f333e0b917ba11df64dea",
+      "src/cmt_rl/judge_scores.py": "1cc140cf807fb48d5d72a9bf4c752de54b516c544c5a93bc51e27854cda7ff72",
+      "src/cmt_rl/judge_store.py": "d8777d9666606faea914889fbfd0634cf5f0e2762b038dc5834938e93041b7e8",
+      "src/cmt_rl/judge_transport.py": "6aa156401c2cf27f53736503d6dcd72c67c50e38088f8c31a079d27c8fbfad9f",
+      "src/cmt_rl/operator_development.py": "cc8d58510719e251b7e56da6597581cf3f10a94dd33d502c47baa05f7eb67140",
+      "src/cmt_rl/p1_development.py": "9176ce775936e730a0ef253c031b7b651812f160dfb4cb296d2aafc67b4f0f29",
+      "src/cmt_rl/private_fixture_transforms.py": "be6d2ec519651db277e93889eeff8850f55a4225bd8e4cb4f14ba48108570469",
+      "src/cmt_rl/private_rubric.py": "6bf8324235e60715d0848fd33e4c9bbab49b7b16f02f7b8c56f8468f36e3e4e3",
+      "src/cmt_rl/private_rubric_contracts.py": "6844b2f49460c71bb1865c6965e5f5830d978efb3a0a0ccb225609be3dfdaabc",
+      "src/cmt_rl/private_truth_worker.py": "98381d4e03cb1879c9d91f93f22a0636ea0681ec8370f4788061661f49698376",
+      "src/cmt_rl/public_tasks.py": "be7563d02807deda7f0f6a6fdfe4319b94a4126c9e710a8ae8cde408598344bc",
+      "src/cmt_rl/reward_ledger.py": "8fec20ae0514f49a449af22737874cfdecb892fa945a27442b160b3685388b6a",
+      "src/cmt_rl/reward_ledger_contracts.py": "8c248f16bbc4914fefcc0085593b360bcdf30ebf4b9b3ff32bc46e2fba8c4e2c",
+      "src/cmt_rl/reward_ledger_store.py": "03613af7b947dcb9a0217ade7d32e5bf1e548641115cd5a556c709cd06a8dfe9",
+      "src/cmt_rl/rewards.py": "133370293f9d82d29bb5907955ad62d128a4107230192603ba077fa6aaf3640e",
+      "src/cmt_rl/sw_development.py": "ff3494fe09009047691bf7652d2f1f55fbec2aa8d9c53874e289800162fa97e0",
+      "src/cmt_verifier/__init__.py": "a9fc162a30bc4eb5b16935902cb957a724fed9753e3db02fb9a563ea315cff10",
+      "src/cmt_verifier/_format_worker_entry.py": "b48d96394727c99115f66c14054deab471b781f0bc82bb3c553e5b4ea22b1e21",
+      "src/cmt_verifier/_worker_entry.py": "c541a19f0c905ef9a86ee7e5b3ac96a2f1dd2d051ee797ca883b80b1b80613d1",
+      "src/cmt_verifier/contracts.py": "fb731bc1013395593160407f5d605705bdd9ccc85e1ac6dbdce302fd37a03fa6",
+      "src/cmt_verifier/format_contracts.py": "2fdf42b2d2642bea711af0dbefffc39b8abca73bd5fb1a1310e03b730ad8e778",
+      "src/cmt_verifier/format_parse.py": "005cc80c60aa90d4a22c32d0c23fde068a5abd5931fbd42c8d4bb9a93edfb354",
+      "src/cmt_verifier/format_worker.py": "0f03405f4cf74182a57aeea24bcdc95262a6d67e8b25c150474fb279582ea467",
+      "src/cmt_verifier/operator_contracts.py": "a387287c89855346462f3f20a4e8729e90a6760e881da5d10ed21be4d94dbf29",
+      "src/cmt_verifier/operator_oracle.py": "8ec0d7fc9f8d1d60062ff65d7317771070ba4de079fcbd64485b8a9c34a3135c",
+      "src/cmt_verifier/operators.py": "1c584526fcb4a502a17d82c4eb7a7866454e3b06cb125e37fd5ca9eec3f2abdb",
+      "src/cmt_verifier/p1_contracts.py": "d7b0b80043adafa3aec00590cd8e90353d29f4b557a58ac6762b28d3e75dc326",
+      "src/cmt_verifier/p1_oracle.py": "7b3702bcfecff417c73de455fcffd158027f8fbf1e5c76bb26dc190204418943",
+      "src/cmt_verifier/perturbation.py": "48d6d108afa414568a66801cf17b3b3995124a439d7dcfa7948ecf01f17e9f2d",
+      "src/cmt_verifier/rational.py": "3f0ab7e3666a191d185e0853b050de6e3fc3a475fe92a84ab551cc08f74e3dc0",
+      "src/cmt_verifier/schrieffer_wolff.py": "f5a63dca05072b3e39bc5f5956f63de25c6f1a85c9a2c2f35710b180e0fb7840",
+      "src/cmt_verifier/sw_contracts.py": "7454690c7d54d611ad2c8e232ad3670d704775d0bcea230a05c5749ee9e8d5d4",
+      "src/cmt_verifier/sw_oracle.py": "cc8670a5bde21d41065a0d682dc3e04faa4b6baaf7214858e4017aa1178ead72",
+      "src/cmt_verifier/worker.py": "1ce5242d750ed29d773bc76d8380e3a348cbcd68815d235ffc9aa0b8c2fa7f12"
+    },
+    "source_comparison": "All66 current source files match accepted S2c candidate3 handoff; stdlib byte hashing only. No imports or environment changes.",
+    "preserve": "All accepted sources/tests/wheels/environments, T1a proposal and raw-fixture work remain unchanged."
+  },
+  "scope": {
+    "purpose": "software_catalog_adapter",
+    "role": "software",
+    "catalog_coverage": "Exactly7 approved existing manual software bindings,7 fixed catalogs each,49 complete catalogs and1183 retained positions. These are seven cases, not seven total catalog inventories.",
+    "primary_solver_groups": 5,
+    "primary_group_counts": {
+      "p1": 2,
+      "sw": 1,
+      "normal_order": 2
+    },
+    "demonstration_only": "HP plus/minus remain two linked demonstration tasks in one hp_demo related group. Preserve both full169-position inventories and validation evidence. Neither is mapped into normal_order nor counted for primary quotas. No HP extension to frozen S2c.",
+    "allowed_inputs": [
+      {
+        "case_id": "pm-nonzero_cubic",
+        "binding_sha256": "b963f612b1bf591ca98a6a5d9ecb3e05f0e6a5b04d098f28b4f62c3e91c8908b",
+        "task": "p1",
+        "primary_family": "p1",
+        "purpose": "manual_software",
+        "solver_admitted": true
+      },
+      {
+        "case_id": "pm-diagonal",
+        "binding_sha256": "891795d4c09874ea7cdda66faedb73fac4142ba5ea586c793066f8284bb22105",
+        "task": "p1",
+        "primary_family": "p1",
+        "purpose": "manual_software",
+        "solver_admitted": true
+      },
+      {
+        "case_id": "pm-degenerate_retained_general_vd",
+        "binding_sha256": "31e3f52016f0c49c1e7d61cb7563c80bf91908f90696202b6902d87e7702a799",
+        "task": "sw",
+        "primary_family": "sw",
+        "purpose": "manual_software",
+        "solver_admitted": true
+      },
+      {
+        "case_id": "pm-a2_adagger2",
+        "binding_sha256": "9d0a073da73e27b63b49e7c11f4666e8c1218585c3f932c70c092f778982548e",
+        "task": "normal_order",
+        "primary_family": "normal_order",
+        "purpose": "manual_software",
+        "solver_admitted": true
+      },
+      {
+        "case_id": "pm-zero_cancellation",
+        "binding_sha256": "6ea12d99ff8579342912b5454bcc907af9417002a961544605ef7c6a70a4a1d3",
+        "task": "normal_order",
+        "primary_family": "normal_order",
+        "purpose": "manual_software",
+        "solver_admitted": true
+      },
+      {
+        "case_id": "pm-hp_plus",
+        "binding_sha256": "ad42aac53c7508a99a4f734dcb36a26ab6b99da60cf690cd4e2f441ce7730e90",
+        "task": "hp_plus",
+        "primary_family": null,
+        "purpose": "manual_software",
+        "solver_admitted": false
+      },
+      {
+        "case_id": "pm-hp_minus",
+        "binding_sha256": "1b7408d7f4f8339530b8d42e7f939782137858a87c5d97c7fbebc0458409e308",
+        "task": "hp_minus",
+        "primary_family": null,
+        "purpose": "manual_software",
+        "solver_admitted": false
+      }
+    ],
+    "excluded": [
+      "No production or ML-role row loader, truth grant, purpose relabeling, metadata planner role assignment, publication/export or calibration qualification.",
+      "No new Hamiltonian/operator/group, fresh nomination, refill, adaptive pool expansion, altered scalar grammar/rubric, runtime private fallback or model/judge call.",
+      "No imports or execution of PM/SCI golden constructors/auditors in product. No solver call during this design task."
+    ]
+  },
+  "authority_and_public_context": {
+    "input": "Caller supplies original problem, actual process-local VerifiedTruth, exact SoftwareBinding and all7 complete CatalogPools per approved case, plus one frozen RubricSpec. S2d neither certifies truth nor reconstructs authority from stored certificates.",
+    "validation": "Require exact seven distinct allowlisted bindings and original problem/proposed-final bytes; reuse unchanged validate_pool(pool, original_problem, original_truth, binding, pinned_S2b_spec, rubric=...) for every catalog. This rechecks original live authority and independently reconstructs/regrades every position, including rejected/inactive positions. Preserve supplied execution annotations; do not attach a new certificate to an old pool. Fresh authority requires a separately rebuilt pool with its own execution binding.",
+    "unavailable": "A validation result unavailable halts usable graph preparation; retain complete supplied inventory, reached validation evidence and untouched-position accounting. No quota_infeasible or numeric label follows missing/uncertain validation. Typed malformed identity/inventory is integrity_error, not an allocation shortage.",
+    "publictask_boundary": "Accepted PublicTask requires dataset content/purpose/partition provenance; manual bindings do not supply that provenance. Define SoftwareTaskProjection, not a forged PublicTask. Reuse unchanged public field derivation/validation (opaque_problem, render_public, answer_contract_for) on a public copy only. Original S1 problem bytes/ID and live authority remain untouched. No fake software_validation dataset or manual_software purpose inserted into PublicTask.",
+    "physical_identity": "Compute canonical physical body by removing ONLY top-level problem_id from fully validated original public problem JSON. Compare full bytes as well as SHA256(reward-public-task-v1 NUL + S2c canonical body). Full canonical public copy includes the opaque_problem-derived ID; exact render_public UTF8 and derived answer-contract canonical JSON must match. Example ID uses the unchanged opaque_problem/dataset_keys.digest algorithm (ensure_ascii=True canonical body), not a newly invented hash algorithm.",
+    "alias": "Keep original manual case ID solely private in binding/lineage. Public example_id is physical opaque ID; runtime group_id=swg- plus full physical task key (68 ASCII chars, within S2c128). Category, target grade and catalog position never enter public identity. Reject repeated physical bodies/opaque IDs across primary groups even if aliases, prompt differences or contract differences are supplied. Detect digest collisions by full-byte equality. Do not silently merge, duplicate or choose a representative. Caller metadata order cannot change group identity.",
+    "no_new_group": "Changing only the public copy problem_id for canonical input identity does not change the physical problem or establish a new canonical software group. Keep explicit original-to-public mapping in private sidecar."
+  },
+  "closed_contracts": {
+    "common": "Strict VersionOne (bool/float rejected), literal protocol/purpose/role, extra forbid, strict ints/bools, duplicate and escaped-duplicate JSON keys/nonfinite numbers rejected, bounded UTF8, immutable owned nested bytes/tuples. Revalidate existing model/model_copy inputs. All internal hashes recomputed; caller-supplied hashes alone grant no authority.",
+    "FileRef": [
+      "bytes",
+      "sha256"
+    ],
+    "CatalogRef": [
+      "catalog_id",
+      "pool_content_sha256"
+    ],
+    "SoftwareTaskProjection": [
+      "schema_version",
+      "protocol",
+      "purpose",
+      "role",
+      "binding_sha256",
+      "task",
+      "physical_key",
+      "public_problem_json",
+      "example_id",
+      "prompt",
+      "answer_contract_json"
+    ],
+    "GroupCommitment": [
+      "schema_version",
+      "protocol",
+      "purpose",
+      "role",
+      "binding_sha256",
+      "task",
+      "physical_key",
+      "public_problem_ref",
+      "prompt_ref",
+      "answer_contract_ref",
+      "truth_map",
+      "catalogs"
+    ],
+    "JointPoolCommitment": [
+      "schema_version",
+      "protocol",
+      "purpose",
+      "role",
+      "adapter_spec_sha256",
+      "s2b_spec_sha256",
+      "s2c_spec_sha256",
+      "s2c_boundary_sha256",
+      "rubric_sha256",
+      "groups",
+      "hp_related_bindings"
+    ],
+    "groups_order": "GroupCommitments sorted by binding_sha256, unique exact7. catalogs follow frozen S2c SLOTS order, all7 each. hp_related_bindings exactly plus/minus binding hashes sorted; no quota membership.",
+    "AdapterPlan": [
+      "schema_version",
+      "protocol",
+      "purpose",
+      "role",
+      "adapter_spec_sha256",
+      "joint_pool_sha256",
+      "primary_groups",
+      "quotas"
+    ],
+    "primary_groups_fields": [
+      "group_id",
+      "example_id",
+      "family",
+      "binding_sha256",
+      "group_pool_sha256"
+    ],
+    "ExecutionBinding": [
+      "schema_version",
+      "protocol",
+      "purpose",
+      "role",
+      "joint_pool_sha256",
+      "adapter_plan_sha256",
+      "solver_input_ref",
+      "source_sha256",
+      "cases"
+    ],
+    "execution_case_fields": [
+      "binding_sha256",
+      "original_problem_ref",
+      "public_projection_ref",
+      "truth_certificate_ref",
+      "truth_certificate_raw",
+      "catalogs",
+      "validation"
+    ],
+    "execution_catalog_fields": [
+      "catalog_id",
+      "supplied_pool_raw_ref",
+      "supplied_pool_execution_sha256",
+      "checked_pool_execution_sha256",
+      "state"
+    ],
+    "execution_validation": "Complete fixed49-entry status vector (checked/unavailable/not_checked) plus immutable bounded reached diagnostics. No invented successful revalidation or certificate on an unvisited position. All supplied raw catalogs and full certificates retained as owned bytes in private in-memory evidence bundle; byte refs must resolve exactly.",
+    "PreparedSoftwareGraph": "Opaque process-local issued handle owning exact input/plan/commitment/execution bytes and original live capabilities. Serialized records are evidence only and cannot mint this handle. No dataclass/model_copy/manual __new__ acceptance; private identity registration and rechecks on consume. This is an accidental-forgery boundary, not hostile same-process security.",
+    "AdapterOutcome": [
+      "schema_version",
+      "protocol",
+      "purpose",
+      "role",
+      "state",
+      "joint_pool_sha256",
+      "adapter_plan_sha256",
+      "execution_sha256",
+      "solver_input_ref",
+      "proof_refs",
+      "checker_state",
+      "selection",
+      "failure"
+    ],
+    "states": [
+      "software_graph_feasible",
+      "quota_infeasible",
+      "allocation_unavailable",
+      "input_integrity_error"
+    ],
+    "outcome_rules": "selection exists only for software_graph_feasible with full checked witness; otherwise null. No partial selection, score vector or export capability. Unavailable includes bounded stage/reason and retained raw evidence; never disguises an incomplete computation as mathematical infeasibility."
+  },
+  "hash_projection": {
+    "canonical": "New adapter records: UTF8 json.dumps(sort_keys=True,separators=(comma,colon),ensure_ascii=False,allow_nan=False); bytes represented ONLY by FileRef in hashed records. H(domain,record)=SHA256(ASCII(domain)+NUL+canonical(record)); plain byte refs SHA256 exact original bytes. Unknown fields rejected, never silently dropped.",
+    "domains": {
+      "group": "fixture-s2d-software-group-v1",
+      "joint": "fixture-s2d-software-joint-v1",
+      "plan": "fixture-s2d-software-plan-v1",
+      "execution": "fixture-s2d-software-execution-v1",
+      "outcome": "fixture-s2d-software-outcome-v1"
+    },
+    "whitelists": "Each closed_contracts field array is the EXACT hash whitelist for that record; protocol values distinguish group/joint/plan/execution/outcome. Their own resulting digests, handles, future input/proof hashes and wall/run IDs are excluded unless explicitly listed. No recursive projection.",
+    "catalog_semantic": "Do not invent a partial fresh-cert scrubber. Group catalogs reference unchanged CatalogPool.pool_content_sha256 after full validation. That existing content_projection()/semantic_row() retains every descriptor-position, raw/admitted byte refs, complete maps, semantic annotation/trace/reasons/critical predicates, rejection history and local/active tier flags. It excludes fresh certificate identity from semantic annotations exactly as accepted S2b does. Changing a rubric/source/map/byte/eligibility/rejection changes semantic commitment.",
+    "joint": "Commit all49 pools including HP, inactive panels, ineligible/unselected candidates and complete failed inventory. Only COMPLETE validated joint pools may produce an AdapterPlan/solver input. Stable identity never depends on certificate nonce, PID, timestamp, run ID or solver execution.",
+    "dag": "GroupCommitments precede JointPoolCommitment. AdapterPlan binds joint and fixed quotas. S2c input.plan_sha256 = H(adapter plan); each Group.pool_sha256 = H(its GroupCommitment). ExecutionBinding binds joint/plan and exact canonical solver input ref. Outcome binds execution/input/proof refs only AFTER solve+check. No group/joint/plan hashes execution or future solver input back into itself.",
+    "execution": "Retain full raw S1 certificates/annotations and each original pool.execution_sha256 independently; source hashes and validation record included. Fresh certificates can preserve joint/plan/input byte identities while requiring a distinct execution commitment. Do not claim fresh certification stability of execution bytes.",
+    "output_public_identity": "No judge-facing/public bundle export in S2d. Private graph IDs/ranks/slot categories and labels remain private. Any future public completion ID must derive only from already-public problem/final byte identity under a separate export gate, never from low-entropy category or target grade."
+  },
+  "candidate_projection": {
+    "count": "Every primary group contains EXACT169 Candidates in SLOTS order then position; exact1,equivalent8,other five catalogs32 each. All HP positions retained in joint audit, none silently fed to a primary family.",
+    "graded": "Copy validated descriptor SHA, exact admitted_final_json UTF8 (<=4096, outer ASCII whitespace excluded only), actual complete proposed map independently matched by unchanged validate_pool to parsed admitted bytes, S1 actual ticks, sorted S1 critical_predicates, local rejection and local/active flags. No regeneration/pretty-print/rational rewriting of candidate bytes. Source raw nomination<=8192 remains separately retained, never mistaken for admitted<=4096.",
+    "maps": "Use full canonical exact rational pairs (reduced n/d,d>0), including explicit zero coordinates:3 P1,12 SW,15 normal-order,30 HP. Do not mistake <=6 sparse operator terms for a complete map. No floats/approximate equality. Keep S2b map digest separate from S2c domain map-resource hash; recompute both with their own accepted domains, never substitute one for the other.",
+    "critical_class": "Sorted full critical_predicates tuple is the exact critical class, bound to original rubric/source/task/candidate bytes and complete S1 trace. Empty tuple means noncritical; nonempty requires actual zero ticks and critical_error reason. Do not infer a critical label from target gate, catalog name, zero score or changed coordinate. Fullmap identity remains the negative diversity resource even for different critical predicate classes.",
+    "algebraic": "For equivalent only, use validated descriptor.admission_gate.algebraic is True; validated actual equality+distinct admitted bytes+explicit accepted scalar rewrite proves eligibility. No algebraic credit for whitespace/reordered keys. All other catalogs false.",
+    "unadmitted": "Construction-ineligible maps to unadmitted/construction_ineligible; format-rejected maps to unadmitted/format_rejected. Their Candidate map/bytes/ticks null and flags false, but full original construction metadata remains in joint commitment. Unavailable/not_evaluated_due_to_abort halts preparation, never maps to unadmitted or zero.",
+    "equivalence_and_collision": "Retain all parallel candidates across catalogs and byte-distinct same-map alternatives. Maintain byte->fullmap functional relation and hash->raw payload collision checks. Positive grade4 iff exact truth map; every selected negative differs from truth. Positives injectively consume admitted-byte resources; negatives injectively consume complete-map resources, implying distinct negative bytes. Do not conflate same grade, same critical class or same final answer under different physical tasks.",
+    "rejection": "Copy exact accepted earliest rejection sequence, including wrong-target and duplicate admitted bytes; do not recompute only first eligible or drop inactive rows. Lower control tiers remain locally eligible but active false; no relabeling to generic rejection."
+  },
+  "quotas_and_edges": {
+    "plan": "One prespecified SOFTWARE diagnostic plan, not production target feasibility. Primary groups fixed2P1/1SW/2normal. All three family records appear in frozen order.",
+    "quotas": [
+      {
+        "family": "p1",
+        "groups": 2,
+        "panel_p1_75": 1,
+        "panel_sw_25": 0,
+        "panel_sw_50": 0,
+        "algebraic_minimum": 0
+      },
+      {
+        "family": "sw",
+        "groups": 1,
+        "panel_p1_75": 0,
+        "panel_sw_25": 1,
+        "panel_sw_50": 1,
+        "algebraic_minimum": 0
+      },
+      {
+        "family": "normal_order",
+        "groups": 2,
+        "panel_p1_75": 0,
+        "panel_sw_25": 0,
+        "panel_sw_50": 0,
+        "algebraic_minimum": 0
+      }
+    ],
+    "why_minimum_zero": "Frozen S2c admits algebraic minimum only0 or5; each software family has fewer than5 groups. Use0 honestly and still retain both equivalence profiles and report actually selected algebraic counts. Do not broaden old solver or pad aliases to force minimum5.",
+    "no_fallback": "If this fixed small plan is mathematically infeasible, report checked quota_infeasible with full proof. No weaker panel quota, new anchor, duplicate group, lower control tier, seed/rank search or alternate plan after observation. New prospective diagnostic plan requires versioned review, not automatic retry.",
+    "input_order": "S2c canonical Input group order by FAMILIES then group_id/example_id; candidates exact frozen SLOTS/position order. Preserve Input purpose abstract_software_graph and role software; adapter metadata purpose remains software_catalog_adapter. No catalog_allocation_feasible or production labels.",
+    "edge_order": "Delegate unchanged S2c group/candidate/option ranks, lexicographic tie rules and residual matching/DP checker; do not preselect S1 first winner or implement greedy adapter. Input.plan_sha256 binds adapter plan and Group.pool_sha256 binds complete joint per-group pool. Nomination spec is accepted S2b SPEC_SHA256; solver spec accepted S2c SPEC_SHA256.",
+    "control": "Copy highest locally available frozen control tier partial,noncritical_zero,critical_fallback,none. Frozen tier is selected before joint matching; joint infeasibility cannot activate a lower tier. All lower tiers stay in full inventory."
+  },
+  "API_and_source_proposal": {
+    "new_sources": [
+      "src/cmt_rl/fixture_adapter_contracts.py",
+      "src/cmt_rl/fixture_adapter.py"
+    ],
+    "new_tests": [
+      "tests/test_fixture_adapter_contracts.py",
+      "tests/test_fixture_adapter.py"
+    ],
+    "contracts_ownership": "Closed new metadata/output schemas, bounded strict loader, hash whitelists and owned immutable records. No filesystem access, role loader, oracle or solver implementation.",
+    "adapter_ownership": "Exact allowlist/full49 validation and software public projection; deterministic169-row projections/commitments/plan/input; explicit solve+independent-check integration over the issued immutable input; map checked selected refs back to their exact original catalog rows. No API accepts arbitrary already-scored candidates/ticks as catalog authority.",
+    "signatures": [
+      "prepare_software_graph(cases: tuple[SoftwareCaseInput,...], *, expected_s2b_spec_sha256: str, expected_s2c_spec_sha256: str, expected_adapter_spec_sha256: str, rubric: RubricSpec) -> PreparedSoftwareGraph | AdapterFailure",
+      "solve_checked_software(prepared: PreparedSoftwareGraph, *, expected_execution_sha256: str) -> AdapterOutcome"
+    ],
+    "calls": "First API performs bounded unchanged S1/catalog validation only after cheap complete-inventory/size/pin checks. Second verifies issued handle identity, current original capabilities and all owned bytes/pins before exactly one solve_abstract(input_bytes,input_domain_sha). Complete raw returned packets then go to exactly one independent check_abstract on SAME input bytes and exact expected domain refs. No solve-again-as-check, retry or implicit call during serialization/import/property access.",
+    "authority_lifetime": "Prepared handle valid only in issuing process while original authority is valid; no authority serialized in output. Revalidate live authority immediately before solve; preparation bytes/mutable caller aliases cannot change underneath it. Read-only deserialize helper returns evidence records only, not a PreparedSoftwareGraph.",
+    "wheel": "Proposed68 modules = accepted66 unchanged+2new; preserve old module/test/env/wheel pins. Separate .venv-judge-fixture-s2d-core and new source-snapshot wheel after source approval; no installation into accepted envs. Future core deps unchanged, no Torch/provider/HTTP dependency. No packaging in this design task."
+  },
+  "proof_and_failure_lineage": {
+    "raw_first": "Retain exact original canonical input bytes and input domain ref, complete ordered raw proof packets and refs, solver result/failure/counters and independent checker result/failure/counters. Own bytes and bound lengths BEFORE parsing; externally expected refs come from captured solver delivery and are recomputed from raw; this binding alone proves nothing until independent checker validates semantics.",
+    "success": "Only checker software_graph_feasible for SAME input/rawpacket refs and solver feasible permits selection. Bind every selected group/catalog/position to committed original descriptor/admittedbytes/fullmap/class; preserve whole summary and family/local proof lineage. Recompute actual counts from selected rows and compare checked summary. Selection remains private software result, not production fixture publication/truth authority.",
+    "infeasible": "Only full checker quota_infeasible with required valid local/family/summary proof permits mathematical quota_infeasible. Empty selection. Never infer from empty candidate subset, exception, timeout, early stop, prefix or missing family proof.",
+    "unavailable": "Either solver/checker allocation_unavailable, operational_stop, exceeded adapter/input/proof capture bounds or incomplete catalog validation -> allocation_unavailable. Keep reached raw packets/counters and bounded reason. Checker rejection or solver/checker semantic disagreement -> input_integrity_error with failure evidence. Never expose partial selected refs as usable output.",
+    "replay": "Offline proof audit rechecks committed raw input/packets and projection evidence without fresh solve. Serialized certificates remain historical evidence, not live S1 authority; current catalog-authorized preparation requires live capabilities. No resume/replacement semantics, DB, publication marker, newest-directory adoption or automatic retries in this stage.",
+    "late_future": "A separately gated supervisor can give hard CPU/AS/process/deadline isolation later. In-process S2c cooperative budget is not a hard isolation claim; do not run its tools runner implicitly from adapter."
+  },
+  "finite_bounds": {
+    "cases": 7,
+    "catalogs": 49,
+    "positions": 1183,
+    "primary_graph_groups": 5,
+    "primary_graph_positions": 845,
+    "raw_nomination_bytes_per_position": 8192,
+    "admitted_bytes_per_position": 4096,
+    "coordinates_per_map_max": 30,
+    "adapter_total_supplied_catalog_bytes": 33554432,
+    "solver_input_bytes": 4194304,
+    "solver_total_proof_capture_bytes": 8388608,
+    "new_json_depth": 16,
+    "new_json_integer_digits": 78,
+    "validation_budget": "At most49 unchanged validate_pool invocations over complete inventories; no new truth certification, extra nomination or adaptive retry. Accepted S1 worker limits/deadlines unchanged. Retain complete supplied inventory if reached validation becomes unavailable. No global RLIMIT or hard combined wall-time claim from in-process tests.",
+    "solver_budget": "Use exact candidate3 frozen counter/container/depth/wall limits from accepted source, unchanged. No larger normative128MiB spec value overrides actual4MiB input/8MiB output boundary; oversize is unavailable, not truncated usable input. Semantic private rational map bounds remain accepted S2b, actual scalar grammar remains unchanged.",
+    "ownership": "Reject oversized immutable raw records before decoding/copying; total owned serialized evidence bounded. Do not accept arbitrary object callbacks/iterators or use repr/str/deepcopy fallback. Diagnostics capped4096UTF8 bytes with stable stage/reason; exact raw evidence retained under total bound or explicit overflow refusal."
+  },
+  "independent_acceptance_tests_before_source_freeze": [
+    "PM/SCI must supply small literal source-independent projection/hash fixtures from already7 accepted manual anchors, including exact canonical input bytes and domain hash, stable joint/group/plan projections and expected critical classes. Product must not import their constructor/reference oracle. No need for new physics groups.",
+    "Exact7bindings/49catalogs/1183positions preserved; omitted/injected/duplicate/reordered catalog positions, changed descriptor/raw/admitted span/map/trace/class/tier/rejection flags and stale authority/certificate/model_copy fail before solve.",
+    "Fresh certifications rebuilt through accepted S1/S2b yield equal stable joint/plan/input bytes but different execution binding. Old pool with different live certificate rejected; no hashes-only authority; preserved unavailable full inventory.",
+    "Existing original problem IDs map to correct unchanged physical opaque IDs; changed alias with same physical body cannot add groups; changed prompt/contract or task-family mismatch rejected. Manual software never creates fake dataset PublicTask provenance. HP retained but excluded primary family counts.",
+    "Equivalent rational strings/serialization alternatives keep exact admitted byte differences and equal fullmap; negatives with same fullmap cannot fill two slots even if class or byte spelling differs. Explicit zero coordinates and absent sparse terms handled through unchanged fullmap semantics.",
+    "Check row grade4 iff truth, exact critical predicate tuple/source/rubric binding, zero noncritical versus critical, active lower-tier retention and fixed target/rejection priority. No slotcategory or target in public identity.",
+    "Caller case/catalog arrival ordering does not alter canonical output; mutation/copy alias and unknown fields/duplicate JSON keys/bool or float versions fail; independent mutation matrix pins every included/excluded hash field and tests nonrecursive hash DAG.",
+    "Fixed quotas produce either independently checked feasible witness or checked honest infeasibility without fallback. Greedy-conflict and duplicate-resource graph cases use pure contracts/accepted catalog candidates only; do not invent new physical cases. Independently enumerate small matching cases; no solve-as-check.",
+    "Inject solver timeout/unavailable/partial raw proof, checker unavailable/rejection, foreign input/proof domain ref, missing/swapped/duplicated family packet, forged summary/selected row/critical class, resource/capture overflow; no usable partial selection or incorrect infeasible claim.",
+    "Installed new68-module wheel matches accepted66 source pins and two new modules/two py.typed markers, imports CPU-only; source/public-policy path traps forbid private adapter import and production loader/HTTP/native access. Only focused new/relevant frozen integration tests, no production row access or broad historical generator reruns."
+  ],
+  "decisions_for_PM_science_gate": [
+    "Approve this narrow two-module software adapter and single fixed quota plan (P1panel1,SWpanels1+1,algebraic minimum0) before source; observed infeasibility is an acceptable diagnostic outcome, never permission to weaken it.",
+    "Approve exact new hash/schema fixture bytes and68-module packaging scope. Seven cases/49catalogs/HP demo treatment and separate SoftwareTaskProjection are intentional; no production PublicTask provenance exists to reuse.",
+    "Future production S3 role-bound authority/custody and actual catalog-allocation purpose remain separate design/source/data gates, as do public fixture export and untouched acceptance/calibration. T9a still precedes actual calibration. T1a raw fixture review continues independently."
+  ],
+  "activity": {
+    "source_imports": false,
+    "constructors_called": false,
+    "solver_called": false,
+    "oracle_or_worker_called": false,
+    "new_physics_or_groups": false,
+    "production_rows_opened": false,
+    "native_model_GPU_HTTP_calls": false,
+    "source_changes": false,
+    "only_written_file": "results/reviews/judge_fixture_s2d_software_adapter_design_v1.json",
+    "checks_run": "Stdlib JSON/AST source reading and exact accepted66 source hash comparison only; no behavioral tests."
+  }
+}

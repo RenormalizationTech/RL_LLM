@@ -1,0 +1,9 @@
+{
+  "all_raw_refs_context_inventory_view_hashes_checked": true,
+  "case_count": 24,
+  "native_core_SQL_worker_calls": false,
+  "prescribed_faults_checked": 12,
+  "product_code_imported": false,
+  "script_sha256": "3ee7e54434cc25c92dbdc756c9704b713562ee786a4289f1756726bb657edd35",
+  "status": "passed"
+}

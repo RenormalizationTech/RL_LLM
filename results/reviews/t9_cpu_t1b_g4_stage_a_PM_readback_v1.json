@@ -1,0 +1,37 @@
+{
+  "status": "passed_independent_literal_reference_readback",
+  "reference_manifest_sha256": "54ace9b0ec4016048392ec8cc8c36703fac1db1840c503b2fbd9f7ba402fb9dc",
+  "file_count": 67,
+  "profiles": [
+    {
+      "profile": "sampled-K1",
+      "B": 4,
+      "literal_slots_verified": 4,
+      "batch_digest": "85d9191bd61ba9e8f9bf7007725ab23b0d5d259553ff1a2a1928b33c2cc894a1",
+      "snapshot_sha256": "c3f6651746b1b6c77dba00ce41f24e3d18eb2f65d0904736c0e4c87eaf47b2ef"
+    },
+    {
+      "profile": "sampled-K2",
+      "B": 8,
+      "literal_slots_verified": 8,
+      "batch_digest": "80e59b44e7dcabbfb4e3e34676f7e08ff83503d56971cfb0ca7164f55d9c8e2a",
+      "snapshot_sha256": "74ff6248e59639b975a61c5847d7e52484959230b8d67d4dfe04bcea0f562978"
+    },
+    {
+      "profile": "scripted-K1",
+      "B": 4,
+      "literal_slots_verified": 4,
+      "batch_digest": "7601ef92abec08958bfb47166bc50ca6d929a9a6b7894933a832a885af877c07",
+      "snapshot_sha256": "3982f1a265df06c8c0c7478bcc70544a40cc41919dabde05f9a136c4fa774480"
+    },
+    {
+      "profile": "scripted-K2",
+      "B": 8,
+      "literal_slots_verified": 8,
+      "batch_digest": "d9805e65acc11c3b35fc44d4403745ac85a07c0bda6d99aba28f64d9ea6b57b7",
+      "snapshot_sha256": "63bdd4dfa523c870ae66c4b5de5408686864e193220ba285fae340317047bfed"
+    }
+  ],
+  "actual_product_calls": 0,
+  "scope": "Reference bytes/acyclic identity only; no G4 reward proof, no custody qualification, no real trajectory"
+}

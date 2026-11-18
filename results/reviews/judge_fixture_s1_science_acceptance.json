@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "decision": "accept_S1_private_fixture_software_only",
+  "blockers": [],
+  "handoff_sha256": "a5e40985c7c684a4802a7e2a3d5675076b5adfdf78050b26bcb0cb205cf741d3",
+  "wheel_sha256": "ccd70acd2d9df9cb7a5873bac85affaf68e60d23907c648a557f92c15afb4fed",
+  "new_source_sha256": {
+    "src/cmt_rl/private_rubric_contracts.py": "6844b2f49460c71bb1865c6965e5f5830d978efb3a0a0ccb225609be3dfdaabc",
+    "src/cmt_rl/private_truth_worker.py": "98381d4e03cb1879c9d91f93f22a0636ea0681ec8370f4788061661f49698376",
+    "src/cmt_rl/_private_truth_worker_entry.py": "ed10aae4433df0ea71a5cdb99488824d984c71be3d78afba7830be7f52b6038b",
+    "src/cmt_rl/private_rubric.py": "6bf8324235e60715d0848fd33e4c9bbab49b7b16f02f7b8c56f8468f36e3e4e3",
+    "src/cmt_rl/private_fixture_transforms.py": "be6d2ec519651db277e93889eeff8850f55a4225bd8e4cb4f14ba48108570469"
+  },
+  "verified": {
+    "declared_hash_entries": 178,
+    "source_snapshot_wheel_installed_modules": 58,
+    "typing_markers": 2,
+    "unchanged_accepted_G4_modules": 53,
+    "final_PM_literal_cases": 25,
+    "final_PM_fresh_certified_existing_anchors": 7,
+    "final_PM_independent_transform_grades": 167,
+    "final_PM_honest_infeasible_slots": 15
+  },
+  "evidence_pins": {
+    "results/reviews/judge_fixture_s1_pm_final_audit.json": "ab45b445ad6fd023a03a6cef33631c3e6058dc4d0ce20d604b8d45f1ef27a03f",
+    "results/reviews/judge_fixture_s1_pm_final_pin_audit.json": "f18364c235027702730a54dc05bf781301289c60fb320a559a410ad99c81f43b",
+    "results/reviews/judge_fixture_s1_p2_closure_science_review.json": "0ff05352d084566336a4241b05c42dffde5869b274468ae2842d526038b477ff",
+    "results/reviews/judge_fixture_s1_candidate_closure_science_review.json": "03fc920883143695a0ebf610fc57a75ad591548e8bbf7e0b01d8c6583c21b361",
+    "results/reviews/judge_fixture_s1_science_pre_review.json": "bb8dd308dae9d05c6ce5c2509ad013218baf807a943177db7c92a081ece488da",
+    "results/reviews/judge_fixture_s1_science_fix_review.json": "26e2ab833515001ebd4f290debfa49833459f76951acceb596324db27ceb23b9"
+  },
+  "resolved_findings": {
+    "S1-P1": "Closed exact family coordinate domains/masks and independent counts, annotation coherence.",
+    "S1-P2": "Complete attempt and identity/hash integrity, rejection recomputed for every attempt in fixed priority, including false rejection/false infeasibility; deterministic first eligible selection. Preserved independent reproduction rejects on unchanged final source.",
+    "RubricSpec": "No instance bypass found; inherited always-revalidation retained."
+  },
+  "science_scope": [
+    "Fresh clean bounded accepted-oracle certification of supplied truth, with process-local authority; serialized status/evidence/copies confer no authority.",
+    "Private independent complete-map grading and bounded deterministic32attempt transform inventory; fixed exact-first/critical/zero-core/HP/partial rules. No deriving helper used to confer proposed-truth certification.",
+    "Accepted on reviewed software/manual/excluded anchors only; certificate resource preflight and installed evidence do not prove arbitrary supported-domain availability."
+  ],
+  "evidence_scope": "Final93 focused checks and installed19anchor/114slot smoke cover corrected source; earlier355 combined integration predates final metadata guards and is not represented as a rerun on final bytes. Independent final PM25literal/7certified/167transform/15infeasible audit binds actual5installed sources. No behavior rerun during final handoff audit.",
+  "history": "Original negatives, failed/historical status/candidate bytes and repros remain immutable. Final178declaredhashes exclude mutable tracking; prior candidate status drift is resolved in final frozen metadata.",
+  "not_authorized_by_acceptance": [
+    "Production-role loading or fixture materialization; S2 design/freeze and S3 custody remain separate.",
+    "Judge/model observations, calibration or qualified training judge, private reference fallback in AIF rewards, runtime integration or GPU work."
+  ],
+  "activity": {
+    "behavioral_reruns": false,
+    "production_rows": false,
+    "new_physics_groups": 0,
+    "inference_HTTP_GPU": false,
+    "product_source_edits": false
+  }
+}

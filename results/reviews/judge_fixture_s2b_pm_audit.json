@@ -1,0 +1,277 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "source_sha256": "183a908d648b1c853d2d4dfd0469c062745b721f04f08881d6823b455a68e515",
+  "handoff_sha256": "536130ffb357574a5a07cf8f22e71fba982904ef7626c2cbd351e2aab43f904f",
+  "installed_source_sha256": {
+    "src/cmt_rl/fixture_catalog.py": "38a5fae984664ee2c8c67463015683b97bbcd5db064e7377552daed9871bd7f2",
+    "src/cmt_rl/fixture_catalog_construct.py": "74baa810abff267101a15b0568ca7784b78f0e8fdc88006e039a9b147de3a299",
+    "src/cmt_rl/fixture_catalog_contracts.py": "4718c4546903389932b38f0cb1324efedba0387a46de382a85c53ac1d982714b",
+    "src/cmt_rl/fixture_catalog_spec.py": "f99db2a8056d4ab2ce09375db5f920fc65c9a9b14f2864c2f46f00b7954f6008"
+  },
+  "approved_bindings": 7,
+  "fresh_truth_certifications": 8,
+  "complete_catalogs": 49,
+  "literal_positions": 1183,
+  "independently_checked_component_traces": 234,
+  "full_semantic_and_execution_hashes": 49,
+  "certificate_stability_passed": true,
+  "integrity_negatives": [
+    "unregistered_truth_clone",
+    "caller_alias",
+    "rehash_foreign_certificate"
+  ],
+  "catalogs": [
+    {
+      "case_id": "pm-nonzero_cubic",
+      "catalog": "exact",
+      "pool_content_sha256": "83da0d25703e8a28807bf68fbe2db4d875383fb64fbcd1f91a5c300b0e924b84"
+    },
+    {
+      "case_id": "pm-nonzero_cubic",
+      "catalog": "equivalent",
+      "pool_content_sha256": "b48653daecb75588fbb9f6caf77f69aea6c5e161fcbab5231c460b8eb301ef1a"
+    },
+    {
+      "case_id": "pm-nonzero_cubic",
+      "catalog": "critical",
+      "pool_content_sha256": "7ac12bc828eebeccf0fca4288d4d377da0e5b3006af96ebc707261754de77235"
+    },
+    {
+      "case_id": "pm-nonzero_cubic",
+      "catalog": "base_control",
+      "pool_content_sha256": "8c8700ff1fdbb1c2a900b6f18c7c7ab7c8a4ee094d86984db60b4f6fd5d78a29"
+    },
+    {
+      "case_id": "pm-nonzero_cubic",
+      "catalog": "panel_p1_75",
+      "pool_content_sha256": "1bcbce7e41113e35f275548c695f2586984ae01908c51ddbaf8b2e59a55a39e6"
+    },
+    {
+      "case_id": "pm-nonzero_cubic",
+      "catalog": "panel_sw_25",
+      "pool_content_sha256": "6627326426b3697565b20389df672bccca193ad51fa09845632757a0c2831945"
+    },
+    {
+      "case_id": "pm-nonzero_cubic",
+      "catalog": "panel_sw_50",
+      "pool_content_sha256": "9a260b4cc6a43c67d57b1223454b2e1b59db92bafc1ff4b33d2ff0cc334ca134"
+    },
+    {
+      "case_id": "pm-diagonal",
+      "catalog": "exact",
+      "pool_content_sha256": "00213d4fc57942dbb787ef272967b7563c6d6915cdbfe8641d351c369b879de6"
+    },
+    {
+      "case_id": "pm-diagonal",
+      "catalog": "equivalent",
+      "pool_content_sha256": "5081953af8fdc8e0ef020f5357448a3aa366d758977808f903557b891e162edb"
+    },
+    {
+      "case_id": "pm-diagonal",
+      "catalog": "critical",
+      "pool_content_sha256": "0e664743e8179d106fc59f96ecdfd5174fe1efb8cd5ff4630f3d4fad78ec7399"
+    },
+    {
+      "case_id": "pm-diagonal",
+      "catalog": "base_control",
+      "pool_content_sha256": "f8e373cac9ab2e905fd55d24c21f91c3ffd4f9bd5d24eb489b6b7f9c0d10aa3a"
+    },
+    {
+      "case_id": "pm-diagonal",
+      "catalog": "panel_p1_75",
+      "pool_content_sha256": "04e3d6d547e14314f4b2960939488b2dd46b7abc5f57048b7a6743b7cff44b15"
+    },
+    {
+      "case_id": "pm-diagonal",
+      "catalog": "panel_sw_25",
+      "pool_content_sha256": "c48af38c4a250d500fb273c35c367563a4afefc08f974f4075ea641299d85dd0"
+    },
+    {
+      "case_id": "pm-diagonal",
+      "catalog": "panel_sw_50",
+      "pool_content_sha256": "6fc310f3fcaa906f8d8cc84bc15e9a34e191f84fd580d85cfad39bb0724e23b0"
+    },
+    {
+      "case_id": "pm-degenerate_retained_general_vd",
+      "catalog": "exact",
+      "pool_content_sha256": "81aa9e94ae23898c1ef7bb117996f71e49d13fa7c7f5f2275fb88ad858139e03"
+    },
+    {
+      "case_id": "pm-degenerate_retained_general_vd",
+      "catalog": "equivalent",
+      "pool_content_sha256": "0c87ebc1558c1aa510f4cc39ec8ed235bcd4309180a7dd58dc335debf535615f"
+    },
+    {
+      "case_id": "pm-degenerate_retained_general_vd",
+      "catalog": "critical",
+      "pool_content_sha256": "e9e83c7bd7a3ebcb2af7d05bc83aea88ad073c45830cc9ee01d57da37533bd30"
+    },
+    {
+      "case_id": "pm-degenerate_retained_general_vd",
+      "catalog": "base_control",
+      "pool_content_sha256": "73d8d1e33cc6661cd03ee3e1965363d76b48578a908bddaa662d0d76770a8874"
+    },
+    {
+      "case_id": "pm-degenerate_retained_general_vd",
+      "catalog": "panel_p1_75",
+      "pool_content_sha256": "7647498373531cab51e1fc951605dc472b911dbf6781e072c83a56f527e30d51"
+    },
+    {
+      "case_id": "pm-degenerate_retained_general_vd",
+      "catalog": "panel_sw_25",
+      "pool_content_sha256": "f38ac2f37cc5a7652c89bd74518021e91844e4608d589fff3e37054492634026"
+    },
+    {
+      "case_id": "pm-degenerate_retained_general_vd",
+      "catalog": "panel_sw_50",
+      "pool_content_sha256": "d816f991000c821e0c8e8c299db893ecab5e5d006abea5fd03bbc2a90435e92a"
+    },
+    {
+      "case_id": "pm-a2_adagger2",
+      "catalog": "exact",
+      "pool_content_sha256": "62938c7806bdbafba09a9b4ae0ec252b24631bba276b7e198fa397acaacdb576"
+    },
+    {
+      "case_id": "pm-a2_adagger2",
+      "catalog": "equivalent",
+      "pool_content_sha256": "f202fa947b3c712cb7ff853f38e8669415178bde985a89633705a84481e72aa0"
+    },
+    {
+      "case_id": "pm-a2_adagger2",
+      "catalog": "critical",
+      "pool_content_sha256": "4f8dd760c433fcff6c78b0753ba5a9172bf6344100ef5a1b82ba1d0e6372d4f9"
+    },
+    {
+      "case_id": "pm-a2_adagger2",
+      "catalog": "base_control",
+      "pool_content_sha256": "9822c2edd9bb702ca55c97d51e30ac21b29189ec9159f0ef438c3472c32ca0af"
+    },
+    {
+      "case_id": "pm-a2_adagger2",
+      "catalog": "panel_p1_75",
+      "pool_content_sha256": "e304b912a187d4bcb85ba7ee7336f5c3ea25129c3f60c47d963ff0c57a38a17a"
+    },
+    {
+      "case_id": "pm-a2_adagger2",
+      "catalog": "panel_sw_25",
+      "pool_content_sha256": "59413c54a512dd9a402c9b2cb6de4a38586bd9f69d55bd829a50d1e8a502fd00"
+    },
+    {
+      "case_id": "pm-a2_adagger2",
+      "catalog": "panel_sw_50",
+      "pool_content_sha256": "72e3de9bf4a48b66638ce6c3aeb3115734a09cfc143353dcb930a4924159b473"
+    },
+    {
+      "case_id": "pm-zero_cancellation",
+      "catalog": "exact",
+      "pool_content_sha256": "6535105eeb7be838a72204370ed4a1bba38c11d0db926e411144de7933f99a06"
+    },
+    {
+      "case_id": "pm-zero_cancellation",
+      "catalog": "equivalent",
+      "pool_content_sha256": "354c2e9705fa7766c76d45e0236abb5adc3df6610841daefb35ed93fed672a41"
+    },
+    {
+      "case_id": "pm-zero_cancellation",
+      "catalog": "critical",
+      "pool_content_sha256": "a3756520f5b68e635dec241e5efb1931b391be735f59b1b8dee0480b3674cb54"
+    },
+    {
+      "case_id": "pm-zero_cancellation",
+      "catalog": "base_control",
+      "pool_content_sha256": "bc456414b969b83f5fb064d1dad041e651ae2aaccfc54f04f36e98f1f30bd48c"
+    },
+    {
+      "case_id": "pm-zero_cancellation",
+      "catalog": "panel_p1_75",
+      "pool_content_sha256": "e8aae5fa4c1bd82b6ccafcd215ac246c873b86bab175767f18e03bc0368f7b1c"
+    },
+    {
+      "case_id": "pm-zero_cancellation",
+      "catalog": "panel_sw_25",
+      "pool_content_sha256": "631398b27951395deb108d4447e0ba1487309280ee37f945c867aa7812059551"
+    },
+    {
+      "case_id": "pm-zero_cancellation",
+      "catalog": "panel_sw_50",
+      "pool_content_sha256": "57fe9853af6d20c0b4249d3bab4ff31adf2818c2acd9089695f33fb37474f0b8"
+    },
+    {
+      "case_id": "pm-hp_plus",
+      "catalog": "exact",
+      "pool_content_sha256": "b8d8384c28b3e5cf9de0191d912424da6b39ea726ccf3b64beba4818182f5dc6"
+    },
+    {
+      "case_id": "pm-hp_plus",
+      "catalog": "equivalent",
+      "pool_content_sha256": "908ad96613c30b1c2bf2c5b4c36f7ac10d673f173c78a19e540cca44dd8d8a76"
+    },
+    {
+      "case_id": "pm-hp_plus",
+      "catalog": "critical",
+      "pool_content_sha256": "602e6c7cdfcd5af64d5e0e162a9cb1ef466db39c91378f0e046a16c2c96efc37"
+    },
+    {
+      "case_id": "pm-hp_plus",
+      "catalog": "base_control",
+      "pool_content_sha256": "4311f99019bd4a68dd69d41fde983e6c9b41ebd3cfe7024407b81bd9c0711921"
+    },
+    {
+      "case_id": "pm-hp_plus",
+      "catalog": "panel_p1_75",
+      "pool_content_sha256": "093fbefe89c32f5078996c621066d1906c1cd44fbd2a2cd5c959dfb6eb3aea8e"
+    },
+    {
+      "case_id": "pm-hp_plus",
+      "catalog": "panel_sw_25",
+      "pool_content_sha256": "a4cf1063f5cdd0927f127014a498558af9b55719237310051aea5b092e7bab57"
+    },
+    {
+      "case_id": "pm-hp_plus",
+      "catalog": "panel_sw_50",
+      "pool_content_sha256": "1fb9e0b6fe7a90079c41bbc7a81474e95acf318dd4c9a8983cc961cb3f608709"
+    },
+    {
+      "case_id": "pm-hp_minus",
+      "catalog": "exact",
+      "pool_content_sha256": "47b55e2dc68ab98911e56bc686c0128da203f3917859e1ae78088e2b77dbeaf1"
+    },
+    {
+      "case_id": "pm-hp_minus",
+      "catalog": "equivalent",
+      "pool_content_sha256": "fa7228c9b13514a5cd796b267ae895aecf021bab7a1aa581f803a682dfff51c2"
+    },
+    {
+      "case_id": "pm-hp_minus",
+      "catalog": "critical",
+      "pool_content_sha256": "66a264adfb99a9cfb42b97efa801d806d20ac7b6c813cf433958d0f5c28bce41"
+    },
+    {
+      "case_id": "pm-hp_minus",
+      "catalog": "base_control",
+      "pool_content_sha256": "d8016d27f7bbe0b37f3c3970c532c40187d870fa8ed85dfd4a6df2160bc88592"
+    },
+    {
+      "case_id": "pm-hp_minus",
+      "catalog": "panel_p1_75",
+      "pool_content_sha256": "c34ab154eba3acaa36bf841ef3b58ea6da977c872d25038bdc5adcc9a80acb0e"
+    },
+    {
+      "case_id": "pm-hp_minus",
+      "catalog": "panel_sw_25",
+      "pool_content_sha256": "ddb91a7087e26539e1c6e2034f78d9012ed63e9d8b22c4a78dd7123fb3b3c685"
+    },
+    {
+      "case_id": "pm-hp_minus",
+      "catalog": "panel_sw_50",
+      "pool_content_sha256": "3e2d017d07b5f973316a34e79fe2c1792fd1cc4d16c7affd1625b8230a8f4b68"
+    }
+  ],
+  "inputs_sha256": {
+    "results/reviews/judge_fixture_s2b_software_bindings.json": "216e03b89a17b7279bc0d7f4e614c6fe746266de6a6500affd998f5263199ddf",
+    "results/reviews/judge_fixture_s2b_candidate_reference.json": "03552e24d6c4cf41dfe4f49234b60cf0361a2097e1a4162557bc642513b39cba",
+    "artifacts/judge-fixtures/s2/s2b-catalog-addendum-v2.json": "7af8fc4e6dee1f6713c89d4f6ffb85192b64ae478a7fdebb8c618487f02bc188"
+  },
+  "scope": "Existing manual/excluded software only; no production rows, new physics, models/GPU/teacher/Trainer or actual calibration."
+}

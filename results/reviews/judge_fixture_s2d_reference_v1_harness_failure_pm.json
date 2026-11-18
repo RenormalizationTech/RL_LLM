@@ -1,0 +1,10 @@
+{
+  "status": "preserved_reference_harness_failure",
+  "actual_exit_code": 1,
+  "source": "results/reviews/prepare_s2d_actual_reference_pm_v1.py",
+  "source_sha256": "07e342fbb834416e03410f7654f4cd128a1bc48793623a6be5155222b0e27ae3",
+  "output_prefix_retained": "artifacts/judge-fixtures/s2d/actual-independent-reference-v1",
+  "fault": "Independent descriptor readback assumed literal spec and typed serialization have identical fieldsets. Existing typed AdmissionGate serializes omitted algebraic as null.",
+  "correction": "v2 compares exact typed gate with only the known algebraic=None default, while descriptor digest still hashes original literal spec. No source/catalog/reference data changed.",
+  "new_source": "results/reviews/prepare_s2d_actual_reference_pm_v2.py"
+}

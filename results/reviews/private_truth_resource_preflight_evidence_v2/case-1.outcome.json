@@ -1,0 +1,63 @@
+{
+  "case_index": 1,
+  "example_id": "455cf4a5f8268ae9ce9e3f2b73a4ca2b3bc3bc94dbd3ffa381c30b4837a56810",
+  "family": "p1",
+  "input_sha256": "3f29a6fc3c46e66e74aa62a217473a5ff7d2b80353b6acf4aa90a7dc8dda68a7",
+  "pid": 84,
+  "exit_code": 0,
+  "wall_timeout": false,
+  "parent_measured_fresh_process_wall_seconds": 0.8173701846972108,
+  "parent_measured_fresh_process_cpu_seconds": 0.8121319999999999,
+  "stdout_bytes": 1514,
+  "stdout_sha256": "1ef2eadb1a61ffdd5a524f0caa5911c2198392412d513f28718e4743299373d4",
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_file": "results/reviews/private_truth_resource_preflight_evidence_v2/case-1.stdout",
+  "stderr_file": "results/reviews/private_truth_resource_preflight_evidence_v2/case-1.stderr",
+  "result": {
+    "accepted": true,
+    "method": "characteristic-polynomial-v1",
+    "certificate_json": "{\"method\":\"characteristic-polynomial-v1\",\"target_matches\":true,\"root_derivative\":{\"numerator\":-121,\"denominator\":16},\"residual_coefficients\":[{\"numerator\":0,\"denominator\":1},{\"numerator\":0,\"denominator\":1},{\"numerator\":0,\"denominator\":1},{\"numerator\":545129,\"denominator\":26136},{\"numerator\":1721947669,\"denominator\":32019867},{\"numerator\":-20788352,\"denominator\":3557763},{\"numerator\":-268086587392,\"denominator\":34869635163}]}",
+    "certificate_bytes": 428,
+    "certificate_sha256": "a3f8a5d4095ce7545e55f212bd801c3f62f24e6ee7fde528c01c4d9dba5a3e2d",
+    "four_byte_framed_certificate_bytes": 432,
+    "checks": {
+      "target_matches": true,
+      "simple_root": true,
+      "retained_residual_checks": 3,
+      "retained_residual_zero": true,
+      "residual_coefficients_recorded": 7
+    },
+    "import_compute_wall_seconds": 0.6856927131302655,
+    "import_compute_cpu_seconds": 0.68487657,
+    "self_cpu_total_seconds": 0.70438,
+    "max_rss_kib": 64796,
+    "oracle_path": "/home/angkunwu/Documents/RL_LLM/.venv-t8a2-g3-core/lib/python3.13/site-packages/cmt_verifier/p1_oracle.py",
+    "oracle_sha256": "7b3702bcfecff417c73de455fcffd158027f8fbf1e5c76bb26dc190204418943",
+    "pid": 84,
+    "python": "3.13.3 (main, May 23 2026, 16:52:01) [GCC 9.4.0]",
+    "limits": {
+      "cpu": [
+        2,
+        2
+      ],
+      "address": [
+        536870912,
+        536870912
+      ]
+    },
+    "environment": {
+      "CUDA_VISIBLE_DEVICES": "-1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "cuda_or_training_imports": [],
+    "numpy_imported": false
+  },
+  "full_certificate_within4092": true,
+  "four_byte_framed_within4092": true,
+  "certificate_matches_preexisting_stored_oracle": true,
+  "status": "passed"
+}

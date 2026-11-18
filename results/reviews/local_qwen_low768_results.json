@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "audit_status": "passed",
+  "feasibility": "passed",
+  "observations": [
+    {
+      "case": 1,
+      "status": "scored",
+      "score": "1",
+      "expected": "1",
+      "matches_expected": true,
+      "validation_error": null,
+      "wall_seconds": 260.27104314416647,
+      "reported_aggregate_tokens": 346,
+      "observed_backend_passes": 2,
+      "observed_contexts": [
+        {
+          "context": 4096,
+          "keep": 4,
+          "prompt_tokens": 406
+        },
+        {
+          "context": 4096,
+          "keep": 4,
+          "prompt_tokens": 745
+        }
+      ],
+      "thinking_bytes": 826,
+      "raw_sha256": "5b03298c68d247fd7b4b369654d970a1d6598b58c14ed18cdfb18ae70d80b1c6"
+    },
+    {
+      "case": 2,
+      "status": "scored",
+      "score": "0",
+      "expected": "0",
+      "matches_expected": true,
+      "validation_error": null,
+      "wall_seconds": 379.98665847303346,
+      "reported_aggregate_tokens": 448,
+      "observed_backend_passes": 2,
+      "observed_contexts": [
+        {
+          "context": 4096,
+          "keep": 4,
+          "prompt_tokens": 405
+        },
+        {
+          "context": 4096,
+          "keep": 4,
+          "prompt_tokens": 846
+        }
+      ],
+      "thinking_bytes": 1153,
+      "raw_sha256": "7e7c67739b0d4caa574d11cf1752ee15a2d6050136171637fe121242071207c4"
+    },
+    {
+      "case": 3,
+      "status": "scored",
+      "score": "0.75",
+      "expected": "0.75",
+      "matches_expected": true,
+      "validation_error": null,
+      "wall_seconds": 509.95851449202746,
+      "reported_aggregate_tokens": 509,
+      "observed_backend_passes": 2,
+      "observed_contexts": [
+        {
+          "context": 4096,
+          "keep": 4,
+          "prompt_tokens": 406
+        },
+        {
+          "context": 4096,
+          "keep": 4,
+          "prompt_tokens": 905
+        }
+      ],
+      "thinking_bytes": 1348,
+      "raw_sha256": "76f8d0d551e4c69155f5fa433dc9c54843f1008b8d01744fcb1ce11fbda6064b"
+    }
+  ],
+  "scored": 3,
+  "unavailable": 0,
+  "valid_score_mismatches": 0,
+  "mean_wall_seconds": 383.4054053697425,
+  "calls": {
+    "inference": 3,
+    "render": 3,
+    "tokenize": 6,
+    "controls": 3,
+    "metadata": 24,
+    "observed_backend_passes": 6
+  },
+  "GPU_calls": 0,
+  "training_judge_qualified": false,
+  "limits": "Three known variants of one excluded public problem; not untouched calibration or judge qualification. Backend sampled-interval logs show observed pass/context/truncation behavior, not cryptographic source linkage or independent hard cancellation/token prevention.",
+  "pins": {
+    "artifacts/local-judge/qwen-low-768-v1/inference-qwen-1.raw.json": "5b03298c68d247fd7b4b369654d970a1d6598b58c14ed18cdfb18ae70d80b1c6",
+    "artifacts/local-judge/qwen-low-768-v1/inference-qwen-1.outcome.json": "9fd483a63c329c7e3e13b365ef5469148c230914a676922128787499c8f10149",
+    "artifacts/local-judge/qwen-low-768-v1/inference-qwen-1.attempt.json": "ef55ca14373ab1091536c17da7999157d1c373a685a217236f308f431229b729",
+    "artifacts/local-judge/qwen-low-768-v1/backend-qwen-1.log": "92757f3f30c1b232cfc4682fcbf4b6411eb06abf0f07d8b3310a79ae3af8dd59",
+    "artifacts/local-judge/qwen-low-768-v1/backend-qwen-1.capture.json": "1dabf544e07ef01cae2494a6619ce2e2dd49fd6d2f34b2b0b66bec9fe5cc014a",
+    "artifacts/local-judge/qwen-low-768-v1/inference-qwen-2.raw.json": "7e7c67739b0d4caa574d11cf1752ee15a2d6050136171637fe121242071207c4",
+    "artifacts/local-judge/qwen-low-768-v1/inference-qwen-2.outcome.json": "9f9692681b84ea5526a4d31aebd1345063e236a3209a36d205e2b7e7875d487c",
+    "artifacts/local-judge/qwen-low-768-v1/inference-qwen-2.attempt.json": "8082bece860c6ce5925768ebaf0c45bc6df4d4a90ecd32f01daac64bc36ded08",
+    "artifacts/local-judge/qwen-low-768-v1/backend-qwen-2.log": "a95c5b4ebb18c4de1b04b93dda4b31190dd81707058db7691cb37376e34ff509",
+    "artifacts/local-judge/qwen-low-768-v1/backend-qwen-2.capture.json": "e93ed6b5fabde8eda17767e4474ca3512835755a025cce929d2a27c0d8428e9d",
+    "artifacts/local-judge/qwen-low-768-v1/inference-qwen-3.raw.json": "76f8d0d551e4c69155f5fa433dc9c54843f1008b8d01744fcb1ce11fbda6064b",
+    "artifacts/local-judge/qwen-low-768-v1/inference-qwen-3.outcome.json": "cc776eb0c9c55449f7f7d6b54f74f8422efbb82a9105f801ceb7f2021f4ef048",
+    "artifacts/local-judge/qwen-low-768-v1/inference-qwen-3.attempt.json": "0776505d8464e0c8e8036287e89c4c50118309517c1f2f08a13687e0e252dbf6",
+    "artifacts/local-judge/qwen-low-768-v1/backend-qwen-3.log": "9ddc93e0a9ce744641156f37f297477d8a1aba7f7a16e8dd0ed0f9c9c12e3f6e",
+    "artifacts/local-judge/qwen-low-768-v1/backend-qwen-3.capture.json": "1e7d91dd934a3dbbd47e5e4467705e26557f8f41ec4e25e9a495f192e102cf58",
+    "results/reviews/local_qwen_low768_protocol.json": "d06ace537f82b41e1a0289ae67b9e92967b84a66c6621799794dc1f8d09b2a8b",
+    "/home/angkunwu/Documents/RL_LLM/results/reviews/audit_local_qwen_low768.py": "4b2f15a9bdb0532db0e332b41721d4cd7e8f05800fe7b23dff79eb26c353afe0",
+    "artifacts/local-judge/qwen-low-768-v1/execution-pins.json": "6be428cf70235ea69b5dcdb7adbb07348e70c6f7115713e28643845d0d7d88e2",
+    "artifacts/local-judge/qwen-low-768-v1/render-gate.json": "dfacf875cf84187dae0ad79d4ee7e4bf00c14f2e614dbd62a05d9e8c91d29f48",
+    "artifacts/local-judge/qwen-low-768-v1/campaign-budget.json": "383ba56bc6b7a3063e2ec636dab281e9d8632fc93b709d54cc70d7649151a29e",
+    "artifacts/local-judge/qwen-low-768-v1/observations.json": "a9dc5e598d9916c7bc84391bc72262d117ac535a017c1818e726aa7620546171"
+  }
+}

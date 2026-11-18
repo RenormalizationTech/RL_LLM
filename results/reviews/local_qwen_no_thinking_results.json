@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "audit_status": "passed",
+  "feasibility": "failed",
+  "observations": [
+    {
+      "case": 1,
+      "status": "scored",
+      "score": "1",
+      "expected": "1",
+      "matches_expected": true,
+      "validation_error": null,
+      "wall_seconds": 105.92712766723707,
+      "output_tokens": 6,
+      "thinking_bytes": 0,
+      "raw_sha256": "fcc178a5ec9742e3402dd2f327acc79c4a6b5182b21a563e52b319b94ce8c9e9"
+    },
+    {
+      "case": 2,
+      "status": "scored",
+      "score": "1",
+      "expected": "0",
+      "matches_expected": false,
+      "validation_error": null,
+      "wall_seconds": 115.57234772667289,
+      "output_tokens": 6,
+      "thinking_bytes": 0,
+      "raw_sha256": "53ffa01340223c14be1fe11004630b6ce6f415c899819e6466777b2ee67f66a7"
+    },
+    {
+      "case": 3,
+      "status": "scored",
+      "score": "1",
+      "expected": "0.75",
+      "matches_expected": false,
+      "validation_error": null,
+      "wall_seconds": 112.06187237612903,
+      "output_tokens": 6,
+      "thinking_bytes": 0,
+      "raw_sha256": "10ea48e0685e5ef6e2bf9304aeaed7d3f52d1f2424f2f10311408484cc713047"
+    }
+  ],
+  "scored": 3,
+  "unavailable": 0,
+  "valid_score_mismatches": 2,
+  "mean_wall_seconds": 111.18711592334633,
+  "campaign_elapsed_at_audit_seconds": 694.5088328272104,
+  "calls": {
+    "inference": 3,
+    "render": 3,
+    "tokenize": 6,
+    "controls": 3
+  },
+  "GPU_calls": 0,
+  "training_judge_qualified": false,
+  "limits": "Three known variants of one excluded software problem. A feasibility pass is not calibration, untouched acceptance, accuracy or training readiness. No replacements or thought salvage.",
+  "pins": {
+    "results/reviews/local_qwen_no_thinking_protocol.json": "b1791f582d052d71a23c42ee44d444a0ab005ce297ff28db980389894d964416",
+    "/home/angkunwu/Documents/RL_LLM/results/reviews/audit_local_qwen_no_thinking.py": "95d266534eb64a023f8b2e609413bab6c529bca359967e9aedb87c45129bd0ef",
+    "artifacts/local-judge/m1-followup-qwen-no-thinking-v1/execution-pins.json": "b90b9f27ed1d0bf761faf14fa666267857675de300db39152f191989ecfdd37f",
+    "artifacts/local-judge/m1-followup-qwen-no-thinking-v1/render-gate.json": "35d2db7f567b5db1742f9a8c8027f7f01fb777efc008945202d9fe09efcc23e0",
+    "artifacts/local-judge/m1-followup-qwen-no-thinking-v1/observations.json": "cbd1fed604221653ed04f7e22aa2439345b27322704f865ef66c5aabc03293b6"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "Ruff": "passed",
+  "decision": "accept_exact_C1_serializer_source_v5_only",
+  "evidence_sha256": {
+    "artifacts/t9-cpu-recovery/c1-worker-implementation/handoff-v5.json": "8674738099ffb915ec354fc0a7760b18f91af6bddb294e4e72bbb72d76a825d2",
+    "results/reviews/t9_cpu_c1_serializer_pm_source_audit_v5.json": "cf68db111a02f62fc851ee82ce6664f12012f5f17fb3614de97e5ced0ada1440",
+    "results/reviews/t9_cpu_c1_serializer_source_science_review_v5.json": "b0745727a77352767a22d854d01f1b02bc1bb2be984043cb1210e508cc8b6ac5"
+  },
+  "focused_tests": 41,
+  "native_execution_authorized": false,
+  "schema_version": 1,
+  "scope": "Diagnostic projection+shared complete byte factory and freshv3 paths only; native computation/seed/caps unchanged. Both earlier attempts remain failures.",
+  "source_sha256": {
+    "tests/test_t9_cpu_c1_metadata.py": "b688d184705db1240e3e502aac6c6e8daa90f71e694a491f99c485b4c96b9a4a",
+    "tests/test_t9_cpu_c1_supervision.py": "342f0cdab775e74d88f264d8915c7ed8b1612cce3d055a7c41c61843be1094a3",
+    "tools/t9_cpu_recovery/c1_trainer_probe.py": "b334d41e99ae26994b3d22ebe6c481bd2f555e7ec984777d17bd24d4e53c500e",
+    "tools/t9_cpu_recovery/run_c1_trainer_probe.py": "edd85ac2e1f03ba130d90097a139104e786cc3b704bedb2042dd326d4c786a77"
+  }
+}

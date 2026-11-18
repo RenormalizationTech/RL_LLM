@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "decision": "clear_narrow_C0_native_layout_interop_design_source_and_execution_gates_remain",
+  "blockers": [],
+  "design_sha256": "d70daf913bd84fc34c1bae3112a4d2e860b1074e0932496a9048af0f94ea0881",
+  "design_input_pins_verified": 4,
+  "accepted_scope": [
+    "OneoriginalCPU-only randomtiny Qwen3/LoRA interoperability probe,3ordinaryliteralnexttokenCE/AdamW/StepLRsteps only. No Trainer/TRL/generation/G4/reward/dataset/realweights/inference services or recovery claim.",
+    "Locally instantiate exactv2architecture fromconfig, fixedinitialseed anddropout0,eagerattention, explicitCPUfloat32; fourtrainableLoRAnames/Vout16 shapechecked against previously frozenS1a, not adapted toobservedruntime.",
+    "ClonepristineprePEFTbase14keys includingtiedaliases separatelycontiguous; nativeSafetensorssave/loadroundtrip and independentS1aparsing compareallkey/value/dtype/shape/tiedbyteequalities. No publishableadapter export.",
+    "Captureallnative optimizerparameter/moment/step/group andStepLRkeysets before normalization; onlydeclaredparameterreference->name and finitefloat->canonicalhex translation. Unknown/missing/nativewrongshape/dtype/extra fields stop; do not silently strip/fabricate/coerce to makeparserpass.",
+    "S1bvalidatesnormalizedstaticJSONsteps0..3 and actualcapturedPython/NumPy/Torch/samplerRNGencoding withobservedlengthpins; native RNGrestoration and nextdraw equivalence explicitly unproved. Syntheticcursor is an externally controlled schemaexpectation, not realdataprogress.",
+    "ThreeCEsteps checkfinite loss/gradient, actualnonzeroadapterchange and allfrozenparametersbitwiseunchanged; this is ordinaryCEstatecreation, not GRPOmath/onpolicy/trainingquality proof."
+  ],
+  "required_source_gate_checks": [
+    "Pin actual acceptedS1bscience/PMacceptance and exactstate_bytes.py/testhashes in C0source/execution inputs, in addition toS1bdesign. PreserveS0/S1a/S1b60core and acceptedenvs.",
+    "Freeze C0executablehash, complete config/defaults andseed calls before any import/modelconstruction: base+adapterinit20261130, declarewhether training20261201 reset used (mustfollow frozenv2or explicitreviewedC0scope), sampler20261202. No seeding/limit/source/output retry after failure.",
+    "Include expectedQwenmodel/configsourcehashes as well as5pinnedtrainer/optimizer sources and resolvedCPUwheelmetadata. Hash/compare against prior reviewedsource values before nativeimports; recordingobservedhashes alone is notverification.",
+    "Before numericimportsset all declaredCPU/offline/thread environment and install networking audit guards. AssertCPU-onlytorchbuild,cudauninitialized, allparameters/tensors/optimizerstateCPUfloat32; no from_pretrained/base/tokenizer downloads.",
+    "Make original180second wall deadline cover imports/model/serialization/checks; enforce with external supervision or absolute deadline+kill/reap whenneeded. Bound totaloutput16MiB before writes includingreports/logs and preservefailure/partialinventory. No peakmemory/hardcancellation claim unless actually measured/enforced.",
+    "Deepclone capturedtensor/reference evidence before latersteps canmutate it, checkcomplete native state keysets before normalization and actualartifactbytes against frozenparsers. NativeS1aprospectivelayout mismatch mustremainnegative; do not patchacceptedparser/schema duringcampaign.",
+    "Independent sourceaudit then concretePMexecutionrecord still required. Outputrootfresh andoneoriginalattempt; no native/model calls authorized by thisdesign review."
+  ],
+  "claim_limits": [
+    "Nativeproducer->closed-schema acceptance on one fixed randomtiny run is not generic safetensors/RNG/AdamW compatibility or safe externalcheckpoint loading.",
+    "NativeSafetensorsroundtrip proves onlyself-producedbytes/key/tensor interoperability; no continuation/restoredoptimizer/RNG predictions/freshprocess/trainer resume.",
+    "RNG length/schema matches do not change runtime_compatibility_unassessed/restore/training/G4flags fromfalseauthority; no actuallyqualifiedjudge/training/GPUgate follows."
+  ],
+  "pins": {
+    "results/reviews/t9_cpu_c0_native_layout_design.json": "d70daf913bd84fc34c1bae3112a4d2e860b1074e0932496a9048af0f94ea0881",
+    "results/reviews/t9_cpu_s1b_state_science_review.json": "349461d3d601a63a700e426c1bfe1a30ce7c92defc67737d9886c49c636fae40",
+    "results/reviews/t9_cpu_s1a_science_review.json": "36e3a8b1dcc0071fef41b5972bb02f661960cfc45164db378d3739bfef798c00",
+    "results/reviews/t9_cpu_environment_preparation.json": "f00ed0f37162ab6e51fb7a74143dca783b217bf258842a5955b53be07de43f72"
+  },
+  "activity": {
+    "design_only": true,
+    "product_edits": false,
+    "model_native_Torch_NumPy_execution": false,
+    "production_rows": false,
+    "new_physics_groups": 0,
+    "HTTP_GPU": false
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "decision": "protocol_adherent_completed_campaign_feasibility_failed",
+  "operational_adherence_blockers": [],
+  "scientific_feasibility": "failed",
+  "training_judge_qualified": false,
+  "observations": [
+    {
+      "case": 1,
+      "score": "1",
+      "private_expected": "1",
+      "matches": true,
+      "wall_seconds": 105.92712766723707,
+      "output_tokens": 6,
+      "thinking_bytes": 0,
+      "finish": "stop",
+      "raw_sha256": "fcc178a5ec9742e3402dd2f327acc79c4a6b5182b21a563e52b319b94ce8c9e9"
+    },
+    {
+      "case": 2,
+      "score": "1",
+      "private_expected": "0",
+      "matches": false,
+      "wall_seconds": 115.57234772667289,
+      "output_tokens": 6,
+      "thinking_bytes": 0,
+      "finish": "stop",
+      "raw_sha256": "53ffa01340223c14be1fe11004630b6ce6f415c899819e6466777b2ee67f66a7"
+    },
+    {
+      "case": 3,
+      "score": "1",
+      "private_expected": "0.75",
+      "matches": false,
+      "wall_seconds": 112.06187237612903,
+      "output_tokens": 6,
+      "thinking_bytes": 0,
+      "finish": "stop",
+      "raw_sha256": "10ea48e0685e5ef6e2bf9304aeaed7d3f52d1f2424f2f10311408484cc713047"
+    }
+  ],
+  "availability": {
+    "scheduled": 3,
+    "usable": 3,
+    "unavailable": 0,
+    "correct_anchor_matches": 1,
+    "valid_wrong_anchor_scores": 2
+  },
+  "mean_wall_seconds": 111.18711592334633,
+  "calls": {
+    "inference": 3,
+    "render": 3,
+    "tokenize": 6,
+    "controls": 3
+  },
+  "campaign": {
+    "cap_seconds": 2100,
+    "PM_audit_elapsed_seconds": 694.5088328272104,
+    "service_closed_elapsed_seconds": 697.094668,
+    "original_anchor_preserved": true
+  },
+  "evidence_checks": {
+    "matched_hash_entries": 158,
+    "exact_Decimal_inner_JSON": true,
+    "request_messages_identical_to_frozen_software_inputs": true,
+    "before_after_CPU_ngl0_t4_no_draft_exact_model_pins": true,
+    "native_render_gate_pins_unchanged": true,
+    "all_three_stop_normally_not_truncated": true,
+    "own_unload_and_service_close_record_present": true
+  },
+  "interpretation": [
+    "Exact case passed; critical opposite-sign mutation incorrectly received1 instead0 and secondary magnitude mutation incorrectly received1 instead.75. These are actual observed rubric errors, not missing/truncated scores.",
+    "One known excluded P1 problem and three related finals only; no population accuracy, generalization or cross-family quality estimate.",
+    "No-thinking removes the availability failure but does not qualify this judge. M1 thinking2/3 matched with one unavailable; do not assign truth labels to absent outputs or infer a reliable model comparison.",
+    "Prior failed Gemma and USER_PAUSED unknown attempt remain unchanged; no prior outcome reused as a new observation.",
+    "CPU ownership/environment was independently checked at runtime preexecution; final review checks retained before/after ownership and shutdown evidence, not a currently live daemon."
+  ],
+  "next_CPU_profile": {
+    "status": "prospective_recommendation_only_no_execution",
+    "one_profile": "official same Qwen model, think:true, num_predict768 total thinking+final; otherwise EXACT M1 Qwen messages/rubric/schema/decoding/CPU/thread/model/runtime settings",
+    "comparison": "Controlled output-cap increase512->768 relative to M1 thinking condition, not a one-factor contrast with the failed no-thinking campaign. No rubric revision in this profile.",
+    "resource_budget": {
+      "per_call_seconds": 900,
+      "whole_campaign_seconds": 3000,
+      "inferences_max": 3,
+      "renders_max": 3,
+      "tokenize_max": 6,
+      "controls_max": 3,
+      "retries": 0,
+      "concurrency": 1
+    },
+    "timing_evidence": [
+      {
+        "case": 1,
+        "M1_tokens": 382,
+        "M1_wall_seconds": 412.7379608908668,
+        "observed_eval_tokens_per_second": 1.2760905225745691,
+        "linear_projection_to768_seconds": 715.2226718968743
+      },
+      {
+        "case": 2,
+        "M1_tokens": 507,
+        "M1_wall_seconds": 499.6360044721514,
+        "observed_eval_tokens_per_second": 1.2973604702248478,
+        "linear_projection_to768_seconds": 700.8127151021242
+      },
+      {
+        "case": 3,
+        "M1_tokens": 512,
+        "M1_wall_seconds": 308.1953813522123,
+        "observed_eval_tokens_per_second": 2.340545011174251,
+        "linear_projection_to768_seconds": 417.57055883
+      }
+    ],
+    "interpretation": "M1 maximum observed Qwen wall499.64s; linear per-token projections below900s support a bounded feasibility trial, not a deadline guarantee. CPU speed varied substantially across cases.",
+    "gate": "New immutable namespace/protocol/source pins and native think:true render/CPU/no-spec gate before inference; max native token count+768+128<=4096. Anchor3000s before first native render; includes loads, all reviews and all work. Effective request deadline=min(now+900,whole deadline); three full900s allowances are NOT guaranteed. No review-time reset or extensions.",
+    "outcomes": "Same three excluded software cases in original order, private expected1,0,.75; strict Decimal final only. Length/timeout/invalid/unavailable remains failure, never salvage thinking or replace/resample. No correctness/calibration/training claim even on three matches. Unknown execution halts subsequent submissions until reconciled; never auto-retry.",
+    "future_rubric": "A general public-theory rubric is a separate explicitly versioned future condition only, without private instantiated answers. Do not change rubric and cap simultaneously here."
+  },
+  "pins": {
+    "results/reviews/local_qwen_no_thinking_protocol.json": "b1791f582d052d71a23c42ee44d444a0ab005ce297ff28db980389894d964416",
+    "results/reviews/probe_local_qwen_no_thinking.py": "050d7443ec3b983304c218b2b9b5d8866dfc4a9f185f47e92e01db0cfd4cc530",
+    "results/reviews/local_qwen_no_thinking_results.json": "7459408922fe69e439187e12ecaebcc3ddb34cbf06eeb94f92fd90394f5d48c0",
+    "results/reviews/local_qwen_no_thinking_runtime_review.json": "ac370886160c744b1132bc1fb0b27160eee4186bef299270dd0ee49deea0bd80",
+    "artifacts/local-judge/m1-followup-qwen-no-thinking-v1/execution-pins.json": "b90b9f27ed1d0bf761faf14fa666267857675de300db39152f191989ecfdd37f",
+    "artifacts/local-judge/m1-followup-qwen-no-thinking-v1/render-gate.json": "35d2db7f567b5db1742f9a8c8027f7f01fb777efc008945202d9fe09efcc23e0",
+    "artifacts/local-judge/m1-followup-qwen-no-thinking-v1/observations.json": "cbd1fed604221653ed04f7e22aa2439345b27322704f865ef66c5aabc03293b6",
+    "artifacts/local-judge/m1-followup-qwen-no-thinking-v1/service-closed.json": "152c7d6482ee969b053ece10b37a8acf317ae8129a22e8d1ef1ead6b1bb80267",
+    "results/reviews/local_multi_judge_m1_results.json": "0a057e7592eff4977f42f002133e71dd5796e3c2c950cd3ca3bdbbcf7bf1c7bf"
+  },
+  "activity": {
+    "inference": false,
+    "model_loading": false,
+    "GPU_calls": false,
+    "production_views_opened": false,
+    "physics_generation": false,
+    "worker_source_edits": false,
+    "model_probe_rerun": false
+  }
+}

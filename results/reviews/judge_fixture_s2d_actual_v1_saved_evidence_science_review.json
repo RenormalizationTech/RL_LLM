@@ -1,0 +1,74 @@
+{
+  "accountability": "Science also missed this exact schema distinction during earlier source review; previous source clearance remains historical and is not evidence the old consumer worked. No product/physics failure inferred from surrounding reader defect.",
+  "actual_new_semantic_calls": 0,
+  "blockers": [],
+  "consumer_source": {
+    "path": "results/reviews/consume_s2d_actual_pm_v3.py",
+    "sha256": "7e847c5632e9c0971034665783c1814c9c9f61c817f459880e55f16e106beb7f"
+  },
+  "correction": "Only descriptor_sha256/admitted_sha256/map_resource_sha256 removed from reconstructed summaryCandidateRef. Accepted CandidateRef source declares EXACTcatalog_id,position. All existing independent originalrow/descriptor/map/raw checks remain elsewhere. Reverse-normalized full AST matchesV2.",
+  "created_utc": "2026-11-18T14:05:52.774516+00:00",
+  "decision": "confirm_V1_saved_child_evidence_and_clear_exact_consumerV3_CandidateRef_correction_only",
+  "evidence_report": {
+    "path": "artifacts/judge-fixtures/s2d/science-actual-v1-readonly/report.json",
+    "sha256": "3072ef6b7df846b995d5bb432445809f3bfa73bf5c9bbf8fe40b22600ace48b8"
+  },
+  "original_disposition": {
+    "child": "actualexit0; source-pinned solve1/check1, checkedfeasible23rows; corrected readonly structural reader passes137resolvedrefs",
+    "original165refs_unchanged": true,
+    "outer": "actualexit1; never passed/retroactively qualified",
+    "supervised_parent": "actualexit1 summary_selected_exact"
+  },
+  "proof_refs": {
+    "results/reviews/audit_s2d_actual_v1_science.py": "f677378c035bca3f39f1bf332edc3ae76d83ccd11f642c610ee847487d0ac92a",
+    "results/reviews/audit_s2d_namespace_science_v2.py": "9867f362179a779a2a7bb0aa24bd0cd086cf3f12973cf3c443621072e95cda95",
+    "results/reviews/judge_fixture_s2d_actual_v1_consumer_failure_PM.json": "a1719a1cf1ac7007967f5e13449c35680bf99b4c6c87a684eb8d9ff018e75512",
+    "results/reviews/judge_fixture_s2d_actual_v1_corrected_readonly_PM_audit.json": "742476dacfa70b27fb6a3617f1114300b59a416f7a862d6970992da0223854a3",
+    "results/reviews/judge_fixture_s2d_consumer_CandidateRef_delta_PM_v3.json": "7dcabde06e6bc4abd7adb6f3482af90d817dfc3eb919780ca34c2508dd7390e8"
+  },
+  "read_only_checks": {
+    "actual_counts": {
+      "actual_check": 1,
+      "actual_solve": 1,
+      "catalog_constructions_construct_phase": 49,
+      "catalog_reconstructions_prepare_phase": 49,
+      "certifications": 7,
+      "consume": 2,
+      "prepare": 1,
+      "private_exchange": 7,
+      "private_grade": 468,
+      "validate_pool": 49
+    },
+    "all68current_installed_match": true,
+    "corrected_readonly_validation": {
+      "GPU": false,
+      "artifact_count": 157,
+      "resolved_raw_refs": 137,
+      "semantic_checker_rerun": false,
+      "state": "software_graph_feasible",
+      "status": "checked_software_allocation_bytes_accepted",
+      "training": false
+    },
+    "rlimits": {
+      "AS": [
+        536870912,
+        536870912
+      ],
+      "CPU": [
+        120,
+        120
+      ],
+      "FSIZE": [
+        16777216,
+        16777216
+      ]
+    },
+    "witness_not_input": true
+  },
+  "reader_mutation_evidence": {
+    "path": "results/reviews/judge_fixture_s2d_PM_consumer_mutations_v2.json",
+    "scope": "PM14fullyrehashedsaved-output attacks/source inspected; no actual semantic rerun. Positive actual data independently validated by science.",
+    "sha256": "54f6e80aa1cadbb6de97d6b56adffe048ea05d48226ae7124068a5fbeb057e96"
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "decision": "clear_final_S1a_tensor_parser_science_implementation_gate",
+  "blockers": [],
+  "pins": {
+    "results/reviews/t9_cpu_tensor_reference.json": "86fbc22b950598f4c15005af1d4dedbe5ae1f4302335075c1624417247e04f70",
+    "results/reviews/prepare_t9_cpu_tensor_reference.py": "077eb8a37918b1aab5fafcded632aac78866cd0093c02055eb99627c4cb1a7ef",
+    "results/reviews/audit_t9_cpu_tensor_reference_science.py": "4e32f9139f9bf8f462070f7b19a5d71e6ed28eaa8eabfb19f6902c92939b8922",
+    "results/reviews/t9_cpu_s1a_tensor_parser_addendum.json": "db3a9272731f85c67a3b8625297d5cfa659ef206056aaa733634033d734d74ab",
+    "results/reviews/t9_cpu_s1a_tensor_parser_design_science_review.json": "209c2b11feedf9bed5d0cb3b26ca1dc3948933992880ba15848857a4188aad00",
+    "artifacts/t9-cpu-recovery/tensor-reference-v1/same_values_order_a.safetensors": "1042d7205ce40e09b7961850de4780e82422f102a0a442950ad95e22f67bbfda",
+    "artifacts/t9-cpu-recovery/tensor-reference-v1/same_values_order_b.safetensors": "7418404deb44f9dfcae83f939706a17ad6ec55bf57c284f7e1c581a4d632f298",
+    "artifacts/t9-cpu-recovery/tensor-reference-v1/empty_genesis_optimizer.safetensors": "9bbcbf73561f6bc5d0a17ea6a2081feed2d1304e87602d8c502d9a5c4bd85576",
+    "artifacts/t9-cpu-recovery/tensor-reference-v1/scalar_step_two.safetensors": "d28c2e8a3be1f30750538b7ffefa9ad1b9c3367100a0f15f33ea5bd69a1dd233",
+    "artifacts/t9-cpu-recovery/tensor-reference-v1/nan_value.safetensors": "f89f38a98ad9b3376fdd1f24f2aa96d9eef99a35d856986ccc93f39c1aa9813a",
+    "artifacts/t9-cpu-recovery/tensor-reference-v1/invalid_binary_mask.safetensors": "782c9abad3d44dfb2c57fd349132c02b7914b9b504640d80b9c4846b4bf1fc3e",
+    "artifacts/t9-cpu-recovery/tensor-reference-v1/bool_dimension.safetensors": "869415fee635bfd06305dd808ae872bbc242c8f227a4617af64ae51862d9cfcb",
+    "artifacts/t9-cpu-recovery/tensor-reference-v1/hole_in_payload.safetensors": "00f61209fc6f2bb3f934a7a8f038f73de164b3827ca184c3594efc8f2a4e63b4"
+  },
+  "verified": {
+    "literal_files": 8,
+    "accepted_positive_vectors": 4,
+    "rejected_negative_vectors": 4,
+    "wire_distinct_same_semantic_pair": true,
+    "common_semantic_sha256": "dad47cf586937d72e8a1bd0758e47cba8d4edf7fd7d7d3e4b27711d529240e65",
+    "prospective_named_base_keys": 14,
+    "prospective_named_adapter_keys": 4
+  },
+  "independent_method": "Own stdlib fixed8-vector audit, no preparer/product/native code import. Checked every file size/SHA, header relative offsets/shape byteproducts, complete partition, actual F32/I64 values, negativezero preservation, scalar2, emptygenesisoptimizer and expected strictbool/NaN/mask/hole rejection; recomputed all4positive semanticSHA and parent prospective layouts. Supplied expected layouts are checked as fixed schema expectations, not inferred from wrong header.",
+  "scope": "Independentgolden prerequisite satisfied. Clear scientific gate for only2newmodules/2tests after PMimplementationapproval. Full config/RNG/bundle decoder S1b and actualmodel/Tensor/native/G4/training remain deferred. Returned summaries still confer no restore/execute authority; exactStep/layoutbinding clarifications in prior designreview remain.",
+  "activity": {
+    "product_source_edits": false,
+    "model_native_Torch_imports": false,
+    "production_rows": false,
+    "new_physics_groups": 0,
+    "network_GPU": false
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "context_source": "Externally frozen SCI schema/reference, no product imports. Token totals are literal fixtures only.",
+  "contexts": 28,
+  "decision": "independent_PM_B2_28_context_hashes_and_phase_arithmetic_verified",
+  "manifest_sha256": "c2bedc26a38e53632ca4e9703e6ad854b8966548d113e3aca5955382e6ec8c23",
+  "native_compatibility_or_restore_claim": false,
+  "schema_version": 1
+}

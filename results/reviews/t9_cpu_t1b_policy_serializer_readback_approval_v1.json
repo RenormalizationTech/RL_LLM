@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "decision": "approve_T1b_policy_only_existing_core_serializer_readback",
+  "correction_sha256": "cdaa3f0c09e6c7cf7a43199a0ff29189a691378c5b6ed5c379512f65fba9f575",
+  "scope": "Four fixed top-level parse/model_bytes roundtrips: mock spec,retry policy,RewardPolicyK1,K2. No build_snapshot, no SQL, no worker/reward/provider/model/native/GPU execution.",
+  "input_refs": {
+    "mock-judge-spec.json": {
+      "bytes": 5475,
+      "path": "artifacts/t9-cpu-recovery/t1b-policy-reference-v1/mock-judge-spec.json",
+      "sha256": "4597098a7d63954a84c3acb427903165fc46156b371f0a94be66b039243f1611"
+    },
+    "retry-policy.json": {
+      "bytes": 178,
+      "path": "artifacts/t9-cpu-recovery/t1b-policy-reference-v1/retry-policy.json",
+      "sha256": "d15cedfffae2dc03eca134a95d2a3a3fb521ca8719f3a0ccda4b59149a3d8a8a"
+    },
+    "reward-policy-K1.json": {
+      "bytes": 5782,
+      "path": "artifacts/t9-cpu-recovery/t1b-policy-reference-v1/reward-policy-K1.json",
+      "sha256": "55b614be438763df4edcace81f6bb65e90403234b710b140e9ec4e317de9b7bd"
+    },
+    "reward-policy-K2.json": {
+      "bytes": 5782,
+      "path": "artifacts/t9-cpu-recovery/t1b-policy-reference-v1/reward-policy-K2.json",
+      "sha256": "edaf6b66f7c0f973784acedef35240236149437a5714614a1b5403a28db7b4c2"
+    }
+  },
+  "core_handoff": "artifacts/judge-fixtures/s1/implementation/handoff.json",
+  "core_handoff_sha256": "a5e40985c7c684a4802a7e2a3d5675076b5adfdf78050b26bcb0cb205cf741d3",
+  "environment": ".venv-judge-fixture-s1-core",
+  "environment_policy": "Existing accepted58 core read-only import with -I -B; no installs or writes to environment. Verify58sourcebytes before/after.",
+  "output_prefix": "artifacts/t9-cpu-recovery/t1b-policy-core-readback-v1",
+  "top_level_objects_exact": 4,
+  "outer_seconds_max": 15,
+  "no_retries": true,
+  "mismatch": "Preserve all actual raw outputs/fixed expectations, report mismatch and stop policy gate; never silently rewrite either."
+}

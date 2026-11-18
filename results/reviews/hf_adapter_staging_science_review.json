@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "decision": "accept_standalone_local_staging_software_only",
+  "blockers": [],
+  "pins": {
+    "tools/stage_adapter_release.py": "c6abd465510a3d22fb6ceb0eeb001ddea3eb3b0af62308fc65fd22496fdc5971",
+    "tests/test_adapter_release_staging.py": "87ca314a4d6f65170a674ed455cf294cdfc4b9aae27fa484c9f23fe67c1b9413",
+    "results/reviews/hf_adapter_staging_design.json": "3993ef7012a61f5449df655df04b4b1a9db0b65b8024f2a071c2c7c908e9a664",
+    "results/reviews/hf_adapter_staging_implementation_approval.json": "37a51af7a4c1d8a12f587b082400a0663822c02247b35b32fd0719133ac12f80",
+    ".venv-train/lib/python3.13/site-packages/peft/tuners/lora/config.py": "a33f9f057d7df7e352e796731c59c755197aa267d0d0f2698a516bb97ddc8997",
+    ".venv-train/lib/python3.13/site-packages/peft-0.18.1.dist-info/METADATA": "41ed45c37262946aeb46ccda4fda2584f7ce7825c37e617a469f05672fbc229e",
+    "artifacts/hf-staging/pre-extension-policy-source/pins.json": "2925b05d681e8391ab0939438d27423058d4f4e5a7d29bdc0494d52b0a57b915"
+  },
+  "scope": "Explicit seven-file stdlib-only local validation/copy of declarations and bytes. No tensor/base/PEFT execution, authentic provenance, scientific quality, license compliance, calibration or release readiness established.",
+  "verified": [
+    "Closed provenance manifest and branch declarations; exact six payload files plus immutable original manifest bytes; outside report self-hash avoids manifest cycles.",
+    "Frozen finite size/rank/target limits, bounded streaming and no-follow regular/exclusive file handles; lexical symlink inspection before resolution; fresh nonnested paths and source-parent inode alias guard.",
+    "Current closed known PEFT-key policy rejects unsupported state-bearing/base-altering features; reviewed against local PEFT0.18.1 LoraConfig and its to_dict runtime-config removal. Missing/false/null/empty neutral fields handled explicitly; opaque other metadata is not asserted runnable.",
+    "Source and destination exact allowlist, post-copy rehash and exact manifest bytes required for success; deterministic mutations fail and retain partial report. No overwrite, automatic repair, deletion, credentials, network or model imports.",
+    "Every success says local_staging_only and release_ready=false. Synthetic safetensors bytes intentionally are not tensor evidence; later independent release gates required."
+  ],
+  "independent_test": {
+    "command": ".venv/bin/python -m pytest -q -p no:cacheprovider tests/test_adapter_release_staging.py",
+    "result": "49 passed in 0.43s",
+    "exit_code": 0
+  },
+  "limitations": [
+    "Checks do not defeat malicious parent rename/hardlinks, later mutation or hostile concurrent custody. Exclusive custody and independent release audit remain necessary.",
+    "Allowed ordinary LoRA metadata fields are not full PEFT schema/tensor/base validation; this acceptance does not establish executable adapter compatibility."
+  ],
+  "history": "Pre-extension-policy40test source/pins retained; reviewed current strengthened49test source.",
+  "activity": {
+    "real_artifacts_staged": false,
+    "production_rows": false,
+    "network_models_GPU": false,
+    "accepted_source_or_env_edits": false
+  }
+}

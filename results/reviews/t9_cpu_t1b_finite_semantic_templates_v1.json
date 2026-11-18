@@ -1,0 +1,102 @@
+{
+  "actual_product_SQL_worker_calls": 0,
+  "control_count": 10,
+  "files": {
+    "TB00_genesis.json": {
+      "bytes": 4649,
+      "sha256": "7722a55345b3667228bdf1c8b34ad3392fcc70a0e18c34fe1745176f11b4bfc3"
+    },
+    "TB01_intent_only.json": {
+      "bytes": 2931,
+      "sha256": "afe4f736abe9f944a481e4881c49c55c63ff9178040da31ee0913a743c95b741"
+    },
+    "TB02_partial_after_commit.json": {
+      "bytes": 3387,
+      "sha256": "35cf0b5ba6828babc535af7a851a50af5f0cedb387bfcb3bf99ca7dfe9c12b02"
+    },
+    "TB03_core_without_preparation.json": {
+      "bytes": 3008,
+      "sha256": "bda6db6a967d0bae37b9b9159ea885a6f2b9f757846f1967e9a83f61aaa4e174"
+    },
+    "TB04_forged_opaque_preparation.json": {
+      "bytes": 3521,
+      "sha256": "fc3dc0af42afe526a24d86926685ccfe0e3fe73584b88eb48cb673f35055a690"
+    },
+    "TB05_absent_managed_ledger.json": {
+      "bytes": 3740,
+      "sha256": "804e5089daf8dd32991a987bf0f53d791a4fff8748b0f84657add56c6e89ab5f"
+    },
+    "TB06_absent_update_existing_ledger.json": {
+      "bytes": 3749,
+      "sha256": "8b34a48b4b2bd473538915a3dc2adc4f4dbbde4a0792937106d3338e7975f8fe"
+    },
+    "TB07_unsealed_current.json": {
+      "bytes": 3721,
+      "sha256": "3459538217d9a576de9efaec77515fae61b285895a8f2be78a28c675f37f8aac"
+    },
+    "TB08_sealed_format_zeros.json": {
+      "bytes": 8357,
+      "sha256": "8e6ac1b6c758b8685078217a55636aa4188179c48ddaa5063a6525b08ccbf168"
+    },
+    "TB09_sealed_scripted_cache_K2.json": {
+      "bytes": 8469,
+      "sha256": "3e71487ed65b41fb20053cb1d7bb4ef3c6ec2431acdb2a57018f706096b52642"
+    },
+    "TB10_all3_ancestral_seals.json": {
+      "bytes": 9033,
+      "sha256": "ed285834ee1e875a20fa4c48f5ee8c4c7c4a9309646f38fa4ee24342f0dacaed"
+    },
+    "TB11_forged_earlier_vector_valid_final.json": {
+      "bytes": 6074,
+      "sha256": "a13feef79c536d809cd0736b6a19734dd7337e0f2bbaf51b8d73e472f750f4df"
+    },
+    "TB12_corrupt_sealed_cardinality.json": {
+      "bytes": 4012,
+      "sha256": "3de663fbb1fcd8b0e99c0f04bae3f1165bf51dc527d6729a27e0456c64f52823"
+    },
+    "TB13_last_slot_format_unavailable_K2.json": {
+      "bytes": 4097,
+      "sha256": "dcbf3a1d1efc5546e0fb9f881c4fd64f00d2809d560908747b27482cfe596314"
+    },
+    "TB14_corrupt_cached_winning_proof.json": {
+      "bytes": 4031,
+      "sha256": "0786be2aae90f5ff258ebea80a7770922b26331aa7fd75db8551c0d128ceb637"
+    },
+    "TB15_uncertain_unsealed_no_retry.json": {
+      "bytes": 3791,
+      "sha256": "28651d1ec776e4de352460d01caffab59a0e017a4c09d6a393c65f8de99672fc"
+    },
+    "TS00_TB08_without_step_intent.json": {
+      "bytes": 5207,
+      "sha256": "21f3a19e15ed2f2a6598664781b3ec7b238f473414a5ee40ecd50778e18a7717"
+    },
+    "TS01_TB08_stable1_no_active.json": {
+      "bytes": 7565,
+      "sha256": "2360a03037fb3be9df0407e045a79d6b99f34cbc05b4210a2f0ca05acaa21090"
+    },
+    "TS02_TB08_uncommitted_post.json": {
+      "bytes": 8370,
+      "sha256": "8e02c707ab6bae4c6a772a989efc6f10d3392950edddf026d10e4b31ac5dbe1c"
+    },
+    "api-handle-custody-negative-templates.json": {
+      "bytes": 38521,
+      "sha256": "7063adbd4bccdf94dbaeffd6f95f670c101ad36807f70cc500ca67a3532d93c8"
+    },
+    "manifest.json": {
+      "bytes": 12121,
+      "sha256": "6d45045561808ed42e2d95d0d31f509f3a479d2875162eea9b6adc42459d2c22"
+    }
+  },
+  "manifest_sha256": "6d45045561808ed42e2d95d0d31f509f3a479d2875162eea9b6adc42459d2c22",
+  "negative_count": 57,
+  "reference_root": "artifacts/t9-cpu-recovery/t1b-semantic-case-templates-v1",
+  "remaining_exact_gaps": [
+    "PM/engineering review of this finiteIR including profile choices, allfield redaction/nullability, oldP10poststates as syntax and typed accepted-fixture observation schema. No new mathematical/API blocker is asserted.",
+    "Freeze actual setup/copy/backup/corruption script and complete observation fieldsets before StageCgrant;323/13 and443 remain prospective ceilings, not actual observed guarantees.",
+    "Independent StageB runtime and StageC livecustody+G2random observation enrollment, then literal full packetgoldens StageD. This dependency is explicit, not impossible precomputation disguised by fakehashes."
+  ],
+  "schema_version": 1,
+  "script_sha256": "c2d5be40fb3a298da037318a9b642f72340e7f41310207414c9312200c9fbbe6",
+  "status": "PRECODE_FINITE_SEMANTIC_TEMPLATES_ONLY_NOT_FULL_RUNTIME_GOLDENS_OR_SOURCE_GRANT",
+  "template_count": 19
+}

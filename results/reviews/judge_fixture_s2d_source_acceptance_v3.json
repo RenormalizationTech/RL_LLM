@@ -1,0 +1,21 @@
+{
+  "status": "accepted_S2d_V3_source_wheel_installed_package_and_mock_routing",
+  "refs": {
+    "artifacts/judge-fixtures/s2d/implementation-v3/handoff.json": "8de852491063fbdec5f38e8c6b386473e0ab0786270c7d80d26e09a3ac5b52a7",
+    "results/reviews/judge_fixture_s2d_science_source_closure_v3.json": "9203f941ab84d1921e73c09848e94e05c54a5f52bb17b4a9599304d285ab3200",
+    "results/reviews/judge_fixture_s2d_PM_package_audit_v3.json": "8b7beb8d3fef89e3fe88a7d9fd0df0317379b36a5f8c27d4ace149e2d6bb7e8a",
+    "results/reviews/judge_fixture_s2d_PM_installed_prepare_receipt_v2.json": "c5ca80389c4da1f6cc4fd1e418cb7c16d318045c8878735624e9197933ee78e6"
+  },
+  "handoff_pin_maps_verified": {
+    "all_packaged_source_sha256": 68,
+    "new_source_files_sha256": 2,
+    "new_test_files_sha256": 2,
+    "inputs_sha256": 4,
+    "source_snapshot_sha256": 4,
+    "evidence_sha256": 174
+  },
+  "validation": "V2 full82focused tests; V3 exactone-line correction reproduced P3 before fix,23targeted tests/8new controls/Ruff/mypy4; independent SCI closure; root68module source/snapshot/wheel/installed/dependency audit pass. V2 fullactualpreparation reference pass remains historical evidence for unchanged projection; no redundant V3preparation rerun.",
+  "actual_semantic_solver_checker_calls": 0,
+  "not_yet_accepted": "One-shot actual catalog allocator/checker operational integration; exact child/parent/consumer finalsource/budget gate required. No productioncalibration/training/GPU/release.",
+  "history": "V1/V2 consumer defects preserved. V3 wheel/env source frozen; one-line exact numeric diagnostic bound avoids conversion exception."
+}

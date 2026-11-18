@@ -1,0 +1,15 @@
+{
+  "decision": "preliminary_narrow_AST_review_pending_frozen_handoff4_and_SCI",
+  "generation_training_seed_cap_changes": false,
+  "independent_native_work_AST": "Exact ast.dump equality after removing only old unused/spec/policy assignments, new sharedfactory tupleassignment, and relocated three metadata imports; every other native statement unchanged.",
+  "native_execution_authorized": false,
+  "schema_version": 1,
+  "scope": "Preliminary source evidence only. Snapshot/current pins and SCI closure required before acceptance.",
+  "source_sha256": {
+    "tests/test_t9_cpu_c1_metadata.py": "2d561dc1f8750442bb15c1391f65c3426ffa71d6510abb6c39f75b3758f90df3",
+    "tests/test_t9_cpu_c1_supervision.py": "342f0cdab775e74d88f264d8915c7ed8b1612cce3d055a7c41c61843be1094a3",
+    "tools/t9_cpu_recovery/c1_trainer_probe.py": "70565b65055b211a41de3d9ee40755d747c9c1ad645b9473c8dd372a2e5a27d7",
+    "tools/t9_cpu_recovery/run_c1_trainer_probe.py": "70a2e9fa6ccb6f48c7fa4a1dbabd4b2949b54141947130099a96ed8636a42008"
+  },
+  "supervisor_diff": "Only prospective execution gate path version changes"
+}

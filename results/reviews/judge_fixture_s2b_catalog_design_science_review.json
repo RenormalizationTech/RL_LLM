@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "decision": "D3_catalog_enumeration_substantially_closed_two_hash_contract_refinements_block_source_authorization",
+  "reviewed_file_snapshot": "artifacts/judge-fixtures/s2/science-review/s2b-reviewed-e37741ac1f47a344b8faf2d9908494e54859ada0609212fc9acb94dde884d5c9.json",
+  "reviewed_file_sha256": "e37741ac1f47a344b8faf2d9908494e54859ada0609212fc9acb94dde884d5c9",
+  "reviewed_declared_normative_sha256": "4f1869662c7f2a68d3db00bc2dcace7a2c40c5de7f17b34eeeab0a775cc36c3b",
+  "normative_hash_independently_verified": false,
+  "initial_requested_normative_sha256": "2627aedf00d8049fe7799ca5f1007a9425b459ecba60e2ce90a84a016de2d753",
+  "revision_note": "Designchangedwhilebeingreviewed; exactcurrentbytes preserved and reviewpins the later4f186966declarednormative version. Initialversion not asserted fully audited. No product source exists/edited by thisreview.",
+  "input_pins_verified": 11,
+  "accepted_modules_unchanged": 60,
+  "blockers": [
+    {
+      "id": "S2B-D1",
+      "severity": "medium",
+      "location": "normative.binding_and_hashes.pool_content + row_contract.result_fields",
+      "finding": "Stable pool digest whitelists records, whose annotation_or_null is the accepted S1RubricAnnotation with certificate_sha256. That hash depends on fresh TruthCertificate nonce/requesthash; hiding literalnonce/PID/time is insufficient because certificatehash is a transitive execution derivative. Exact semanticrow/annotation projection is not defined. Direct recordJSON also needs explicit representation of byte and Fraction fields.",
+      "evidence": "private_rubric_contracts.TruthCertificate includesnonce/request_sha256; RubricAnnotation includescertificate_sha256; grade_private hashes full current certificate into that field. Two otherwiseidentical annotation rows with different certificateSHA produce different poolC/hashedrecords. No truth workers/certification needed to exhibit dependency.",
+      "correction": "Define exact semanticRow/semanticAnnotation/trace/complete-map recursive fieldsets before hashing. Exclude certificate_sha256 and all freshproof/execution derivatives transitively; retain those only in separately pinned execution evidence linked by binding/descriptor/raw/map identities. Define raw/admitted bytes as explicit length+SHA or exact UTF8encoding and Fraction payload as canonical n/d pairs; no implicit Pythonbytes/Fraction JSONdump. Require repeatedfreshcertification to preserve semanticpoolSHA while executionSHA may differ.",
+      "required_vectors": "Two synthetic annotations identical in stablemath/bytes but distinctcertificatehashes: samepoolcontentSHA, differing executionevidence; stabletick/mask/map/nomination changes mustchange poolSHA."
+    },
+    {
+      "id": "S2B-D2",
+      "severity": "medium",
+      "location": "top-level normative_sha256 + binding_and_hashes",
+      "finding": "The specification defines H/C for other identities but not the exact domain/input used to derive normative_sha256. Currentdeclared4f186966... doesnot equal plainSHA256(C(normative))=79ecc2ac...; no assumption that plainSHA is intended. The value therefore cannot be independently reconstructed from the written contract.",
+      "correction": "Specify literal specidentity algorithm/domain and exactinput whitelist, e.g H(fixedSpecDomain,normative) with declarednormative_sha excluded. Distinguish rawaddendumfileSHA from canonicalnormativespecSHA. Freeze independent canonicalbytes/domain/hash vector before source/goldenfixtures bind expected_spec_pin. Recompute/preserveversionhistory after clarification.",
+      "classification": "Missingprecisehashderivation, not a claim currentnumber is necessarilycomputedincorrectly."
+    }
+  ],
+  "D3_closed_parts": [
+    "Exact169literaldescriptors with contiguouspositions, operationargumentfieldsets, supportedtasks/gates/profiles; eachcatalogtotal32 atmost, not32perfactor/fallback.",
+    "Exactnonzero rewrite selection=ALLindependentnonzero keys; scalarcanonicalization/serialization/pretty algorithm fixed; byte-reversal alternatives distinct from algebraicidentity rewrites.",
+    "Explicitkeyrankingdomain/tuple/tie-break and exactcorekeep/factor rules; absentindexdoesnotwrap/shift; P1unreachable/HPbinary/no-core retainedconstructionfailure.",
+    "Critical/control alternative slots literalSWsignedpermutation/normalcommuting/HPwrongorder maps; exactcoincidences andduplicates retained ratherthan filtered/replaced.",
+    "Admission actualS1math/grammar vs storage8192/final4096; duplicate-before-target fixed; false rejection/fulltier recomputation required; unknown/unavailableaborts withallreservedpositions, neverfixturezero.",
+    "Keep same-map/differentbyte andcrosscatalog locallyeligible candidates; S2c handles distinctnegative maps/visiblecases. Activecontroltier determinedfromfullpoolbeforeallocation; no downgrade afterconflict or implicitcandidate selection."
+  ],
+  "science_checks": {
+    "catalog_counts": {
+      "exact": 1,
+      "equivalent": 8,
+      "critical": 32,
+      "base_control": 32,
+      "panel_p1_75": 32,
+      "panel_sw_25": 32,
+      "panel_sw_50": 32
+    },
+    "descriptor_total": 169,
+    "full_key_counts": {
+      "p1": 3,
+      "sw": 12,
+      "normal_order": 15,
+      "hp_plus": 30,
+      "hp_minus": 30
+    },
+    "independent_SW_keys": 9,
+    "partial_fraction_rule": "target1 k1 iffm>=3; target2 floor(m/3)+1 iff0<k<m; target3 essentialexactandoneexistingsecondaryscaled; samepositive2/3factors preserve sign/zeros. SWwritesmirror; actualrubriccritical/grade stillmustmatch.",
+    "primary_feasibility": "No productionrole feasibility/quotas inferred; honestshortage remainspossible under fixedspell/grammar/negative-map constraints."
+  },
+  "remaining_preimplementation_inputs": [
+    "Literal externallyapproved existing-corpus softwarebinding list with exactproblem/proposedJSON/caseID/purpose/sourcepins; no calleraliases/newgroups or fabricatedS1softwarepurpose. It is an allowlist, not truthauthority; actualunchanged process-localS1authority still required.",
+    "Independent softwaregoldens forselectors/keep/change/fullmaps/spells/admission/rejection/tier and correctedstablehashprojections before productsource gate. Puremetadata selector tests grant noauthority.",
+    "Exactnewsource/test scope plus separatePM/scienceapproval; no roleloader/newworker/solver/export/publiccases/GRPO/model/calibration paths."
+  ],
+  "scope": "Designreview only. Futureconstructor may consume accepted S1grader and suppliedsoftwareauthority; independentauditor must reconstruct from reviewedliteral table, never productcatalog/grader as expectedoracle. HP remains softwaredemonstration, not inflated primaryMLgroups.",
+  "pins": {
+    "results/reviews/judge_fixture_s2_design_science_review.json": "e1da88213d9b97f818809271032da3113f55ea9267d9a233b66538c8cc17b274",
+    "src/cmt_rl/private_rubric.py": "6bf8324235e60715d0848fd33e4c9bbab49b7b16f02f7b8c56f8468f36e3e4e3",
+    "src/cmt_rl/private_rubric_contracts.py": "6844b2f49460c71bb1865c6965e5f5830d978efb3a0a0ccb225609be3dfdaabc"
+  },
+  "activity": {
+    "product_edits": false,
+    "production_rows": false,
+    "new_physics_groups": 0,
+    "oracles_tests_models_HTTP_GPU": false
+  }
+}

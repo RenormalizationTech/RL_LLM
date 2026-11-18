@@ -1,0 +1,7 @@
+# Build frontend plus the exact PEP 517 backend declared in pyproject.toml.
+# Constrain shared tooling to the tested development environment.
+-c dev.lock
+build>=1.2,<2
+pip==25.3
+setuptools==80.9.0
+wheel==0.45.1

@@ -1,0 +1,16 @@
+{
+  "all_matched": true,
+  "decision": "verified_frozen_handoff4_pins_and_original_failure_preservation",
+  "handoff_sha256": "742b2c62a7abb23f083622dc8b880c03750d9b37eb5b22fb2e2dc2d677a1f743",
+  "native_execution_authorized": false,
+  "original_failure_files_unchanged": 16,
+  "pin_counts": {
+    "evidence_sha256": 77,
+    "input_sha256": 85,
+    "runtime_source_sha256": 19,
+    "source_sha256": 4,
+    "source_snapshot_sha256": 4
+  },
+  "preliminary_AST_pins_match_frozen_handoff": true,
+  "schema_version": 1
+}

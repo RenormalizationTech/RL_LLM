@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "decision": "clear_dependency_byte_availability_gate_only_no_harness_execution_acceptance",
+  "pins": {
+    "results/reviews/t9a_cpu_compatibility_recovery_design_v2.json": "fdc2849e608ffff7db9d415535cf51743c238cd5c1fafc2e9fea2d2f963154f2",
+    "results/reviews/t9_cpu_generation_token_authority_addendum.json": "0fd9179d13b2bee3a4d4b0ea0c29b7881aa2e791053db6a3086a512264aafa4d",
+    "results/reviews/t9_cpu_cached_wheel_audit.json": "1d011e4b35b2677883a7fbb59e7354c463b8f33270621a064e29385ffde51658",
+    "results/reviews/t9_cpu_wheel_preparation.json": "2905918c250c84e55020a6b6adf7cdab1c1972bcb7d5aad9dab7fcaf32e18381",
+    "results/reviews/t9_cpu_additional_core_wheels.json": "a695c1d3451aba0784975ce660792c04882b3964f71e3e36ff179327db7c3714",
+    "results/reviews/t9_cpu_environment_preparation_approval.json": "8d14ff66c8b12b76ed17934b01d1dc902b4e2e8ec4f037ce5a1cca5c62c06840",
+    "artifacts/t9-cpu-recovery/offline-requirements.txt": "bfd5313c79b5e037297b464834a6ec182224ab6e38e42bfe0296950d9997a222",
+    "requirements/core.lock": "156f5715e891379a9ef4a73e2e0426e8c38a1e0481c60747d713799be3ed0b82",
+    "results/reviews/t9_cpu_s0_implementation_approval.json": "194806f0f2b24dc0fe0d312c02e0267076fb1e2e524b8eafc24a55bce729b677"
+  },
+  "verified": {
+    "original_training_wheels": 49,
+    "additional_core_wheels": 4,
+    "total_dependency_wheels": 53,
+    "project_wheel": "artifacts/judge-fixtures/s1/implementation/dist-v3/cmt_rl-0.1.0-py3-none-any.whl",
+    "project_wheel_sha256": "ccd70acd2d9df9cb7a5873bac85affaf68e60d23907c648a557f92c15afb4fed",
+    "offline_hash_pinned_install_entries": 54
+  },
+  "resolution": "Earlier34of49cache report and v2blockedstatus retained unchanged as history. Fresh wheels-v2 plus core-wheels-v1 now contain unchanged49trainingpins and4core.lock-matching dependencies. Only dependency byte availability gate is cleared; no library/model execution or training acceptance.",
+  "installation_scope": "PM authorized fresh offline --no-index --no-deps --require-hashes environment preparation. Installation still in progress per PM; this review asserts neither completed install/pipcheck nor runtime compatibility. Did not run install/import Torch or models. Accepted envs unaffected.",
+  "implementation_scope": "Separate PM S0 approval covers only new stdlib contracts/opaque byte artifact storage and two tests, not tensor loading/model generation/training/G4writes. Concrete source review remains required. Generation addendum and later execution gates remain independent.",
+  "remaining_gates": [
+    "Verify completed environment install metadata/pipcheck before model path source/execution gate.",
+    "Review concrete S0 stdlib source when ready; no broader execution implied.",
+    "S2a metadata addendum/source review remains priority; no production-role views."
+  ],
+  "activity": {
+    "readonly_hash_audit": true,
+    "network_installs": false,
+    "Torch_models_GPU": false,
+    "production_rows": false,
+    "accepted_source_env_edits": false
+  }
+}

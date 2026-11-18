@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "status": "passed narrow corrected PM probe; scientific review pending",
+  "source_sha256": "ad15aca29dd468dae45bac51075cdd6491b42cbde994328bac8c32ba28fca3ba",
+  "report_sha256": "426e6f44c623f198617314119a74f6bc25d097110cb26dc0bb1d213f7016ce46",
+  "correction": "Deepcopy optimizer/scheduler state for every branch; recursively verify original loaded checkpoint unchanged after every continuation.",
+  "prior": "V1 retained. Optimizer loading shared tensor state could mutate saved-state dictionary, confounding later missing-RNG comparison; no whole-v1 acceptance.",
+  "positive": "Restored PEFT+AdamW+scheduler+Torch-RNG reproduces next2losses/alladaptertensors bitwise, base unchanged",
+  "negative_controls": "Missing optimizer or RNG each diverges independently against unchanged saved checkpoint.",
+  "scope": "Tiny random Qwen3 synthetic fixed GRPO-style loss, one CPU thread, zeroGPU. Not TRL Trainer resume, durable rollout replay, atomic update checkpoint or real policy training."
+}

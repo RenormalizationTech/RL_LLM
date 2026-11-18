@@ -1,0 +1,906 @@
+{
+  "APIs": [
+    "FrozenInspectionContext2048(protocol,run_id,expected_genesis_ref,profile_context,approved_public_inputs,selection_schedule,focus_update_index,limits)",
+    "NodeBytes2048(kind,manifest_ref,manifest_raw,leaves)",
+    "InspectionInventory2048(published_nodes,generation_intent,partial_artifacts)",
+    "inspect_transaction_bytes2048(context,inventory)->(StaticView2048,StaticBindings2048)"
+  ],
+  "activity": {
+    "accepted_source_edits": false,
+    "core_native_DB_worker_calls": false,
+    "design_only": true,
+    "fixture_raw_bytes_created": false,
+    "model_GPU_API": false,
+    "production_data_or_new_physics_groups": false,
+    "source_implementation": false
+  },
+  "approval_gates": [
+    "PM/SCI approve this exact closed stage/schema/expected-view matrix and finalize independent literal raw refs/full expected outputs BEFORE any T1a implementation.",
+    "Separate source-only two-module/two-test grant; source audit against immutable fixturepins; no producer-generated selforacle.",
+    "T1b actualcore canonical build_snapshot/read-only proof/SQLite-format-worker integration/privatepermits requires later independent source+integration gate. Never inspect immutable original SQLite files through file-backed connections; separate verified copies or :memory:.deserialize if approved."
+  ],
+  "context_schema": {
+    "fields": [
+      "protocol",
+      "run_id",
+      "expected_genesis_ref",
+      "profile_context",
+      "approved_public_inputs",
+      "selection_schedule",
+      "focus_update_index",
+      "limits"
+    ],
+    "protocol": "t9cpu-t1a-inspection-context2048-v1",
+    "public_binding_fields": [
+      "task_json_utf8",
+      "prompt_utf8",
+      "answer_contract_json_utf8",
+      "example_id",
+      "purpose",
+      "partition",
+      "development_role"
+    ],
+    "public_binding_rules": "Immutable tuple of prior-validated existing excluded software canonical PublicTask/answer-contract bytes and exact full prompt. No reimplementation of physics family validators or claimed PublicTask model revalidation. Compare canonical task subobject bytes exactly to trusted whitelist; derive exact per-slot FormatRequest primitive fields from IDs+trusted contract bytes. Schema errors in context raise bounded InspectionContractError, not a normal result or score.",
+    "rules": "Exact frozen slotted owned types; run_id strictASCII identifier<=64; ObjectRef strict immutable triple; profile_context exact accepted B1 context including external source/runtime tuples; selection_schedule exact immutable(0,0,0); focus_update_index null or exactint1..3; limits fixed closed literals below. No mutable nested maps/callbacks/DB paths/native class names. Revalidate each consumption."
+  },
+  "created_utc": "2026-11-18T11:07:00.281147+00:00",
+  "cycle_precision": "An exactly SHA-consistent finite cycle would require infeasible fixed points/collisions. N04 is honest attempted cycle with inconsistent raw ID and expected NODE_IDENTITY. Separate unit-only abstract topology labels A->B->A may exercise cycle detection; it is NOT an accepted content-addressed byte fixture and must not bypass hashing via claimed verified flags.",
+  "extra_constructor_and_budget_tests": "Strict bool/float/null/extra/missing versions/counters/refs/context/profile claims; mutable aliases rejected/privately owned, dataclass bypass rechecked; whole-input/array/graph depth/operation/cooperative-clock tests using deterministic clock injection, no sleeps/native. These are syntax mutation families, not adaptive raw fixture expansion.",
+  "fault_precedence": "Bounds/trusted context first; all node raw identities before parsing their known manifests; closed schema; declared leaf raw refs before any corresponding actual leaf semantic decode (all8checkpoint first); declared graph identity/links/conflicts; independently derived original/phase/byte semantics. Fixtures normally introduce one primary failure. Published missing/corrupt leaf is integrity, not incomplete STOP. Resource/deadline exhaustion is UNAVAILABLE, not data-integrity or grade0.",
+  "finite_independent_fixture_plan": {
+    "case_count": 24,
+    "cases": [
+      {
+        "case_id": "P00_genesis",
+        "construction": "Trusted genesis C0 only; no active original intent.",
+        "expected_binding_aliases": {
+          "focus_update": null,
+          "selected_tip": "C0"
+        },
+        "expected_view": {
+          "B": null,
+          "C": null,
+          "G4_proof_verified": false,
+          "G4_structure_verified": false,
+          "P": null,
+          "complete_core": false,
+          "focus_token_delta": null,
+          "original_stage": "none",
+          "protocol": "t9cpu-t1a-static-view2048-v1",
+          "publication_durability_unassessed": true,
+          "reason": "NO_ACTIVE_ORIGINAL",
+          "restore_authorized": false,
+          "runtime_compatibility_unassessed": true,
+          "schema_version": 1,
+          "static_checks_complete": true,
+          "status": "STATIC_TIP",
+          "tip_committed_tokens": 0,
+          "tip_logical_step": 0,
+          "training_authorized": false
+        }
+      },
+      {
+        "case_id": "P01_intent_only",
+        "construction": "Valid exclusive generation intent for u1; no published rollout core.",
+        "expected_binding_aliases": {
+          "focus_update": "u1",
+          "selected_tip": "C0"
+        },
+        "expected_view": {
+          "B": null,
+          "C": null,
+          "G4_proof_verified": false,
+          "G4_structure_verified": false,
+          "P": null,
+          "complete_core": false,
+          "focus_token_delta": null,
+          "original_stage": "intent_only",
+          "protocol": "t9cpu-t1a-static-view2048-v1",
+          "publication_durability_unassessed": true,
+          "reason": "NO_COMPLETE_CORE",
+          "restore_authorized": false,
+          "runtime_compatibility_unassessed": true,
+          "schema_version": 1,
+          "static_checks_complete": true,
+          "status": "STOP_INCOMPLETE_GENERATION",
+          "tip_committed_tokens": 0,
+          "tip_logical_step": 0,
+          "training_authorized": false
+        }
+      },
+      {
+        "case_id": "P02_partial_rollout",
+        "construction": "Same intent plus one partial leaf, outside published nodes; no rollout manifest.",
+        "expected_binding_aliases": {
+          "focus_update": "u1",
+          "selected_tip": "C0"
+        },
+        "expected_view": {
+          "B": null,
+          "C": null,
+          "G4_proof_verified": false,
+          "G4_structure_verified": false,
+          "P": null,
+          "complete_core": false,
+          "focus_token_delta": null,
+          "original_stage": "partial_rollout",
+          "protocol": "t9cpu-t1a-static-view2048-v1",
+          "publication_durability_unassessed": true,
+          "reason": "NO_COMPLETE_CORE",
+          "restore_authorized": false,
+          "runtime_compatibility_unassessed": true,
+          "schema_version": 1,
+          "static_checks_complete": true,
+          "status": "STOP_INCOMPLETE_GENERATION",
+          "tip_committed_tokens": 0,
+          "tip_logical_step": 0,
+          "training_authorized": false
+        }
+      },
+      {
+        "case_id": "P03_complete_core_B4",
+        "construction": "SampledK1 full core R1 and all6leaves, B4P1618C8; no prepared object.",
+        "expected_binding_aliases": {
+          "focus_update": "u1",
+          "selected_tip": "C0"
+        },
+        "expected_view": {
+          "B": 4,
+          "C": 8,
+          "G4_proof_verified": false,
+          "G4_structure_verified": false,
+          "P": 1618,
+          "complete_core": true,
+          "focus_token_delta": 6487,
+          "original_stage": "complete_core",
+          "protocol": "t9cpu-t1a-static-view2048-v1",
+          "publication_durability_unassessed": true,
+          "reason": "COMPLETE_CORE_NEEDS_PREPARATION",
+          "restore_authorized": false,
+          "runtime_compatibility_unassessed": true,
+          "schema_version": 1,
+          "static_checks_complete": true,
+          "status": "NEEDS_PREPARATION",
+          "tip_committed_tokens": 0,
+          "tip_logical_step": 0,
+          "training_authorized": false
+        }
+      },
+      {
+        "case_id": "P04_complete_core_B8",
+        "construction": "SampledK2 repeat same approved task and four completion rows twice; distinct runtime group/slot IDs.",
+        "expected_binding_aliases": {
+          "focus_update": "u1",
+          "selected_tip": "C0"
+        },
+        "expected_view": {
+          "B": 8,
+          "C": 8,
+          "G4_proof_verified": false,
+          "G4_structure_verified": false,
+          "P": 1618,
+          "complete_core": true,
+          "focus_token_delta": 12974,
+          "original_stage": "complete_core",
+          "protocol": "t9cpu-t1a-static-view2048-v1",
+          "publication_durability_unassessed": true,
+          "reason": "COMPLETE_CORE_NEEDS_PREPARATION",
+          "restore_authorized": false,
+          "runtime_compatibility_unassessed": true,
+          "schema_version": 1,
+          "static_checks_complete": true,
+          "status": "NEEDS_PREPARATION",
+          "tip_committed_tokens": 0,
+          "tip_logical_step": 0,
+          "training_authorized": false
+        }
+      },
+      {
+        "case_id": "P05_scripted_short_EOS",
+        "construction": "ScriptedK1 C8 with EOS in every row, including row2 EOSat8; cap remains256. No model generation claim.",
+        "expected_binding_aliases": {
+          "focus_update": "u1",
+          "selected_tip": "C0"
+        },
+        "expected_view": {
+          "B": 4,
+          "C": 8,
+          "G4_proof_verified": false,
+          "G4_structure_verified": false,
+          "P": 1618,
+          "complete_core": true,
+          "focus_token_delta": 6487,
+          "original_stage": "complete_core",
+          "protocol": "t9cpu-t1a-static-view2048-v1",
+          "publication_durability_unassessed": true,
+          "reason": "COMPLETE_CORE_NEEDS_PREPARATION",
+          "restore_authorized": false,
+          "runtime_compatibility_unassessed": true,
+          "schema_version": 1,
+          "static_checks_complete": true,
+          "status": "NEEDS_PREPARATION",
+          "tip_committed_tokens": 0,
+          "tip_logical_step": 0,
+          "training_authorized": false
+        }
+      },
+      {
+        "case_id": "P06_prepared",
+        "construction": "R1 plus prepared P1 with opaque bounded snapshot+expectation refs; no intent/vector.",
+        "expected_binding_aliases": {
+          "focus_update": "u1",
+          "selected_tip": "C0"
+        },
+        "expected_view": {
+          "B": 4,
+          "C": 8,
+          "G4_proof_verified": false,
+          "G4_structure_verified": false,
+          "P": 1618,
+          "complete_core": true,
+          "focus_token_delta": 6487,
+          "original_stage": "prepared",
+          "protocol": "t9cpu-t1a-static-view2048-v1",
+          "publication_durability_unassessed": true,
+          "reason": "OPAQUE_G4_UNATTESTED",
+          "restore_authorized": false,
+          "runtime_compatibility_unassessed": true,
+          "schema_version": 1,
+          "static_checks_complete": true,
+          "status": "NEEDS_PROOF_T1B",
+          "tip_committed_tokens": 0,
+          "tip_logical_step": 0,
+          "training_authorized": false
+        }
+      },
+      {
+        "case_id": "P07_step_intent",
+        "construction": "P1 plus I1 and bounded vector bytes, hash-bound only.",
+        "expected_binding_aliases": {
+          "focus_update": "u1",
+          "selected_tip": "C0"
+        },
+        "expected_view": {
+          "B": 4,
+          "C": 8,
+          "G4_proof_verified": false,
+          "G4_structure_verified": false,
+          "P": 1618,
+          "complete_core": true,
+          "focus_token_delta": 6487,
+          "original_stage": "step_intent",
+          "protocol": "t9cpu-t1a-static-view2048-v1",
+          "publication_durability_unassessed": true,
+          "reason": "OPAQUE_G4_UNATTESTED",
+          "restore_authorized": false,
+          "runtime_compatibility_unassessed": true,
+          "schema_version": 1,
+          "static_checks_complete": true,
+          "status": "NEEDS_PROOF_T1B",
+          "tip_committed_tokens": 0,
+          "tip_logical_step": 0,
+          "training_authorized": false
+        }
+      },
+      {
+        "case_id": "P08_uncommitted_post",
+        "construction": "I1 plus valid stable step1 post C1, no commit; C1 is newer/higher but not adopted.",
+        "expected_binding_aliases": {
+          "focus_update": "u1",
+          "selected_tip": "C0"
+        },
+        "expected_view": {
+          "B": 4,
+          "C": 8,
+          "G4_proof_verified": false,
+          "G4_structure_verified": false,
+          "P": 1618,
+          "complete_core": true,
+          "focus_token_delta": 6487,
+          "original_stage": "uncommitted_post",
+          "protocol": "t9cpu-t1a-static-view2048-v1",
+          "publication_durability_unassessed": true,
+          "reason": "OPAQUE_G4_UNATTESTED",
+          "restore_authorized": false,
+          "runtime_compatibility_unassessed": true,
+          "schema_version": 1,
+          "static_checks_complete": true,
+          "status": "NEEDS_PROOF_T1B",
+          "tip_committed_tokens": 0,
+          "tip_logical_step": 0,
+          "training_authorized": false
+        }
+      },
+      {
+        "case_id": "P09_commit_before_ack",
+        "construction": "Add valid structural commit M1 pointing C1; lingering original intent does not cause replay.",
+        "expected_binding_aliases": {
+          "focus_update": "u1",
+          "selected_tip": "C1"
+        },
+        "expected_view": {
+          "B": 4,
+          "C": 8,
+          "G4_proof_verified": false,
+          "G4_structure_verified": false,
+          "P": 1618,
+          "complete_core": true,
+          "focus_token_delta": 6487,
+          "original_stage": "committed",
+          "protocol": "t9cpu-t1a-static-view2048-v1",
+          "publication_durability_unassessed": true,
+          "reason": "COMMITTED_CHAIN_UNATTESTED",
+          "restore_authorized": false,
+          "runtime_compatibility_unassessed": true,
+          "schema_version": 1,
+          "static_checks_complete": true,
+          "status": "NEEDS_PROOF_T1B",
+          "tip_committed_tokens": 6487,
+          "tip_logical_step": 1,
+          "training_authorized": false
+        }
+      },
+      {
+        "case_id": "P10_structural_terminal3",
+        "construction": "Three structural commits with same full prompt/row masks each time; focusu3. No fourth reservation.",
+        "expected_binding_aliases": {
+          "focus_update": "u3",
+          "selected_tip": "C3"
+        },
+        "expected_view": {
+          "B": 4,
+          "C": 8,
+          "G4_proof_verified": false,
+          "G4_structure_verified": false,
+          "P": 1618,
+          "complete_core": true,
+          "focus_token_delta": 6487,
+          "original_stage": "committed",
+          "protocol": "t9cpu-t1a-static-view2048-v1",
+          "publication_durability_unassessed": true,
+          "reason": "COMMITTED_CHAIN_UNATTESTED",
+          "restore_authorized": false,
+          "runtime_compatibility_unassessed": true,
+          "schema_version": 1,
+          "static_checks_complete": true,
+          "status": "NEEDS_PROOF_T1B",
+          "tip_committed_tokens": 19461,
+          "tip_logical_step": 3,
+          "training_authorized": false
+        }
+      },
+      {
+        "case_id": "P11_forged_opaque_vector",
+        "construction": "Use P07 graph but replace vector with nonempty self-consistent fabricated score/seal JSON and repin S0 refs. T1a NEVER blesses its G4 syntax/proof.",
+        "expected_binding_aliases": {
+          "focus_update": "u1",
+          "selected_tip": "C0"
+        },
+        "expected_view": {
+          "B": 4,
+          "C": 8,
+          "G4_proof_verified": false,
+          "G4_structure_verified": false,
+          "P": 1618,
+          "complete_core": true,
+          "focus_token_delta": 6487,
+          "original_stage": "step_intent",
+          "protocol": "t9cpu-t1a-static-view2048-v1",
+          "publication_durability_unassessed": true,
+          "reason": "OPAQUE_G4_UNATTESTED",
+          "restore_authorized": false,
+          "runtime_compatibility_unassessed": true,
+          "schema_version": 1,
+          "static_checks_complete": true,
+          "status": "NEEDS_PROOF_T1B",
+          "tip_committed_tokens": 0,
+          "tip_logical_step": 0,
+          "training_authorized": false
+        }
+      },
+      {
+        "case_id": "N00_corrupt_leaf",
+        "construction": "Corrupt a raw published leaf without updating its declared FileRef.",
+        "expected_binding_aliases": {
+          "focus_update": "u1",
+          "selected_tip": null
+        },
+        "expected_view": {
+          "B": null,
+          "C": null,
+          "G4_proof_verified": false,
+          "G4_structure_verified": false,
+          "P": null,
+          "complete_core": false,
+          "focus_token_delta": null,
+          "original_stage": "corrupt",
+          "protocol": "t9cpu-t1a-static-view2048-v1",
+          "publication_durability_unassessed": true,
+          "reason": "LEAF_IDENTITY",
+          "restore_authorized": false,
+          "runtime_compatibility_unassessed": true,
+          "schema_version": 1,
+          "static_checks_complete": false,
+          "status": "INTEGRITY_ERROR",
+          "tip_committed_tokens": null,
+          "tip_logical_step": null,
+          "training_authorized": false
+        }
+      },
+      {
+        "case_id": "N01_missing_published_leaf",
+        "construction": "Published R1 manifest references a missing own leaf; unlike P02 this is a broken published object.",
+        "expected_binding_aliases": {
+          "focus_update": "u1",
+          "selected_tip": null
+        },
+        "expected_view": {
+          "B": null,
+          "C": null,
+          "G4_proof_verified": false,
+          "G4_structure_verified": false,
+          "P": null,
+          "complete_core": false,
+          "focus_token_delta": null,
+          "original_stage": "corrupt",
+          "protocol": "t9cpu-t1a-static-view2048-v1",
+          "publication_durability_unassessed": true,
+          "reason": "LEAF_IDENTITY",
+          "restore_authorized": false,
+          "runtime_compatibility_unassessed": true,
+          "schema_version": 1,
+          "static_checks_complete": false,
+          "status": "INTEGRITY_ERROR",
+          "tip_committed_tokens": null,
+          "tip_logical_step": null,
+          "training_authorized": false
+        }
+      },
+      {
+        "case_id": "N02_wrong_link",
+        "construction": "Repin a well-typed link to an existing wrong-parent/run object; all raw identities correct.",
+        "expected_binding_aliases": {
+          "focus_update": "u1",
+          "selected_tip": null
+        },
+        "expected_view": {
+          "B": null,
+          "C": null,
+          "G4_proof_verified": false,
+          "G4_structure_verified": false,
+          "P": null,
+          "complete_core": false,
+          "focus_token_delta": null,
+          "original_stage": "corrupt",
+          "protocol": "t9cpu-t1a-static-view2048-v1",
+          "publication_durability_unassessed": true,
+          "reason": "GRAPH_LINK",
+          "restore_authorized": false,
+          "runtime_compatibility_unassessed": true,
+          "schema_version": 1,
+          "static_checks_complete": false,
+          "status": "INTEGRITY_ERROR",
+          "tip_committed_tokens": null,
+          "tip_logical_step": null,
+          "training_authorized": false
+        }
+      },
+      {
+        "case_id": "N03_dangling_link",
+        "construction": "Well-typed declared ObjectRef absent from supplied published inventory.",
+        "expected_binding_aliases": {
+          "focus_update": "u1",
+          "selected_tip": null
+        },
+        "expected_view": {
+          "B": null,
+          "C": null,
+          "G4_proof_verified": false,
+          "G4_structure_verified": false,
+          "P": null,
+          "complete_core": false,
+          "focus_token_delta": null,
+          "original_stage": "corrupt",
+          "protocol": "t9cpu-t1a-static-view2048-v1",
+          "publication_durability_unassessed": true,
+          "reason": "GRAPH_MISSING",
+          "restore_authorized": false,
+          "runtime_compatibility_unassessed": true,
+          "schema_version": 1,
+          "static_checks_complete": false,
+          "status": "INTEGRITY_ERROR",
+          "tip_committed_tokens": null,
+          "tip_logical_step": null,
+          "training_authorized": false
+        }
+      },
+      {
+        "case_id": "N04_cycle_like_identity",
+        "construction": "Attempt A->B->A with explicitly inconsistent content-addressed refs. Real exact hashes fail before cycle traversal. No fixed-point/collision claim.",
+        "expected_binding_aliases": {
+          "focus_update": "u1",
+          "selected_tip": null
+        },
+        "expected_view": {
+          "B": null,
+          "C": null,
+          "G4_proof_verified": false,
+          "G4_structure_verified": false,
+          "P": null,
+          "complete_core": false,
+          "focus_token_delta": null,
+          "original_stage": "corrupt",
+          "protocol": "t9cpu-t1a-static-view2048-v1",
+          "publication_durability_unassessed": true,
+          "reason": "NODE_IDENTITY",
+          "restore_authorized": false,
+          "runtime_compatibility_unassessed": true,
+          "schema_version": 1,
+          "static_checks_complete": false,
+          "status": "INTEGRITY_ERROR",
+          "tip_committed_tokens": null,
+          "tip_logical_step": null,
+          "training_authorized": false
+        }
+      },
+      {
+        "case_id": "N05_conflicting_commits",
+        "construction": "Two distinct fully hash-bound structural commits from same parent/update to different valid-shape posts; use C0syntactic tensor alternatives, no numerical trajectory claim.",
+        "expected_binding_aliases": {
+          "focus_update": "u1",
+          "selected_tip": null
+        },
+        "expected_view": {
+          "B": null,
+          "C": null,
+          "G4_proof_verified": false,
+          "G4_structure_verified": false,
+          "P": null,
+          "complete_core": false,
+          "focus_token_delta": null,
+          "original_stage": "corrupt",
+          "protocol": "t9cpu-t1a-static-view2048-v1",
+          "publication_durability_unassessed": true,
+          "reason": "COMMIT_CONFLICT",
+          "restore_authorized": false,
+          "runtime_compatibility_unassessed": true,
+          "schema_version": 1,
+          "static_checks_complete": false,
+          "status": "INTEGRITY_ERROR",
+          "tip_committed_tokens": null,
+          "tip_logical_step": null,
+          "training_authorized": false
+        }
+      },
+      {
+        "case_id": "N06_wrong_post_cursor_phase",
+        "construction": "Repin stable post checkpoint with reserved or advanced rollout/private counters; expected cursor is independently derived.",
+        "expected_binding_aliases": {
+          "focus_update": "u1",
+          "selected_tip": null
+        },
+        "expected_view": {
+          "B": null,
+          "C": null,
+          "G4_proof_verified": false,
+          "G4_structure_verified": false,
+          "P": null,
+          "complete_core": false,
+          "focus_token_delta": null,
+          "original_stage": "corrupt",
+          "protocol": "t9cpu-t1a-static-view2048-v1",
+          "publication_durability_unassessed": true,
+          "reason": "CHECKPOINT_SEMANTICS",
+          "restore_authorized": false,
+          "runtime_compatibility_unassessed": true,
+          "schema_version": 1,
+          "static_checks_complete": false,
+          "status": "INTEGRITY_ERROR",
+          "tip_committed_tokens": null,
+          "tip_logical_step": null,
+          "training_authorized": false
+        }
+      },
+      {
+        "case_id": "N07_wrong_prompt_binding",
+        "construction": "Valid byte geometry but active prompt IDs do not equal exact trusted approved prompt; repin raw data.",
+        "expected_binding_aliases": {
+          "focus_update": "u1",
+          "selected_tip": null
+        },
+        "expected_view": {
+          "B": null,
+          "C": null,
+          "G4_proof_verified": false,
+          "G4_structure_verified": false,
+          "P": null,
+          "complete_core": false,
+          "focus_token_delta": null,
+          "original_stage": "corrupt",
+          "protocol": "t9cpu-t1a-static-view2048-v1",
+          "publication_durability_unassessed": true,
+          "reason": "ORIGINAL_BINDING",
+          "restore_authorized": false,
+          "runtime_compatibility_unassessed": true,
+          "schema_version": 1,
+          "static_checks_complete": false,
+          "status": "INTEGRITY_ERROR",
+          "tip_committed_tokens": null,
+          "tip_logical_step": null,
+          "training_authorized": false
+        }
+      },
+      {
+        "case_id": "N08_wrong_completion_binding",
+        "construction": "Repin raw_ascii/truncated/generated_length differing from validated original IDs/masks.",
+        "expected_binding_aliases": {
+          "focus_update": "u1",
+          "selected_tip": null
+        },
+        "expected_view": {
+          "B": null,
+          "C": null,
+          "G4_proof_verified": false,
+          "G4_structure_verified": false,
+          "P": null,
+          "complete_core": false,
+          "focus_token_delta": null,
+          "original_stage": "corrupt",
+          "protocol": "t9cpu-t1a-static-view2048-v1",
+          "publication_durability_unassessed": true,
+          "reason": "ORIGINAL_BINDING",
+          "restore_authorized": false,
+          "runtime_compatibility_unassessed": true,
+          "schema_version": 1,
+          "static_checks_complete": false,
+          "status": "INTEGRITY_ERROR",
+          "tip_committed_tokens": null,
+          "tip_logical_step": null,
+          "training_authorized": false
+        }
+      },
+      {
+        "case_id": "N09_future_core_field",
+        "construction": "Add g4_snapshot_sha256 or nested future/batch-dependent field to closed core/leaf schema, repin raw IDs.",
+        "expected_binding_aliases": {
+          "focus_update": "u1",
+          "selected_tip": null
+        },
+        "expected_view": {
+          "B": null,
+          "C": null,
+          "G4_proof_verified": false,
+          "G4_structure_verified": false,
+          "P": null,
+          "complete_core": false,
+          "focus_token_delta": null,
+          "original_stage": "corrupt",
+          "protocol": "t9cpu-t1a-static-view2048-v1",
+          "publication_durability_unassessed": true,
+          "reason": "NODE_SCHEMA",
+          "restore_authorized": false,
+          "runtime_compatibility_unassessed": true,
+          "schema_version": 1,
+          "static_checks_complete": false,
+          "status": "INTEGRITY_ERROR",
+          "tip_committed_tokens": null,
+          "tip_logical_step": null,
+          "training_authorized": false
+        }
+      },
+      {
+        "case_id": "N10_foreign_full_profile",
+        "construction": "Same normative mode/K profile but actual config external source/runtime claims differ from trusted context; repin file/manifests.",
+        "expected_binding_aliases": {
+          "focus_update": "u1",
+          "selected_tip": null
+        },
+        "expected_view": {
+          "B": null,
+          "C": null,
+          "G4_proof_verified": false,
+          "G4_structure_verified": false,
+          "P": null,
+          "complete_core": false,
+          "focus_token_delta": null,
+          "original_stage": "corrupt",
+          "protocol": "t9cpu-t1a-static-view2048-v1",
+          "publication_durability_unassessed": true,
+          "reason": "CHECKPOINT_SEMANTICS",
+          "restore_authorized": false,
+          "runtime_compatibility_unassessed": true,
+          "schema_version": 1,
+          "static_checks_complete": false,
+          "status": "INTEGRITY_ERROR",
+          "tip_committed_tokens": null,
+          "tip_logical_step": null,
+          "training_authorized": false
+        }
+      },
+      {
+        "case_id": "N11_mask_geometry",
+        "construction": "Repin invalid EOS/mask/padding or token/stat layout including masked nonzero stats.",
+        "expected_binding_aliases": {
+          "focus_update": "u1",
+          "selected_tip": null
+        },
+        "expected_view": {
+          "B": null,
+          "C": null,
+          "G4_proof_verified": false,
+          "G4_structure_verified": false,
+          "P": null,
+          "complete_core": false,
+          "focus_token_delta": null,
+          "original_stage": "corrupt",
+          "protocol": "t9cpu-t1a-static-view2048-v1",
+          "publication_durability_unassessed": true,
+          "reason": "TENSOR_SEMANTICS",
+          "restore_authorized": false,
+          "runtime_compatibility_unassessed": true,
+          "schema_version": 1,
+          "static_checks_complete": false,
+          "status": "INTEGRITY_ERROR",
+          "tip_committed_tokens": null,
+          "tip_logical_step": null,
+          "training_authorized": false
+        }
+      }
+    ],
+    "important_nonreuse": "B1raw prompt recipes vary row text/leftpadding and are not automatically valid same-task G4group fixtures. Re-encode the already approved full prompt identically; no new physics/task groups.",
+    "opaque_G4_fixture_policy": "May use bounded literal opaque payload controls expressly not validated as accepted G4models, or exact historical payload bytes; never fabricate an attested G4proof. T1a output remains NEEDS_PROOF_T1B and false structure/proof authority. Actualcore fixture semantics belongs T1b.",
+    "oracle_independence": "Independent stdlib writer manually implements frozen canonical/domain/hash formulas and literal links; no T1producer import/calls, no actualcore/model/SQLite. Cross-check accepted B1/B2known hashes. Hand-authored literal expected views above define classification, not product outputs. Independently compute all actual refs and expected bindings before code.",
+    "positive_sources": "Existing accepted excluded C1PublicTask public-task.json/full1618 prompt; accepted C0tiny base/adapter/optimizer/scheduler bytes as syntax only; B1independent fourconfig/tokenizer references; B2independent scalar/RNG schema and context hashes. Never import product fixture constructors or B2test bundle helper into oracle.",
+    "raw_fixture_state": "NOT materialized by this design task; independent SCI author must freeze raw inventory/context/expected full view+binding files before source approval. No aliases or producer-derived expectations remain in final fixturebundle.",
+    "row_recipe": "Use independent literal ASCII alphabet codepoints9,10,13,32..126 +3. Repeat exact same approved full prompt in each group. Sampled completion rows literal existing B1[39,1,0,0,0,0,0,0]/[0,2,40,1,0,0,0,0]/[41,0,2,42,43,44,45,46]/[1,0,0,0,0,0,0,0]; active lengths2/4/8/1. Scripted row2 uses lastEOS1 instead46, preserving length8. Stats deterministic finite binary fractions with maskedzero. No physical questions/answers generated; candidates are byte controls, no expected grader score."
+  },
+  "geometry_and_phase": {
+    "C": "Exact maximum active generated_length from closed completions metadata1..modecap; construct explicit B1 context and prove original IDs/masks/termination/text match every slot. NoEOS only at8sampled/256scripted. Active PAD0/UNK2 preserved, postEOS onlyPAD0 inactive.",
+    "P": "Compute exact ASCII char-token length from trusted complete prompt bytes, P=max across B, <=2048. Never derive cap from untrusted tensor shape or shorten render. Initial fixture repeats one known task so every prompt is identical/full1618.",
+    "RNG_limit": "Static bindings only. C0borrowed arrays may be identical across fixture phases; no native draw/trajectory/restoration claim. Future native generation consumption/replay stays T2/C3 gate.",
+    "delta": "sum original active prompt/completion mask positions inclEOS/PAD/UNK, not text bytes. Literal B4 fixture P1618 and active lengths[2,4,8,1] =>6487; mirrored B8=>12974.",
+    "reserved": "Only full six-leaf core supports reserved_s0..2; parent selection/global/private/optimizer/scheduler/tokens unchanged, rollout/provider logical complete-batch count advances1 evenK2. Incomplete intent/prefix=>STOP, not reserved. Pre-generation RNG/cursor stable_s; post-rollout reserved_s. No invented sampler Generator.",
+    "stable": "Derive stable_s expected cursor from trusted genesis0 and already validated unique commits; committed total from prior original masks. Never copy post cursor to create expectation. Stable3 terminal; no fourth original."
+  },
+  "hash_projections": {
+    "context": "SHA256(t9cpu-t1a-context2048-v1+NUL+canonical explicitcontext whitelist protocol/run_id/expected_genesis_ref/fullB1profile projection/approved_public_input raw-byte refs+exact prompt+contract refs/schedule/focusindex/fixedlimits). No physical path/status/time.",
+    "inventory": "SHA256(t9cpu-t1a-inventory2048-v1+NUL+canonical published sorted(kind,manifestObjectRef,sorted(name,actualrawFileRef)) plus intent actualFileRef|null and sorted partial flatname/actualFileRef)). Hash immutable bytes once; no loader callbacks.",
+    "node": "Unchanged S0v2 domains/raw bytes. Accepted B1/B2 context/tensor/policy domains unchanged. Never hash own binding digest/result or future prepared/commit into core.",
+    "view": "SHA256(t9cpu-t1a-view2048-v1+NUL+canonical exact closed literal view)."
+  },
+  "input_sha256": {
+    "artifacts/t9-cpu-recovery/b1-implementation/handoff.json": "be1057352da46b9cf60bab6806aa62ea452025d19aebda9c58d05baf29d21a83",
+    "artifacts/t9-cpu-recovery/b2-implementation/handoff.json": "1783478a27b5f40d93fa2646b5e268b4910840a6e5773a02a8dfd6222463ab48",
+    "results/reviews/t9_cpu_b1_acceptance.json": "0456a72d5a8f3166d35ae9d757f98d13de350e22cdd4f6915e2b4c02eb096d01",
+    "results/reviews/t9_cpu_b2_acceptance.json": "02f0f66bed95cf8b24e343c694d534b0efab3e8555ad5a5a0c3bed0d3784b3df",
+    "results/reviews/t9_cpu_c1_native_v4_acceptance.json": "85c28247caf362d6815209b462b91c6639db76ba784998cb9867b2e6fad7c0e9",
+    "results/reviews/t9_cpu_s0_acceptance.json": "2af4a2b0ecdd63ce5c28ba950ebe139862ac0f6ec85ea52f54a17f840cbfd188",
+    "results/reviews/t9_cpu_t1_transaction_design_science_review_v2.json": "3c9be909b0181fcae3a5e22d6457dd23c19d40e97e06225d4f0759b86ec41113",
+    "results/reviews/t9_cpu_t1_transaction_design_v2.json": "f75c1587757c230f5bfb51324fdfe6fbf3794d6bdf6527ae36d28864b54adbf5",
+    "tools/t9_cpu_recovery/checkpoint_bytes_2048.py": "5e9fab93f366a48417f592f4388c7d7bd6e7c1d9e09f208525c22146cb2555f0",
+    "tools/t9_cpu_recovery/contracts.py": "d5de3feffcb97a5d1d67923f9863e0cea84cbcfd61b6f6275934983142e68296",
+    "tools/t9_cpu_recovery/profile_2048.py": "f3b007a0be26155bad93d5eba160ed4524723148cc4091a01051ddb15d96f677",
+    "tools/t9_cpu_recovery/state_bytes_2048.py": "2ac33ee3e6f79833ec12a74a7ce0613d7594010e5fb0542a00a0f7371729efce",
+    "tools/t9_cpu_recovery/token_bytes_2048.py": "46d7c6caf91569afa4a9111ac56d92e62500e86044ec44e7ff11853d68aa363e"
+  },
+  "inventory_schema": {
+    "generation_intent": "Exact T1v2 declared generation-intent-v1 fields and separate pre_generation_rng_ref bytes; no future core/G4/batch hashes. Context-correlated logical identifiers.",
+    "leaves": "Strict sorted immutable tuple of(name,bytes), closed exact S0 role filename set. Byte-snapshot before validation. No paths/IO loaders or callbacks.",
+    "partial_artifacts": "Bounded immutable flat-name/raw-byte pairs outside published node table. No manifest publication claim, no authority; only diagnose incomplete original.",
+    "publication_limit": "Caller supplied bytes/declared publication membership do not establish fsync/custody; all T1a outputs publication_durability_unassessed=true.",
+    "published_node_fields": [
+      "kind",
+      "manifest_ref",
+      "manifest_raw",
+      "leaves"
+    ]
+  },
+  "limits": {
+    "clock_rule": "Check between bounded hash/parse/accepted-validator stages; no globalRLIMIT, hardfsync/CPUisolation or cancellation claim. Fail unavailable with no selected refs on exhaustion.",
+    "cooperative_wall_seconds_max": 10,
+    "existing_B1_B2_bounds": "Unchanged; this first inspector has stricter aggregate input budget only, no old-context/profile widening.",
+    "fixture_bundle_bytes_max": 8388608,
+    "fixture_cases_exact": 24,
+    "fixture_file_count_max": 512,
+    "graph_depth_max": 32,
+    "inspector_logical_input_bytes_max": 16777216,
+    "operations_max": 1000000,
+    "published_nodes_max": 64
+  },
+  "logical_ID_derivation": {
+    "problem": "Exact previously approved opaque example_id from task bytes; no slotcategory/expectedscore component.",
+    "request": "update_id+.r+decimal0..B-1",
+    "run_id": "Fixed t1a-fixture-v1 across cases; case_id is PRIVATE fixture inventory only, never hashed into public task/prompt/score identity.",
+    "runtime_group": "update_id+.g+decimal0..K-1",
+    "sample": "update_id+.s+decimal0..B-1",
+    "slot": "update_id+.p+decimal0..B-1",
+    "update": "run_id+.u+decimal1..3"
+  },
+  "new_original_schemas": "Exact T1v2 schema3 tasks/completions/rng-boundaries/selection-boundaries fields, plus S0v2 control whitelists unchanged. No own/future/batch-dependent packet/hash/expected.identity_json in core or its leaves; extra fields anywhere known reject.",
+  "proposed_source_scope": [
+    "tools/t9_cpu_recovery/transaction_contracts_2048.py",
+    "tools/t9_cpu_recovery/transaction_inspect_2048.py"
+  ],
+  "proposed_test_scope": [
+    "tests/test_t9_cpu_transaction_contracts_2048.py",
+    "tests/test_t9_cpu_transaction_inspect_2048.py"
+  ],
+  "protocol": "t9cpu-t1a-fixture-schema-proposal-v1",
+  "result_schema": {
+    "StaticBindings2048_fields": [
+      "protocol",
+      "context_sha256",
+      "inventory_sha256",
+      "view_sha256",
+      "visited_object_refs",
+      "selected_tip_ref",
+      "selected_commit_ref",
+      "focus_core_ref",
+      "focus_prepared_ref",
+      "focus_intent_ref"
+    ],
+    "StaticView2048": [
+      "schema_version",
+      "protocol",
+      "status",
+      "reason",
+      "original_stage",
+      "tip_logical_step",
+      "tip_committed_tokens",
+      "B",
+      "P",
+      "C",
+      "focus_token_delta",
+      "complete_core",
+      "static_checks_complete",
+      "G4_structure_verified",
+      "G4_proof_verified",
+      "restore_authorized",
+      "training_authorized",
+      "runtime_compatibility_unassessed",
+      "publication_durability_unassessed"
+    ],
+    "bindings_rules": "Exact closed object. Sorted(kind,ObjectRef) list, strict declared nullable refs; errors have no selected refs/visited claim. Hashes bind inspection inputs/view only and never confer authority. SCI independent bundle must replace aliases with literal actual refs and freeze FULL canonical expected outputs before code.",
+    "field_rules": "All fields required exactly. Fixed protocol/version and authority flags as literal case views. Nullable B/P/C/token delta/steps only where explicitly null in expected view. No reward ticks/floats/vector/raw response, no opaque capability.",
+    "reasons": [
+      "NO_ACTIVE_ORIGINAL",
+      "NO_COMPLETE_CORE",
+      "COMPLETE_CORE_NEEDS_PREPARATION",
+      "OPAQUE_G4_UNATTESTED",
+      "COMMITTED_CHAIN_UNATTESTED",
+      "LEAF_IDENTITY",
+      "NODE_IDENTITY",
+      "NODE_SCHEMA",
+      "GRAPH_MISSING",
+      "GRAPH_LINK",
+      "COMMIT_CONFLICT",
+      "CHECKPOINT_SEMANTICS",
+      "ORIGINAL_BINDING",
+      "TENSOR_SEMANTICS",
+      "BUDGET_EXHAUSTED"
+    ],
+    "status": [
+      "STATIC_TIP",
+      "STOP_INCOMPLETE_GENERATION",
+      "NEEDS_PREPARATION",
+      "NEEDS_PROOF_T1B",
+      "INTEGRITY_ERROR",
+      "UNAVAILABLE"
+    ]
+  },
+  "schema_version": 1,
+  "stage_choice": {
+    "T1a": "Pure stdlib byte/context/schema/originals/B1B2/S0 graph inspector. No filesystem opening, core/native/SQLite imports, DB/format/judge workers, proof capabilities or permits.",
+    "T1b": "Later separately approved actual build_snapshot+accepted read-only resume, G4 packet/proof semantics and private process-local permit authority. No duplicated G4 runtime serializer or hand-written seal authority in T1a.",
+    "opaque_G4": "Prepared snapshot/expectation/vector leaves are nonempty bounded exact rawFileRefs plus declared S0 node links. T1a does not inspect ticks or reproduce model_bytes/build_snapshot. Even a repinned forged vector yields NEEDS_PROOF_T1B with all authority false. T1b must reject it. Missing/corrupt raw bytes still fail ordinary S0 integrity.",
+    "static_checks_complete": "Only the checks explicitly listed for T1a completed; never a claim of complete T1v2/G4/native/restore verification."
+  },
+  "status": "design_only_for_PM_SCI_schema_and_independent_fixture_gate_no_source_approval",
+  "strict_primitives": {
+    "JSON": "Accepted canonical ASCII sorted compact allow_nanFalse; duplicate/escaped duplicate keys, noncanonical raw and nonfinite reject for known new/control records. Opaque G4 bytes are NOT silently treated as schema-valid JSON.",
+    "hashes": "Exact lower64hex strings; raw SHA and ObjectRef domain ID distinct.",
+    "integers": "Exact int, never bool/float; bounded per S0/B1/B2 and limits.",
+    "known_payloads": "Full task/contract subobjects are closed by exact comparison to trusted canonical prevalidated bytes; FormatRequest schema exact version1/request_id/problem_id/group_id/sample_id/answer_contract with strict typed IDs+literal trusted contract.",
+    "refs": "Exact{bytes,sha256} or{bytes,sha256,object_id}; positive exact bytes; no null/extra except explicitly nullable output/contexts."
+  }
+}

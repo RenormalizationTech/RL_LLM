@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "decision": "requirements_clear_no_scientific_blocker_concrete_design_gate_remains",
+  "requirements_sha256": "2364df3ffb2ba7fc6353750776447be219e3e8f91ad942c3563e78e63308c772",
+  "blockers": [],
+  "accepted_semantics": [
+    "Atomic immutable full original B=K*G snapshot before any format/judge work; all original ordered slots retained, including duplicates and constant groups.",
+    "Every zero and replay must bind original raw completion/task/contract/identity. Invalid format gives zero only through shared format policy; unavailable never becomes zero; no reference/oracle fallback.",
+    "Separate batch DB preserves G2/G3 schemas. Cross-DB recovery associates an already committed immutable G2 success idempotently without resending; no distributed exactly-once claim.",
+    "Global cache-only does not create/register/claim/recover/associate/seal in either database or call transport. Only an existing coherently sealed complete vector may be returned; individual cached hits cannot complete an unsealed batch.",
+    "Strict ticks0..4, no partial numeric vector, atomic coherent seal; Trainer/checkpoint/data advancement remains outside G4."
+  ],
+  "concrete_design_obligations": [
+    "Separate current per-slot original binding from shared request-cache proof: winning cached attempt may belong to another raw prefix/slot/parent. Match exact public request fingerprint/spec while independently binding each current slot.",
+    "Validate contiguous complete G groups and same underlying public task per group; do not confuse runtime group identity with dataset leakage groups.",
+    "All fresh G1 validation/subprocess work stays outside SQLite write transactions; seal commits only cheap immutable binding/fence/state checks with compare-and-set.",
+    "Crash-test snapshot-to-G2-parent and G2-success-to-association gaps; uncertainty remains subject to G2 stop/budget policy and does not authorize replacement rollouts.",
+    "Cache-only must check the global mode before constructors or recovery helpers can auto-create/write; revalidate sealed provenance and fail closed on corruption. Test SQL/main/WAL logical immutability; document any SQLite shared-memory read-mark bookkeeping separately from application writes.",
+    "Explicit bounded snapshot raw capacity must exceed32768 so raw32769 can be preserved and correctly assigned format-policy zero; never truncate original bytes."
+  ],
+  "scope": "Requirements review only, no implementation authorization or G4 acceptance. Concrete API/schema/transaction design still requires review.",
+  "pins": {
+    "results/reviews/t8a2_g4_pm_requirements.json": "2364df3ffb2ba7fc6353750776447be219e3e8f91ad942c3563e78e63308c772"
+  },
+  "activity": {
+    "inference": false,
+    "model_loading": false,
+    "GPU_calls": false,
+    "production_views_opened": false,
+    "physics_generation": false,
+    "worker_source_edits": false,
+    "model_probe_rerun": false
+  }
+}

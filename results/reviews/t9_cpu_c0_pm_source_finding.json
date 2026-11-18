@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "C0-PM-P1",
+  "decision": "revise source before original native execution",
+  "finding": "torch.equal floating numeric equality does not distinguish signed zero, insufficient to substantiate bytewise frozen/native-roundtrip claims",
+  "original_sources_sha256": {
+    "results/reviews/probe_t9_cpu_native_layouts.py": "31dc5746ec98fa36ec14dda7337c6dfea9ac05015dfa0b1cc2f44c9325261e4e",
+    "results/reviews/run_t9_cpu_native_layouts.py": "3fa0fa3e3cf0c456fe11377d9e78617cef77250b08bc65e76d371e640e8b96ad"
+  },
+  "revised_sources_sha256": {
+    "results/reviews/probe_t9_cpu_native_layouts_v2.py": "9931a56d2ac5b0e991b5ff9c35a4f8e741fa0447562c40a5c3b1f03fdfd717ec",
+    "results/reviews/run_t9_cpu_native_layouts_v2.py": "62ac963ec631eed8d5ed8afad3fdd69d30227a7a5a38a09bc09504e03ee3e3d9"
+  },
+  "change": "Native tensor comparison first asserts CPU and same dtype/shape, then compares contiguous flattened uint8 views. Scalar and tied-alias clone cases retained. Supervisor sole change points to v2 child. Original scripts/candidate/test evidence untouched.",
+  "native_execution": false,
+  "runtime_or_seed_retry": false,
+  "revised_source_review_required": true
+}

@@ -1,0 +1,27 @@
+{
+  "blockers": [],
+  "decision": "verify_C1_v4_post_quarantine_restored_inventory_and_byte_consumer",
+  "references_sha256": {
+    "results/reviews/t9_cpu_c1_native_v4_pm_audit.json": "524945b8a36e14da772315e78844619276d3ea75c12ebd59eade5d9d0e9f85d1",
+    "results/reviews/t9_cpu_c1_native_v4_science_acceptance.json": "d8b102ec5cfcb70e5986b33dbfae10e4d3225d7a9a0e26be25f56aaa8ec4159d",
+    "results/reviews/t9_cpu_c1_v4_audit_bookkeeping_quarantine_pm.json": "bdd2d6537254997f6f52c6c6d7be42fc0cdd39142685ac96de1a4ccb3e029c67",
+    "results/reviews/t9_cpu_c1_v4_science_SQLite_hygiene_incident.json": "871ec1e33c5ca8f73c67ff4ebc0015a2692096ef93ba8f275aa87a1280889dab",
+    "tools/t9_cpu_recovery/run_c1_trainer_probe.py": "58c347f328150fe2567ceec0ea4cb973dfa20f325f393a5b1138ca624fda7a6b"
+  },
+  "reviewed_utc": "2026-11-18T10:47:43.453466+00:00",
+  "schema_version": 1,
+  "scope": "Disposition addendum only. Historical narrow two-step CPU compatibility acceptance remains unchanged; no recovery/real-policy/GPU/HF qualification. Incident-time false current inventory statement remains historically true.",
+  "verification": {
+    "SQLite_connections_opened_in_this_addendum": 0,
+    "all_original_refs_unchanged": true,
+    "current_exact_prefix_pure_byte_consumer": "passed",
+    "exact_original_file_inventory": 108,
+    "independently_captured_identity_exit_clock_used": true,
+    "native_rerun_or_native_core_imports": false,
+    "no_original_DB_connection_remains": true,
+    "original_acceptance_bytes_unchanged": true,
+    "original_incident_preserved_unchanged": true,
+    "reviewer_moved_or_deleted_files": false,
+    "two_quarantined_sidecars_same_inode_mtime_and_bytes": true
+  }
+}

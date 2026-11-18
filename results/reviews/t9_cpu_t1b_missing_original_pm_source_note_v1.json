@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "status": "PM_source_readback_only_not_T1b_grant",
+  "created_utc": "2026-11-18T11:38:56.589046+00:00",
+  "input_sha256": {
+    "src/cmt_rl/reward_ledger.py": "8fec20ae0514f49a449af22737874cfdecb892fa945a27442b160b3685388b6a",
+    "src/cmt_rl/reward_ledger_contracts.py": "8c248f16bbc4914fefcc0085593b360bcdf30ebf4b9b3ff32bc46e2fba8c4e2c",
+    "src/cmt_rl/reward_ledger_store.py": "03613af7b947dcb9a0217ade7d32e5bf1e548641115cd5a556c709cd06a8dfe9",
+    "results/reviews/t9_cpu_t1_transaction_design_v2.json": "f75c1587757c230f5bfb51324fdfe6fbf3794d6bdf6527ae36d28864b54adbf5",
+    "results/reviews/t9_cpu_t1_stage_and_custody_science_addendum_v1.json": "0a4f45ba842a36bffab2178358e7efa4f5e4dd1f40a5425cff8b542c29273c0e"
+  },
+  "observed_public_API": {
+    "RewardLedger.open": "global_cache_only=True returns store=None for absent main DB, otherwise accepted open_read_only. Never create.",
+    "RewardLedger.status": "Calls _load(expectation), validates existing snapshot/expectation and _check_packet before diagnostics. Missing yields UpdateDiagnostics(state=missing); actual mismatch raises RewardIntegrityError. No string-matching exceptions or raw SQL needed to distinguish absent update.",
+    "RewardLedger.load_original": "Absent original and corrupt/mismatched existing original can both raise RewardIntegrityError. Never blanket-catch this as WAIT.",
+    "RewardLedger.resume": "Use transport=None and exact reconstructed expectation. Missing returns PendingRewards; existing seal validates original association/cardinality/content before worker/cache validation. Read-only unsealed returns PendingRewards, never seals/registers.",
+    "race_note": "A status missing result can conservatively WAIT. After status existing, missing original/any integrity error must stop as integrity/custody change, never be recast as absence. No claim public API alone makes filesystem custody immutable."
+  },
+  "proposed_future_sequence": [
+    "Validate bounded external custody/path namespace outside all immutable evidence prefixes and accepted code/runtime pins.",
+    "Rebuild actual snapshot and expectation from all validated core original bytes using accepted actual serializers.",
+    "Open accepted readonly ledger and call status to classify actual absence. Existing original must match exact rebuilt original bytes via load_original.",
+    "Call resume transport=None; PendingRewards nonnumeric WAIT. RewardIntegrityError fail closed. Compare returned actual canonical CompleteRewardVector bytes to declared immutable vector only after actual proof.",
+    "Recheck current tip/custody/deadline under issuer lock before issuing/consuming any process-local one-use permit."
+  ],
+  "activity": {
+    "code_edits": false,
+    "core_imports_or_calls": false,
+    "SQL_connections": false,
+    "format_workers": false,
+    "native_or_GPU": false
+  },
+  "limitations": [
+    "Source reading only; no integration or proof authority.",
+    "SQLite read-only may produce sidecars; use managed custody and never connect completed immutable evidence originals.",
+    "No new T1a requirements or scope changes."
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "GPU_authorized": false,
+  "constraints": [
+    "Implement exact closed new2048 contexts/protocols and four literal mode/K profiles; keep old1024 sources/tests/environment unchanged.",
+    "Reuse pinned low-level parser/scalar mechanics only, no synthetic-role or old-context widening.",
+    "No native or core imports, no database/transport/model calls, no runtime restore authority.",
+    "Literal boundary/EOS/mask/offset/shape/vocabulary/finite-value and cross-version fixtures; independently prepared SCI fixtures before acceptance.",
+    "Do this only after freezing C1 handoff4 and handing it to SCI; distinct new files have separate ownership.",
+    "B2 state/checkpoint, transaction and native stages need later source approvals."
+  ],
+  "decision": "approve_B1_profile2048_and_token_bytes_source_only",
+  "input_sha256": {
+    "results/reviews/t9_cpu_c2_c3_extension_design_science_review_v2.json": "c8fd0fa1f835b38e0d040c6cf1b2e9e52dd74857dbe68348b34a14798b9cb6b8",
+    "results/reviews/t9_cpu_c2_c3_extension_design_v2.json": "5470e39c04517567d02f3f5b958d8aed899888575e3412fca4e2e5ce15a4314d",
+    "results/reviews/t9_cpu_c2_c3_pm_design_review_v1.json": "705f430451a00e920ac83283ad937d11b6dcbf9da1fef77f56e12bf647c1ac63"
+  },
+  "native_execution_authorized": false,
+  "new_sources": [
+    "tools/t9_cpu_recovery/profile_2048.py",
+    "tools/t9_cpu_recovery/token_bytes_2048.py"
+  ],
+  "new_tests": [
+    "tests/test_t9_cpu_profile_2048.py",
+    "tests/test_t9_cpu_token_bytes_2048.py"
+  ],
+  "schema_version": 1,
+  "user_response_required": false
+}

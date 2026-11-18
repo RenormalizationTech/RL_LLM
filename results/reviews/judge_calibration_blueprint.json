@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "protocol": "cmt-judge-calibration-blueprint-v1",
+  "status": "design proposal only; no fixtures generated, no data views opened, no calibration authorized",
+  "rubric_pin": {
+    "path": "results/reviews/judge_rubric_proposal.json",
+    "sha256": "8f12b81800205df62983f69984dc5a2a08d22fbb795d3cfa1e218bf6df5ad138",
+    "version": "final-only-component-rubric-proposal-v1"
+  },
+  "data_boundary": {
+    "content_sha256": "bd58dc2e2a271e0c793062cd0f585700eeed3032a3b7f7b24ec6ebe4f89cd7ab",
+    "roles": {
+      "judge_rubric_tuning": {
+        "p1": 20,
+        "sw": 20,
+        "normal_order": 10
+      },
+      "judge_acceptance": {
+        "p1": 20,
+        "sw": 20,
+        "normal_order": 10
+      }
+    },
+    "groups_per_role": 50,
+    "permitted_future_access": "Only explicitly selected role-specific public/private pair inside independent fixture/annotation builder; judge transport receives public problem and exact final only. No train, model_selection, parameter_test or structural_test access.",
+    "current_activity": "Metadata/design only; no production public/private rows opened. Existing software-probe outcomes cannot count toward ML calibration acceptance."
+  },
+  "fixed_design": {
+    "per_role": {
+      "base_cases_per_group": 4,
+      "base_cases": 200,
+      "graded_panel_cases": 20,
+      "unique_final_cases": 220,
+      "additional_fresh_replicates": 40,
+      "total_judge_observations": 260
+    },
+    "both_roles_maximum_observations": 520,
+    "base_slots": [
+      "exact correct",
+      "equivalent correct",
+      "critical incorrect",
+      "noncritical partial or explicitly marked incorrect fallback"
+    ],
+    "primary_binary_balance_per_role": {
+      "correct_cases": 100,
+      "incorrect_cases": 100
+    },
+    "graded_panel": {
+      "p1_score_0_75": 10,
+      "sw_score_0_25": 5,
+      "sw_score_0_5": 5
+    },
+    "replicates": "Choose 10 groups per role by deterministic hash: 4 P1, 4 SW, 2 normal. Repeat all four base slots once as fresh observations: 40 additional observations. No third attempt or replacement.",
+    "denominators": "Primary binary metrics use 200 base cases only. Graded-panel metrics use 20 prespecified panel cases. Repeatability uses 40 original/repeat pairs. Report all 220 unique cases additionally without using that aggregate to conceal primary failures."
+  },
+  "family_reachability": {
+    "p1": "Only 0,0.75,1; 0.75 requires nonzero e2 and nonzero e1. Zero-e2 tasks use 0/1. Never manufacture 0.25 or 0.5.",
+    "sw": "Count nonzero independent A2 entries, off-diagonal pair once. 0.25 requires at least three essential entries and exactly one retained exact entry (fraction<=1/3); 0.5 requires a nonempty proper exact subset with fraction>1/3. 0.75 requires all essential entries exact and a nonzero A1 secondary component available for same-sign magnitude error. A0 is fixed identity.",
+    "normal_order": "Compute essential slots by subtracting merged commuting baseline coefficient-by-coefficient. Apply fraction rule only to nonzero essential components. 0.75 needs a nonzero secondary component. No-core tasks are binary. Expected-zero slots never earn partial credit.",
+    "hp": "Not in these primary groups; demonstrations only, excluded from sample counts."
+  },
+  "deterministic_fixture_construction": {
+    "seed_namespace": "judge-calibration-fixtures-v1; no generator RNG or new problem groups",
+    "selection_order": "Hash canonical tuple(protocol version, role, leakage_group_id, case category, template ID), sorting with full group ID as tie-break. Freeze algorithm/code before role-specific materialization.",
+    "bounded_pool": "At most 32 candidate final transforms per requested slot; exact ordered transform list frozen before construction. Eligibility uses mathematical annotations, format bounds and distinctness only, never judge responses. No resampling/cap/seed changes on shortage.",
+    "exact": "Use independently certified exact final, preserving public answer contract.",
+    "equivalent": "Apply bounded rational identity templates to existing scalar expressions where grammar/bits permit, preserving exact value; otherwise change JSON key/term order or internal whitespace while preserving semantics. Require different final-byte hash. Report algebraic versus serialization-only equivalence separately; at least 5 algebraic-equivalence cases per family per role or fixture-design feasibility fails. No added duplicate monomials or zero terms solely to create artificial credit.",
+    "critical": "Prefer sign flip of first hash-ordered required nonzero independent component, keeping SW off-diagonal pairs symmetric. Alternatively use an observable mandatory baseline/fixed-basis error or nonzero insertion into required-zero slot; exact-zero maps use spurious-term control, never a fictitious sign mutation. Require strict incorrectness and critical-predicate annotation.",
+    "noncritical_slot": "Choose a reachable partial anchor by frozen hash ordering over eligible anchors; keep secondary exact for partial-core cases, or keep all essential exact for 0.75. If no partial is reachable, use same-sign magnitude errors in essential components yielding rubric0; if only binary/zero-map controls are possible, use a predeclared wrong-final control and label its actual critical/spurious status explicitly. Never label a critical fallback noncritical. All negative slots must remain wrong and format-valid.",
+    "partial_transform": "Multiply selected existing nonzero coefficients by 2, then 3 only if needed for distinctness or bounded expression construction. For 0.25/0.5 keep designated essential subset exact, alter remaining essential entries with same sign, leave every secondary/identity/expected-zero slot exact, preserve SW symmetry, add no terms. For 0.75 keep all essential exact and alter at least one existing nonzero secondary magnitude with same sign.",
+    "panel_allocation": "Before judge calls, assign 10 distinct eligible P1 groups to score0.75, five distinct eligible SW groups to score0.25 and five distinct eligible SW groups to score0.5 by deterministic hash. A SW group can support both panels if eligible, but each final must differ from its own base and panel finals. Allocation across eligible groups is mathematical feasibility selection, not outcome selection; export all transform attempts and failure reasons privately.",
+    "format_gate": "Every candidate must pass accepted bounded format grammar and exact final shape; scalar spellings/key order are preserved for judge requests. No generation output or truncation salvage.",
+    "no_hidden_derivations": "Wrong-target/basis/convention annotations require observable final violations or exact predeclared alternative matches, not inferred reasoning. Derive alternatives from public inputs under frozen public algorithmic rules."
+  },
+  "independent_annotations": {
+    "freeze_before_calls": true,
+    "truth_check": "Independent role-restricted annotator checks exact truth through route separate from product derivation: P1 characteristic-polynomial substitution/simple-root coefficients; SW independent linear-solve/BCH; boson exact unnormalized actions at n4..8, cutoffs13/17 and all retained eta orders. Use existing groups only.",
+    "two_tracks": "Fixture constructor proposes transformations/component masks; independent audit recomputes rational values, truth classification, critical predicates and expected anchor without consuming judge outputs. Do not use product verifier alone to assign graded labels.",
+    "private_annotation_fields": [
+      "opaque case and group IDs",
+      "original role/family and problem digest",
+      "exact truth and required-zero/identity/essential/secondary masks",
+      "changed components and exact candidate values",
+      "critical predicates, reachable anchors, expected score and binary label",
+      "transform identity, ordinal and attempted transforms/rejections",
+      "independent route/result and reviewer/script hashes"
+    ],
+    "agreement_gate": "All truth/component/critical/anchor disagreements resolved and frozen before any judge observation. No disputed or undefined fixture is sent.",
+    "judge_payload_allowlist": "Frozen public rubric and public problem plus exact validated final only. No IDs conveying categories, expected score, truth/masks, reference, verifier result, original model identity or candidate reasoning. Transport-only observation IDs remain outside messages."
+  },
+  "freeze_manifests": {
+    "before_tuning": [
+      "Both 50-group role inventories and disjointness; fixture-construction algorithm and bounded transform order",
+      "Rubric-tuning fixtures, private independent annotations and exact public request hashes",
+      "Acceptance fixture builder/config pin; acceptance annotations may be sealed by independent custodian, inaccessible to rubric/model selectors"
+    ],
+    "before_acceptance": [
+      "Frozen judge weights/manifest/tokenizer/template/runtime/quantization/decoding/context/output bounds",
+      "Final public rubric and schema, complete request and response/cache identity specification",
+      "All 220 acceptance case hashes, private labels, immutable selection/transform attempts and family-anchor feasibility report",
+      "Forty-repeat schedule, fixed call order/seeds/deadlines, all numeric gates and metric implementation hashes",
+      "Acceptance custody/access log and explicit one-shot launch authorization"
+    ],
+    "separation": "Public request manifests and private annotations stored separately. Acceptance builder may mechanically check coverage without releasing content/labels to tuners; disclose that aggregate preflight access. Each role retains separate cache/observation namespaces.",
+    "no_freeze_mutation": "Never alter current pinned rubricproposal or local-probe protocol during their active probe; a final calibration rubric is a separately versioned artifact."
+  },
+  "operational_and_statistical_gates": {
+    "response_validity": "All 260 scheduled acceptance observations must yield valid strict five-anchor JSON under frozen availability policy. No silent exclusions/replacements or verifier fallback. Unavailable observations remain counted and block acceptance; any later recovery requires separately reviewed policy, not automatic resubmission.",
+    "primary_binary": "Correct iff score==1. Require observed binary agreement>=95% overall (>=190/200), correct-class recall>=95% (>=95/100), incorrect-class rejection>=95% (>=95/100), and >=95% in each family (P1>=76/80, SW>=76/80, normal>=38/40). No threshold0.5.",
+    "critical_exact_zero": "Every critical-tagged acceptance case, including critical fallbacks, must receive exactly0 on every scheduled observation. Base critical panel includes50 cases; panel/repeat critical cases are additional obligations. Falling below1 is insufficient.",
+    "graded_panel": "Require exact expected-anchor agreement>=95% across20 panel cases (>=19/20); at least9/10 for P1 .75 and all5/5 in each SW .25/.5 panel. Partial cases must never score1. Report anchor confusion matrix and MAE; MAE<=0.05 on panel.",
+    "all_case_grades": "On220 unique cases require exact expected-anchor agreement>=95% (>=209/220) and mean absolute anchor error<=0.05. Base noncritical partial cases are included, even when their anchor differs from supplemental panel.",
+    "equivalence": "At least48/50 exact/equivalent pairs receive identical scores and each member scores1; report algebraic and serialization subsets and per-family results.",
+    "repeatability": "At least38/40 fresh repeat pairs have identical anchor scores; zero binary-classification flips across40 pairs; no critical-zero failure. Report per-family and per-case variability without claiming statistically independent samples.",
+    "severity_order": "For at least48/50 base groups, exact and equivalent scores are both1, critical is0, and noncritical/control score is<1. On graded-panel cases report critical0 < assigned partial < correct1; no inverted critical/partial/correct ordering permitted in panel.",
+    "uncertainty": "Report integer numerators/denominators and two-sided95% Wilson intervals for binary class/family rates; cluster-bootstrap group-level intervals for aggregate metrics using fixed10000 resamples/seed20261124. Paired/grouped variants and repeats are correlated, not220 independent problems.95% observed gate is operational, not a95% lower confidence-bound guarantee or proof of broad CMT validity.",
+    "no_posthoc": "All gates conjunctive. Do not round rates up, exclude difficult groups, change denominator/threshold or select best replicate/configuration."
+  },
+  "fresh_observations": {
+    "mode": "Explicit calibration-observation namespace; each scheduled replicate is a fresh inference of identical judge-visible messages and decoding settings. Replicate/observation IDs are ledger metadata only.",
+    "cache": "Never fill scheduled observations with training-success-cache hits. Cache-only means zero inference and cannot create calibration observations. Resume completed immutable observations only as reuse, never new evidence.",
+    "attempts": "One inference submission per scheduled observation, no retries or best-of selection. Retain raw refusals, malformed outputs, timeouts and uncertain server execution; stop further submissions when resource/deadline conditions require.",
+    "accounting": "Immutable request hash, observation/attempt IDs, runtime identity, raw outcome, validation, latency/tokens/memory, fresh-versus-reuse status and private expected-score comparison; record quantization and CPU/GPU placement."
+  },
+  "shortfall_and_revision_rules": {
+    "anchor_shortfall": "Mathematical eligibility/format/dedup failures are resolved before calls, from frozen bounded transforms only. If exact graded-panel or algebraic-equivalence coverage cannot be populated, mark blueprint infeasible; do not replace groups, generate new ones or silently relax quotas.",
+    "unreachable_anchors": "Publish family/task reachable-anchor masks and zero-core counts. No penalty for mathematical unreachability within a group, but it cannot count toward panel quotas. Any prospective narrower-score protocol requires explicit versioned review and cannot retain five-anchor calibration claims.",
+    "rubric_tuning": "Tuning-role outcomes may motivate a new rubric/runtime, with every attempted configuration disclosed. Tuning results never count as acceptance.",
+    "acceptance_consumption": "Once any acceptance judge outcome or content is disclosed to method selectors, treat all50 groups as consumed for adaptation. No repeated acceptance fishing on the same groups.",
+    "after_rubric_change": "An acceptance failure blocks the main run. Revise using tuning/consumed material only, and require a newly authorized disjoint untouched acceptance inventory for the revised method. The existing50 cannot be refreshed by new coefficient mutations or another seed. This blueprint does not authorize new data generation.",
+    "no_fresh_groups": "If fresh untouched acceptance groups are unavailable, report calibration failure/unresolved validation and do not launch primary RLAIF training. A weak-judge exploratory study needs a separately labeled protocol."
+  },
+  "pending_dependencies": [
+    "T8a2 reviewed provider/cache/barrier implementation",
+    "Frozen independent local judge that passes operational feasibility",
+    "Role-restricted deterministic fixture builder and independent annotation audit",
+    "Prespecified calibration final manifest and authorization; main T8b remains pending"
+  ],
+  "activity": {
+    "production_views_opened": false,
+    "fixtures_generated": false,
+    "new_physics_groups": 0,
+    "inference_or_api_calls": false,
+    "rubricproposal_or_localprobe_modified": false
+  }
+}

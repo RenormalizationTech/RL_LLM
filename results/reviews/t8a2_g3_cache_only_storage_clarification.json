@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "decision": "SQLite-managed WAL/SHM bookkeeping allowed for existing database; zero application writes and no missing main database creation remain mandatory",
+  "reason": "Read-only SQLite WAL access can create/manage sidecars or reader marks. This does not register/claim/charge/record/recover observations. Using immutable=1 with live writers would misrepresent safety.",
+  "tests": "Missing main path stays absent; total_changes0, no plan/attempt/charge/delivery/terminal/stop writes or transport; existing logical main/WAL content unchanged, document sidecar behavior separately.",
+  "basis": "Already explicit scientific requirement in results/reviews/t8a2_g4_requirements_science_review.json; aligns G3 read-only/no application-write scope.",
+  "source_changes_authorized": "No change to accepted G2 sources or unsafe snapshot bypass. Routine G3 documentation/tests only.",
+  "user_response_required": false
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "decision": "approve S1c fixedconfigbyte matcher and synthetic tests only",
+  "science_sha256": "f3a1153ad4cd9fd60522428326cd014e0b9d70cd206805fb2f4da3d02918257a",
+  "files": [
+    "tools/t9_cpu_recovery/config_bytes.py",
+    "tests/test_t9_cpu_config_bytes.py"
+  ],
+  "conditions": [
+    "Only tools/t9_cpu_recovery/config_bytes.py and tests/test_t9_cpu_config_bytes.py; all accepted source/env/test baselines frozen.",
+    "Validate/own exact raw bytes and two-key FileRef, size and SHA before expanding template or consuming context. Do not json.loads untrusted raw bytes.",
+    "Embed exact profile bytes/hash above as immutable reviewed source constant. Freshly build only the two externally expected source/runtime maps; reject unknown/copied/mutable/subclass contexts on every public consumption.",
+    "Return immutable bytes/digests with all authority flags fixed false/unassessed; no file opens, path dereferencing, configuration execution, tokens, native imports or restoration.",
+    "Future executable harness must independently pin actual runtime/source and resolve native/tokenizer/GenerationConfig defaults under a separate source/execution gate. S1c cannot attest those from caller claims."
+  ],
+  "native_execution": false,
+  "GPU_or_production": false
+}

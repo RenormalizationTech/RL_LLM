@@ -1,0 +1,243 @@
+{
+  "API_V2_review": {
+    "actual_delta": "C20beforeentryTypeError +argument_errors/codeinventory simplification; other56negativevectors and10controls exactunchanged.",
+    "conditions": [
+      "No argument_shape wrapper; ordinary Python TypeError beforeentry does not claim redacted contract packet.",
+      "Busy close rejects resolver_busy nonblocking/no cancellation; only registered valid handle burns; cached expiry retires, consume success/failure terminal.",
+      "57negative/Qcontrols mock-only except Q01/Q03 alias existingTB08 live phases. No extra actualDB/workers/proofs beyond prospectively frozen443campaign.",
+      "One-ever-issued permit perresolver may keep a bounded retiredidentity marker forH04, not an unbounded historical UUID/PID map."
+    ],
+    "controls": 10,
+    "decision": "merge_fixed_API_lifecycle_semantics_v2_no_new_algorithm_or_core_API_blocker",
+    "negative_count": 57,
+    "proposal": {
+      "path": "results/reviews/t9_cpu_t1b_api_lifecycle_negative_vectors_proposal_v2.json",
+      "sha256": "fd7d1ba2e6f946cb3b6a4c21c68021f6d7f1876301d6b46c9632189e5f417e55"
+    }
+  },
+  "TemplateIR_rule": "Each case file is a T1bSemanticCaseTemplate, not a valid ResolutionView/ProofReceipt/PrivateBytePlan. All symbolic refs are typed, finite and intentionally invalid in actual Hash/ObjectRef fields. StageDindependentbinder resolves literal/symbolic parts only from actual external accepted observations; newresolver never expected-output oracle.",
+  "accepted_files_edited": [],
+  "actual_SQL_core_worker_models_calls": 0,
+  "attempt_filename_mapping_rule": "source_recipe.attempt_role_basename_map declares physical ROLE-to-basename vocabulary only. Actual expected files present iff DAG.active_intent nonnull (generation-intent.json and pre-generation-rng.json) plus exactly DAG.partials named partial-completions.json. No activeintent=>those files absent; no stale unsolicited extra attemptfiles accepted. source-owned copies/fixtures only, no runtime writes now.",
+  "exact_new_modules": [
+    "tools/t9_cpu_recovery/controller_contracts_2048.py",
+    "tools/t9_cpu_recovery/g4_readonly_proof_2048.py",
+    "tools/t9_cpu_recovery/transaction_resolver_2048.py"
+  ],
+  "exact_new_tests": [
+    "tests/test_t9_cpu_controller_contracts_2048.py",
+    "tests/test_t9_cpu_g4_readonly_proof_2048.py",
+    "tests/test_t9_cpu_transaction_resolver_2048.py"
+  ],
+  "finite_template_summary": {
+    "path": "results/reviews/t9_cpu_t1b_finite_semantic_templates_v1.json",
+    "sha256": "0216c89a34e2b95d04eb0e63daf4cea8ed87cd93faed33339af9fd74683e5d19"
+  },
+  "independent_checks": [
+    {
+      "case_id": "TB00_genesis",
+      "decision_stage": "recheck",
+      "obligation_indexes": [],
+      "permit": true,
+      "receipt": true,
+      "status": "RESTORE_COMMITTED"
+    },
+    {
+      "case_id": "TB01_intent_only",
+      "decision_stage": "static",
+      "obligation_indexes": [],
+      "permit": false,
+      "receipt": false,
+      "status": "STOP_INCOMPLETE_GENERATION"
+    },
+    {
+      "case_id": "TB02_partial_after_commit",
+      "decision_stage": "static",
+      "obligation_indexes": [],
+      "permit": false,
+      "receipt": false,
+      "status": "STOP_INCOMPLETE_GENERATION"
+    },
+    {
+      "case_id": "TB03_core_without_preparation",
+      "decision_stage": "static",
+      "obligation_indexes": [],
+      "permit": false,
+      "receipt": false,
+      "status": "NEEDS_G4_PREPARATION"
+    },
+    {
+      "case_id": "TB04_forged_opaque_preparation",
+      "decision_stage": "reconstruction",
+      "obligation_indexes": [],
+      "permit": false,
+      "receipt": false,
+      "status": "INTEGRITY_ERROR"
+    },
+    {
+      "case_id": "TB05_absent_managed_ledger",
+      "decision_stage": "proof",
+      "obligation_indexes": [
+        1
+      ],
+      "permit": false,
+      "receipt": false,
+      "status": "NEEDS_G4_PREPARATION"
+    },
+    {
+      "case_id": "TB06_absent_update_existing_ledger",
+      "decision_stage": "proof",
+      "obligation_indexes": [
+        1
+      ],
+      "permit": false,
+      "receipt": false,
+      "status": "NEEDS_G4_PREPARATION"
+    },
+    {
+      "case_id": "TB07_unsealed_current",
+      "decision_stage": "proof",
+      "obligation_indexes": [
+        1
+      ],
+      "permit": false,
+      "receipt": false,
+      "status": "WAIT_PROOF"
+    },
+    {
+      "case_id": "TB08_sealed_format_zeros",
+      "decision_stage": "recheck",
+      "obligation_indexes": [
+        1
+      ],
+      "permit": true,
+      "receipt": true,
+      "status": "REPLAY_SAVED_ORIGINALS"
+    },
+    {
+      "case_id": "TB09_sealed_scripted_cache_K2",
+      "decision_stage": "recheck",
+      "obligation_indexes": [
+        1
+      ],
+      "permit": true,
+      "receipt": true,
+      "status": "REPLAY_SAVED_ORIGINALS"
+    },
+    {
+      "case_id": "TB10_all3_ancestral_seals",
+      "decision_stage": "recheck",
+      "obligation_indexes": [
+        1,
+        2,
+        3
+      ],
+      "permit": false,
+      "receipt": true,
+      "status": "TERMINAL"
+    },
+    {
+      "case_id": "TB11_forged_earlier_vector_valid_final",
+      "decision_stage": "proof",
+      "obligation_indexes": [
+        1,
+        2,
+        3
+      ],
+      "permit": false,
+      "receipt": false,
+      "status": "INTEGRITY_ERROR"
+    },
+    {
+      "case_id": "TB12_corrupt_sealed_cardinality",
+      "decision_stage": "proof",
+      "obligation_indexes": [
+        1
+      ],
+      "permit": false,
+      "receipt": false,
+      "status": "INTEGRITY_ERROR"
+    },
+    {
+      "case_id": "TB13_last_slot_format_unavailable_K2",
+      "decision_stage": "proof",
+      "obligation_indexes": [
+        1
+      ],
+      "permit": false,
+      "receipt": false,
+      "status": "WAIT_PROOF"
+    },
+    {
+      "case_id": "TB14_corrupt_cached_winning_proof",
+      "decision_stage": "proof",
+      "obligation_indexes": [
+        1
+      ],
+      "permit": false,
+      "receipt": false,
+      "status": "INTEGRITY_ERROR"
+    },
+    {
+      "case_id": "TB15_uncertain_unsealed_no_retry",
+      "decision_stage": "proof",
+      "obligation_indexes": [
+        1
+      ],
+      "permit": false,
+      "receipt": false,
+      "status": "WAIT_PROOF"
+    },
+    {
+      "case_id": "TS00_TB08_without_step_intent",
+      "decision_stage": "recheck",
+      "obligation_indexes": [
+        1
+      ],
+      "permit": false,
+      "receipt": true,
+      "status": "NEEDS_STEP_INTENT"
+    },
+    {
+      "case_id": "TS01_TB08_stable1_no_active",
+      "decision_stage": "recheck",
+      "obligation_indexes": [
+        1
+      ],
+      "permit": true,
+      "receipt": true,
+      "status": "RESTORE_COMMITTED"
+    },
+    {
+      "case_id": "TS02_TB08_uncommitted_post",
+      "decision_stage": "recheck",
+      "obligation_indexes": [
+        1
+      ],
+      "permit": true,
+      "receipt": true,
+      "status": "REPLAY_SAVED_ORIGINALS"
+    }
+  ],
+  "remaining_exact_gaps": [
+    "PM/engineering review 19semantic records/selection mapping/staged accepted-fixture observation protocol before scoped sourcegrant.",
+    "Exact StageCsetup/copy/backup/corruption capture script+closed observation file schemas/source grant before323format/13Mock execution. This can remain later than mock-only new3source stage.",
+    "After new3sourcefreeze, StageB actual runtime87artifacts and StageCaccepted-core rawsealer returns/live custody identities, then StageDfully bound golden bytes without extraresume or resolver oracle.",
+    "No claim allactualDAGhashes are precomputed. Parameterized acyclic recipes are the intentionally chosen staged approach; no fake UUIDs/hashes/inodes and no live proof authorization."
+  ],
+  "schema_version": 1,
+  "selection_template_to_actual_PrivateBytePlan_mapping": {
+    "action": "action",
+    "checkpoint_leaf_bytes": "checkpoint_leaf_bytes (owned8leaf bytes with exact RawRefs)",
+    "checkpoint_ref": "parent_checkpoint_ref",
+    "consume_receipt": "proof_receipt",
+    "original_leaf_bytes": "original_leaf_bytes (owned6leaves forreplay; sourceNone maps exact emptytuple forRESTORE)",
+    "prepared_update_ref": "prepared_update_ref",
+    "remaining_actual_fields": "schema_version/protocol/controller/runtime/inventory digests from pinned specs+externalStageB/C, never caller placeholders",
+    "reward_vector_raw_bytes": "reward_vector_hex=raw.hex() forreplay, nullforRESTORE",
+    "rollout_core_ref": "rollout_core_ref",
+    "step_intent_ref": "step_intent_ref"
+  },
+  "source_scope_correction": "The v1manifest expected_source_scope contains a prose fallback, not an exact whitelist. The following exact scope supersedes only that metadata field; no case or runtime packet bytes changed.",
+  "status": "DESIGN_SCHEMA_CLARIFICATIONS_NOT_IMPLEMENTATION_ACCEPTANCE"
+}

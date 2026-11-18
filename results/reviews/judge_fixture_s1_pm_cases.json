@@ -1,0 +1,2087 @@
+{
+  "schema_version": 1,
+  "scope": "Literal existing private software anchors only",
+  "source_sha256": {
+    "results/reviews/judge_fixture_software_design.json": "e66e9269c292f5660072a8cd810fd2291553ee2e1b5741e57466dce79e6897da",
+    "results/reviews/p1_reference_fixtures.json": "de0b47935cad380a04c792d70956ee1194b8189a074bf5e6479f5ba3ff2c0ef4",
+    "results/reviews/sw_reference_fixtures.json": "7bf580907f7c2cad18cd632eff34c9e2b8c747087d7ece0467f484edaf2eb8d7",
+    "results/reviews/boson_reference_fixtures.json": "ec36167dcd45f0a35621b0a681c59bd222bf543a3c8de643c09282731de137a3"
+  },
+  "preparation_source_sha256": "edbe1af9fa7d2514811d97429da9e56914540cd2f0cabe739a1d63811f31a6e1",
+  "cases": [
+    {
+      "case_id": "P1_nonzero_cubic-0",
+      "family": "p1",
+      "anchor": {
+        "id": "nonzero_cubic",
+        "h0_diagonal": [
+          "0",
+          "2"
+        ],
+        "v": [
+          [
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "3"
+          ]
+        ],
+        "target": 0,
+        "expected_coefficients": [
+          "0",
+          "1",
+          "-1/2"
+        ],
+        "target_root_derivative": "-2",
+        "residual_coefficients": {
+          "4": "1/4",
+          "3": "1"
+        },
+        "correct_through_order_2": true,
+        "mutations": [
+          {
+            "coefficient": 0,
+            "mutation": "+1",
+            "rejected": true
+          },
+          {
+            "coefficient": 1,
+            "mutation": "+1",
+            "rejected": true
+          },
+          {
+            "coefficient": 2,
+            "mutation": "+1",
+            "rejected": true
+          }
+        ]
+      },
+      "proposed_truth_final": "{\"kind\":\"series\",\"coefficients\":[\"0\",\"1\",\"-1/2\"]}",
+      "candidate_final": "{\"kind\":\"series\",\"coefficients\":[\"0\",\"1\",\"-1/2\"]}",
+      "expected_ticks": 4
+    },
+    {
+      "case_id": "P1_nonzero_cubic-1",
+      "family": "p1",
+      "anchor": {
+        "id": "nonzero_cubic",
+        "h0_diagonal": [
+          "0",
+          "2"
+        ],
+        "v": [
+          [
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "3"
+          ]
+        ],
+        "target": 0,
+        "expected_coefficients": [
+          "0",
+          "1",
+          "-1/2"
+        ],
+        "target_root_derivative": "-2",
+        "residual_coefficients": {
+          "4": "1/4",
+          "3": "1"
+        },
+        "correct_through_order_2": true,
+        "mutations": [
+          {
+            "coefficient": 0,
+            "mutation": "+1",
+            "rejected": true
+          },
+          {
+            "coefficient": 1,
+            "mutation": "+1",
+            "rejected": true
+          },
+          {
+            "coefficient": 2,
+            "mutation": "+1",
+            "rejected": true
+          }
+        ]
+      },
+      "proposed_truth_final": "{\"kind\":\"series\",\"coefficients\":[\"0\",\"1\",\"-1/2\"]}",
+      "candidate_final": "{\"kind\":\"series\",\"coefficients\":[\"0\",\"2\",\"-1/2\"]}",
+      "expected_ticks": 3
+    },
+    {
+      "case_id": "P1_nonzero_cubic-2",
+      "family": "p1",
+      "anchor": {
+        "id": "nonzero_cubic",
+        "h0_diagonal": [
+          "0",
+          "2"
+        ],
+        "v": [
+          [
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "3"
+          ]
+        ],
+        "target": 0,
+        "expected_coefficients": [
+          "0",
+          "1",
+          "-1/2"
+        ],
+        "target_root_derivative": "-2",
+        "residual_coefficients": {
+          "4": "1/4",
+          "3": "1"
+        },
+        "correct_through_order_2": true,
+        "mutations": [
+          {
+            "coefficient": 0,
+            "mutation": "+1",
+            "rejected": true
+          },
+          {
+            "coefficient": 1,
+            "mutation": "+1",
+            "rejected": true
+          },
+          {
+            "coefficient": 2,
+            "mutation": "+1",
+            "rejected": true
+          }
+        ]
+      },
+      "proposed_truth_final": "{\"kind\":\"series\",\"coefficients\":[\"0\",\"1\",\"-1/2\"]}",
+      "candidate_final": "{\"kind\":\"series\",\"coefficients\":[\"0\",\"0\",\"-1/2\"]}",
+      "expected_ticks": 0
+    },
+    {
+      "case_id": "P1_nonzero_cubic-3",
+      "family": "p1",
+      "anchor": {
+        "id": "nonzero_cubic",
+        "h0_diagonal": [
+          "0",
+          "2"
+        ],
+        "v": [
+          [
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "3"
+          ]
+        ],
+        "target": 0,
+        "expected_coefficients": [
+          "0",
+          "1",
+          "-1/2"
+        ],
+        "target_root_derivative": "-2",
+        "residual_coefficients": {
+          "4": "1/4",
+          "3": "1"
+        },
+        "correct_through_order_2": true,
+        "mutations": [
+          {
+            "coefficient": 0,
+            "mutation": "+1",
+            "rejected": true
+          },
+          {
+            "coefficient": 1,
+            "mutation": "+1",
+            "rejected": true
+          },
+          {
+            "coefficient": 2,
+            "mutation": "+1",
+            "rejected": true
+          }
+        ]
+      },
+      "proposed_truth_final": "{\"kind\":\"series\",\"coefficients\":[\"0\",\"1\",\"-1/2\"]}",
+      "candidate_final": "{\"kind\":\"series\",\"coefficients\":[\"0\",\"1\",\"1/2\"]}",
+      "expected_ticks": 0
+    },
+    {
+      "case_id": "P1_nonzero_cubic-4",
+      "family": "p1",
+      "anchor": {
+        "id": "nonzero_cubic",
+        "h0_diagonal": [
+          "0",
+          "2"
+        ],
+        "v": [
+          [
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "3"
+          ]
+        ],
+        "target": 0,
+        "expected_coefficients": [
+          "0",
+          "1",
+          "-1/2"
+        ],
+        "target_root_derivative": "-2",
+        "residual_coefficients": {
+          "4": "1/4",
+          "3": "1"
+        },
+        "correct_through_order_2": true,
+        "mutations": [
+          {
+            "coefficient": 0,
+            "mutation": "+1",
+            "rejected": true
+          },
+          {
+            "coefficient": 1,
+            "mutation": "+1",
+            "rejected": true
+          },
+          {
+            "coefficient": 2,
+            "mutation": "+1",
+            "rejected": true
+          }
+        ]
+      },
+      "proposed_truth_final": "{\"kind\":\"series\",\"coefficients\":[\"0\",\"1\",\"-1/2\"]}",
+      "candidate_final": "{\"kind\":\"series\",\"coefficients\":[\"0\",\"1\",\"0\"]}",
+      "expected_ticks": 0
+    },
+    {
+      "case_id": "P1_diagonal_zero_e2-0",
+      "family": "p1",
+      "anchor": {
+        "id": "diagonal",
+        "h0_diagonal": [
+          "0",
+          "2"
+        ],
+        "v": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "3"
+          ]
+        ],
+        "target": 0,
+        "expected_coefficients": [
+          "0",
+          "1",
+          "0"
+        ],
+        "target_root_derivative": "-2",
+        "residual_coefficients": {},
+        "correct_through_order_2": true,
+        "mutations": [
+          {
+            "coefficient": 0,
+            "mutation": "+1",
+            "rejected": true
+          },
+          {
+            "coefficient": 1,
+            "mutation": "+1",
+            "rejected": true
+          },
+          {
+            "coefficient": 2,
+            "mutation": "+1",
+            "rejected": true
+          }
+        ]
+      },
+      "proposed_truth_final": "{\"kind\":\"series\",\"coefficients\":[\"0\",\"1\",\"0\"]}",
+      "candidate_final": "{\"kind\":\"series\",\"coefficients\":[\"0\",\"1\",\"0\"]}",
+      "expected_ticks": 4
+    },
+    {
+      "case_id": "P1_diagonal_zero_e2-1",
+      "family": "p1",
+      "anchor": {
+        "id": "diagonal",
+        "h0_diagonal": [
+          "0",
+          "2"
+        ],
+        "v": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "3"
+          ]
+        ],
+        "target": 0,
+        "expected_coefficients": [
+          "0",
+          "1",
+          "0"
+        ],
+        "target_root_derivative": "-2",
+        "residual_coefficients": {},
+        "correct_through_order_2": true,
+        "mutations": [
+          {
+            "coefficient": 0,
+            "mutation": "+1",
+            "rejected": true
+          },
+          {
+            "coefficient": 1,
+            "mutation": "+1",
+            "rejected": true
+          },
+          {
+            "coefficient": 2,
+            "mutation": "+1",
+            "rejected": true
+          }
+        ]
+      },
+      "proposed_truth_final": "{\"kind\":\"series\",\"coefficients\":[\"0\",\"1\",\"0\"]}",
+      "candidate_final": "{\"kind\":\"series\",\"coefficients\":[\"0\",\"2\",\"0\"]}",
+      "expected_ticks": 0
+    },
+    {
+      "case_id": "SW-0",
+      "family": "sw",
+      "anchor": {
+        "id": "degenerate_retained_general_vd",
+        "h0_diagonal": [
+          "0",
+          "0",
+          "2"
+        ],
+        "v": [
+          [
+            "1",
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "-1",
+            "2"
+          ],
+          [
+            "1",
+            "2",
+            "3"
+          ]
+        ],
+        "retained": [
+          0,
+          1
+        ],
+        "expected_coefficients": [
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "-1"
+            ]
+          ],
+          [
+            [
+              "-1/2",
+              "-1"
+            ],
+            [
+              "-1",
+              "-2"
+            ]
+          ]
+        ],
+        "s1": [
+          [
+            "0",
+            "0",
+            "-1/2"
+          ],
+          [
+            "0",
+            "0",
+            "-1"
+          ],
+          [
+            "1/2",
+            "1",
+            "0"
+          ]
+        ],
+        "s2": [
+          [
+            "0",
+            "0",
+            "1/2"
+          ],
+          [
+            "0",
+            "0",
+            "2"
+          ],
+          [
+            "-1/2",
+            "-2",
+            "0"
+          ]
+        ],
+        "s1_only_second_order_off_block": [
+          [
+            "-1"
+          ],
+          [
+            "-4"
+          ]
+        ],
+        "full_second_order_off_block_zero": true,
+        "mutations": [
+          {
+            "mutation": "wrong_sign",
+            "quadratic_candidate": [
+              [
+                "1/2",
+                "1"
+              ],
+              [
+                "1",
+                "2"
+              ]
+            ]
+          },
+          {
+            "mutation": "missing_half",
+            "quadratic_candidate": [
+              [
+                "-1",
+                "-2"
+              ],
+              [
+                "-2",
+                "-4"
+              ]
+            ]
+          },
+          {
+            "mutation": "one_asymmetric_cell",
+            "quadratic_candidate": [
+              [
+                "-1/2",
+                "0"
+              ],
+              [
+                "-1",
+                "-2"
+              ]
+            ]
+          }
+        ]
+      },
+      "proposed_truth_final": "{\"kind\":\"matrix_series\",\"coefficients\":[[[\"0\",\"0\"],[\"0\",\"0\"]],[[\"1\",\"0\"],[\"0\",\"-1\"]],[[\"-1/2\",\"-1\"],[\"-1\",\"-2\"]]]}",
+      "candidate_final": "{\"kind\":\"matrix_series\",\"coefficients\":[[[\"0\",\"0\"],[\"0\",\"0\"]],[[\"1\",\"0\"],[\"0\",\"-1\"]],[[\"-1/2\",\"-1\"],[\"-1\",\"-2\"]]]}",
+      "expected_ticks": 4
+    },
+    {
+      "case_id": "SW-1",
+      "family": "sw",
+      "anchor": {
+        "id": "degenerate_retained_general_vd",
+        "h0_diagonal": [
+          "0",
+          "0",
+          "2"
+        ],
+        "v": [
+          [
+            "1",
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "-1",
+            "2"
+          ],
+          [
+            "1",
+            "2",
+            "3"
+          ]
+        ],
+        "retained": [
+          0,
+          1
+        ],
+        "expected_coefficients": [
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "-1"
+            ]
+          ],
+          [
+            [
+              "-1/2",
+              "-1"
+            ],
+            [
+              "-1",
+              "-2"
+            ]
+          ]
+        ],
+        "s1": [
+          [
+            "0",
+            "0",
+            "-1/2"
+          ],
+          [
+            "0",
+            "0",
+            "-1"
+          ],
+          [
+            "1/2",
+            "1",
+            "0"
+          ]
+        ],
+        "s2": [
+          [
+            "0",
+            "0",
+            "1/2"
+          ],
+          [
+            "0",
+            "0",
+            "2"
+          ],
+          [
+            "-1/2",
+            "-2",
+            "0"
+          ]
+        ],
+        "s1_only_second_order_off_block": [
+          [
+            "-1"
+          ],
+          [
+            "-4"
+          ]
+        ],
+        "full_second_order_off_block_zero": true,
+        "mutations": [
+          {
+            "mutation": "wrong_sign",
+            "quadratic_candidate": [
+              [
+                "1/2",
+                "1"
+              ],
+              [
+                "1",
+                "2"
+              ]
+            ]
+          },
+          {
+            "mutation": "missing_half",
+            "quadratic_candidate": [
+              [
+                "-1",
+                "-2"
+              ],
+              [
+                "-2",
+                "-4"
+              ]
+            ]
+          },
+          {
+            "mutation": "one_asymmetric_cell",
+            "quadratic_candidate": [
+              [
+                "-1/2",
+                "0"
+              ],
+              [
+                "-1",
+                "-2"
+              ]
+            ]
+          }
+        ]
+      },
+      "proposed_truth_final": "{\"kind\":\"matrix_series\",\"coefficients\":[[[\"0\",\"0\"],[\"0\",\"0\"]],[[\"1\",\"0\"],[\"0\",\"-1\"]],[[\"-1/2\",\"-1\"],[\"-1\",\"-2\"]]]}",
+      "candidate_final": "{\"kind\":\"matrix_series\",\"coefficients\":[[[\"0\",\"0\"],[\"0\",\"0\"]],[[\"1\",\"0\"],[\"0\",\"-1\"]],[[\"-1/2\",\"-2\"],[\"-2\",\"-4\"]]]}",
+      "expected_ticks": 1
+    },
+    {
+      "case_id": "SW-2",
+      "family": "sw",
+      "anchor": {
+        "id": "degenerate_retained_general_vd",
+        "h0_diagonal": [
+          "0",
+          "0",
+          "2"
+        ],
+        "v": [
+          [
+            "1",
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "-1",
+            "2"
+          ],
+          [
+            "1",
+            "2",
+            "3"
+          ]
+        ],
+        "retained": [
+          0,
+          1
+        ],
+        "expected_coefficients": [
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "-1"
+            ]
+          ],
+          [
+            [
+              "-1/2",
+              "-1"
+            ],
+            [
+              "-1",
+              "-2"
+            ]
+          ]
+        ],
+        "s1": [
+          [
+            "0",
+            "0",
+            "-1/2"
+          ],
+          [
+            "0",
+            "0",
+            "-1"
+          ],
+          [
+            "1/2",
+            "1",
+            "0"
+          ]
+        ],
+        "s2": [
+          [
+            "0",
+            "0",
+            "1/2"
+          ],
+          [
+            "0",
+            "0",
+            "2"
+          ],
+          [
+            "-1/2",
+            "-2",
+            "0"
+          ]
+        ],
+        "s1_only_second_order_off_block": [
+          [
+            "-1"
+          ],
+          [
+            "-4"
+          ]
+        ],
+        "full_second_order_off_block_zero": true,
+        "mutations": [
+          {
+            "mutation": "wrong_sign",
+            "quadratic_candidate": [
+              [
+                "1/2",
+                "1"
+              ],
+              [
+                "1",
+                "2"
+              ]
+            ]
+          },
+          {
+            "mutation": "missing_half",
+            "quadratic_candidate": [
+              [
+                "-1",
+                "-2"
+              ],
+              [
+                "-2",
+                "-4"
+              ]
+            ]
+          },
+          {
+            "mutation": "one_asymmetric_cell",
+            "quadratic_candidate": [
+              [
+                "-1/2",
+                "0"
+              ],
+              [
+                "-1",
+                "-2"
+              ]
+            ]
+          }
+        ]
+      },
+      "proposed_truth_final": "{\"kind\":\"matrix_series\",\"coefficients\":[[[\"0\",\"0\"],[\"0\",\"0\"]],[[\"1\",\"0\"],[\"0\",\"-1\"]],[[\"-1/2\",\"-1\"],[\"-1\",\"-2\"]]]}",
+      "candidate_final": "{\"kind\":\"matrix_series\",\"coefficients\":[[[\"0\",\"0\"],[\"0\",\"0\"]],[[\"1\",\"0\"],[\"0\",\"-1\"]],[[\"-1/2\",\"-1\"],[\"-1\",\"-4\"]]]}",
+      "expected_ticks": 2
+    },
+    {
+      "case_id": "SW-3",
+      "family": "sw",
+      "anchor": {
+        "id": "degenerate_retained_general_vd",
+        "h0_diagonal": [
+          "0",
+          "0",
+          "2"
+        ],
+        "v": [
+          [
+            "1",
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "-1",
+            "2"
+          ],
+          [
+            "1",
+            "2",
+            "3"
+          ]
+        ],
+        "retained": [
+          0,
+          1
+        ],
+        "expected_coefficients": [
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "-1"
+            ]
+          ],
+          [
+            [
+              "-1/2",
+              "-1"
+            ],
+            [
+              "-1",
+              "-2"
+            ]
+          ]
+        ],
+        "s1": [
+          [
+            "0",
+            "0",
+            "-1/2"
+          ],
+          [
+            "0",
+            "0",
+            "-1"
+          ],
+          [
+            "1/2",
+            "1",
+            "0"
+          ]
+        ],
+        "s2": [
+          [
+            "0",
+            "0",
+            "1/2"
+          ],
+          [
+            "0",
+            "0",
+            "2"
+          ],
+          [
+            "-1/2",
+            "-2",
+            "0"
+          ]
+        ],
+        "s1_only_second_order_off_block": [
+          [
+            "-1"
+          ],
+          [
+            "-4"
+          ]
+        ],
+        "full_second_order_off_block_zero": true,
+        "mutations": [
+          {
+            "mutation": "wrong_sign",
+            "quadratic_candidate": [
+              [
+                "1/2",
+                "1"
+              ],
+              [
+                "1",
+                "2"
+              ]
+            ]
+          },
+          {
+            "mutation": "missing_half",
+            "quadratic_candidate": [
+              [
+                "-1",
+                "-2"
+              ],
+              [
+                "-2",
+                "-4"
+              ]
+            ]
+          },
+          {
+            "mutation": "one_asymmetric_cell",
+            "quadratic_candidate": [
+              [
+                "-1/2",
+                "0"
+              ],
+              [
+                "-1",
+                "-2"
+              ]
+            ]
+          }
+        ]
+      },
+      "proposed_truth_final": "{\"kind\":\"matrix_series\",\"coefficients\":[[[\"0\",\"0\"],[\"0\",\"0\"]],[[\"1\",\"0\"],[\"0\",\"-1\"]],[[\"-1/2\",\"-1\"],[\"-1\",\"-2\"]]]}",
+      "candidate_final": "{\"kind\":\"matrix_series\",\"coefficients\":[[[\"0\",\"0\"],[\"0\",\"0\"]],[[\"2\",\"0\"],[\"0\",\"-1\"]],[[\"-1/2\",\"-1\"],[\"-1\",\"-2\"]]]}",
+      "expected_ticks": 3
+    },
+    {
+      "case_id": "SW-4",
+      "family": "sw",
+      "anchor": {
+        "id": "degenerate_retained_general_vd",
+        "h0_diagonal": [
+          "0",
+          "0",
+          "2"
+        ],
+        "v": [
+          [
+            "1",
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "-1",
+            "2"
+          ],
+          [
+            "1",
+            "2",
+            "3"
+          ]
+        ],
+        "retained": [
+          0,
+          1
+        ],
+        "expected_coefficients": [
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "-1"
+            ]
+          ],
+          [
+            [
+              "-1/2",
+              "-1"
+            ],
+            [
+              "-1",
+              "-2"
+            ]
+          ]
+        ],
+        "s1": [
+          [
+            "0",
+            "0",
+            "-1/2"
+          ],
+          [
+            "0",
+            "0",
+            "-1"
+          ],
+          [
+            "1/2",
+            "1",
+            "0"
+          ]
+        ],
+        "s2": [
+          [
+            "0",
+            "0",
+            "1/2"
+          ],
+          [
+            "0",
+            "0",
+            "2"
+          ],
+          [
+            "-1/2",
+            "-2",
+            "0"
+          ]
+        ],
+        "s1_only_second_order_off_block": [
+          [
+            "-1"
+          ],
+          [
+            "-4"
+          ]
+        ],
+        "full_second_order_off_block_zero": true,
+        "mutations": [
+          {
+            "mutation": "wrong_sign",
+            "quadratic_candidate": [
+              [
+                "1/2",
+                "1"
+              ],
+              [
+                "1",
+                "2"
+              ]
+            ]
+          },
+          {
+            "mutation": "missing_half",
+            "quadratic_candidate": [
+              [
+                "-1",
+                "-2"
+              ],
+              [
+                "-2",
+                "-4"
+              ]
+            ]
+          },
+          {
+            "mutation": "one_asymmetric_cell",
+            "quadratic_candidate": [
+              [
+                "-1/2",
+                "0"
+              ],
+              [
+                "-1",
+                "-2"
+              ]
+            ]
+          }
+        ]
+      },
+      "proposed_truth_final": "{\"kind\":\"matrix_series\",\"coefficients\":[[[\"0\",\"0\"],[\"0\",\"0\"]],[[\"1\",\"0\"],[\"0\",\"-1\"]],[[\"-1/2\",\"-1\"],[\"-1\",\"-2\"]]]}",
+      "candidate_final": "{\"kind\":\"matrix_series\",\"coefficients\":[[[\"0\",\"0\"],[\"0\",\"0\"]],[[\"1\",\"0\"],[\"0\",\"-1\"]],[[\"-1/2\",\"0\"],[\"-1\",\"-2\"]]]}",
+      "expected_ticks": 0
+    },
+    {
+      "case_id": "SW-5",
+      "family": "sw",
+      "anchor": {
+        "id": "degenerate_retained_general_vd",
+        "h0_diagonal": [
+          "0",
+          "0",
+          "2"
+        ],
+        "v": [
+          [
+            "1",
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "-1",
+            "2"
+          ],
+          [
+            "1",
+            "2",
+            "3"
+          ]
+        ],
+        "retained": [
+          0,
+          1
+        ],
+        "expected_coefficients": [
+          [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          [
+            [
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "-1"
+            ]
+          ],
+          [
+            [
+              "-1/2",
+              "-1"
+            ],
+            [
+              "-1",
+              "-2"
+            ]
+          ]
+        ],
+        "s1": [
+          [
+            "0",
+            "0",
+            "-1/2"
+          ],
+          [
+            "0",
+            "0",
+            "-1"
+          ],
+          [
+            "1/2",
+            "1",
+            "0"
+          ]
+        ],
+        "s2": [
+          [
+            "0",
+            "0",
+            "1/2"
+          ],
+          [
+            "0",
+            "0",
+            "2"
+          ],
+          [
+            "-1/2",
+            "-2",
+            "0"
+          ]
+        ],
+        "s1_only_second_order_off_block": [
+          [
+            "-1"
+          ],
+          [
+            "-4"
+          ]
+        ],
+        "full_second_order_off_block_zero": true,
+        "mutations": [
+          {
+            "mutation": "wrong_sign",
+            "quadratic_candidate": [
+              [
+                "1/2",
+                "1"
+              ],
+              [
+                "1",
+                "2"
+              ]
+            ]
+          },
+          {
+            "mutation": "missing_half",
+            "quadratic_candidate": [
+              [
+                "-1",
+                "-2"
+              ],
+              [
+                "-2",
+                "-4"
+              ]
+            ]
+          },
+          {
+            "mutation": "one_asymmetric_cell",
+            "quadratic_candidate": [
+              [
+                "-1/2",
+                "0"
+              ],
+              [
+                "-1",
+                "-2"
+              ]
+            ]
+          }
+        ]
+      },
+      "proposed_truth_final": "{\"kind\":\"matrix_series\",\"coefficients\":[[[\"0\",\"0\"],[\"0\",\"0\"]],[[\"1\",\"0\"],[\"0\",\"-1\"]],[[\"-1/2\",\"-1\"],[\"-1\",\"-2\"]]]}",
+      "candidate_final": "{\"kind\":\"matrix_series\",\"coefficients\":[[[\"0\",\"0\"],[\"0\",\"0\"]],[[\"1\",\"0\"],[\"0\",\"-1\"]],[[\"1/2\",\"1\"],[\"1\",\"2\"]]]}",
+      "expected_ticks": 0
+    },
+    {
+      "case_id": "normal-0",
+      "family": "operator",
+      "anchor": {
+        "id": "a2_adagger2",
+        "task": "normal_order",
+        "input_terms": [
+          {
+            "coefficient": "1",
+            "word": [
+              "a",
+              "a",
+              "adag",
+              "adag"
+            ]
+          }
+        ],
+        "expected_terms": [
+          {
+            "eta_power": 0,
+            "p": 2,
+            "q": 2,
+            "coefficient": "1"
+          },
+          {
+            "eta_power": 0,
+            "p": 1,
+            "q": 1,
+            "coefficient": "4"
+          },
+          {
+            "eta_power": 0,
+            "p": 0,
+            "q": 0,
+            "coefficient": "2"
+          }
+        ],
+        "mutations": [
+          {
+            "id": "dropped_constant",
+            "candidate_terms": [
+              {
+                "eta_power": 0,
+                "p": 2,
+                "q": 2,
+                "coefficient": "1"
+              },
+              {
+                "eta_power": 0,
+                "p": 1,
+                "q": 1,
+                "coefficient": "4"
+              }
+            ]
+          },
+          {
+            "id": "changed_nonzero_coefficient",
+            "candidate_terms": [
+              {
+                "eta_power": 0,
+                "p": 2,
+                "q": 2,
+                "coefficient": "2"
+              },
+              {
+                "eta_power": 0,
+                "p": 1,
+                "q": 1,
+                "coefficient": "4"
+              },
+              {
+                "eta_power": 0,
+                "p": 0,
+                "q": 0,
+                "coefficient": "2"
+              }
+            ]
+          }
+        ]
+      },
+      "proposed_truth_final": "{\"kind\":\"operator_polynomial\",\"terms\":[{\"eta_power\":0,\"p\":2,\"q\":2,\"coefficient\":\"1\"},{\"eta_power\":0,\"p\":1,\"q\":1,\"coefficient\":\"4\"},{\"eta_power\":0,\"p\":0,\"q\":0,\"coefficient\":\"2\"}]}",
+      "candidate_final": "{\"kind\":\"operator_polynomial\",\"terms\":[{\"eta_power\":0,\"p\":2,\"q\":2,\"coefficient\":\"1\"},{\"eta_power\":0,\"p\":1,\"q\":1,\"coefficient\":\"4\"},{\"eta_power\":0,\"p\":0,\"q\":0,\"coefficient\":\"2\"}]}",
+      "expected_ticks": 4
+    },
+    {
+      "case_id": "normal-1",
+      "family": "operator",
+      "anchor": {
+        "id": "a2_adagger2",
+        "task": "normal_order",
+        "input_terms": [
+          {
+            "coefficient": "1",
+            "word": [
+              "a",
+              "a",
+              "adag",
+              "adag"
+            ]
+          }
+        ],
+        "expected_terms": [
+          {
+            "eta_power": 0,
+            "p": 2,
+            "q": 2,
+            "coefficient": "1"
+          },
+          {
+            "eta_power": 0,
+            "p": 1,
+            "q": 1,
+            "coefficient": "4"
+          },
+          {
+            "eta_power": 0,
+            "p": 0,
+            "q": 0,
+            "coefficient": "2"
+          }
+        ],
+        "mutations": [
+          {
+            "id": "dropped_constant",
+            "candidate_terms": [
+              {
+                "eta_power": 0,
+                "p": 2,
+                "q": 2,
+                "coefficient": "1"
+              },
+              {
+                "eta_power": 0,
+                "p": 1,
+                "q": 1,
+                "coefficient": "4"
+              }
+            ]
+          },
+          {
+            "id": "changed_nonzero_coefficient",
+            "candidate_terms": [
+              {
+                "eta_power": 0,
+                "p": 2,
+                "q": 2,
+                "coefficient": "2"
+              },
+              {
+                "eta_power": 0,
+                "p": 1,
+                "q": 1,
+                "coefficient": "4"
+              },
+              {
+                "eta_power": 0,
+                "p": 0,
+                "q": 0,
+                "coefficient": "2"
+              }
+            ]
+          }
+        ]
+      },
+      "proposed_truth_final": "{\"kind\":\"operator_polynomial\",\"terms\":[{\"eta_power\":0,\"p\":2,\"q\":2,\"coefficient\":\"1\"},{\"eta_power\":0,\"p\":1,\"q\":1,\"coefficient\":\"4\"},{\"eta_power\":0,\"p\":0,\"q\":0,\"coefficient\":\"2\"}]}",
+      "candidate_final": "{\"kind\":\"operator_polynomial\",\"terms\":[{\"eta_power\":0,\"p\":2,\"q\":2,\"coefficient\":\"1\"},{\"eta_power\":0,\"p\":1,\"q\":1,\"coefficient\":\"0\"},{\"eta_power\":0,\"p\":0,\"q\":0,\"coefficient\":\"0\"}]}",
+      "expected_ticks": 0
+    },
+    {
+      "case_id": "normal-2",
+      "family": "operator",
+      "anchor": {
+        "id": "a2_adagger2",
+        "task": "normal_order",
+        "input_terms": [
+          {
+            "coefficient": "1",
+            "word": [
+              "a",
+              "a",
+              "adag",
+              "adag"
+            ]
+          }
+        ],
+        "expected_terms": [
+          {
+            "eta_power": 0,
+            "p": 2,
+            "q": 2,
+            "coefficient": "1"
+          },
+          {
+            "eta_power": 0,
+            "p": 1,
+            "q": 1,
+            "coefficient": "4"
+          },
+          {
+            "eta_power": 0,
+            "p": 0,
+            "q": 0,
+            "coefficient": "2"
+          }
+        ],
+        "mutations": [
+          {
+            "id": "dropped_constant",
+            "candidate_terms": [
+              {
+                "eta_power": 0,
+                "p": 2,
+                "q": 2,
+                "coefficient": "1"
+              },
+              {
+                "eta_power": 0,
+                "p": 1,
+                "q": 1,
+                "coefficient": "4"
+              }
+            ]
+          },
+          {
+            "id": "changed_nonzero_coefficient",
+            "candidate_terms": [
+              {
+                "eta_power": 0,
+                "p": 2,
+                "q": 2,
+                "coefficient": "2"
+              },
+              {
+                "eta_power": 0,
+                "p": 1,
+                "q": 1,
+                "coefficient": "4"
+              },
+              {
+                "eta_power": 0,
+                "p": 0,
+                "q": 0,
+                "coefficient": "2"
+              }
+            ]
+          }
+        ]
+      },
+      "proposed_truth_final": "{\"kind\":\"operator_polynomial\",\"terms\":[{\"eta_power\":0,\"p\":2,\"q\":2,\"coefficient\":\"1\"},{\"eta_power\":0,\"p\":1,\"q\":1,\"coefficient\":\"4\"},{\"eta_power\":0,\"p\":0,\"q\":0,\"coefficient\":\"2\"}]}",
+      "candidate_final": "{\"kind\":\"operator_polynomial\",\"terms\":[{\"eta_power\":0,\"p\":2,\"q\":2,\"coefficient\":\"1\"},{\"eta_power\":0,\"p\":1,\"q\":1,\"coefficient\":\"4\"},{\"eta_power\":0,\"p\":0,\"q\":0,\"coefficient\":\"0\"}]}",
+      "expected_ticks": 2
+    },
+    {
+      "case_id": "normal-3",
+      "family": "operator",
+      "anchor": {
+        "id": "a2_adagger2",
+        "task": "normal_order",
+        "input_terms": [
+          {
+            "coefficient": "1",
+            "word": [
+              "a",
+              "a",
+              "adag",
+              "adag"
+            ]
+          }
+        ],
+        "expected_terms": [
+          {
+            "eta_power": 0,
+            "p": 2,
+            "q": 2,
+            "coefficient": "1"
+          },
+          {
+            "eta_power": 0,
+            "p": 1,
+            "q": 1,
+            "coefficient": "4"
+          },
+          {
+            "eta_power": 0,
+            "p": 0,
+            "q": 0,
+            "coefficient": "2"
+          }
+        ],
+        "mutations": [
+          {
+            "id": "dropped_constant",
+            "candidate_terms": [
+              {
+                "eta_power": 0,
+                "p": 2,
+                "q": 2,
+                "coefficient": "1"
+              },
+              {
+                "eta_power": 0,
+                "p": 1,
+                "q": 1,
+                "coefficient": "4"
+              }
+            ]
+          },
+          {
+            "id": "changed_nonzero_coefficient",
+            "candidate_terms": [
+              {
+                "eta_power": 0,
+                "p": 2,
+                "q": 2,
+                "coefficient": "2"
+              },
+              {
+                "eta_power": 0,
+                "p": 1,
+                "q": 1,
+                "coefficient": "4"
+              },
+              {
+                "eta_power": 0,
+                "p": 0,
+                "q": 0,
+                "coefficient": "2"
+              }
+            ]
+          }
+        ]
+      },
+      "proposed_truth_final": "{\"kind\":\"operator_polynomial\",\"terms\":[{\"eta_power\":0,\"p\":2,\"q\":2,\"coefficient\":\"1\"},{\"eta_power\":0,\"p\":1,\"q\":1,\"coefficient\":\"4\"},{\"eta_power\":0,\"p\":0,\"q\":0,\"coefficient\":\"2\"}]}",
+      "candidate_final": "{\"kind\":\"operator_polynomial\",\"terms\":[{\"eta_power\":0,\"p\":2,\"q\":2,\"coefficient\":\"2\"},{\"eta_power\":0,\"p\":1,\"q\":1,\"coefficient\":\"4\"},{\"eta_power\":0,\"p\":0,\"q\":0,\"coefficient\":\"2\"}]}",
+      "expected_ticks": 3
+    },
+    {
+      "case_id": "normal-4",
+      "family": "operator",
+      "anchor": {
+        "id": "a2_adagger2",
+        "task": "normal_order",
+        "input_terms": [
+          {
+            "coefficient": "1",
+            "word": [
+              "a",
+              "a",
+              "adag",
+              "adag"
+            ]
+          }
+        ],
+        "expected_terms": [
+          {
+            "eta_power": 0,
+            "p": 2,
+            "q": 2,
+            "coefficient": "1"
+          },
+          {
+            "eta_power": 0,
+            "p": 1,
+            "q": 1,
+            "coefficient": "4"
+          },
+          {
+            "eta_power": 0,
+            "p": 0,
+            "q": 0,
+            "coefficient": "2"
+          }
+        ],
+        "mutations": [
+          {
+            "id": "dropped_constant",
+            "candidate_terms": [
+              {
+                "eta_power": 0,
+                "p": 2,
+                "q": 2,
+                "coefficient": "1"
+              },
+              {
+                "eta_power": 0,
+                "p": 1,
+                "q": 1,
+                "coefficient": "4"
+              }
+            ]
+          },
+          {
+            "id": "changed_nonzero_coefficient",
+            "candidate_terms": [
+              {
+                "eta_power": 0,
+                "p": 2,
+                "q": 2,
+                "coefficient": "2"
+              },
+              {
+                "eta_power": 0,
+                "p": 1,
+                "q": 1,
+                "coefficient": "4"
+              },
+              {
+                "eta_power": 0,
+                "p": 0,
+                "q": 0,
+                "coefficient": "2"
+              }
+            ]
+          }
+        ]
+      },
+      "proposed_truth_final": "{\"kind\":\"operator_polynomial\",\"terms\":[{\"eta_power\":0,\"p\":2,\"q\":2,\"coefficient\":\"1\"},{\"eta_power\":0,\"p\":1,\"q\":1,\"coefficient\":\"4\"},{\"eta_power\":0,\"p\":0,\"q\":0,\"coefficient\":\"2\"}]}",
+      "candidate_final": "{\"kind\":\"operator_polynomial\",\"terms\":[{\"eta_power\":0,\"p\":2,\"q\":2,\"coefficient\":\"0\"},{\"eta_power\":0,\"p\":1,\"q\":1,\"coefficient\":\"4\"},{\"eta_power\":0,\"p\":0,\"q\":0,\"coefficient\":\"2\"}]}",
+      "expected_ticks": 0
+    },
+    {
+      "case_id": "normal-5",
+      "family": "operator",
+      "anchor": {
+        "id": "a2_adagger2",
+        "task": "normal_order",
+        "input_terms": [
+          {
+            "coefficient": "1",
+            "word": [
+              "a",
+              "a",
+              "adag",
+              "adag"
+            ]
+          }
+        ],
+        "expected_terms": [
+          {
+            "eta_power": 0,
+            "p": 2,
+            "q": 2,
+            "coefficient": "1"
+          },
+          {
+            "eta_power": 0,
+            "p": 1,
+            "q": 1,
+            "coefficient": "4"
+          },
+          {
+            "eta_power": 0,
+            "p": 0,
+            "q": 0,
+            "coefficient": "2"
+          }
+        ],
+        "mutations": [
+          {
+            "id": "dropped_constant",
+            "candidate_terms": [
+              {
+                "eta_power": 0,
+                "p": 2,
+                "q": 2,
+                "coefficient": "1"
+              },
+              {
+                "eta_power": 0,
+                "p": 1,
+                "q": 1,
+                "coefficient": "4"
+              }
+            ]
+          },
+          {
+            "id": "changed_nonzero_coefficient",
+            "candidate_terms": [
+              {
+                "eta_power": 0,
+                "p": 2,
+                "q": 2,
+                "coefficient": "2"
+              },
+              {
+                "eta_power": 0,
+                "p": 1,
+                "q": 1,
+                "coefficient": "4"
+              },
+              {
+                "eta_power": 0,
+                "p": 0,
+                "q": 0,
+                "coefficient": "2"
+              }
+            ]
+          }
+        ]
+      },
+      "proposed_truth_final": "{\"kind\":\"operator_polynomial\",\"terms\":[{\"eta_power\":0,\"p\":2,\"q\":2,\"coefficient\":\"1\"},{\"eta_power\":0,\"p\":1,\"q\":1,\"coefficient\":\"4\"},{\"eta_power\":0,\"p\":0,\"q\":0,\"coefficient\":\"2\"}]}",
+      "candidate_final": "{\"kind\":\"operator_polynomial\",\"terms\":[{\"eta_power\":0,\"p\":2,\"q\":2,\"coefficient\":\"1\"},{\"eta_power\":0,\"p\":1,\"q\":1,\"coefficient\":\"-4\"},{\"eta_power\":0,\"p\":0,\"q\":0,\"coefficient\":\"2\"}]}",
+      "expected_ticks": 0
+    },
+    {
+      "case_id": "zero_cancellation-exact",
+      "family": "operator",
+      "anchor": {
+        "id": "zero_cancellation",
+        "task": "normal_order",
+        "input_terms": [
+          {
+            "coefficient": "1",
+            "word": [
+              "a",
+              "adag"
+            ]
+          },
+          {
+            "coefficient": "-1",
+            "word": [
+              "a",
+              "adag"
+            ]
+          }
+        ],
+        "expected_terms": [],
+        "mutations": [
+          {
+            "id": "spurious_identity",
+            "candidate_terms": [
+              {
+                "eta_power": 0,
+                "p": 0,
+                "q": 0,
+                "coefficient": "1"
+              }
+            ]
+          }
+        ]
+      },
+      "proposed_truth_final": "{\"kind\":\"operator_polynomial\",\"terms\":[]}",
+      "candidate_final": "{\"kind\":\"operator_polynomial\",\"terms\":[]}",
+      "expected_ticks": 4
+    },
+    {
+      "case_id": "zero_cancellation-mutation-0",
+      "family": "operator",
+      "anchor": {
+        "id": "zero_cancellation",
+        "task": "normal_order",
+        "input_terms": [
+          {
+            "coefficient": "1",
+            "word": [
+              "a",
+              "adag"
+            ]
+          },
+          {
+            "coefficient": "-1",
+            "word": [
+              "a",
+              "adag"
+            ]
+          }
+        ],
+        "expected_terms": [],
+        "mutations": [
+          {
+            "id": "spurious_identity",
+            "candidate_terms": [
+              {
+                "eta_power": 0,
+                "p": 0,
+                "q": 0,
+                "coefficient": "1"
+              }
+            ]
+          }
+        ]
+      },
+      "proposed_truth_final": "{\"kind\":\"operator_polynomial\",\"terms\":[]}",
+      "candidate_final": "{\"kind\":\"operator_polynomial\",\"terms\":[{\"eta_power\":0,\"p\":0,\"q\":0,\"coefficient\":\"1\"}]}",
+      "expected_ticks": 0
+    },
+    {
+      "case_id": "hp_plus-exact",
+      "family": "operator",
+      "anchor": {
+        "id": "hp_plus",
+        "task": "hp_order1",
+        "operator": "Splus/sqrt(2S)",
+        "eta": "1/S",
+        "expected_terms": [
+          {
+            "eta_power": 0,
+            "p": 0,
+            "q": 1,
+            "coefficient": "1"
+          },
+          {
+            "eta_power": 1,
+            "p": 1,
+            "q": 2,
+            "coefficient": "-1/4"
+          }
+        ],
+        "mutations": [
+          {
+            "id": "wrong_square_root_order_extra_term",
+            "candidate_terms": [
+              {
+                "eta_power": 0,
+                "p": 0,
+                "q": 1,
+                "coefficient": "1"
+              },
+              {
+                "eta_power": 1,
+                "p": 1,
+                "q": 2,
+                "coefficient": "-1/4"
+              },
+              {
+                "eta_power": 1,
+                "p": 0,
+                "q": 1,
+                "coefficient": "-1/4"
+              }
+            ]
+          }
+        ]
+      },
+      "proposed_truth_final": "{\"kind\":\"operator_polynomial\",\"terms\":[{\"eta_power\":0,\"p\":0,\"q\":1,\"coefficient\":\"1\"},{\"eta_power\":1,\"p\":1,\"q\":2,\"coefficient\":\"-1/4\"}]}",
+      "candidate_final": "{\"kind\":\"operator_polynomial\",\"terms\":[{\"eta_power\":0,\"p\":0,\"q\":1,\"coefficient\":\"1\"},{\"eta_power\":1,\"p\":1,\"q\":2,\"coefficient\":\"-1/4\"}]}",
+      "expected_ticks": 4
+    },
+    {
+      "case_id": "hp_plus-mutation-0",
+      "family": "operator",
+      "anchor": {
+        "id": "hp_plus",
+        "task": "hp_order1",
+        "operator": "Splus/sqrt(2S)",
+        "eta": "1/S",
+        "expected_terms": [
+          {
+            "eta_power": 0,
+            "p": 0,
+            "q": 1,
+            "coefficient": "1"
+          },
+          {
+            "eta_power": 1,
+            "p": 1,
+            "q": 2,
+            "coefficient": "-1/4"
+          }
+        ],
+        "mutations": [
+          {
+            "id": "wrong_square_root_order_extra_term",
+            "candidate_terms": [
+              {
+                "eta_power": 0,
+                "p": 0,
+                "q": 1,
+                "coefficient": "1"
+              },
+              {
+                "eta_power": 1,
+                "p": 1,
+                "q": 2,
+                "coefficient": "-1/4"
+              },
+              {
+                "eta_power": 1,
+                "p": 0,
+                "q": 1,
+                "coefficient": "-1/4"
+              }
+            ]
+          }
+        ]
+      },
+      "proposed_truth_final": "{\"kind\":\"operator_polynomial\",\"terms\":[{\"eta_power\":0,\"p\":0,\"q\":1,\"coefficient\":\"1\"},{\"eta_power\":1,\"p\":1,\"q\":2,\"coefficient\":\"-1/4\"}]}",
+      "candidate_final": "{\"kind\":\"operator_polynomial\",\"terms\":[{\"eta_power\":0,\"p\":0,\"q\":1,\"coefficient\":\"1\"},{\"eta_power\":1,\"p\":1,\"q\":2,\"coefficient\":\"-1/4\"},{\"eta_power\":1,\"p\":0,\"q\":1,\"coefficient\":\"-1/4\"}]}",
+      "expected_ticks": 0
+    },
+    {
+      "case_id": "hp_minus-exact",
+      "family": "operator",
+      "anchor": {
+        "id": "hp_minus",
+        "task": "hp_order1",
+        "operator": "Sminus/sqrt(2S)",
+        "eta": "1/S",
+        "expected_terms": [
+          {
+            "eta_power": 0,
+            "p": 1,
+            "q": 0,
+            "coefficient": "1"
+          },
+          {
+            "eta_power": 1,
+            "p": 2,
+            "q": 1,
+            "coefficient": "-1/4"
+          }
+        ],
+        "mutations": [
+          {
+            "id": "wrong_square_root_order_extra_term",
+            "candidate_terms": [
+              {
+                "eta_power": 0,
+                "p": 1,
+                "q": 0,
+                "coefficient": "1"
+              },
+              {
+                "eta_power": 1,
+                "p": 2,
+                "q": 1,
+                "coefficient": "-1/4"
+              },
+              {
+                "eta_power": 1,
+                "p": 1,
+                "q": 0,
+                "coefficient": "-1/4"
+              }
+            ]
+          }
+        ]
+      },
+      "proposed_truth_final": "{\"kind\":\"operator_polynomial\",\"terms\":[{\"eta_power\":0,\"p\":1,\"q\":0,\"coefficient\":\"1\"},{\"eta_power\":1,\"p\":2,\"q\":1,\"coefficient\":\"-1/4\"}]}",
+      "candidate_final": "{\"kind\":\"operator_polynomial\",\"terms\":[{\"eta_power\":0,\"p\":1,\"q\":0,\"coefficient\":\"1\"},{\"eta_power\":1,\"p\":2,\"q\":1,\"coefficient\":\"-1/4\"}]}",
+      "expected_ticks": 4
+    },
+    {
+      "case_id": "hp_minus-mutation-0",
+      "family": "operator",
+      "anchor": {
+        "id": "hp_minus",
+        "task": "hp_order1",
+        "operator": "Sminus/sqrt(2S)",
+        "eta": "1/S",
+        "expected_terms": [
+          {
+            "eta_power": 0,
+            "p": 1,
+            "q": 0,
+            "coefficient": "1"
+          },
+          {
+            "eta_power": 1,
+            "p": 2,
+            "q": 1,
+            "coefficient": "-1/4"
+          }
+        ],
+        "mutations": [
+          {
+            "id": "wrong_square_root_order_extra_term",
+            "candidate_terms": [
+              {
+                "eta_power": 0,
+                "p": 1,
+                "q": 0,
+                "coefficient": "1"
+              },
+              {
+                "eta_power": 1,
+                "p": 2,
+                "q": 1,
+                "coefficient": "-1/4"
+              },
+              {
+                "eta_power": 1,
+                "p": 1,
+                "q": 0,
+                "coefficient": "-1/4"
+              }
+            ]
+          }
+        ]
+      },
+      "proposed_truth_final": "{\"kind\":\"operator_polynomial\",\"terms\":[{\"eta_power\":0,\"p\":1,\"q\":0,\"coefficient\":\"1\"},{\"eta_power\":1,\"p\":2,\"q\":1,\"coefficient\":\"-1/4\"}]}",
+      "candidate_final": "{\"kind\":\"operator_polynomial\",\"terms\":[{\"eta_power\":0,\"p\":1,\"q\":0,\"coefficient\":\"1\"},{\"eta_power\":1,\"p\":2,\"q\":1,\"coefficient\":\"-1/4\"},{\"eta_power\":1,\"p\":1,\"q\":0,\"coefficient\":\"-1/4\"}]}",
+      "expected_ticks": 0
+    }
+  ],
+  "new_physics_groups": 0,
+  "production_rows": false,
+  "authority": "Expected literals only; not a truth certificate or product grader"
+}

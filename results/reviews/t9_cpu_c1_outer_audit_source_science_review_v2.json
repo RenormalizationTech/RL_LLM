@@ -1,0 +1,62 @@
+{
+  "activity": {
+    "GPU": false,
+    "child_launches": 0,
+    "grant_created": false,
+    "native_or_core_imports": false,
+    "production_rows": false,
+    "source_edited": false
+  },
+  "blockers": [],
+  "created_utc": "2026-11-18T09:30:46.432695+00:00",
+  "decision": "clear_exact_C1_outer_audit_source_v2",
+  "delta": "Only future gate, handoff/hash, science review/hash/decision, proposal and two output namespace literals differ. Capture/clock/ownership/cleanup/consumer mechanisms identical to previously reviewed wrapper.",
+  "evidence_sha256": {
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v2/metadata-negative.json": "8d57d1feca83490272c3c56fa2b6fe772db2225ce8fa539f54fd70f44e3784fd",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v2/missing-grant.stderr": "47099edef4d919862429df314660a07e538b2f2ca97941a20270d584601b26d3",
+    "artifacts/t9-cpu-recovery/c1-outer-audit-source-v2/missing-grant.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "execution_authorized": false,
+  "history": {
+    "predecessor_script": {
+      "proposal": "results/reviews/t9_cpu_c1_outer_audit_proposal_v1.json",
+      "proposal_sha256": "e9c6568f5ebf6ad0f963634854861dd8d3d0173587db83cf00ba9213fdcf09be",
+      "script": "results/reviews/audit_c1_native_original_pm.py",
+      "sha256": "825ea761ac01e5216d9a8733a6fad17cef0f4cebabc8c5ca5e2df621c81a76d0"
+    },
+    "previous_review": {
+      "path": "results/reviews/t9_cpu_c1_outer_audit_source_science_review.json",
+      "sha256": "ad52f5c87e99f61aff43c33be936737efee9634e44c62ad88da8c3ddd10162ec"
+    }
+  },
+  "proposal_assessment": [
+    "Exact handoff4 and clear_exact_C1_constructor_source_v4 review/hash pinned; consumer source SHA matches handoff4 supervisor. Exact four sources and handoff4 input set remain required.",
+    "Commands remain pinned ENV/bin/python -I -B, explicit check-only or sole execute-original, fresh v2 native/audit namespaces and future separate v2 grant. Existing original prefixes cannot be reused.",
+    "Limits, shared wall clock, independent live FD identity and actual exit/elapsed/status/full artifact consumer inputs remain unchanged.",
+    "All63 old mechanism-evidence hashes checked as historical evidence, not relabeled new tests. New missing-grant negative is a metadata-only source artifact; no native success claimed."
+  ],
+  "reviewed_proposal": {
+    "path": "results/reviews/t9_cpu_c1_outer_audit_proposal_v2.json",
+    "sha256": "49855fed8451ed5da481414a41753fcb4f61c0fe54f5eb6a3c660538374674e1"
+  },
+  "reviewed_script": {
+    "path": "results/reviews/audit_c1_native_original_pm_v2.py",
+    "sha256": "b6be54b8a53da8a9cf14c73326fe8b49705007c58c9d5e4ed39df6eb26999b5f"
+  },
+  "schema_version": 1,
+  "scope_conditions": [
+    "Source-only closure; root independently prepares/pins exact future grant and preflights metadata before any original native diagnostic. This review creates no grant or launch approval.",
+    "Actual wrapper exit/whole elapsed/stdout/settled identity+files remain necessary to qualify provisional outcomes.",
+    "Originalv1 failed output/source/grant/wrapper remains negative history; freshv2 is separately versioned, with no seed/cap/model/option rescue.",
+    "No native compatibility, Trainer success or recovery accepted here."
+  ],
+  "verification": {
+    "current_C1_source_pins_match": 4,
+    "exact_literal_replacements": 9,
+    "historical_capture_cases": 6,
+    "historical_evidence_pins_match": 63,
+    "new_capture_or_native_cases_run_by_reviewer": 0,
+    "normalized_full_AST_identical": true,
+    "required_handoff4_and_constructor_closure_pins_match": true
+  }
+}

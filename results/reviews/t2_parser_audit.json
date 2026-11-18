@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "scope": "Independent parser cases only; subprocess/reward/physics gates not certified",
+  "checks": [
+    {
+      "id": "explanation",
+      "passed": true
+    },
+    {
+      "id": "equivalent_fraction",
+      "passed": true
+    },
+    {
+      "id": "reordered_json",
+      "passed": true
+    },
+    {
+      "id": "missing",
+      "passed": true
+    },
+    {
+      "id": "unclosed",
+      "passed": true
+    },
+    {
+      "id": "duplicate",
+      "passed": true
+    },
+    {
+      "id": "nested",
+      "passed": true
+    },
+    {
+      "id": "second_incomplete",
+      "passed": true
+    },
+    {
+      "id": "reversed",
+      "passed": true
+    },
+    {
+      "id": "trailing_inside",
+      "passed": true
+    },
+    {
+      "id": "duplicate_key",
+      "passed": true
+    },
+    {
+      "id": "escaped_duplicate",
+      "passed": true
+    },
+    {
+      "id": "too_few",
+      "passed": true
+    },
+    {
+      "id": "extra_field",
+      "passed": true
+    },
+    {
+      "id": "boolean_coefficient",
+      "passed": true
+    },
+    {
+      "id": "numeric_coefficient",
+      "passed": true
+    },
+    {
+      "id": "nonfinite",
+      "passed": true
+    },
+    {
+      "id": "valid_but_truncated",
+      "passed": true
+    },
+    {
+      "id": "-2**2",
+      "passed": true
+    },
+    {
+      "id": "(-2)**2",
+      "passed": true
+    },
+    {
+      "id": "2**-2",
+      "passed": true
+    },
+    {
+      "id": "1/2/3",
+      "passed": true
+    },
+    {
+      "id": "1/(2/3)",
+      "passed": true
+    },
+    {
+      "id": "--2",
+      "passed": true
+    },
+    {
+      "id": "1+-2",
+      "passed": true
+    },
+    {
+      "id": "-2**(-1)",
+      "passed": true
+    },
+    {
+      "id": "1/(2-2)",
+      "passed": true
+    },
+    {
+      "id": "0**-1",
+      "passed": true
+    },
+    {
+      "id": "0**0",
+      "passed": true
+    },
+    {
+      "id": "2**5",
+      "passed": true
+    },
+    {
+      "id": "2**-5",
+      "passed": true
+    },
+    {
+      "id": "2**(1+1)",
+      "passed": true
+    },
+    {
+      "id": "2**3**2",
+      "passed": true
+    },
+    {
+      "id": "1_000",
+      "passed": true
+    },
+    {
+      "id": "0x10",
+      "passed": true
+    },
+    {
+      "id": "0b10",
+      "passed": true
+    },
+    {
+      "id": "1.0",
+      "passed": true
+    },
+    {
+      "id": "1e0",
+      "passed": true
+    },
+    {
+      "id": "True",
+      "passed": true
+    },
+    {
+      "id": "I",
+      "passed": true
+    },
+    {
+      "id": "lambda",
+      "passed": true
+    },
+    {
+      "id": "1//2",
+      "passed": true
+    },
+    {
+      "id": "1%2",
+      "passed": true
+    },
+    {
+      "id": "1^2",
+      "passed": true
+    },
+    {
+      "id": "1<2",
+      "passed": true
+    },
+    {
+      "id": "abs(-1)",
+      "passed": true
+    },
+    {
+      "id": "(1).__class__",
+      "passed": true
+    },
+    {
+      "id": "[1][0]",
+      "passed": true
+    },
+    {
+      "id": "(999999999999**4)**4",
+      "passed": true
+    },
+    {
+      "id": "((999999999999**4)**4)*0",
+      "passed": true
+    }
+  ],
+  "passed": 50,
+  "generated_tree_seed": 8744,
+  "generated_tree_passed": 949,
+  "source_hashes": {
+    "src/cmt_verifier/contracts.py": "a794e4315b7ba9dc2fa470969d05f83f161a3349bcb18912d554bb31a80a875f",
+    "src/cmt_verifier/rational.py": "418bd511b0bcbe53474086b7cfc51fc705d38072cad74bf94f73a9f9b59c37f9",
+    "results/reviews/t2_adversarial_cases.json": "b8aa27c9bd47a1f6b938645588e2cb33acb20d0471e56cefa0dab393ec8a39f7"
+  }
+}

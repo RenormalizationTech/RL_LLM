@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "decision": "approve CPU-only G3 implementation under reviewed design v2",
+  "design_sha256": "90f5ae82b2f56c318955f3bb1c21b4d1ea79347202eeca114af3cd488749de09",
+  "science_review_sha256": "f9cf487f30b31f0c5788b014fe5efec7dfd0e414b44fb0ee04e5efa253050c46",
+  "scope": "Three new observation modules and focused pure/excluded software tests; separate STRICT SQLite DB; one fresh attempt per planned observation, persistent stop and read-only cache-only paths.",
+  "preserve": "All accepted 46 modules, tests, environments, wheels and production data; negative reviews remain immutable.",
+  "handoff": "Frozen source/test/evidence pins, selected tests and failures, scoped lint/types, clean new wheel/runtime, independent PM/science audit.",
+  "not_in_scope": [
+    "G4 full update vectors",
+    "live HTTP/models/GPU",
+    "production-role materialization",
+    "new physics groups/generator suites",
+    "trainer integration"
+  ]
+}

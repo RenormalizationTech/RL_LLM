@@ -1,0 +1,136 @@
+{
+  "activity": {
+    "C1_access_or_edits": false,
+    "GPU": false,
+    "accepted_core_edits": false,
+    "core_imports": false,
+    "core_solver_checker_calls": false,
+    "metadata_probes_only": true,
+    "models": false,
+    "native_imports": false,
+    "operational_child_launch": false,
+    "production_rows": false,
+    "source_edited": false
+  },
+  "blockers": [],
+  "closures": {
+    "OR-SCI-P1": "Reviewed-pin merges reject contradictory ancestor/current claims before gate comparison; actual prerequisite bytes and accepted core handoff/source/wheel remain bound. Candidate3 delta does not relax this path.",
+    "OR-SCI-P2": "Completed result validates all three fixed proof references, exact Summary bytes/classification and verified input binding; consumer now also requires frozen proof/input inventory entries. Candidate3 delta preserves the prior classification fix.",
+    "OR-SCI-P3": "Outcome is explicitly provisional; post-fsync deadline crossing cannot yield successful returned status. Consumer requires independently observed actual parent exit0 and whole-attempt elapsed below180s, matching receipt/status and elapsed ordering. No standalone receipt completion authority or hard real-time guarantee.",
+    "OR-W1": "Strict positive exact-int child PID, bool cleanup, closed positive owned identity, bounded result/invocation refs and exact source-key/hash maps enforced. Output identity must match a separately supplied trusted identity.",
+    "OR-W2": "Inventory grammar, required invocation/input/childresult/log/three proof coverage, frozen proof hashes, exact independently audited inventory and total byte arithmetic enforced; empty logs remain supported."
+  },
+  "created_utc": "2026-11-18T08:37:19.476202+00:00",
+  "decision": "clear_candidate3_tools_only_source_gate",
+  "evidence_sha256": {
+    "artifacts/judge-fixtures/s2c/operational-science-closure-v3-history/harness-fault.json": "89e685ad2306c7db2c34921efdf82d81d3d055f2c1b2e3dbcf01553d800bbf06",
+    "artifacts/judge-fixtures/s2c/operational-science-closure-v3-history/probe-empty-log-writer-error.py": "ad57e86ed5615b2e4626fc5791c83f615f43be004dac042bf4abaee7993cf150",
+    "artifacts/judge-fixtures/s2c/operational-science-closure-v3-pins.json": "db939a3c4e07a1636b9a0e01e23ae27329d229817e9b1dbeb41cbe57ecdb0bc4",
+    "artifacts/judge-fixtures/s2c/operational-science-closure-v3-probes.json": "2fc65b30f8ba3d68c78eaf513dd57fcd0d34116fb6ab041e9a22e709f2a6f6b7",
+    "results/reviews/audit_operational_runner_v3_science.py": "9e4aa18397fe456e3c465b9de3640283074097c993a798691d2e74054a8fdbc4"
+  },
+  "history": "Candidate1 SCI findings, candidate2 six worker counterexamples and reviewer empty-log fixture error are preserved; no failed evidence overwritten.",
+  "independent_probe_results": {
+    "malformed_inventory_even_if_supplied_as_independent": {
+      "empty_inventory": {
+        "accepted": false,
+        "exception": "ValueError",
+        "reason": "publication_required_evidence"
+      },
+      "proof_refs_replaced": {
+        "accepted": false,
+        "exception": "ValueError",
+        "reason": "publication_required_evidence"
+      }
+    },
+    "mutations": {
+      "child_pid_null": {
+        "accepted": false,
+        "exception": "ValueError",
+        "reason": "publication_child_pid"
+      },
+      "child_result_ref_null": {
+        "accepted": false,
+        "exception": "ValueError",
+        "reason": "closed_record_fields"
+      },
+      "cleanup_nonboolean": {
+        "accepted": false,
+        "exception": "ValueError",
+        "reason": "publication_cleanup_type"
+      },
+      "empty_inventory": {
+        "accepted": false,
+        "exception": "ValueError",
+        "reason": "publication_actual_file_inventory"
+      },
+      "output_identity_null": {
+        "accepted": false,
+        "exception": "ValueError",
+        "reason": "closed_record_fields"
+      },
+      "proof_refs_replaced": {
+        "accepted": false,
+        "exception": "ValueError",
+        "reason": "publication_actual_file_inventory"
+      }
+    },
+    "no_core_or_native_imports": true,
+    "valid_baseline": {
+      "accepted": true
+    }
+  },
+  "pin_verification": {
+    "accepted_source_wheel_installed": {
+      "mismatches": [],
+      "modules": 66
+    },
+    "handoff_sha256": "3b9e953de7efd52c0887ac93141b542aa131007504aed42c08b786e826ee9833",
+    "input_sha256": {
+      "count": 9,
+      "mismatches": []
+    },
+    "snapshot": {
+      "count": 4,
+      "mismatches": []
+    },
+    "source_test_sha256": {
+      "count": 4,
+      "mismatches": []
+    }
+  },
+  "reported_tests": {
+    "broad_rerun": false,
+    "kind": "pinned_candidate_report",
+    "passed": 21
+  },
+  "reviewed_handoff": {
+    "path": "artifacts/judge-fixtures/s2c/operational-source-v3/handoff.json",
+    "sha256": "3b9e953de7efd52c0887ac93141b542aa131007504aed42c08b786e826ee9833"
+  },
+  "reviewed_input_sha256": {
+    "artifacts/judge-fixtures/s2c/implementation/handoff-v3.json": "8a4b021379289571c65531bb380f9cbbf6cb28ad93acc0f84331c11e8cafe4dd",
+    "results/reviews/judge_fixture_s2c_acceptance.json": "f5e7e61dca119a4c330d6e8aa4b72c78307e52ef844f43dd248e43c0dcec4db0",
+    "results/reviews/judge_fixture_s2c_operational_runner_design_science_review.json": "8007e6302caa9c2ddb7647e0681d92da4f57f8a7d2333a13e4b171bd346e9d70",
+    "results/reviews/judge_fixture_s2c_operational_runner_implementation_approval_v3.json": "4e977a5d05a74e38f7db3e427627c2a5a57fa745d094e2b8aa51d0f991887cbf",
+    "results/reviews/judge_fixture_s2c_operational_runner_implementation_approval_v4.json": "4c06010084dc40993604c202c62860376c461ceb31a4a46946bba9db8445fcf9",
+    "results/reviews/judge_fixture_s2c_operational_runner_implementation_approval_v5.json": "c58c166f3e01a463be0656734b8b56758884d37481dff73295740501b5ed9c58",
+    "results/reviews/judge_fixture_s2c_operational_runner_source_science_review.json": "294adf26a96575e387534d5ccb1b19c8ce24380b74f3fc0c3e78688371ff1a31",
+    "results/reviews/judge_fixture_s2c_operational_runner_worker_review_v2.json": "fefe571ea352786aa9407e23de48c0c22b2f00780f00ce3cca316c407f47cd58",
+    "results/reviews/judge_fixture_s2c_os_limits_preflight_pm.json": "0faa7f93a00535f912ac6e60e3cc29744febc830edc303602ed63d66408d750f"
+  },
+  "reviewed_source_test_sha256": {
+    "tests/test_fixture_solver_supervision.py": "240146a8d9d4d013bcb417e3159019e4ae7670b3e3f720df60f6930a19465fb7",
+    "tools/judge_fixture_solver/__init__.py": "4d013a03866bc5d4c7a30ad761032763702b4b38b7ee3f26cecd216b21e0c80b",
+    "tools/judge_fixture_solver/child_abstract.py": "d576c30ebf96ae75bb711717029c75e40f036acd268a698825268ebb1c5b3dc6",
+    "tools/judge_fixture_solver/run_abstract.py": "6920dcbccc1ae019b3cf8b9759cd277833515b0315e13d4cb3a25312fadb5f63"
+  },
+  "schema_version": 1,
+  "scope_conditions": [
+    "Tools-only source closure for exact candidate3 pins, not operational solver acceptance or launch authorization.",
+    "Actual three named case launches still require separate pinned execution approval and root source acceptance.",
+    "Actual completion audit must independently capture the real parent exit, whole-parent monotonic wall time, stdout status and receipt bytes, and independently verify settled prior files and trusted owned identity. Never obtain trusted inventory or identity solely from the receipt under test.",
+    "No additional guarantee for escaped sessions, parent death, same-account adversaries, aggregate OS disk quota or hard real-time fsync cancellation.",
+    "OS-limited actual core import/solver/checker performance,512MiB feasibility and successful original case outputs remain untested in this review."
+  ]
+}

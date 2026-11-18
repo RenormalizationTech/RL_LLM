@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-18T06:07:39.690685+00:00",
+  "decision": "clear narrow static S1d checkpoint matcher source; no actionable blockers",
+  "blockers": [],
+  "reviewed_source_sha256": {
+    "tools/t9_cpu_recovery/checkpoint_bytes.py": "dc6b7fcee4ee9d065aca2b1c02418886eef7331838446219e39627176e595080",
+    "tests/test_t9_cpu_checkpoint_bytes.py": "694bab48d8d8fb62b9a1403de84b8b58f9f9e14b5f146c6b127464da0048e3d2"
+  },
+  "reviewed_sha256": {
+    "artifacts/t9-cpu-recovery/s1d-handoff-v1.json": "739d7cb37584f847736742f3f2b47557a7c0fdc60fa086b19c709dcf28b19c20",
+    "tools/t9_cpu_recovery/checkpoint_bytes.py": "dc6b7fcee4ee9d065aca2b1c02418886eef7331838446219e39627176e595080",
+    "tests/test_t9_cpu_checkpoint_bytes.py": "694bab48d8d8fb62b9a1403de84b8b58f9f9e14b5f146c6b127464da0048e3d2",
+    "results/reviews/t9_cpu_s1d_checkpoint_design.json": "9e4e9adba2115fc8aee697b0f86df7985ecfaf05383f326b2e1b1dd0af9a6212",
+    "results/reviews/t9_cpu_checkpoint_reference.json": "63e21fb9aa6950818c5b2f9a89ef38bad88614b638c46c1f0354512cac236651",
+    "results/reviews/t9_cpu_s1d_checkpoint_design_science_review.json": "b510d87a24d2ee4e5ff1f47351a0f25498e2bec6a5ad67380544cb4fcb1c8b80",
+    "results/reviews/t9_cpu_s1d_implementation_approval.json": "e43c5ead3b2f8e457bde47a66ec2b439192d15dd4ed57f536dbbd1b5c41f7bc1",
+    "results/reviews/t9_cpu_s1c_acceptance.json": "9e128151e0b3bb24c71526936d0a460c1c68439fb3920125e77363cdda2d8479",
+    "results/reviews/t9_cpu_s0_acceptance.json": "2af4a2b0ecdd63ce5c28ba950ebe139862ac0f6ec85ea52f54a17f840cbfd188",
+    "results/reviews/t9_cpu_s1a_acceptance.json": "8a727c80b9216972b23ba540988fa87ce06988403ddfc6f08b22d963a934d5b2",
+    "results/reviews/t9_cpu_s1b_acceptance.json": "362a380cb7e950dbe435c36a0274d032e8799cc5e7ee38382dad3e53fe1d78c0",
+    "results/reviews/t9_cpu_c0_acceptance.json": "8a1599f5467eb67b671cd6cc7c4635f564460c7d15c981894a65564cafecdad4",
+    "results/reviews/prepare_t9_cpu_checkpoint_reference.py": "c2edbf724647e07df31cf06dc739c6684374718215450815b4d1d1a369649a20",
+    "artifacts/t9-cpu-recovery/s1c-handoff-v1.json": "26b5c387c97d90607fe25a044cdfa14a23a89807d4c5e7615c02488ca033d6eb",
+    "artifacts/t9-cpu-recovery/checkpoint-reference-v1/step0/adapter.safetensors": "6ba73ee8816e8f13a904e66c653d8055d14b8f15aeedffb24c99047acac98b7a",
+    "artifacts/t9-cpu-recovery/checkpoint-reference-v1/step0/base.safetensors": "a008451a70933347442c686cd6bec5a7590240afc3961b7165f1121c440c89aa",
+    "artifacts/t9-cpu-recovery/checkpoint-reference-v1/step0/checkpoint.json": "048cfc0feed40f27b3e0e9af4e8412c326fba2362dcca7234aa38dbe66a57f7e",
+    "artifacts/t9-cpu-recovery/checkpoint-reference-v1/step0/config.json": "19b47a83f436e68c3ad60ceff51f674e7bafa16306fd96a69138ec7613d3f698",
+    "artifacts/t9-cpu-recovery/checkpoint-reference-v1/step0/cursor.json": "d90b7afbee6e2cb64a0e98857204ecebfa9854c7b15b188522bb20fb22dc6d4e",
+    "artifacts/t9-cpu-recovery/checkpoint-reference-v1/step0/optimizer.json": "c7a87f0dbab8637ac84c58946c40f1e43b0441ef033ab246deaa56a87f5d6c9d",
+    "artifacts/t9-cpu-recovery/checkpoint-reference-v1/step0/optimizer.safetensors": "9bbcbf73561f6bc5d0a17ea6a2081feed2d1304e87602d8c502d9a5c4bd85576",
+    "artifacts/t9-cpu-recovery/checkpoint-reference-v1/step0/rng.json": "9a8d044050390ab7959c5e41938e692f91cc2ec9f35c29d07f0d7e2c9db51afe",
+    "artifacts/t9-cpu-recovery/checkpoint-reference-v1/step0/scheduler.json": "01f03c928c294dbf552f527065a000ae9356edc5b580595afa25ed891ba6c619",
+    "artifacts/t9-cpu-recovery/checkpoint-reference-v1/step3/adapter.safetensors": "015b37b5aa5f3f8e07b967981de1e622643de4b400b5573cff17447578c55475",
+    "artifacts/t9-cpu-recovery/checkpoint-reference-v1/step3/base.safetensors": "a008451a70933347442c686cd6bec5a7590240afc3961b7165f1121c440c89aa",
+    "artifacts/t9-cpu-recovery/checkpoint-reference-v1/step3/checkpoint.json": "8e469a82713744fb7f8fe2f138dc5427719115b3e192cb801c4268fcc9debfbc",
+    "artifacts/t9-cpu-recovery/checkpoint-reference-v1/step3/config.json": "19b47a83f436e68c3ad60ceff51f674e7bafa16306fd96a69138ec7613d3f698",
+    "artifacts/t9-cpu-recovery/checkpoint-reference-v1/step3/cursor.json": "67c6c76ebc3280908fe36adaa9f0b531dae328e9763db8235ba624ce394029dc",
+    "artifacts/t9-cpu-recovery/checkpoint-reference-v1/step3/optimizer.json": "fc87f49e8b861b898baf709248a9216c214afbb21f34e16ff531bb41d1578bb8",
+    "artifacts/t9-cpu-recovery/checkpoint-reference-v1/step3/optimizer.safetensors": "e8fa3553ed9698bcc03c0e8c2214125fb77d405b7dda9cd0a9262f136ef328db",
+    "artifacts/t9-cpu-recovery/checkpoint-reference-v1/step3/rng.json": "9a8d044050390ab7959c5e41938e692f91cc2ec9f35c29d07f0d7e2c9db51afe",
+    "artifacts/t9-cpu-recovery/checkpoint-reference-v1/step3/scheduler.json": "d36ae4717d09b13c4185267a16113f83468101ce725b91bad0b56f57ef9fa7a7",
+    "results/reviews/audit_t9_cpu_checkpoint_reference_science.py": "ecc3d55c7d8c3866ab4a8b25ffcada76a376de3be7c51c49b10d21d9a78252f8",
+    "tools/t9_cpu_recovery/config_bytes.py": "69288112f1670b70a143cbdbf2ec429cc33905f35cc2e79a9f725f1708cfd1ca",
+    "tools/t9_cpu_recovery/contracts.py": "d5de3feffcb97a5d1d67923f9863e0cea84cbcfd61b6f6275934983142e68296",
+    "tools/t9_cpu_recovery/leaf_contracts.py": "e459c2b7d2077d13272ffa329ee2100ad0d486030c78af937b4a8d96a0f76ff7",
+    "tools/t9_cpu_recovery/safetensors_bytes.py": "34e3d70b9087f41c605e27f61dc62a36065ce5c6961f063e2a865c10d0913247",
+    "tools/t9_cpu_recovery/state_bytes.py": "740ecaf8d84a2a0984a37975d675419cd602229b36c60cdd2c6426c6a48a33d8",
+    "artifacts/t9-cpu-recovery/s1d-pytest-final.txt": "b5da95a84ed86a4edf249fda68d972399fd799ce1a66a7ee49e3e1f25ed733d3",
+    "artifacts/t9-cpu-recovery/s1d-source-v1/tools/t9_cpu_recovery/checkpoint_bytes.py": "dc6b7fcee4ee9d065aca2b1c02418886eef7331838446219e39627176e595080",
+    "artifacts/t9-cpu-recovery/s1d-source-v1/tests/test_t9_cpu_checkpoint_bytes.py": "694bab48d8d8fb62b9a1403de84b8b58f9f9e14b5f146c6b127464da0048e3d2"
+  },
+  "pin_verification": {
+    "checked_files": 41,
+    "all_match": true,
+    "handoff_source_snapshot_matches_live_source": true,
+    "accepted_dependencies_unchanged": true
+  },
+  "method": "Read checkpoint_bytes.py and its 26-test focused source against the pinned design/scientific approval, then inspect only directly relevant unchanged config/state/layout/hash helper paths. Independently run 25 narrow stdlib-only byte/context probes; no full historical or native suites.",
+  "findings": {
+    "full_eight_hash_first": "Exact dict type, exact eight strict string names and immutable bounded bytes are copied once before any trusted expectation decoder. Expected manifest size/SHA/checkpoint-domain ObjectID precede manifest parsing. Canonical S0 schema/run/step and all eight actual file refs pass before any config/tensor/state leaf validator is called. Individual corruption of every one of the eight leaves was rejected with all three actual leaf validators trapped.",
+    "deep_ownership": "Outer scalars/ref are copied before nested expected-cursor decode. own_config rebuilds strict immutable pin tuples and own_state rebuilds/validates immutable expected cursor/step/RNG pins; consumptions use the copied contexts. Independent mutation during the earliest trusted expected-cursor decoder changed caller manifest ref/run/config/state and caller leaf mapping without affecting accepted output. Returned raw leaves are exact immutable bytes in sorted immutable records; no mapping aliases escape.",
+    "strict_contexts": "Revalidation rejects forged protocol, Unicode run ID, boolean step/reference size, mutable or duplicate config pin tuples, wrong/boolean nested steps, mutable cursor bytes and absent/wrong 5056 RNG pins. External provenance/cursor expectations remain trusted inputs and do not establish their historical truth.",
+    "manifest_policy_reference": "Unchanged S0 validator enforces exact fields, file refs, genesis/non-genesis producer shape and bounded strict run/step. Fixed base fingerprint is recomputed from supplied tensor content; both frozen-base and reference headers must equal literal pristine base. Policy hash is exactly domain+NUL+canonical three-field config/base/adapter projection; no manifest/self/producer derivative creates a hash cycle.",
+    "cross_leaf_checks": "Accepted S1a base/adapter/step-specific optimizer layouts and S1b optimizer/scheduler/cursor step/LR/counter constraints are composed with the fixed S1c config. No numerical tensor or float normalization is added in the matcher. All leaf refs are pinned before these checks. Existing tests independently cover rehashed base/reference/policy and step/LR/cursor mutations.",
+    "authority_boundary": "Output flags are init=False with runtime/graph unassessed true and G4/restore/training false. Step3 intentionally unresolved producer refs remain static structural evidence. Arbitrary finite adapter or structurally valid RNG bytes need not prove trajectory/native compatibility; that is explicitly outside this API. Public dataclass construction/serialized evidence is not an execution capability.",
+    "scope_and_imports": "Static matcher has only stdlib and pinned static-helper imports, no native model/framework, store, graph, G4 or restore calls. Independent probes trap product file I/O and prohibit native/model/store/product-runtime imports. No filesystem/store publication, model execution, GPU, production rows or S2b edits occurred."
+  },
+  "verification": {
+    "root_focused_tests": {
+      "result": "26 passed in 0.47s",
+      "independently_rerun": false,
+      "log": "artifacts/t9-cpu-recovery/s1d-pytest-final.txt",
+      "log_sha256": "b5da95a84ed86a4edf249fda68d972399fd799ce1a66a7ee49e3e1f25ed733d3",
+      "initial24_log_preserved": true
+    },
+    "independent_stdlib_probes": {
+      "command": ".venv/bin/python -I -B artifacts/t9-cpu-recovery/s1d-worker-source-review-v1/probe.py",
+      "result": "25 passed",
+      "covered_checks": [
+        "step0_literal_packet_policy_and_false_authority",
+        "step0_immutable_leaf",
+        "step3_literal_packet_policy_and_false_authority",
+        "step3_immutable_leaf",
+        "hash_first_adapter.safetensors",
+        "hash_first_base.safetensors",
+        "hash_first_config.json",
+        "hash_first_cursor.json",
+        "hash_first_optimizer.json",
+        "hash_first_optimizer.safetensors",
+        "hash_first_rng.json",
+        "hash_first_scheduler.json",
+        "manifest_raw_and_domain_identity_before_parse",
+        "strict_context_protocol",
+        "strict_context_run_id",
+        "strict_context_logical_step",
+        "strict_context_expected_manifest_ref",
+        "strict_nested_config_context_source_pins_list",
+        "strict_nested_config_context_runtime_pins_tuple",
+        "strict_nested_state_context_logical_step_bool",
+        "strict_nested_state_context_logical_step_int",
+        "strict_nested_state_context_expected_cursor_bytearray",
+        "strict_nested_state_context_sampler_rng_bytes_int",
+        "strict_nested_state_context_torch_rng_bytes_NoneType",
+        "trusted_expectation_decoder_full_input_snapshot_ownership"
+      ],
+      "file_IO_by_product": false,
+      "native_model_store_imports": false
+    },
+    "source_changes": false,
+    "S2b_changes": false
+  },
+  "evidence_sha256": {
+    "artifacts/t9-cpu-recovery/s1d-worker-source-review-v1/probe-results.json": "1c343c83d95f544e43281907ad0b41f2b97d1ad46d2dde93f6886c49b844dd9b",
+    "artifacts/t9-cpu-recovery/s1d-worker-source-review-v1/probe-stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts/t9-cpu-recovery/s1d-worker-source-review-v1/probe.py": "b6a5ea8529c64c1d22003b4adebe5d942ae8e7098545574caf288b7ef8b032fc"
+  },
+  "limitations": [
+    "This clears the pinned narrow source only, not PM/scientific implementation acceptance.",
+    "No graph resolution, committed-head validity, actual runtime/source attestation, optimizer trajectory, G4 proof or native RNG/model restoration was asserted or exercised. Future executable consumers must enforce those separately reviewed gates.",
+    "Only two existing software byte packets and metadata/byte mutations were used; no native data generation or production problems were read."
+  ]
+}

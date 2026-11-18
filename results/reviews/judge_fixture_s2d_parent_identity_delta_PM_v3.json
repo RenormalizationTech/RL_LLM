@@ -1,0 +1,6 @@
+{
+  "status": "passed_parent_two_audit_identity_fields_only",
+  "source_sha256": "7dac78f231fc16e3877568dbfac6d4e25b229f51a25ecff239a4e0611026c2f4",
+  "inverse_AST_equals_v2": true,
+  "actual_launches": 0
+}

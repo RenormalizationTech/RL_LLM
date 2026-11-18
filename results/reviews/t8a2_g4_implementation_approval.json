@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "decision": "approve CPU-only G4 implementation under current reviewed v2 design",
+  "design_sha256": "b1ccd2c8e7fbb02290a84f42a0c87a45916d6b77efc0893f9679f6311e13a148",
+  "science_review_sha256": "9e43b334c9025a37b20698d2855c4fddbb7f1d7a92c49449774fa95812e84174",
+  "independent_fixture_sha256": "40fae864c4ab96433a7417586957268c3bdc89edcdd4420983607ab5307b2f2f",
+  "fixture_provenance": "Independent payload created under569933 design draft; currentb1ccd2 adds explicit persisted standalone payload. Canonical digest protocol/fixture equivalence verified by scientific review; keep original fixture provenance unchanged.",
+  "scope": "Four new G4 modules and focused pure/excluded-software mock tests. Exact whitelisted acyclic batch identity, actual conditioning equality, originalfullB registration, allstatusbinding/zero, separateG2parent+slotproof, atomiccompletevector barrier, strictsealed-onlyreadonly.",
+  "preserve": "49accepted G3sources, old tests, wheels/environments and all production data; no S1or liveHTTP/realmodel/GPU/Trainer implementation in this gate.",
+  "fixed_reference": "Use literal independent fixture/bytes/hash for tests; do not copy PM helper as product implementation or generate expectations through own new functions.",
+  "handoff": "Complete source/test/evidence pins, selected tests, lint/type checks, separate .venv-t8a2-g4-core wheel/runtime and independent PM/science acceptance. Routine hash-locked CPU core dependency setup preauthorized.",
+  "unresolved_blockers": []
+}

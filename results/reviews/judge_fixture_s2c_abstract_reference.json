@@ -1,0 +1,448 @@
+{
+  "schema_version": 1,
+  "scope": "preimplementation literal ABSTRACT graph/hash/witness/frontier goldens, not scientific fixtures or actual role feasibility",
+  "source_sha256": "84aa709df1bbb68f656210678a7938b03d12528d24b4e88ce432319ddb49e33f",
+  "solver_spec_sha256": "ac46f8a294fa05e4a9ad90ed36efa3b21724584d4177a942718457a709116a52",
+  "cases": [
+    {
+      "name": "five_groups_panel",
+      "purpose": "abstract_software_graph_not_physics",
+      "files": {
+        "input": {
+          "path": "artifacts/judge-fixtures/s2c/abstract-reference-v2/five_groups_panel-input.canonical.json",
+          "bytes": 11177,
+          "raw_sha256": "c9d28559d2321d05ca2b4267bb65fee6b4c03bc481a649c8016624269acd153b",
+          "domain": "fixture-s2c-input-v2",
+          "packet_sha256": "c6d354523370f55e2bd1d2ddcc323346457e417520a6806cff7cb5390a2078c3"
+        },
+        "local": {
+          "path": "artifacts/judge-fixtures/s2c/abstract-reference-v2/five_groups_panel-local.canonical.json",
+          "bytes": 18002,
+          "raw_sha256": "902f35c02a56a21b2055d9d7052eb49a562f3cc208392b5aa32a0a3b9fc81c07",
+          "domain": "fixture-s2c-local-proof-v2",
+          "packet_sha256": "305245f5d8e9131c102a71979550c7c79f229ea23750c3c7b6aa76538f83ac4e"
+        },
+        "family": {
+          "path": "artifacts/judge-fixtures/s2c/abstract-reference-v2/five_groups_panel-family.canonical.json",
+          "bytes": 2738,
+          "raw_sha256": "7cf625fdfee9d878646ef1f3929f89143e6eebf61700db6ab93afee4e9a00024",
+          "domain": "fixture-s2c-family-proof-v2",
+          "packet_sha256": "842cdb85f2db14a3ed77a44d377c6cfdfa6e574557ba509696be7219861dd703"
+        },
+        "summary": {
+          "path": "artifacts/judge-fixtures/s2c/abstract-reference-v2/five_groups_panel-summary.canonical.json",
+          "bytes": 2631,
+          "raw_sha256": "e84f3e0e96f835acf74a2cc82407daf0aa23710b908db27da192e338ee1d85eb",
+          "domain": "fixture-s2c-summary-v2",
+          "packet_sha256": "5e619ef4c4c5ce52ec8b38cf2527d96aeaa619fdbcd3605a173977870f82b762"
+        }
+      },
+      "expected_state": "software_graph_feasible",
+      "expected_counts": {
+        "groups": 5,
+        "base_cases": 20,
+        "panel_cases": 1,
+        "unique_cases": 21,
+        "algebraic_by_family": [
+          {
+            "family": "p1",
+            "count": 5
+          }
+        ],
+        "control_tiers": [
+          {
+            "tier": "partial",
+            "count": 0
+          },
+          {
+            "tier": "noncritical_zero",
+            "count": 0
+          },
+          {
+            "tier": "critical_fallback",
+            "count": 5
+          },
+          {
+            "tier": "none",
+            "count": 0
+          }
+        ]
+      },
+      "expected_group_order": [
+        "g1",
+        "g3",
+        "g5",
+        "g2",
+        "g4"
+      ],
+      "frontier_note": "Full66-state01byte layers retained, computed by small Cartesian enumeration, never product DP. Sixth algebraic group reports actual6 while stored terminal count saturates5."
+    },
+    {
+      "name": "six_groups_saturation",
+      "purpose": "abstract_software_graph_not_physics",
+      "files": {
+        "input": {
+          "path": "artifacts/judge-fixtures/s2c/abstract-reference-v2/six_groups_saturation-input.canonical.json",
+          "bytes": 12921,
+          "raw_sha256": "8851cfa36385f23ab2ad5f901cd1a36ed43334ed4e4f0ff5e873aed918c68f30",
+          "domain": "fixture-s2c-input-v2",
+          "packet_sha256": "ede409a422420d29aa26fd9e4b082b378f0544b6d7ef5e0dd2bca027e3729438"
+        },
+        "local": {
+          "path": "artifacts/judge-fixtures/s2c/abstract-reference-v2/six_groups_saturation-local.canonical.json",
+          "bytes": 20908,
+          "raw_sha256": "2301a16ff4289def458d1b9b5d6a983ce37de238a9e29c957e476086fc5193ee",
+          "domain": "fixture-s2c-local-proof-v2",
+          "packet_sha256": "bd19b4cddcf977491cb08683ce82a6ff64c7db9e08e3c57c4883df0068bcbc65"
+        },
+        "family": {
+          "path": "artifacts/judge-fixtures/s2c/abstract-reference-v2/six_groups_saturation-family.canonical.json",
+          "bytes": 3135,
+          "raw_sha256": "149f37a92f939aa1f5cdf9a939e7ba46bff82bce5c4f5aae122e1a39d3894ece",
+          "domain": "fixture-s2c-family-proof-v2",
+          "packet_sha256": "038c8d097ed107eb144f15638be5f0f6834bc01f674994b7b45495be94b1c951"
+        },
+        "summary": {
+          "path": "artifacts/judge-fixtures/s2c/abstract-reference-v2/six_groups_saturation-summary.canonical.json",
+          "bytes": 2904,
+          "raw_sha256": "2e87d75f51cd2f128c33c621d590499394520dfd370e664669e210c5d1087801",
+          "domain": "fixture-s2c-summary-v2",
+          "packet_sha256": "74f0dde228b0a4fd35d4ec63e6a378a2ce740fcc644b7105f05292918f9f1b83"
+        }
+      },
+      "expected_state": "software_graph_feasible",
+      "expected_counts": {
+        "groups": 6,
+        "base_cases": 24,
+        "panel_cases": 0,
+        "unique_cases": 24,
+        "algebraic_by_family": [
+          {
+            "family": "p1",
+            "count": 6
+          }
+        ],
+        "control_tiers": [
+          {
+            "tier": "partial",
+            "count": 0
+          },
+          {
+            "tier": "noncritical_zero",
+            "count": 0
+          },
+          {
+            "tier": "critical_fallback",
+            "count": 6
+          },
+          {
+            "tier": "none",
+            "count": 0
+          }
+        ]
+      },
+      "expected_group_order": [
+        "g1",
+        "g3",
+        "g5",
+        "g2",
+        "g4",
+        "g6"
+      ],
+      "frontier_note": "Full66-state01byte layers retained, computed by small Cartesian enumeration, never product DP. Sixth algebraic group reports actual6 while stored terminal count saturates5."
+    }
+  ],
+  "alias_negative": {
+    "path": "artifacts/judge-fixtures/s2c/abstract-reference-v2/id-alias-input.canonical.json",
+    "raw_sha256": "0065b53a0714c3ce0e31aee5f8f2de17beaf92c469498bb6181b91232547f175",
+    "packet_sha256": "22a85c249653b99e57e231e828cf5eadb97225d4b82c322d8daf9d2a9e163377",
+    "expected_state": "input_integrity_error",
+    "expected_stop": {
+      "stage": "input",
+      "reason": "identity_conflict",
+      "family": "p1",
+      "group_id": "g2"
+    },
+    "alias_full_problem_bytes_differ": true,
+    "identical_public_task_key": "c438905687ff2106adaf5b142adcef68b44e3069f2d419be11a67e64d6babc97",
+    "identical_prompt_contract": true
+  },
+  "suffix_predicate_goldens": [
+    {
+      "prefix_alg": 5,
+      "option_alg": 0,
+      "suffix_alg": 0,
+      "qualifies": true
+    },
+    {
+      "prefix_alg": 4,
+      "option_alg": 1,
+      "suffix_alg": 0,
+      "qualifies": true
+    },
+    {
+      "prefix_alg": 4,
+      "option_alg": 0,
+      "suffix_alg": 2,
+      "qualifies": true
+    },
+    {
+      "prefix_alg": 4,
+      "option_alg": 0,
+      "suffix_alg": 0,
+      "qualifies": false
+    },
+    {
+      "prefix_alg": 0,
+      "option_alg": 0,
+      "suffix_alg": 5,
+      "qualifies": true
+    },
+    {
+      "prefix_alg": 3,
+      "option_alg": 1,
+      "suffix_alg": 0,
+      "qualifies": false
+    }
+  ],
+  "matching_goldens": [
+    {
+      "name": "greedy_trap",
+      "slots": [
+        "critical",
+        "base_control"
+      ],
+      "edges": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "expected_assignment": [
+        "B",
+        "A"
+      ],
+      "expected_feasible": true
+    },
+    {
+      "name": "same_map_different_bytes",
+      "slots": [
+        "critical",
+        "base_control"
+      ],
+      "edges": [
+        [
+          "A"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "bytes": [
+        [
+          "a1"
+        ],
+        [
+          "a2"
+        ]
+      ],
+      "expected_assignment": null,
+      "expected_feasible": false,
+      "hall_slots": [
+        "critical",
+        "base_control"
+      ],
+      "hall_neighbors": [
+        "A"
+      ]
+    },
+    {
+      "name": "positive_bytes",
+      "slots": [
+        "exact",
+        "equivalent"
+      ],
+      "edges": [
+        [
+          "t0"
+        ],
+        [
+          "t0",
+          "t1"
+        ]
+      ],
+      "expected_assignment": [
+        "t0",
+        "t1"
+      ],
+      "expected_feasible": true
+    },
+    {
+      "name": "control_no_downgrade",
+      "slots": [
+        "critical",
+        "base_control"
+      ],
+      "edges": [
+        [
+          "A"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "inactive_control_edges": [
+        "B"
+      ],
+      "expected_assignment": null,
+      "expected_feasible": false
+    },
+    {
+      "name": "SW_four_map_hall",
+      "slots": [
+        "critical",
+        "base_control",
+        "panel_sw_25",
+        "panel_sw_50"
+      ],
+      "edges": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "A"
+        ],
+        [
+          "B",
+          "C"
+        ],
+        [
+          "C",
+          "D"
+        ]
+      ],
+      "expected_assignment": [
+        "B",
+        "A",
+        "C",
+        "D"
+      ],
+      "expected_feasible": true
+    },
+    {
+      "name": "SW_four_map_deficit",
+      "slots": [
+        "critical",
+        "base_control",
+        "panel_sw_25",
+        "panel_sw_50"
+      ],
+      "edges": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "A"
+        ],
+        [
+          "B",
+          "C"
+        ],
+        [
+          "C"
+        ]
+      ],
+      "expected_assignment": null,
+      "expected_feasible": false
+    }
+  ],
+  "ordered_DP_greedy_negative": {
+    "purpose": "internal ordered-option recurrence unit case, literal ranks not claiming actual hash ranks",
+    "groups": [
+      {
+        "id": "a",
+        "ranked_profiles": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "id": "b",
+        "ranked_profiles": [
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "id": "c",
+        "ranked_profiles": [
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "id": "d",
+        "ranked_profiles": [
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "id": "e",
+        "ranked_profiles": [
+          [
+            0,
+            1
+          ]
+        ]
+      }
+    ],
+    "target_panel": 1,
+    "target_algebraic": 5,
+    "expected_profiles": [
+      [
+        1,
+        1
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "greedy_first_fails": true
+  },
+  "hash_graph": "Spec has no golden/design/output hash. Each input includes rawspecSHA; local->input, family->input/local, summary->input/local/family. No packet includes own hash.",
+  "production_rows": false,
+  "new_physics_groups": false,
+  "product_solver": false,
+  "native_calls": false
+}

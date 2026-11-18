@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "decision": "clear_exact_six_original_M1_CPU_inference_attempts_within_unchanged_deadline",
+  "unresolved_blockers": [],
+  "supplements": {
+    "original_review": "results/reviews/local_multi_judge_m1_preexecution_review.json",
+    "original_review_sha256": "489e6e05c55f3db4c75874340b7ba0aec350fdb0bc99af4765b6240f7288d104",
+    "preserved_unchanged": true
+  },
+  "correction": "Default sandbox /proc invisibility did not establish daemon loss. Actual-runtime-namespace PM attestation and pinned runner placement resolve the visibility blocker. No server restart or budget reset occurred; do not infer process death from cross-namespace absence.",
+  "checks": {
+    "source_and_saved_render_gate": "Prior passed source/control/privacy/Decimal/deadline checks retained; all172 render evidence hashes reverified.",
+    "runtime_files_rehashed": 36,
+    "same_daemon_pid": 3229711,
+    "current_native_child_pid": 3236093,
+    "daemon_attestation": "PM actual require_escalated namespace verified executable, pinned binary SHA, exact CPU/noCloud/loopback/store environment and daemon identity; advisor verified record/pin consistency, not a new direct process query.",
+    "native_child_attestation": "Pinned runner placement in actual namespace verified own child PPID/port/model digest and no-GPU/ngl0/four threads/no-spec/loopback configuration.",
+    "resident_manifest_sha256": "25b843619e944cd0ae6069f94ff4e5e26a16e109ccbc0a66a0f05979ed70098e",
+    "resident_size_vram_bytes": 0,
+    "both_model_render_gate": "Six zero-generation renders,12 exact native tokenizations; all max(counts)+640<=4096; no regenerated prompts.",
+    "metadata_ps_attempts_recorded": 27,
+    "metadata_cap": 256,
+    "new_metadata_only_attestation": "Supplementary PS evidence does not mutate frozen gate files or consume a judge observation.",
+    "no_inference_attempts_at_review": true,
+    "original_budget_remaining_seconds": 3876
+  },
+  "pins": {
+    "results/reviews/local_multi_judge_m1_preexecution_review.json": "489e6e05c55f3db4c75874340b7ba0aec350fdb0bc99af4765b6240f7288d104",
+    "results/reviews/probe_local_multi_judge.py": "669c71339d6cf057d1ef65a3144290e4a8a0b2784c2f9a66a8b3500db5b32f8d",
+    "results/reviews/local_multi_judge_m1_protocol.json": "5619c778380313a363da47e0cca7486d57655ea6b834faefed19cf7aab7b46ad",
+    "artifacts/local-judge/multi-m1-v1/execution-pins.json": "c47c4c7e48f84d8e737e074d89ca0ac4d7c853d20453dec47e5b97641d5fd0e1",
+    "artifacts/local-judge/multi-m1-v1/render-gate.json": "d809531afde02bb71b51b7227a8c8e11ebff86cf4910233ac0b2ec86cda534d6",
+    "artifacts/local-judge/multi-m1-v1/campaign-budget.json": "f218e0758a09436e7dd2ce05b4f1c08b3db695f5f148c3728a18479ccee43f1b",
+    "artifacts/local-judge/multi-m1-v1/live-attestation-pm.json": "0e51f18834ac0d4086d382bf2a9a1b3b86ea27482b40a6cfe666a16c10cab200",
+    "artifacts/local-judge/multi-m1-v1/live-attestation-runtime.attempt.json": "ec5dc49c4bf10bb08669686fec64afc83f403898288c79aab21a5543eecd3c0e",
+    "artifacts/local-judge/multi-m1-v1/live-attestation-runtime.raw.json": "a70ff6ee7bc4d0e5ca0e90bf75ae1ba7b28a2643ceea6daa88bfd20e0c6214b6",
+    "artifacts/local-judge/multi-m1-v1/live-attestation-runtime.outcome.json": "570000c1e8f78a49f0701a429ad905b20024d3bff470a132ee93a6d2e18dfd29",
+    "artifacts/local-judge/multi-m1-v1/live-attestation-runtime.ownership.json": "bea1f7865652cd01a4b93a04f225b50c40480eb3d328eaf44278c2653362ed76"
+  },
+  "conditions": [
+    "Only original Gemma1..3 then Qwen1..3, one attempt each; no retries/warmups/replacements",
+    "Remaining five frozen project-owned zero-token control calls only, bounded polls and metadata accounting; no shared daemon/global job changes",
+    "Consume all load/review/control/inference time from original4200s campaign budget;600s call cap never extends it",
+    "Repeat pinned runner live identity/CPU/no-draft/memory checks in actual runtime namespace before and after observations; namespace failure is inability to attest, not proof of daemon loss",
+    "Retain partial/unknown outcomes and stop on timeout/resource/integrity failure; no score-zero fallback",
+    "Expected1,0,.75 comparisons remain private; software feasibility only, no calibration/training acceptance"
+  ],
+  "activity": {
+    "inference_or_network_calls": false,
+    "escalated_commands": false,
+    "server_restart_or_process_modification": false,
+    "production_views_opened": false,
+    "new_physics_groups": 0,
+    "original_review_or_evidence_modified": false
+  }
+}

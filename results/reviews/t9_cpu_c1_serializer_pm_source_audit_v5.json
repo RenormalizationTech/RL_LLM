@@ -1,0 +1,22 @@
+{
+  "counts": {
+    "additional_inspected_runtime_source_sha256": 1,
+    "evidence_sha256": 99,
+    "input_sha256": 91,
+    "runtime_source_sha256": 19,
+    "source_sha256": 4,
+    "source_snapshot_sha256": 4
+  },
+  "decision": "independent_PM_handoff5_pins_native_AST_and_failure_preservation_passed",
+  "failure_files_unchanged": 39,
+  "handoff_sha256": "8674738099ffb915ec354fc0a7760b18f91af6bddb294e4e72bbb72d76a825d2",
+  "native_AST": "Equal to h4 after only actual diagnostic packet assembly and byte-save assignments neutralized. All nested trainer/G4/generation/optimizer callbacks unchanged.",
+  "native_execution_authorized": false,
+  "schema_version": 1,
+  "source_sha256": {
+    "tests/test_t9_cpu_c1_metadata.py": "b688d184705db1240e3e502aac6c6e8daa90f71e694a491f99c485b4c96b9a4a",
+    "tests/test_t9_cpu_c1_supervision.py": "342f0cdab775e74d88f264d8915c7ed8b1612cce3d055a7c41c61843be1094a3",
+    "tools/t9_cpu_recovery/c1_trainer_probe.py": "b334d41e99ae26994b3d22ebe6c481bd2f555e7ec984777d17bd24d4e53c500e",
+    "tools/t9_cpu_recovery/run_c1_trainer_probe.py": "edd85ac2e1f03ba130d90097a139104e786cc3b704bedb2042dd326d4c786a77"
+  }
+}

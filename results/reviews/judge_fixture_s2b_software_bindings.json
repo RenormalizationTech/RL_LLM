@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "decision": "PM approved existing manual software binding allowlist only",
+  "authority": "Hashes and declared cases only; no VerifiedTruth/certificate or S3 row grant. Future harness must obtain fresh unchanged S1 process-local authority.",
+  "preparation_source_sha256": "0cc8396918b826569dbd6a3f48c2c1f03510d0959a78f9e4ba6a6d4327fcf0cb",
+  "inputs_sha256": {
+    "results/reviews/judge_fixture_s1_pm_cases.json": "aed254aeb035021ba8c72dd22385ecdfa6c821ade0714cbb212fbe9565c8a866",
+    "results/reviews/audit_judge_fixture_s1.py": "d2eebf3b5089a9a6d0343a8345af342cd1b8c5e1c13e21c4d5a029d74960abda",
+    "results/reviews/judge_fixture_s1_acceptance.json": "69d058b16d492f727d0f6a0cfb98efa9800902b614540d90d823d8eafcb12cb0",
+    "results/reviews/p1_reference_fixtures.json": "de0b47935cad380a04c792d70956ee1194b8189a074bf5e6479f5ba3ff2c0ef4",
+    "results/reviews/sw_reference_fixtures.json": "7bf580907f7c2cad18cd632eff34c9e2b8c747087d7ece0467f484edaf2eb8d7",
+    "results/reviews/boson_reference_fixtures.json": "ec36167dcd45f0a35621b0a681c59bd222bf543a3c8de643c09282731de137a3"
+  },
+  "bindings": [
+    {
+      "binding": {
+        "schema_version": 1,
+        "scope": "software_fixture_only",
+        "software_purpose": "manual_software",
+        "software_case_id": "pm-nonzero_cubic",
+        "corpus_file_sha256": "de0b47935cad380a04c792d70956ee1194b8189a074bf5e6479f5ba3ff2c0ef4",
+        "corpus_case_name": "nonzero_cubic",
+        "problem_sha256": "f7189563351c8db07e202824f8a9a8803af796062827a8adaaff363584924364",
+        "proposed_final_sha256": "067b80ff8fb31bf0297eea505f2c1f9898dbf3b12cfa59d0fc89dd2ad7db57a4"
+      },
+      "binding_sha256": "b963f612b1bf591ca98a6a5d9ecb3e05f0e6a5b04d098f28b4f62c3e91c8908b",
+      "corpus_path": "results/reviews/p1_reference_fixtures.json",
+      "problem_json": "{\"schema_version\":1,\"family\":\"p1-energy-order2-v1\",\"problem_id\":\"pm-nonzero_cubic\",\"dimension\":2,\"basis\":[\"b0\",\"b1\"],\"h0_diagonal\":[{\"numerator\":0,\"denominator\":1},{\"numerator\":2,\"denominator\":1}],\"v\":[[{\"real\":{\"numerator\":1,\"denominator\":1},\"imag\":{\"numerator\":0,\"denominator\":1}},{\"real\":{\"numerator\":1,\"denominator\":1},\"imag\":{\"numerator\":0,\"denominator\":1}}],[{\"real\":{\"numerator\":1,\"denominator\":1},\"imag\":{\"numerator\":0,\"denominator\":1}},{\"real\":{\"numerator\":3,\"denominator\":1},\"imag\":{\"numerator\":0,\"denominator\":1}}]],\"target\":0,\"minimum_gap\":{\"numerator\":1,\"denominator\":2},\"energy_unit\":\"E_unit\",\"expansion_variable\":\"lambda\",\"order\":2}",
+      "proposed_final_json": "{\"kind\":\"series\",\"coefficients\":[\"0\",\"1\",\"-1/2\"]}",
+      "family": "p1",
+      "task": "p1"
+    },
+    {
+      "binding": {
+        "schema_version": 1,
+        "scope": "software_fixture_only",
+        "software_purpose": "manual_software",
+        "software_case_id": "pm-diagonal",
+        "corpus_file_sha256": "de0b47935cad380a04c792d70956ee1194b8189a074bf5e6479f5ba3ff2c0ef4",
+        "corpus_case_name": "diagonal",
+        "problem_sha256": "5c882def123e06d40fcd07020fdf555f31a0cc63129953b471d0597b37ceaecc",
+        "proposed_final_sha256": "eb9eccdf8537706087e0a5c291f8987bb0f12ebec74a5ddbc2d47304d967eb86"
+      },
+      "binding_sha256": "891795d4c09874ea7cdda66faedb73fac4142ba5ea586c793066f8284bb22105",
+      "corpus_path": "results/reviews/p1_reference_fixtures.json",
+      "problem_json": "{\"schema_version\":1,\"family\":\"p1-energy-order2-v1\",\"problem_id\":\"pm-diagonal\",\"dimension\":2,\"basis\":[\"b0\",\"b1\"],\"h0_diagonal\":[{\"numerator\":0,\"denominator\":1},{\"numerator\":2,\"denominator\":1}],\"v\":[[{\"real\":{\"numerator\":1,\"denominator\":1},\"imag\":{\"numerator\":0,\"denominator\":1}},{\"real\":{\"numerator\":0,\"denominator\":1},\"imag\":{\"numerator\":0,\"denominator\":1}}],[{\"real\":{\"numerator\":0,\"denominator\":1},\"imag\":{\"numerator\":0,\"denominator\":1}},{\"real\":{\"numerator\":3,\"denominator\":1},\"imag\":{\"numerator\":0,\"denominator\":1}}]],\"target\":0,\"minimum_gap\":{\"numerator\":1,\"denominator\":2},\"energy_unit\":\"E_unit\",\"expansion_variable\":\"lambda\",\"order\":2}",
+      "proposed_final_json": "{\"kind\":\"series\",\"coefficients\":[\"0\",\"1\",\"0\"]}",
+      "family": "p1",
+      "task": "p1"
+    },
+    {
+      "binding": {
+        "schema_version": 1,
+        "scope": "software_fixture_only",
+        "software_purpose": "manual_software",
+        "software_case_id": "pm-degenerate_retained_general_vd",
+        "corpus_file_sha256": "7bf580907f7c2cad18cd632eff34c9e2b8c747087d7ece0467f484edaf2eb8d7",
+        "corpus_case_name": "degenerate_retained_general_vd",
+        "problem_sha256": "05c22780484ee411112c9249e0b52b702cade95b09fb84aecfe35e68b7158674",
+        "proposed_final_sha256": "6857a828e13e99e7e0b69e6e4be412757e1a6af9bf12866439b0ae72839ae04d"
+      },
+      "binding_sha256": "31e3f52016f0c49c1e7d61cb7563c80bf91908f90696202b6902d87e7702a799",
+      "corpus_path": "results/reviews/sw_reference_fixtures.json",
+      "problem_json": "{\"schema_version\":1,\"family\":\"sw-real-order2-v1\",\"problem_id\":\"pm-degenerate_retained_general_vd\",\"dimension\":3,\"basis\":[\"b0\",\"b1\",\"b2\"],\"h0_diagonal\":[{\"numerator\":0,\"denominator\":1},{\"numerator\":0,\"denominator\":1},{\"numerator\":2,\"denominator\":1}],\"v\":[[{\"numerator\":1,\"denominator\":1},{\"numerator\":0,\"denominator\":1},{\"numerator\":1,\"denominator\":1}],[{\"numerator\":0,\"denominator\":1},{\"numerator\":-1,\"denominator\":1},{\"numerator\":2,\"denominator\":1}],[{\"numerator\":1,\"denominator\":1},{\"numerator\":2,\"denominator\":1},{\"numerator\":3,\"denominator\":1}]],\"retained\":[0,1],\"minimum_gap\":{\"numerator\":1,\"denominator\":2},\"energy_unit\":\"E_unit\",\"expansion_variable\":\"lambda\",\"order\":2,\"convention\":\"exp(S)Hexp(-S);offblock-skew-gauge\"}",
+      "proposed_final_json": "{\"kind\":\"matrix_series\",\"coefficients\":[[[\"0\",\"0\"],[\"0\",\"0\"]],[[\"1\",\"0\"],[\"0\",\"-1\"]],[[\"-1/2\",\"-1\"],[\"-1\",\"-2\"]]]}",
+      "family": "sw",
+      "task": "sw"
+    },
+    {
+      "binding": {
+        "schema_version": 1,
+        "scope": "software_fixture_only",
+        "software_purpose": "manual_software",
+        "software_case_id": "pm-a2_adagger2",
+        "corpus_file_sha256": "ec36167dcd45f0a35621b0a681c59bd222bf543a3c8de643c09282731de137a3",
+        "corpus_case_name": "a2_adagger2",
+        "problem_sha256": "324b31d9e7558c21af01515f95cdb5e60c68329f680af07d2b9a219854f3e7af",
+        "proposed_final_sha256": "0fd31249b59d5dfb48e7c8463bea6982f1479e20657e9f3577b525a16d7713fb"
+      },
+      "binding_sha256": "9d0a073da73e27b63b49e7c11f4666e8c1218585c3f932c70c092f778982548e",
+      "corpus_path": "results/reviews/boson_reference_fixtures.json",
+      "problem_json": "{\"schema_version\":1,\"family\":\"single-mode-degree4-hp1-v1\",\"problem_id\":\"pm-a2_adagger2\",\"task\":\"normal_order\",\"input_terms\":[{\"coefficient\":{\"numerator\":1,\"denominator\":1},\"word\":[\"a\",\"a\",\"adag\",\"adag\"]}],\"commutator\":\"[a,adag]=1\",\"eta\":\"1/S\"}",
+      "proposed_final_json": "{\"kind\":\"operator_polynomial\",\"terms\":[{\"eta_power\":0,\"p\":2,\"q\":2,\"coefficient\":\"1\"},{\"eta_power\":0,\"p\":1,\"q\":1,\"coefficient\":\"4\"},{\"eta_power\":0,\"p\":0,\"q\":0,\"coefficient\":\"2\"}]}",
+      "family": "operator",
+      "task": "normal_order"
+    },
+    {
+      "binding": {
+        "schema_version": 1,
+        "scope": "software_fixture_only",
+        "software_purpose": "manual_software",
+        "software_case_id": "pm-zero_cancellation",
+        "corpus_file_sha256": "ec36167dcd45f0a35621b0a681c59bd222bf543a3c8de643c09282731de137a3",
+        "corpus_case_name": "zero_cancellation",
+        "problem_sha256": "94744d84f2805f9e4df89825b9995dd290ee3be322439e1acb7620534e5b963d",
+        "proposed_final_sha256": "39a23795af6ba4fae82619f389dad6cf86a5fb471c9e87bbbb95c192fdcc4638"
+      },
+      "binding_sha256": "6ea12d99ff8579342912b5454bcc907af9417002a961544605ef7c6a70a4a1d3",
+      "corpus_path": "results/reviews/boson_reference_fixtures.json",
+      "problem_json": "{\"schema_version\":1,\"family\":\"single-mode-degree4-hp1-v1\",\"problem_id\":\"pm-zero_cancellation\",\"task\":\"normal_order\",\"input_terms\":[{\"coefficient\":{\"numerator\":1,\"denominator\":1},\"word\":[\"a\",\"adag\"]},{\"coefficient\":{\"numerator\":-1,\"denominator\":1},\"word\":[\"a\",\"adag\"]}],\"commutator\":\"[a,adag]=1\",\"eta\":\"1/S\"}",
+      "proposed_final_json": "{\"kind\":\"operator_polynomial\",\"terms\":[]}",
+      "family": "operator",
+      "task": "normal_order"
+    },
+    {
+      "binding": {
+        "schema_version": 1,
+        "scope": "software_fixture_only",
+        "software_purpose": "manual_software",
+        "software_case_id": "pm-hp_plus",
+        "corpus_file_sha256": "ec36167dcd45f0a35621b0a681c59bd222bf543a3c8de643c09282731de137a3",
+        "corpus_case_name": "hp_plus",
+        "problem_sha256": "e3cc20a738de99ec5623e26ee5fa8d9d52c5f5b259def0ff65c56772f901226a",
+        "proposed_final_sha256": "80b9dfbfec8bffe5208b9abc45fee2f10890c04e865dafd75b794be2185bf93b"
+      },
+      "binding_sha256": "ad42aac53c7508a99a4f734dcb36a26ab6b99da60cf690cd4e2f441ce7730e90",
+      "corpus_path": "results/reviews/boson_reference_fixtures.json",
+      "problem_json": "{\"schema_version\":1,\"family\":\"single-mode-degree4-hp1-v1\",\"problem_id\":\"pm-hp_plus\",\"task\":\"hp_plus\",\"input_terms\":[],\"commutator\":\"[a,adag]=1\",\"eta\":\"1/S\"}",
+      "proposed_final_json": "{\"kind\":\"operator_polynomial\",\"terms\":[{\"eta_power\":0,\"p\":0,\"q\":1,\"coefficient\":\"1\"},{\"eta_power\":1,\"p\":1,\"q\":2,\"coefficient\":\"-1/4\"}]}",
+      "family": "operator",
+      "task": "hp_plus"
+    },
+    {
+      "binding": {
+        "schema_version": 1,
+        "scope": "software_fixture_only",
+        "software_purpose": "manual_software",
+        "software_case_id": "pm-hp_minus",
+        "corpus_file_sha256": "ec36167dcd45f0a35621b0a681c59bd222bf543a3c8de643c09282731de137a3",
+        "corpus_case_name": "hp_minus",
+        "problem_sha256": "02ecb1a0fbdde427b5eb1681536be42c60bf49795f10e68e26910f6df3e4923b",
+        "proposed_final_sha256": "59c3c8e58bf9b6284e84dc66babbed845641abf6c7980a737a0276de793c01a4"
+      },
+      "binding_sha256": "1b7408d7f4f8339530b8d42e7f939782137858a87c5d97c7fbebc0458409e308",
+      "corpus_path": "results/reviews/boson_reference_fixtures.json",
+      "problem_json": "{\"schema_version\":1,\"family\":\"single-mode-degree4-hp1-v1\",\"problem_id\":\"pm-hp_minus\",\"task\":\"hp_minus\",\"input_terms\":[],\"commutator\":\"[a,adag]=1\",\"eta\":\"1/S\"}",
+      "proposed_final_json": "{\"kind\":\"operator_polynomial\",\"terms\":[{\"eta_power\":0,\"p\":1,\"q\":0,\"coefficient\":\"1\"},{\"eta_power\":1,\"p\":2,\"q\":1,\"coefficient\":\"-1/4\"}]}",
+      "family": "operator",
+      "task": "hp_minus"
+    }
+  ],
+  "new_physics_groups": 0,
+  "production_rows": false,
+  "certification_or_oracle_calls": 0
+}

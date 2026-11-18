@@ -1,0 +1,336 @@
+{
+  "approved_input_wire": {
+    "answer_contract_json_ref": "ObservedRawRef of exact approved answer_contract_json_utf8 bytes",
+    "exact_keys": [
+      "task_json_ref",
+      "prompt_utf8_ref",
+      "answer_contract_json_ref",
+      "example_id",
+      "purpose",
+      "partition",
+      "development_role"
+    ],
+    "other_values": "Exact already-trusted primitive values fromv1 binding. example_id/purpose exact nonemptyASCII labels<=128; partition/development_role null or exact nonemptyASCII labels<=128. This is not a production-role loader or core revalidation.",
+    "prompt_utf8_ref": "ObservedRawRef of exact approved prompt_utf8 bytes",
+    "task_json_ref": "ObservedRawRef of exact approved task_json_utf8 bytes"
+  },
+  "authority": "Allv1false/unassessed flags unchanged. Publication membership is declared bytes only, not fsync/custody/G4/core/native/restore proof. No implementation authorized.",
+  "bindings_wire": {
+    "exact_keys": [
+      "protocol",
+      "context_sha256",
+      "inventory_sha256",
+      "view_sha256",
+      "visited_object_refs",
+      "selected_tip_ref",
+      "selected_commit_ref",
+      "focus_core_ref",
+      "focus_prepared_ref",
+      "focus_intent_ref"
+    ],
+    "hashes": "For all24cases context_sha256/inventory_sha256/view_sha256 are actual lowercase64hex. On UNAVAILABLE only (extra budget tests), context/inventory hashes deterministically null even if partially computed; viewSHA remains hash of bounded redacted UNAVAILABLE view. Reserve fixed bounded diagnostic encoding after budget stop, not more data work. Invalid external carrier/context types raise InspectionContractError instead of returning a view.",
+    "no_own_hash": "Do not hash bindings into themselves/context/inventory/view.",
+    "protocol": "t9cpu-t1a-static-bindings2048-v1",
+    "selected_refs": "selected_tip/selected_commit/focus_core/focus_prepared/focus_intent each null or exact ObjectRef, kind implicit by field. No tuple serialization, aliases or extra nested kind fields. Case table below normative.",
+    "visited_object_refs": "Array exact {kind,manifest_ref:ObjectRef}, sorted(kind,manifest_ref.object_id), all semantically inspected declared published nodes on successful static cases, including structurally valid uncommitted posts; exclude intent carrier and partial artifacts. On INTEGRITY_ERROR/UNAVAILABLE it is []; no visited-success claim."
+  },
+  "bounds_precedence": "Trusted carrier/context type/order/ref primitives validated first. Resource caps checked before actual node/leaf semantic parsing. Complete bounded inputs then get context+inventory bindings before node semantic checks. All actual checkpoint8 hashes before any actual leaf decode remains mandatory. Opaque G4 bytes never decoded.",
+  "byte_carrier_rule": "In-memory carriers contain exact immutable bytes. ObservedRawRef is exact {bytes:len(actualbytes),sha256:SHA256(actualbytes)} and may describe length0 corruption/partial data. Actual accepted published FileRef/ObjectRef remains strictly positive per frozen S0. Context approved bytes must be positive. No callbacks/path loaders.",
+  "canonical": "ASCII JSON, sorted keys, compact separators, ensure_ascii=True, allow_nan=False, no newline. Exact closed wire objects; arrays preserve specified order. No bytes are passed directly to JSON; use actual observed refs below.",
+  "case_binding_aliases": {
+    "N00_corrupt_leaf": {
+      "focus_core_ref_alias": null,
+      "focus_intent_ref_alias": null,
+      "focus_prepared_ref_alias": null,
+      "selected_commit_ref_alias": null,
+      "selected_tip_ref_alias": null,
+      "visited": []
+    },
+    "N01_missing_published_leaf": {
+      "focus_core_ref_alias": null,
+      "focus_intent_ref_alias": null,
+      "focus_prepared_ref_alias": null,
+      "selected_commit_ref_alias": null,
+      "selected_tip_ref_alias": null,
+      "visited": []
+    },
+    "N02_wrong_link": {
+      "focus_core_ref_alias": null,
+      "focus_intent_ref_alias": null,
+      "focus_prepared_ref_alias": null,
+      "selected_commit_ref_alias": null,
+      "selected_tip_ref_alias": null,
+      "visited": []
+    },
+    "N03_dangling_link": {
+      "focus_core_ref_alias": null,
+      "focus_intent_ref_alias": null,
+      "focus_prepared_ref_alias": null,
+      "selected_commit_ref_alias": null,
+      "selected_tip_ref_alias": null,
+      "visited": []
+    },
+    "N04_cycle_like_identity": {
+      "focus_core_ref_alias": null,
+      "focus_intent_ref_alias": null,
+      "focus_prepared_ref_alias": null,
+      "selected_commit_ref_alias": null,
+      "selected_tip_ref_alias": null,
+      "visited": []
+    },
+    "N05_conflicting_commits": {
+      "focus_core_ref_alias": null,
+      "focus_intent_ref_alias": null,
+      "focus_prepared_ref_alias": null,
+      "selected_commit_ref_alias": null,
+      "selected_tip_ref_alias": null,
+      "visited": []
+    },
+    "N06_wrong_post_cursor_phase": {
+      "focus_core_ref_alias": null,
+      "focus_intent_ref_alias": null,
+      "focus_prepared_ref_alias": null,
+      "selected_commit_ref_alias": null,
+      "selected_tip_ref_alias": null,
+      "visited": []
+    },
+    "N07_wrong_prompt_binding": {
+      "focus_core_ref_alias": null,
+      "focus_intent_ref_alias": null,
+      "focus_prepared_ref_alias": null,
+      "selected_commit_ref_alias": null,
+      "selected_tip_ref_alias": null,
+      "visited": []
+    },
+    "N08_wrong_completion_binding": {
+      "focus_core_ref_alias": null,
+      "focus_intent_ref_alias": null,
+      "focus_prepared_ref_alias": null,
+      "selected_commit_ref_alias": null,
+      "selected_tip_ref_alias": null,
+      "visited": []
+    },
+    "N09_future_core_field": {
+      "focus_core_ref_alias": null,
+      "focus_intent_ref_alias": null,
+      "focus_prepared_ref_alias": null,
+      "selected_commit_ref_alias": null,
+      "selected_tip_ref_alias": null,
+      "visited": []
+    },
+    "N10_foreign_full_profile": {
+      "focus_core_ref_alias": null,
+      "focus_intent_ref_alias": null,
+      "focus_prepared_ref_alias": null,
+      "selected_commit_ref_alias": null,
+      "selected_tip_ref_alias": null,
+      "visited": []
+    },
+    "N11_mask_geometry": {
+      "focus_core_ref_alias": null,
+      "focus_intent_ref_alias": null,
+      "focus_prepared_ref_alias": null,
+      "selected_commit_ref_alias": null,
+      "selected_tip_ref_alias": null,
+      "visited": []
+    },
+    "P00_genesis": {
+      "focus_core_ref_alias": null,
+      "focus_intent_ref_alias": null,
+      "focus_prepared_ref_alias": null,
+      "selected_commit_ref_alias": null,
+      "selected_tip_ref_alias": "C0",
+      "visited": "all case-supplied published nodes, sorted by (kind,object_id)"
+    },
+    "P01_intent_only": {
+      "focus_core_ref_alias": null,
+      "focus_intent_ref_alias": null,
+      "focus_prepared_ref_alias": null,
+      "selected_commit_ref_alias": null,
+      "selected_tip_ref_alias": "C0",
+      "visited": "all case-supplied published nodes, sorted by (kind,object_id)"
+    },
+    "P02_partial_rollout": {
+      "focus_core_ref_alias": null,
+      "focus_intent_ref_alias": null,
+      "focus_prepared_ref_alias": null,
+      "selected_commit_ref_alias": null,
+      "selected_tip_ref_alias": "C0",
+      "visited": "all case-supplied published nodes, sorted by (kind,object_id)"
+    },
+    "P03_complete_core_B4": {
+      "focus_core_ref_alias": "R1",
+      "focus_intent_ref_alias": null,
+      "focus_prepared_ref_alias": null,
+      "selected_commit_ref_alias": null,
+      "selected_tip_ref_alias": "C0",
+      "visited": "all case-supplied published nodes, sorted by (kind,object_id)"
+    },
+    "P04_complete_core_B8": {
+      "focus_core_ref_alias": "R1",
+      "focus_intent_ref_alias": null,
+      "focus_prepared_ref_alias": null,
+      "selected_commit_ref_alias": null,
+      "selected_tip_ref_alias": "C0",
+      "visited": "all case-supplied published nodes, sorted by (kind,object_id)"
+    },
+    "P05_scripted_short_EOS": {
+      "focus_core_ref_alias": "R1",
+      "focus_intent_ref_alias": null,
+      "focus_prepared_ref_alias": null,
+      "selected_commit_ref_alias": null,
+      "selected_tip_ref_alias": "C0",
+      "visited": "all case-supplied published nodes, sorted by (kind,object_id)"
+    },
+    "P06_prepared": {
+      "focus_core_ref_alias": "R1",
+      "focus_intent_ref_alias": null,
+      "focus_prepared_ref_alias": "P1",
+      "selected_commit_ref_alias": null,
+      "selected_tip_ref_alias": "C0",
+      "visited": "all case-supplied published nodes, sorted by (kind,object_id)"
+    },
+    "P07_step_intent": {
+      "focus_core_ref_alias": "R1",
+      "focus_intent_ref_alias": "I1",
+      "focus_prepared_ref_alias": "P1",
+      "selected_commit_ref_alias": null,
+      "selected_tip_ref_alias": "C0",
+      "visited": "all case-supplied published nodes, sorted by (kind,object_id)"
+    },
+    "P08_uncommitted_post": {
+      "focus_core_ref_alias": "R1",
+      "focus_intent_ref_alias": "I1",
+      "focus_prepared_ref_alias": "P1",
+      "selected_commit_ref_alias": null,
+      "selected_tip_ref_alias": "C0",
+      "visited": "all case-supplied published nodes, sorted by (kind,object_id)"
+    },
+    "P09_commit_before_ack": {
+      "focus_core_ref_alias": "R1",
+      "focus_intent_ref_alias": "I1",
+      "focus_prepared_ref_alias": "P1",
+      "selected_commit_ref_alias": "M1",
+      "selected_tip_ref_alias": "C1",
+      "visited": "all case-supplied published nodes, sorted by (kind,object_id)"
+    },
+    "P10_structural_terminal3": {
+      "focus_core_ref_alias": "R3",
+      "focus_intent_ref_alias": "I3",
+      "focus_prepared_ref_alias": "P3",
+      "selected_commit_ref_alias": "M3",
+      "selected_tip_ref_alias": "C3",
+      "visited": "all case-supplied published nodes, sorted by (kind,object_id)"
+    },
+    "P11_forged_opaque_vector": {
+      "focus_core_ref_alias": "R1",
+      "focus_intent_ref_alias": "I1",
+      "focus_prepared_ref_alias": "P1",
+      "selected_commit_ref_alias": null,
+      "selected_tip_ref_alias": "C0",
+      "visited": "all case-supplied published nodes, sorted by (kind,object_id)"
+    }
+  },
+  "case_set": "Same24caseIDs/fullStaticViewobjects asv1, unchanged. New details only close D1/D2; independent materializer replaces these case-local aliases with actual refs before code.",
+  "context_wire": {
+    "approved_public_inputs": "Array in exact trusted tuple order; do NOT sort because schedule indices bind this order. Each entry is exact approved_input_wire below.",
+    "exact_keys": [
+      "protocol",
+      "run_id",
+      "expected_genesis_ref",
+      "profile_context",
+      "approved_public_inputs",
+      "selection_schedule",
+      "focus_update_index",
+      "limits"
+    ],
+    "expected_genesis_ref": "Exact S0 {bytes,sha256,object_id}; owned in-memory tuple maps to these names.",
+    "focus_update_index": "null or exactint1..3 asv1",
+    "limits": "Exact five-key runtime_limits_exact object above. No actual clock/PID/path.",
+    "profile_context": {
+      "exact_keys": [
+        "protocol",
+        "mode",
+        "K",
+        "source_sha256",
+        "runtime_sha256"
+      ],
+      "maps": "Exact B1 full owned source/runtime pin maps, not normative profileSHA only.",
+      "protocol": "t9cpu-profile-context2048-v1"
+    },
+    "protocol": "t9cpu-t1a-inspection-context2048-v1",
+    "selection_schedule": [
+      0,
+      0,
+      0
+    ]
+  },
+  "digest_rule": "SHA256(bytes.fromhex(exact_domain_hex)+canonical(exact_projection_object)); no second NUL, representation dump, self/binding hash or runtime status.",
+  "domains": {
+    "context_utf8_hex": "74396370752d7431612d636f6e74657874323034382d763100",
+    "inventory_utf8_hex": "74396370752d7431612d696e76656e746f7279323034382d763100",
+    "view_utf8_hex": "74396370752d7431612d76696577323034382d763100"
+  },
+  "generation_intent_carrier": {
+    "exact_fields": [
+      "intent_raw",
+      "pre_generation_rng_raw"
+    ],
+    "intent_packet_wire": {
+      "exact_keys": [
+        "intent_raw_ref",
+        "pre_generation_rng_raw_ref"
+      ],
+      "intent_raw_ref": "ObservedRawRef of actual intent_raw bytes",
+      "pre_generation_rng_raw_ref": "null if raw field absent, otherwise ObservedRawRef of actual RNG bytes, even0-byte corruption."
+    },
+    "intent_raw": "Exact bytes; empty is a malformed declared intent, not an empty default success.",
+    "pre_generation_rng_raw": "Exact bytes OR null to represent a missing declared RNG object; null is not an unknown/unused RNG stream.",
+    "staging": "P01 has complete intent packet with its separate RNG bytes and zero partial_artifacts. P02 same complete intent packet plus partial rollout bytes. Partial artifacts alone are not proof of completion and cannot produce ready rewards/permits. Same24views unchanged.",
+    "type": "GenerationIntentBytes2048",
+    "validation_order": "Hash raw packet parts for input binding. Parse/validate canonical closed generation-intent-v1 record (v2design fields); declared pre_generation_rng_ref must match actual provided bytes before RNG semantic decode. Missing/null/empty/mismatched actual RNG => INTEGRITY_ERROR/LEAF_IDENTITY. Malformed/extra/version/bad intent JSON => NODE_SCHEMA. B2 stable parent profile/step RNG schema and exact equality with parent checkpoint RNG then apply; semantic mismatch => ORIGINAL_BINDING. Never fill a missing packet from parent by guess."
+  },
+  "inventory_wire": {
+    "exact_keys": [
+      "published_nodes",
+      "generation_intent",
+      "partial_artifacts"
+    ],
+    "generation_intent": "null or exact intent_packet_wire below; never place its RNG bytes into partial_artifacts.",
+    "partial_artifacts": "Array of exact {name,raw_ref} sorted by name, unique ASCII flat filenames1..160, no /, backslash, NUL, . or ..; raw_ref is actual ObservedRawRef, including0 bytes. Unpublished only, no S0 object/publication authority. In-memory tuple order matches wire.",
+    "published_nodes": "Array of exact node_wire objects sorted lexicographically by(kind,claimed_manifest_ref.object_id). No tie: duplicate(kind,object_id) is a carrier contract error, never choose a winner. In-memory tuple order must equal this canonical order."
+  },
+  "materializer_only_limits": "fixture_bundle_bytes_max/fixture_cases_exact/fixture_file_count_max and explanatory prose never enter runtime context or its hash.",
+  "node_wire": {
+    "claimed_manifest_ref": "Exact supplied S0 ObjectRef {bytes,sha256,object_id}, distinct from actual raw-ref and checked before semantic parsing.",
+    "exact_keys": [
+      "kind",
+      "claimed_manifest_ref",
+      "manifest_raw_ref",
+      "leaves"
+    ],
+    "kind_enum": [
+      "checkpoint",
+      "rollout_core",
+      "prepared_update",
+      "step_intent",
+      "commit"
+    ],
+    "leaves": "Array exact {name,raw_ref} sorted by unique flat filename; raw_ref computed from actual supplied leaf bytes. Supplied leaf set may be incomplete/corrupt so inspector can return LEAF_IDENTITY; do not substitute declared refs or fabricate missing bytes. Duplicate/nonflat carrier names are contract errors. Actual role filename-set validation follows known S0 manifest.",
+    "manifest_raw_ref": "ObservedRawRef computed from actual supplied manifest_raw bytes, including0-byte corruption."
+  },
+  "predecessor": {
+    "path": "results/reviews/t9_cpu_t1a_fixture_schema_proposal_v1.json",
+    "sha256": "c571bee3581236729c9c41e16f57d96c2e0467d0f879fbd7a39410a003a05f1b"
+  },
+  "protocol": "t9cpu-t1a-exact-packet-addendum-v2",
+  "runtime_limits_exact": {
+    "cooperative_wall_seconds_max": 10,
+    "graph_depth_max": 32,
+    "inspector_logical_input_bytes_max": 16777216,
+    "operations_max": 1000000,
+    "published_nodes_max": 64
+  },
+  "schema_version": 1,
+  "status": "normative_precision_proposal_pending_SCI_no_source_or_fixture_execution_grant"
+}

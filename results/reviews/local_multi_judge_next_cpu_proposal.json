@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "status": "PROPOSAL ONLY; not executed or an inference launch",
+  "based_on": {
+    "path": "results/reviews/local_multi_judge_m1_science_review.json",
+    "sha256": "73a463d11f03a99282f97fd0ad2f855eb62a715f1b7369b09f683963ce6bb6e5"
+  },
+  "recommended_next_profile": "One new Qwen official25b843 configuration, think:false at unchanged512 total tokens; keep existing public messages/rubric/schema/seed/temperature/context/CPU/draft0 settings. This isolates requested mode relative to M1 while preserving the finite token allowance.",
+  "why": "M1 Qwen produced two expected strict finals but missed the third through length exhaustion; Gemma produced no final. This is weak operational prioritization on one known software problem, not model accuracy or a qualified judge. Try lower reasoning/output latency before raising CPU token/time budgets.",
+  "prospective_settings": {
+    "model": "qwen3.8:27b-q4_K_M",
+    "manifest_sha256": "25b843619e944cd0ae6069f94ff4e5e26a16e109ccbc0a66a0f05979ed70098e",
+    "think": false,
+    "num_predict": 512,
+    "num_ctx": 4096,
+    "temperature": 0,
+    "seed": 20261123,
+    "num_thread": 4,
+    "num_gpu": 0,
+    "draft_num_predict": 0,
+    "others": "Exact resolved M1 Qwen settings and messages unchanged; retain no truncate/shift and strict score schema."
+  },
+  "observations": {
+    "namespace": "new prospective m1-followup-qwen-no-thinking-v1; never reuse multi-m1-v1",
+    "cases": "Same three already-excluded scalar finals, exact original order and private expectations1,0,.75",
+    "inference_calls_max": 3,
+    "native_debug_renders_max": 3,
+    "native_tokenize_calls_max": 6,
+    "retries": 0,
+    "no_acceptance_rows": true
+  },
+  "resource_proposal": {
+    "per_call_wall_seconds": 600,
+    "whole_profile_wall_seconds": 2100,
+    "anchor": "New campaign anchor before first debug render, including loads/reviews/control time; never modify or extend M1 anchor.",
+    "placement": "Project-owned loopback CPU-only runtime, four threads, one resident/request, GPU work remains paused.",
+    "controls": "Freeze any zero-token own-runner load/unload and metadata-call bounds in concrete protocol before execution; no generated warmups or shared daemon changes."
+  },
+  "preexecution_conditions": [
+    "New explicit protocol, immutable request/runtime/store/runner pins and source review; original M1 result remains immutable.",
+    "Native render must verify actual no-thinking mode for this model; do not assume flag suppresses reasoning without source/render evidence.",
+    "All three prompt/token gates first; max(native counts)+512+128<=4096.",
+    "Fresh strict Decimal score validation and full final required; length/refusal/malformed/uncertain outcomes unavailable, no thought salvage or replacements.",
+    "Three original submissions only; stop for timeout/resource/integrity failure, retain all partial outcomes.",
+    "All three private expected anchors must match for software-feasibility pass; even pass does not establish graded/untouched calibration or training readiness."
+  ],
+  "alternatives_deferred": [
+    {
+      "option": "Tighter general public-theory rubric",
+      "rule": "Only a separately reviewed rubric version with public formula/convention guidance and no instantiated private answers/labels. Freeze exact prompt changes before calls; cannot be combined silently with mode/output changes. Requires new request/cache identity and later full calibration."
+    },
+    {
+      "option": "Larger thinking budget",
+      "rule": "Separate prespecified token/output and CPU-time budget trial, not extension/retry of a capped observation. First assess measured prompt/generation timings; current512 samples already cost about308-500s, so a larger cap may exceed600s. Do not assume more tokens fixes labels or calibrates the judge."
+    }
+  ],
+  "not_authorized_here": [
+    "Any inference/download/model load/server startup/GPU use",
+    "M2 tuning or untouched acceptance fixture access",
+    "New problem groups, relabeling or resampling old outcomes",
+    "Training or selecting a condition from acceptance outcomes"
+  ]
+}

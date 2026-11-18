@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "decision": "source_gate_clear_for_preparation_and_render_only",
+  "unresolved_blockers": [],
+  "inference_cleared": false,
+  "scope": "Prospective official Qwen no-thinking CPU software followup; no calibration/training acceptance. Separate completed native-render/runtime gate required before any of3 judge calls.",
+  "pins": {
+    "results/reviews/local_qwen_no_thinking_protocol.json": "b1791f582d052d71a23c42ee44d444a0ab005ce297ff28db980389894d964416",
+    "results/reviews/probe_local_qwen_no_thinking.py": "050d7443ec3b983304c218b2b9b5d8866dfc4a9f185f47e92e01db0cfd4cc530",
+    "results/reviews/probe_local_judge.py": "76bd1431fbae7f4c5935d54da1e920ed677aa960e7911b3a7db76ee3aba5cbbb",
+    "results/reviews/local_multi_judge_m1_science_review.json": "73a463d11f03a99282f97fd0ad2f855eb62a715f1b7369b09f683963ce6bb6e5",
+    "artifacts/local-judge/multi-m1-v1/service-closed.json": "79dbd642fd7ef5bfc0909f99d66ee50870344c0a79e35ede77d26dd254e198c0",
+    "artifacts/local-judge/ollama-source/server_routes.go": "fe40523b0a35b03c12bb8d530d3478e9d08a32e4723366ccaed0148ac8705e5a",
+    "artifacts/local-judge/ollama-source/llm_llama_server.go": "2ab9b14c525ef31bdd8ada548326330b3cba096c8ccda863a895bc836cf117f9"
+  },
+  "checks": {
+    "all_protocol_source_pins_match": 25,
+    "single_request_change": "Relative to M1 Qwen only think:true->false. Same official25b843 manifest, exact3 public messages/finals/private1,0,.75 labels,512total tokens, ctx4096, seed20261123/temp0, four CPU threads, num_gpu0/draft0 and schema/default options.",
+    "native_mode_assertion": "Runner requires exact pinned old M1 Qwen rendered prompt (ending <think> newline) plus actual newline </think> newline newline; source AST confirms real newlines. Any native mismatch blocks render gate; no prompt editing or relaxation.",
+    "capture_and_score": "Original pinned safe HTTP helper with HTTP200/body cap/absolute600s deadline. Exact Decimal whole final-content JSON before float; nonempty separate thinking is unavailable in declared disabled condition; no thought extraction, retries or fallback.",
+    "campaign_bounds": "Fresh namespace and original2100s UTC/monotonic/boot anchor before first render; all loads/controls/review/inference consume it.3renders+6tokenizes before inference,3exact known observations only; tokens max native+640<=4096.",
+    "controls": "Exactly3 named own-Qwen controls: unload after renders, reload before inference, unload after3. Empty-prompt native GenerateHandler returns load/unload before generation. Bounded PS polls and256metadata cap by fixed call structure. No generated warmups/shared daemon operations.",
+    "identity_and_CPU": "Preparation full blob SHA checks, exact manifest/runtime/request/helper/protocol pins; per-call daemon environment/executable and own child PPID/port/model, zero VRAM/ngl0/t4/no-spec evidence. Execute runtime checks in actual namespace; sandbox proc invisibility is not daemon loss.",
+    "privacy_and_history": "Only frozen public messages in requests. Expected grades/history/other judgments absent. M1 negative record/service closure and paused-v2 unknown preserved; new campaign cannot relabel/resample old observations."
+  },
+  "runtime_gate_conditions": [
+    "Freeze execution pins and exact request bytes; fresh own daemon identity/environment and64GiB pre-load memory evidence; no model preload before campaign anchor.",
+    "All3 native render/6tokenize results exact, empty debug outputs, CPU/no-draft attestations and context counts must pass and be independently reviewed before inference.",
+    "Render files/evidence/requests/runtime pins remain immutable after gate; original2100s deadline cannot reset during review/reload.",
+    "No present inference clearance: source review permits preparation/render only within existing PM workflow. All3 future scores must match1,0,.75 for feasibility; even a pass is not calibrated judge quality."
+  ],
+  "activity": {
+    "source_execution_or_inference_or_network_calls": false,
+    "service_startup_or_model_load": false,
+    "production_views_opened": false,
+    "new_physics_groups": 0,
+    "original_sources_or_protocols_modified": false
+  }
+}

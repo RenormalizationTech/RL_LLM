@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "decision": "accept corrected narrow CPU continuation evidence only",
+  "science_review_sha256": "a04fe150a8ffbce046a5893d76501f5110798a96baf9fef7be5399b4b054e3ed",
+  "source_sha256": "ad15aca29dd468dae45bac51075cdd6491b42cbde994328bac8c32ba28fca3ba",
+  "report_sha256": "426e6f44c623f198617314119a74f6bc25d097110cb26dc0bb1d213f7016ce46",
+  "positive": "Adapter+optimizer+scheduler+Torch RNG restoration reproduces next2losses and all adapter tensors bitwise.",
+  "negative": "Full optimizer omission and RNG omission independently diverge; original loaded checkpoint unchanged after every branch.",
+  "limitations": [
+    "No probe rerun; reviewed exact source and recorded artifact bytes.",
+    "Missing-optimizer control omits the full optimizer state including stored learning rate; not a moments-only ablation.",
+    "Synthetic random tiny Qwen3/LoRA, FP32 CPU single thread, fixed in-memory inputs/reference/old log probabilities; not standalone full-process or TRL Trainer resume.",
+    "No rollout journal, distributed state, CUDA RNG, atomic checkpoint publication, exactly-once optimizer/data-position recovery, full T9 or scientific training claim.",
+    "Report does not compare the complete final scheduler and RNG dictionaries; bitwise next-two-step equality is the supported behavioral result."
+  ],
+  "full_T9_accepted": false
+}

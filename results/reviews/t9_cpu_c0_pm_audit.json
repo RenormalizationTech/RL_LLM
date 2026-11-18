@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "source_sha256": "cbda85d29a1c094d312864721d5d870f2f319e06a5a4ca3f61ff47c128db9f40",
+  "supervisor_sha256": "82da51a3a47093eb125cb33702f37b3014537c93b42bae4821d62586cf5788da",
+  "report_sha256": "0a6601e4434e7e8daf5541a45a4d5a57aa0b4ce931e13febfba056db3eec53e2",
+  "input_pins": 86,
+  "inventory_files": 26,
+  "tensor_checks": [
+    {
+      "name": "probe-base.safetensors",
+      "count": 14,
+      "finite_scalars": 15792
+    },
+    {
+      "name": "probe-adapter-step0.safetensors",
+      "count": 4,
+      "finite_scalars": 224
+    },
+    {
+      "name": "probe-optimizer-step0.safetensors",
+      "count": 0,
+      "finite_scalars": 0
+    },
+    {
+      "name": "probe-adapter-step1.safetensors",
+      "count": 4,
+      "finite_scalars": 224
+    },
+    {
+      "name": "probe-optimizer-step1.safetensors",
+      "count": 12,
+      "finite_scalars": 452
+    },
+    {
+      "name": "probe-adapter-step2.safetensors",
+      "count": 4,
+      "finite_scalars": 224
+    },
+    {
+      "name": "probe-optimizer-step2.safetensors",
+      "count": 12,
+      "finite_scalars": 452
+    },
+    {
+      "name": "probe-adapter-step3.safetensors",
+      "count": 4,
+      "finite_scalars": 224
+    },
+    {
+      "name": "probe-optimizer-step3.safetensors",
+      "count": 12,
+      "finite_scalars": 452
+    }
+  ],
+  "state_files": 16,
+  "native_RNG_bytes": 5056,
+  "limits": "Independent stdlib wire/state audit plus executed source assertion evidence. No native rerun, actual resume/RNGrestore/Trainer/GRPO or project training acceptance."
+}

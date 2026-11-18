@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "decision": "S2c algorithmic direction accepted for refinement; not source authorization",
+  "design_sha256": "ba38fb95619403f29f89e73ee7b96653c066183cbee037ed6af23c84640f80f9",
+  "snapshot": "artifacts/judge-fixtures/s2c/science-design-ba38fb95619403f29f89e73ee7b96653c066183cbee037ed6af23c84640f80f9.json",
+  "verified": [
+    "50familygroups with4/8/2profiles andSWbothpanels permitted by originalblueprint",
+    "Positive-byte/negative-map matching factorization under explicitbytes->map/functionality andtruth/nontruth checks",
+    "6slots/192edges max, <=193feasibility calls/profile,6*192visits/call; conservative77200calls/88934400visits for400profiles",
+    "Forward/suffix layeredstate sums1386+4536+66=5988,41964transitionsperdirection/83928both, noCartesianstate expansion",
+    "Canonicalprefix matching/backtracking andsuffixquota feasibility avoid greedyfalseinfeasibility; tiersnever downgraded",
+    "Explicit exhaustion unavailable vs mathematicalno-solution, separateauthority/productioncustody/sourceproofgates"
+  ],
+  "pre_source_refinements": [
+    {
+      "id": "S2C-PM-D1",
+      "finding": "Physicalcontext packet currently says problem-canonicalbytes. Accepted Problem JSON contains problem_id, so equality of fullcanonicalProblem would let the same physics/prompt/contract under changed IDs count asdifferentcontexts. Pin exactID-free physicalpayload convention before checkedgraph adapter.",
+      "correction": "Reuse accepted G4 public_task_key/conditioning projection: public problem model JSON removeONLY problem_id; canonicalbody under reward-public-task-v1 for physicalidentity, retain fullphysicalbody+actualUTF8prompt+acceptedmodel_bytes(answer_contract) for equality/collisioncheck. Originalgroup/example IDs stayoutsidephysicalidentity for metadata/ranks. Freeze duplicatecontext alias negativevector. Never infer physicaldifference from labels or rawProblemSHAincludingID."
+    },
+    {
+      "id": "S2C-PM-D2",
+      "finding": "Sourcegate correctly defers exactpacket schemas/hashvectors; suffix feasibility also needs one precise saturation predicate to prevent incorrect required-count subtraction.",
+      "correction": "Forprefixpanel vector p, selectedoption increments q, test exactsuffixpanel contribution target-p-q (nonnegative), and existence of suffixsaturatedalgebraic state s with min(5,prefixAlg+optionAlg+s)==5. Afterprefix reaches5 anysuffixs qualifies; outputactual unsaturatedcounts separately. Freeze canonicalminimal rankedsequence and fullforward/suffixgoldens including >5algebraic cases."
+    }
+  ],
+  "remaining": "ExactIR/proof fieldwhitelists/nulltags/purpose-limits/resourceenvelope/importAPI scope and independentliteral vectors before implementation. No productionrole rows oractual50groupfeasibility assessment."
+}

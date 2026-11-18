@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "status": "CPU preparation protocol; no trained adapters, credentials accessed, repository creation or upload",
+  "deliverable": "Publish both independently trained RLVR and RLAIF LoRA adapters to Hugging Face, verify immutable remote revisions and clean-download reload, then record both URLs.",
+  "reference_workflow": {
+    "path": "../tuneLLM/scripts/publish_release.py",
+    "sha256": "22baa34169ddb21fc12c74aeb1fa3a4a46dddcd2722bf675f9004dcc22f4f4f2"
+  },
+  "repository_configuration": {
+    "owner_candidate": "RenormalizationTech, following tuneLLM; resolve from authorized account at release",
+    "distinct_names": "Separate cmt-rlvr and cmt-rlaif repositories with explicit base/model/run version",
+    "visibility": "Freeze exact boolean private/public in concrete release manifest before external write; no placeholder default",
+    "existing_repository": "exist_ok=False for creation; explicit resume must bind same manifest/repo/visibility and inspect exact existing contents before any upload"
+  },
+  "local_staging": {
+    "separate_branches": true,
+    "required_allowlist": [
+      "adapter_config.json",
+      "adapter_model.safetensors",
+      "README.md",
+      "LICENSE",
+      "release_manifest.json",
+      "reproduce.json",
+      "evaluation_summary.json"
+    ],
+    "conditional_allowlist": [
+      "Tokenizer/template files only when needed for exact reproducibility, licensed and individually pinned"
+    ],
+    "excluded": [
+      "base-model weight files",
+      "optimizer/scheduler/gradient/scaler state",
+      "rollout journals and sampled completions",
+      "private references or oracle evidence",
+      "calibration private labels and acceptance rows",
+      "credentials, caches, environment files or raw training logs"
+    ],
+    "checks": [
+      "Stage into fresh directory, refuse symlinks and paths outside it; explicit relative POSIX filenames only, no globs, traversal or ambiguous Unicode paths.",
+      "All files individually size/SHA256 pinned; exact directory allowlist, no recursive upload of project/checkpoint folders.",
+      "Validate PEFT type LoRA, supported rank/target modules/tensor names, safe serialization, expected tensor shapes and finite values.",
+      "Independent CPU load of each adapter against exact base config; establish both adapter-only changed tensors and matching frozen base/initial adapter provenance.",
+      "Cards accurately distinguish engineering completion from measured performance; include exact data protocol, judge condition and limitations, base/template/license pins. No invented accuracy or portability claims."
+    ]
+  },
+  "manifest_identity": {
+    "base": "repo_id plus immutable commit SHA and weight/config digests",
+    "tokenizer": "repo/commit, file hashes and native chat-template SHA",
+    "training": "branch, run/checkpoint, code snapshot, config and frozen initial adapter hash; no private rows",
+    "data": "public protocol/content digests and aggregate counts only",
+    "judge_RLAIF": "qualified immutable model/runtime/rubric/schema/options and calibration acceptance digests",
+    "evaluation": "signed-off aggregate metrics and protocol hashes; limitations and uncertainty",
+    "licensing": "Actual base/adapter redistribution obligations, attribution and model-card license verified at release against pinned license files"
+  },
+  "upload_and_verification": [
+    "Before external write, both complete staged packages and exact repository/visibility configs must be reviewable. Existing user request authorizes eventual upload; ask only for genuinely unresolved account/name/visibility or access decisions.",
+    "Use explicit file list, create unique repositories without overwriting unrelated work; write durable local publication record after each external transition.",
+    "Record upload commit SHA and URL. Query that exact revision; check exact allowed remote filenames plus platform .gitattributes, byte sizes and SHA256 (LFS metadata or pinned clean download).",
+    "Use empty dedicated verification cache. For public repos verify anonymous access; private repos verify authenticated access without logging tokens.",
+    "Load adapter from the exact clean downloaded revision, compare all adapter tensors with staged tensors and run a fixed locally retained inference check under the frozen runtime. GPU check waits for user availability; CPU structural/tensor reload can precede it.",
+    "Mark complete only after both revision-pinned verification records and clean reloads pass. Remote hash success alone is not inference success."
+  ],
+  "resume_policy": "No blind create/upload retry after network uncertainty. Read repository and exact remote revision first, reconcile against manifest, preserve intermediate local records; fail closed on foreign content or differing visibility.",
+  "current_blockers": [
+    "No trained adapters exist yet",
+    "GPU feasibility/training pending user GPU availability",
+    "No qualified local RLAIF judge or final evaluations yet"
+  ],
+  "activity": {
+    "network_calls": 0,
+    "credential_reads": 0,
+    "external_writes": 0,
+    "GPU_calls": 0
+  }
+}

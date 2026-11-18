@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "decision": "accepted S1d static eight-leaf checkpoint bytes only",
+  "source_and_test_sha256": {
+    "tools/t9_cpu_recovery/checkpoint_bytes.py": "dc6b7fcee4ee9d065aca2b1c02418886eef7331838446219e39627176e595080",
+    "tests/test_t9_cpu_checkpoint_bytes.py": "694bab48d8d8fb62b9a1403de84b8b58f9f9e14b5f146c6b127464da0048e3d2"
+  },
+  "science_sha256": "773989462c72d08d5c099d8c059bfc8a4d16b4301d92a1abec746a7fca80b9b9",
+  "worker_review_sha256": "0edc2c37a5f7c0f3241a93847c3978df0f073b97f7fc4584ca3feba346201923",
+  "handoff_sha256": "739d7cb37584f847736742f3f2b47557a7c0fdc60fa086b19c709dcf28b19c20",
+  "focused_tests": 26,
+  "science_stdlib_checks": 25,
+  "scope_limits": [
+    "Eight supplied immutable byte leaves and structural checkpoint metadata only.",
+    "No executable graph/committed-head/G4sealed-proof verification, native RNG state validation/restoration, checkpoint restore, optimizer trajectory, model/training/GRPO/recovery acceptance.",
+    "No broad suites/native reruns/production access. Prior failed histories and allaccepted source/env baselines remain frozen."
+  ],
+  "blockers": [],
+  "frozen": "Newmodule/test/s1d-source-v1 immutable; source stagesS0/S1a/b/c/C0 unchanged",
+  "graph_or_native_restore_accepted": false,
+  "GPU_authorized": false
+}

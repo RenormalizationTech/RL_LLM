@@ -1,0 +1,18 @@
+{
+  "actual_capture_calls": 0,
+  "existing_positive_sources": {
+    "sampled_K1": "P03_complete_core_B4",
+    "sampled_K2": "P04_complete_core_B8",
+    "scripted_K1": "P05_scripted_short_EOS"
+  },
+  "fourth_profile_gap": "No scriptedK2 case exists in frozen24. Proposed stageA uses explicit syntax-only repeat/repin extension of P05 scriptedK1 + accepted B1 scriptedK2 context/config, with same approved physical task and exact known raw completions. Must freeze all changed refs/IDs/masks independently before actual serializer capture; not yet generated.",
+  "frozen_input": "artifacts/t9-cpu-recovery/t1a-independent-reference-v1/manifest.json",
+  "next_reference_work": "For each4profiles independently reconstruct full actual-model semantic header/primitives and expected snapshot+expectation wire bytes using stdlib and pinned accepted serialization source; include allB original raw/truncated/identities/task/provenance/leakage/policy/oldstats/RNG/sampler refs, acyclic hashes. No newwrapper runtime hashes needed. Any serializer-only capture requires new explicit PM grant.",
+  "policy_readback_science": {
+    "path": "results/reviews/t9_cpu_t1b_policy_serializer_science_readback_v1.json",
+    "sha256": "129aafe5fa3519071569188caff2d9104be9566aa96a41eb5f7423acfafe1280"
+  },
+  "remaining": "Finish source-independent construction/expected serialization recipe and exact four-input refs after priority S2d review. SG3/4 remain future.",
+  "schema_version": 1,
+  "status": "planning_checkpoint_paused_for_S2d_v2_source_audit_NO_capture_grant"
+}

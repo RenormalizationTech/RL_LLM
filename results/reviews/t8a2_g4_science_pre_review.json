@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "decision": "preliminary_G4_source_review_two_actionable_issues_final_acceptance_pending",
+  "design_sha256": "b1ccd2c8e7fbb02290a84f42a0c87a45916d6b77efc0893f9679f6311e13a148",
+  "implementation_approval_sha256": "24c9463aea829f220d87c9d1c9390093f09405f0304040b8d93dcde401322cbe",
+  "findings": [
+    {
+      "id": "G4-P1",
+      "severity": "medium",
+      "source": "src/cmt_rl/reward_ledger.py",
+      "source_sha256": "0f3bbb23354053ae738977fcffc50d4db51aecb687618d95208d280293a88d48",
+      "lines": [
+        352,
+        698
+      ],
+      "finding": "G2 CacheStorageError/CacheDeadlineError are not mapped into the G4 unavailable/PendingRewards boundary. _cache(write=...) can raise CacheStorageError, while require_complete_rewards only catches sqlite3.Error and G4 RewardStorageError/RewardDeadlineError. Recoverable missing/unopenable cache infrastructure can therefore escape the promised complete-vector-or-Pending API.",
+      "reproduction": "Register a valid2-slot existing-software snapshot, point CacheLocation.path at an existing directory in a temporary tree, then resume with no transport. Observed CacheStorageError(\"Cannot open judge store\"), no PendingRewards diagnostics. No model/GPU/HTTP.",
+      "correction": "Handle the accepted G2 storage/deadline exception hierarchy as unavailable without numbers or retries and preserve all original/ready state; continue distinguishing CacheIntegrityError as integrity failure. Cover cache open, parent registration and proof read/resolve availability failures, including read-only/sealed paths. Build Pending outside the handler with no numeric cause/context."
+    },
+    {
+      "id": "G4-P2",
+      "severity": "medium",
+      "source": "src/cmt_rl/reward_ledger.py",
+      "source_sha256": "0f3bbb23354053ae738977fcffc50d4db51aecb687618d95208d280293a88d48",
+      "lines": [
+        439,
+        574
+      ],
+      "finding": "A preexisting sealed vector with a missing immutable ready association is treated as ordinary recoverable pending: _validated_ready returnsNone when rows!=B and the sealed branch returnsNone without validating structural seal integrity. A committed seal requires a complete immutable association set; absent ledger associations indicate corrupted/incomplete ledger evidence, not transient format/cache unavailability.",
+      "reproduction": "Seal two existing-software format-invalid originals to(0,0). In temporary SQLite only, drop ready_slots_no_delete, delete position1, restore exact trigger, then resume. Observed PendingRewards diagnostics state=\"sealed\",total2,ready_count1,unresolved slot1, rather than RewardIntegrityError. No numerical vector was returned.",
+      "correction": "Before any transient proof validation of an existing seal, validate complete orderedB association existence/positions/IDs and coherent seal content/association-set structure; fail missing/conflicting ledger evidence as RewardIntegrityError. Keep Pending only for genuinely unavailable external cache/format infrastructure. Regression must work in execute and strict cache-only with zero repair/regrade/transport."
+    }
+  ],
+  "reproducibility": {
+    "script": "/tmp/rl_llm_g4_advisor_probe.py",
+    "script_sha256": "f1add1e827e14416434d1f1e7a921df9534adc27685681f4934ed0ef536d07b8",
+    "command": "PYTHONPATH=src:. .venv/bin/python /tmp/rl_llm_g4_advisor_probe.py",
+    "fixtures": "Existing excluded public task through new tests helper; two synthetic candidate completions, no new problem/group. SQL mutation only in temporary advisor DB; accepted sources untouched.",
+    "actual_scope": "One all-invalid2-slot zero seal/tamper probe; one valid2-slot cache-open-failure probe. No real transport sends."
+  },
+  "otherwise_source_observations": [
+    "Dedicated exact D1 whitelist/domain/staged batch construction is present; new contract tests compare fixed independently prepared canonical fixture bytes/digests rather than using own helper as expected oracle.",
+    "Group physical key/prompt/answer-contract equality and header provenance/group/cardinality checks present. Original bytes including invalidUTF8 preserve through explicit base64 envelope.",
+    "Registration uses complete snapshot/slot transaction before candidate format/cache/judge work; fresh all-status validation before invalid-policy zero and replay.",
+    "Current-original bindings and visible request/spec bytes separate from G2 shared-winner pointer; revalidation calls G2 proof replay.",
+    "Cross-DB parent/link and success/association operations idempotently bind original snapshot; full ordered seal checks exact ready row set under writer. G1/subprocess/G2/scorer work outside ledger writers.",
+    "Strict cache-only branch avoids unsealed completion/association/registration/G2 lookup; sealed-only path read-only; no private truth/oracle fallback imports.",
+    "No partial numeric vector returned by either independent probe. Pending exception currently constructed outside storage handler."
+  ],
+  "test_status": "Worker tests actively being written; unfinished tests are not findings. Final frozen handoff, combined checks, wheel and actual independent PM audit still required.",
+  "baseline": {
+    "accepted_G3_source_modules": 49,
+    "all_hashes_unchanged": true
+  },
+  "source_pins": {
+    "src/cmt_rl/reward_ledger_contracts.py": "8c248f16bbc4914fefcc0085593b360bcdf30ebf4b9b3ff32bc46e2fba8c4e2c",
+    "src/cmt_rl/reward_ledger_store.py": "03613af7b947dcb9a0217ade7d32e5bf1e548641115cd5a556c709cd06a8dfe9",
+    "src/cmt_rl/judge_backend.py": "5fee509953778a5fb335093b1b6dcaa4abc913a234b55ed42ef6bc95cc5af03c",
+    "src/cmt_rl/reward_ledger.py": "0f3bbb23354053ae738977fcffc50d4db51aecb687618d95208d280293a88d48"
+  },
+  "activity": {
+    "product_edits": false,
+    "production_rows": false,
+    "new_physics_groups": 0,
+    "models_HTTP_GPU": false,
+    "temporary_SQLite_and_existing_software_only": true
+  }
+}

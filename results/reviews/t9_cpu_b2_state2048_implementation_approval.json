@@ -1,0 +1,62 @@
+{
+  "GPU_authorized": false,
+  "checkpoint": "All8actualrawhashes before anyactual leaf decode, stable-only, full owned profilecontext identity equality including external source/runtime claims. Policy/base/reference bindings unchanged domains. Staticresultflags deny graph/G4/runtime/restore/training authority.",
+  "decision": "approve_B2_state2048_checkpoint2048_source_only",
+  "goldens": "Implement independently against exact source-frozen schema/projections/28contexts+13negatives. Pure C0state arrays are syntax fixtures, no native trajectory/restore claim.",
+  "input_sha256": {
+    "artifacts/t9-cpu-recovery/b2-independent-state-reference-v1/schema-and-projections.json": "24c67f7e30537cb545f95244501c206d20ae7585037e993ed4a55c87d923cb5a",
+    "results/reviews/t9_cpu_b1_acceptance.json": "0456a72d5a8f3166d35ae9d757f98d13de350e22cdd4f6915e2b4c02eb096d01",
+    "results/reviews/t9_cpu_b2_independent_state_reference_v1.json": "53a29a1099372df22450b2c0645160402b5b6d34fa643f5b0b3de5c34bb8c6be",
+    "results/reviews/t9_cpu_b2_state_phase_proposal_v1.json": "27370512a64291c48e2e6e93b1892149abf6ead99d2aa308e36d98d775aa0474",
+    "results/reviews/t9_cpu_b2_state_phase_science_review_v1.json": "247bc4fced7afe49cb53d5ff160c3cc2bb33b2ae7a5604c7527f71866501f0d2",
+    "results/reviews/t9_cpu_c2_c3_extension_design_v2.json": "5470e39c04517567d02f3f5b958d8aed899888575e3412fca4e2e5ce15a4314d"
+  },
+  "native_execution_authorized": false,
+  "new_sources": [
+    "tools/t9_cpu_recovery/state_bytes_2048.py",
+    "tools/t9_cpu_recovery/checkpoint_bytes_2048.py"
+  ],
+  "new_tests": [
+    "tests/test_t9_cpu_state_bytes_2048.py",
+    "tests/test_t9_cpu_checkpoint_bytes_2048.py"
+  ],
+  "next_stage": "Semantic transaction verifier/nativecontrolled runner/crashcampaign require later concrete source and execution grants.",
+  "requirements": [
+    {
+      "id": "B2-PHASE-1",
+      "requirement": "Strictly validate phase string and integer step in constructor AND every consumption; stable s<=3, reserved s<=2. Validate all phase-dependent cursor counts even when expected_cursor is supplied by a caller. Missing/null/extra/oldv2 cursor and boolean/float counts reject."
+    },
+    {
+      "id": "B2-PHASE-2",
+      "requirement": "Define rollout_calls/scripted_provider_calls as logical complete B-slot batch events once per update, including K2/B8, not per-slot/per-group or physical retry count. Reserved applies only after the full original bundle is durable; incomplete generation prefixes never acquire this phase."
+    },
+    {
+      "id": "B2-PHASE-3",
+      "requirement": "At stable step3, next_update_index=selection_cursor=3 is terminal, with no fourth fetch/reservation. Reserved at3 always rejects. Genesis stable0 has no committed tokens/events."
+    },
+    {
+      "id": "B2-TOKENS",
+      "requirement": "Freeze num_input_tokens_seen meaning: committed sum over original batches of active prompt-mask plus active completion-mask token positions, including EOS and active generated PAD/UNK, excluding post-EOS and left prompt padding. Pending reserved keeps parent committed total; logical commit adds current batch once. Never count raw text bytes or replayed physical work. Later T1 derives the exact total from verified masks; B2 validates strict exact externally expected cursor bytes and phase equations, not provenance."
+    },
+    {
+      "id": "B2-CONTEXT",
+      "requirement": "Privately reconstruct the exact accepted B1 profile context, including mode/K and external source/runtime claims, not just normative profileSHA. New checkpoint config-context and state-profile context must match the full canonical owned identity as well as step, and state.phase must be stable. Context digest binds the complete canonical expected cursor and phase; equal RNG bytes across phases are allowed but phase contexts remain distinct."
+    },
+    {
+      "id": "B2-HASH",
+      "requirement": "Snapshot exact8 immutable actual leaf byte values and verify ALL8 actual rawrefs before any actual leaf decode/scan. Trusted expected-context ownership/validation is distinct from decoding actual leaves. Keep hash-first resource bounds and no IO/native imports. Source/context pin assertions are not runtime/source attestation."
+    },
+    {
+      "id": "B2-RNG",
+      "requirement": "Post-rollout C3 Torch RNG consumption is legitimate; do not require equality with pre-generation. Pending work must preserve the reserved POST-rollout state with no extra training RNG. Byte-valid5056 states are not proven restorable native states; do not grant restore capability for syntactically valid arbitrary bytes."
+    },
+    {
+      "id": "B2-SCOPE",
+      "requirement": "Two phases suffice for static committed/pending boundaries. Do not label pre-backward-with-private-counter-advanced, half-optimizer or half-scheduler states as stable/reserved. Later crash recovery conservatively reconstructs parent+originals; intermediate diagnostic observations are not checkpoints."
+    }
+  ],
+  "reuse": "Pinned old pure decode/hex/array/optimizer/scheduler mechanics and neutralbase/adapter/optimizer tensor validation only; no old sampler fabrication/context widening.",
+  "schema_version": 1,
+  "scope": "Exactly these2newmodules+2tests, after C1handoff5 freeze and SCIreview handoff. No change to accepted B1/old1024/core/envs or priorC1source/evidence.",
+  "user_response_required": false
+}

@@ -1,0 +1,292 @@
+{
+  "RNG_roles": {
+    "active_streams": {
+      "C1_difference": "RepeatSampler shuffleFalse has no local Generator. Its real DataLoader base_seed with generatorNone can consume globalTorch; native shuffle_sequence_dict consumes globalTorch randperm. Controlled C2/C3 intentionally do not construct/iterate DataLoader or call native rollout-shuffle. Thus their constructor/postrollout streams are independently frozen, not claimed byte-equivalent to C1.",
+      "C2": "Indexed schedule and scripted provider consume no training RNG. Actual forward/backward/no-grad/clipping claims are observed; any unexpected RNG consumption is retained and analyzed, not masked by reseeding.",
+      "C3": "Actual generation consumes global TorchCPU RNG. Deterministic old/ref stats and identity/no-shuffle prepared ordering must be observed; compare pre and post state, never assert generation is RNG-neutral."
+    },
+    "boundary_roles": [
+      "constructor_exit",
+      "committed_parent",
+      "pre_generation",
+      "post_rollout_after_actual_stats",
+      "pre_backward_after_ready",
+      "post_optimizer_scheduler",
+      "committed_child",
+      "next_actual_sample"
+    ],
+    "closed_rng_fields": [
+      "schema_version",
+      "kind",
+      "python",
+      "numpy",
+      "torch_cpu",
+      "selection",
+      "explicit_generators"
+    ],
+    "construction": "Rebuild fixed model/adapter/tokenizer/Trainer and actual accelerator/optimizer/scheduler first; preserve both native seed calls unchanged; no model_init or harness reseed after constructor. On recovery load owned state and restore recorded RNG LAST, after every allocation/setup operation that may consume RNG.",
+    "explicit_generators": "Initial literal empty list; no constructed Generator or copied global state to satisfy a slot. A future observed real explicit generator requires a separately frozen role/id/consumer/length/alias specification; no dynamic schema relaxation.",
+    "pending": "Repeated Pending/cache-only/store faults cannot fetch data, call training_step/compute_loss/advantage/backward/zero_grad/clip/step/scheduler or change any model/optimizer/scheduler/RNG/cursor. Compare POST-rollout state, not pre-generation. Diagnostics and DB IO use no training RNG.",
+    "python_numpy_torch": "Keep accepted Python MT625/gauss, NumPyMT624/cursor/cache and TorchCPU exact observed5056byte encoding and strict finite hex/integer typing. Python/NumPy may remain unchanged, do not invent consumption. CUDA forbidden.",
+    "seeds": {
+      "configured_data_seed_not_consumed_by_fixed_schedule": 20261202,
+      "model_initialization": 20261130,
+      "native_Trainer_and_GRPO_constructor_seed": 20261201
+    },
+    "selection": {
+      "generator_state": null,
+      "mode": "fixed_indexed",
+      "rng_role": "none",
+      "seed_consumed": false,
+      "shuffle": false
+    }
+  },
+  "activity": {
+    "GPU_API": false,
+    "design_only": true,
+    "native_imports": false,
+    "native_training": false,
+    "old1024_changes": false,
+    "production_rows": false,
+    "source_implementation": false
+  },
+  "baseline_status": {
+    "C1": "Original failed at FrozenJudgeSpec construction before Trainer; no native Trainer compatibility established. Preserve immutable failure. Constructor correction is a separate source/execution diagnostic with fresh paths; this design does not implement it.",
+    "old_profiles": "S0 control DAGv2 and S1a/b/c/d1024 profiles remain frozen. C1 observed files are not checkpoints. No old profile qualifies expanded context.",
+    "scope": "Only known excluded/manual software anchors or pure byte fixtures; no production rows/new physics/model weights/GPU/API."
+  },
+  "byte_versions": {
+    "checkpoint": "t9cpu-checkpoint-context2048-v1 and t9cpu-validated-static-checkpoint2048-v1. Same8leaf filenames + S0 checkpoint manifest schema2; new context validates v3 config/RNG/cursor and old neutral tensor roles. Static result denies runtime, G4, graph, restore and training authority.",
+    "compatibility": "Old1024 config/context remains rejected for v3 profile and P2048. Expanded validator rejects old RNG schema as this profile. No dispatch by synthetic purpose, guessed version, shape-only widening or catch-and-fallback. Context/profile identity included in result digest.",
+    "profile": "t9cpu-config-profile2048-v1; config kind=t9cpu_config_v3/schema_version3. Literal full model/LoRA/optimizer/scheduler/tokenizer/native67 generation fields plus explicit RNG roles and mode. Two finite variants C2scripted256 and C3sampled8; maxprompt2048/maxposition4096 shared. Each distinct canonical SHA, no dynamic runtime projection as validator authority.",
+    "state": "t9cpu-state-context2048-v1; rng/cursor kindv3/schema3; optimizer/scheduler exact accepted schema2 remains identical. Reuse pinned pure _optimizer/_scheduler checks directly, no fabricated old RNG/cursor context. New validator owns v3 contexts and result evidence.",
+    "token_context": "FrozenToken2048(protocol=t9cpu-token-context2048-v1,purpose=prospective_cpu_recovery_2048,mode=scripted|sampled,B=4|8,P=1..2048,C=1..256|8,tokenizer_sha256,profile_sha256); exact frozen type and owned immutable nested values; result t9cpu-validated-token-bytes2048-v1, restore/training flags false.",
+    "token_reuse": "Reuse source-pinned safetensors_bytes._header/_scan and leaf_contracts.elements/TensorExpectation only as parser/scalar mechanics. New validator independently enforces exact4token keys, dtypeI64/shapes, full offsets/no holes/overlap/trailing bytes, vocab0..100, binary masks/leftprompt padding/rightcompletion/EOS and actual raw ASCII/truncation. Stats exact2F32[B,C], finite/zero masked. No old FrozenTensorLayout fiction. Neutral base/adapter/optimizer keep old public validation with actual unchanged old named contexts."
+  },
+  "controlled_native_step": [
+    "Separate source gate first verifies pinned training_step/compute_loss/Accelerator APIs. Construct actual model/Trainer with supplied native optimizer+StepLR; use inspected CPU accelerator prepare_model/prepare_optimizer once, scheduler bound to same underlying native optimizer; no implicit create/reset/load twice.",
+    "Set current_gradient_accumulation_steps=1, sync_gradients=True, no gradient checkpointing, no callback authority; assert exact prepared input signature/num_items normalization against pinned loss implementation.",
+    "Persist complete originalB and no-grad old/ref stats before G4; register all slots, Pending returns no numeric input. Require genuine sealed CompleteRewardVector and exact parent/policy/batch expectation before one-use prepared tensor capability.",
+    "Only then zero_grad as needed, actual training_step once, independent full-softmax loss/gradient comparison, native clip in pinned Trainer order, optimizer.step once and StepLR.step once; verify all4 finite gradients and some nonzero in varied C2, adapter mutation, frozen base/ref. Zero gradients before stable postcheckpoint.",
+    "Advance logical counters only at full stable post-state and durable commit. No half-stepped optimizer/scheduler adoption. Constant groups never dropped/resampled; beta0 exact-zero-gradient control separate, beta.04 KL and momentum behavior reported honestly."
+  ],
+  "crash_matrix": "Reuse all12 frozen points in accepted recovery designv2 unchanged: before complete rollout stops without regeneration; published core reconstructs G4 only; Pending preserves post state; sealed-vector gap reuses; intent/backward/optimizer/scheduler/postfiles/uncommitted completepost restore parent+recompute; durable commit gap loads child without replay. Each case one original crash os._exit(86)+one authorized recovery, never refill/retry. Preserve physical repeated work counters, compare three committed updates+next sampled tokens against one uninterrupted reference.",
+  "created_utc": "2026-11-18T09:17:52.091317+00:00",
+  "cursor_v3": {
+    "fields": [
+      "schema_version",
+      "kind",
+      "next_update_index",
+      "selection_cursor",
+      "rollout_calls",
+      "scripted_provider_calls",
+      "trainer_global_step",
+      "trainer_private_step",
+      "num_input_tokens_seen",
+      "scheduler_steps",
+      "optimizer_steps"
+    ],
+    "prepare_hook": "Harness _prepare_inputs accepts only a one-use verified prepared capability, delegates placement, records one private-step advance inside admitted training_step. No native generation/shuffle/buffer replay; restored _step semantics explicit. No lost implicit _buffered_inputs state because this path forbids that code.",
+    "stable": "At committed s all logical update/global/private/optimizer/scheduler counters=s. Input token counter measured once per committed logical batch; no physical retry double-count. Selection_cursor is index into frozen three-update schedule. Generation/provider counts are logical original events persisted in rollout leaves; physical calls/crash attempts live in separate immutable diagnostics."
+  },
+  "decisions": {
+    "schema_strategy": "Four incremental new byte modules; reuse pinned parser mechanics and neutral base/adapter/optimizer rules. New explicit2048 token context/result, never synthetic-purpose relabeling. Reuse unchanged S0 opaque control DAGv2; add semantic verifier above it.",
+    "selection": "Fixed indexed [0,0,0] schedule, no dataloader iterator, no shuffle, no sampler Generator. Cursor-only descriptor and no sampler state bytes.",
+    "separation": "C2 controlled training_step outer-loop transaction, not Trainer.train resume. C3 actual native sampled rollout/global RNG replay using same controlled outer-loop state boundary, not stock dataloader replay."
+  },
+  "implementation_stages": [
+    {
+      "content": "Freeze literal closed config/profile/context bytes and strict2048 token/stats byte validation, no native imports/IO. Independent goldens before source acceptance.",
+      "id": "B1",
+      "new_sources": [
+        "tools/t9_cpu_recovery/profile_2048.py",
+        "tools/t9_cpu_recovery/token_bytes_2048.py"
+      ],
+      "new_tests": [
+        "tests/test_t9_cpu_profile_2048.py",
+        "tests/test_t9_cpu_token_bytes_2048.py"
+      ]
+    },
+    {
+      "content": "New RNG/cursor semantics and static full-checkpoint packet, no graph/restore authority. Exact whole-leaf hashes before semantic decoding, deep ownership.",
+      "id": "B2",
+      "new_sources": [
+        "tools/t9_cpu_recovery/state_bytes_2048.py",
+        "tools/t9_cpu_recovery/checkpoint_bytes_2048.py"
+      ],
+      "new_tests": [
+        "tests/test_t9_cpu_state_bytes_2048.py",
+        "tests/test_t9_cpu_checkpoint_bytes_2048.py"
+      ]
+    },
+    {
+      "content": "Stdlib semantic DAG/G4 sealed-proof verification and restore permit builder, read-only by default; reuse S0 ArtifactStore unchanged. No native operations.",
+      "id": "T1",
+      "new_sources": [
+        "tools/t9_cpu_recovery/transaction_2048.py"
+      ],
+      "new_tests": [
+        "tests/test_t9_cpu_transaction_2048.py"
+      ]
+    },
+    {
+      "content": "Separately source-reviewed gated native controlled runner and fixed fault campaign. No imports at module load. Fresh v2-specific paths/env clone if needed; all prior envs untouched.",
+      "id": "T2",
+      "new_sources": [
+        "tools/t9_cpu_recovery/train_2048.py",
+        "tools/t9_cpu_recovery/run_2048.py"
+      ],
+      "new_tests": [
+        "tests/test_t9_cpu_train_2048.py",
+        "tests/test_t9_cpu_crashes_2048.py"
+      ]
+    }
+  ],
+  "input_sha256": {
+    "results/reviews/judge_fixture_s1_pm_cases.json": "aed254aeb035021ba8c72dd22385ecdfa6c821ade0714cbb212fbe9565c8a866",
+    "results/reviews/t9_cpu_c1_constructor_revision_approval_v1.json": "1a1ff70f823b7e0c1da982ab2410b53e72f4a16db0b5d47aeb485f273cced4de",
+    "results/reviews/t9_cpu_c1_constructor_revision_proposal.json": "e13abeff4432098eecd2dacbe6ac7425864a7d0633b12161a169a91cc624225b",
+    "results/reviews/t9_cpu_c1_full_source_science_closure_v3.json": "bf37283ef5850ecc5533c7a20a9ca31f714c044f50e06ed924db89d4059a47ea",
+    "results/reviews/t9_cpu_c1_original_failure_science_review.json": "e8589cfe898a8e5eba54b12b91075fe758b7a42e437d83ae5dcddaa41a07ae7f",
+    "results/reviews/t9_cpu_c1_trainer_design_v4.json": "5c115ed8d7bd22e59199836afcc4c401a528138a688fe5a7751dc2dcc69a5ded",
+    "results/reviews/t9_cpu_s0_acceptance.json": "2af4a2b0ecdd63ce5c28ba950ebe139862ac0f6ec85ea52f54a17f840cbfd188",
+    "results/reviews/t9_cpu_s1a_acceptance.json": "8a727c80b9216972b23ba540988fa87ce06988403ddfc6f08b22d963a934d5b2",
+    "results/reviews/t9_cpu_s1b_acceptance.json": "362a380cb7e950dbe435c36a0274d032e8799cc5e7ee38382dad3e53fe1d78c0",
+    "results/reviews/t9_cpu_s1c_acceptance.json": "9e128151e0b3bb24c71526936d0a460c1c68439fb3920125e77363cdda2d8479",
+    "results/reviews/t9_cpu_s1d_acceptance.json": "00ec53aa09410dfe36f945703b510f57102d3de5fc2ec37087502ae76f404c45",
+    "results/reviews/t9a_cpu_compatibility_recovery_design_v2.json": "fdc2849e608ffff7db9d415535cf51743c238cd5c1fafc2e9fea2d2f963154f2",
+    "tools/t9_cpu_recovery/artifacts.py": "2fa39af2a1c5c3dd373b608877a9cf3a5877321832cc2ee7962a0c791960a159",
+    "tools/t9_cpu_recovery/c1_trainer_probe.py": "84582a34385e8f83b152cf8685c74e75a9a5cf32efa1cc21e8fec7003307246c",
+    "tools/t9_cpu_recovery/checkpoint_bytes.py": "dc6b7fcee4ee9d065aca2b1c02418886eef7331838446219e39627176e595080",
+    "tools/t9_cpu_recovery/config_bytes.py": "69288112f1670b70a143cbdbf2ec429cc33905f35cc2e79a9f725f1708cfd1ca",
+    "tools/t9_cpu_recovery/contracts.py": "d5de3feffcb97a5d1d67923f9863e0cea84cbcfd61b6f6275934983142e68296",
+    "tools/t9_cpu_recovery/leaf_contracts.py": "e459c2b7d2077d13272ffa329ee2100ad0d486030c78af937b4a8d96a0f76ff7",
+    "tools/t9_cpu_recovery/run_c1_trainer_probe.py": "ffd48f82152732252343b120f09f33e3cca600e374ebdd5393f17f8e864f0ebb",
+    "tools/t9_cpu_recovery/safetensors_bytes.py": "34e3d70b9087f41c605e27f61dc62a36065ce5c6961f063e2a865c10d0913247",
+    "tools/t9_cpu_recovery/state_bytes.py": "740ecaf8d84a2a0984a37975d675419cd602229b36c60cdd2c6426c6a48a33d8"
+  },
+  "literal_fixtures": {
+    "C2_group": [
+      {
+        "case_id": "P1_nonzero_cubic-0",
+        "mock_ticks": 4,
+        "raw": "<final>{\"kind\":\"series\",\"coefficients\":[\"0\",\"1\",\"-1/2\"]}</final>",
+        "slot": 0,
+        "truncated": false
+      },
+      {
+        "case_id": "P1_nonzero_cubic-2",
+        "mock_ticks": 0,
+        "raw": "<final>{\"kind\":\"series\",\"coefficients\":[\"0\",\"0\",\"-1/2\"]}</final>",
+        "slot": 1,
+        "truncated": false
+      },
+      {
+        "case_id": "pure_format_invalid_control",
+        "mock_ticks": 0,
+        "raw": "not a final",
+        "slot": 2,
+        "truncated": false
+      },
+      {
+        "case_id": "P1_nonzero_cubic-1",
+        "mock_ticks": 3,
+        "raw": "<final>{\"kind\":\"series\",\"coefficients\":[\"0\",\"2\",\"-1/2\"]}</final>",
+        "slot": 3,
+        "truncated": false
+      }
+    ],
+    "byte_goldens_before_B1_acceptance": [
+      "Literal token fixtures P1024,1025,1618,2048 accepted only in allowed version; P2049 reject, vocabulary/EOS/pad/UNK attacks.",
+      "Literal canonical config variants and independently computed SHA; no product-generated self-oracle.",
+      "RNG role none/null/empty and cursor s0..3; old mandatory sampler5056 packet rejected for new profile; bool/float/extra/duplicate/escaped duplicate/nonfinite/alias mutations.",
+      "Native-safe optimizer/scheduler s0..3 literal byte fixtures and moment-step exact values from accepted C0, not new native calls.",
+      "Full static packet+mutations with independent expected tensor/config/state/policy digests; all8rawhashes first."
+    ],
+    "expected_ticks": [
+      4,
+      0,
+      0,
+      3
+    ],
+    "independent_advantages": {
+      "centred_rationals": [
+        "9/16",
+        "-7/16",
+        "-7/16",
+        "5/16"
+      ],
+      "group_mean_rational": "7/16",
+      "normalizer": "sqrt(17)/8 + 1e-4",
+      "sample_variance_rational": "17/64"
+    },
+    "reward_semantics": "Synthetic request-keyed scripted mock scores using accepted local mock identity with required parameters.stream=false. Not a private verifier substitute or live judge. Malformed control bypasses transport. Reuse immutable success cache; controlled unavailable response exercises barrier.",
+    "trainer_values_hex": [
+      "0x1.0000000000000p+0",
+      "0x0.0p+0",
+      "0x0.0p+0",
+      "0x1.8000000000000p-1"
+    ]
+  },
+  "profile_defaults": {
+    "C2": "Scripted existing-anchor provider allows <=256 completiontokens, declared max_completion_length/max_new_tokens256; no real model.generate calls, all other native67 values remain C1v4. Known finals/EOS token IDs derived deterministically, provider is explicitly test-only/off-policy, not natural-generation evidence.",
+    "C3": "Actual model.generate <=8 tokens, exact C1v4 full67 options including native sole inert MinLengthLogitsProcessor observation/delegation. Full unchanged C1 public softwareprompt1618/P2048cap, no shortening/truncation.",
+    "cadence": "Three updates; CPU1/process1/G4/accumulation1/num_iterations1/steps_per_generation1/no vLLM/asynchrony. K1 primary B4, K2 B8 barrier separately frozen constructor variant.",
+    "group_task": "C2 uses existing manual P1 nonzero_cubic anchor from pinned S1 cases; coherent render_public prompt+PublicTask hash and literal token fixture frozen during B1 before any native run. C3 uses exact accepted C1 public softwaretask. Same task within each group; K2 may repeat same public task in distinct runtimegroups. No fabricated dataset provenance/private truth in G1 request.",
+    "model_and_lora": "Exact accepted C0 tinyQwen CPUfloat32/eager/vocab101/maxpos4096 and LoRA r2 alpha4 dropout0/Bfill.15, sorted four trainables; pristine base semantic38a022759a30f7f3ce76ebf42b833763e3ffe13ff5a771859f1fe54d3386f6ea.",
+    "optimizer": "Native AdamW single sorted4param group lr.003 betas(.9,.999),eps1e-8,decay0,foreach/fusedFalse; actual native steps/moment keysets pinned from C0.",
+    "scheduler": "Native StepLR step1 gamma.8, constructorlast_epoch-1; saved stable last_epoch=s,_step_count=s+1, native optimizerstep scalars=s; one optimizer/scheduler step per committed update."
+  },
+  "protocol": "t9cpu-c2-c3-extension-design-v1",
+  "runtime_source_sha256": {
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/accelerate/data_loader.py": "8debfb20c6ae58eff3a466cfd67244a12cc8b8d3de00316a6c1d54b0310ee6ca",
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/accelerate/utils/random.py": "5effd9266f5e682d90eeb819cbd3a93ae9cab938a780c8834021f4d2a84d5711",
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/peft/peft_model.py": "b847795c28bc4b00b3224c0dcea90edbee40ee60384cd104fdafd7056afcb13e",
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/torch/optim/adam.py": "b099132d262d6cb16eefa48ab4bae789a0655cafb8571e421ef4fe3d2ff7c34c",
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/torch/optim/adamw.py": "3112d8799ef9ab608b855a5708087d5576971463923c41d4a6a227006871f551",
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/torch/optim/lr_scheduler.py": "f0ab0a6ec222e2b9352628c7f68b743d9092a8c007d07eb90e46a0f2322be3ed",
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/torch/utils/data/dataloader.py": "fb570c93b335431b466af1c67b7346bedeea5e9845912f093f576cc69422f4e2",
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/transformers/generation/configuration_utils.py": "d83f2281f939402be1633a29f3c760e29f5d2f284258d8ed99693b873744074b",
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/transformers/generation/logits_process.py": "6481506629ff6f021157e893fc64c4e7b5b06a72072771809d679387cb54a4b1",
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/transformers/generation/utils.py": "55fd5c50aa785e226afa03e4507b8d27c0328714c0bd048bc60af9e8813a1173",
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/transformers/models/qwen3/configuration_qwen3.py": "27863e9718fdbc899f2d0e567621e4d3d36d8dc500c1d54b49dba4242d08d2bd",
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/transformers/models/qwen3/modeling_qwen3.py": "4b95c371fd26d40c69083dab36ac1eafd8cf82b415a0bb827275097c5ad2305b",
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/transformers/trainer.py": "c3eac8fa28bda6330fd4dee131e7fe7d9bdc0fa35d9de944fce52cb97b379bab",
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/transformers/trainer_callback.py": "6247d4e6afb62bb1b645c99d6832e76a364e7525e268234a4ac989028b7c84df",
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/transformers/trainer_utils.py": "20e32d05ef22f366ab9ce91c6dbec2290b2e46f8da749d52eeebaf6a4349bd8e",
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/transformers/training_args.py": "444c4c5617b89e05ae4a31de3c4f7fc1f6311496a9bf7ef357aa69be3aa2afff",
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/trl/trainer/grpo_config.py": "e71900f3a0590cceb1ad67f07e9845fc3b517eae85f3d16300a32a4b652a00bb",
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/trl/trainer/grpo_trainer.py": "bb6905182acf2ec426f1dc9ffc37e5210d58ee47d2764f7cf12dbb90a4a28954",
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/trl/trainer/utils.py": "7096881df3fd78411be857e79b82f7c0eb8f3b5d9b0771de06275bacc9af98e3"
+  },
+  "schema_version": 1,
+  "scoped_tests_and_gates": {
+    "byte_only": "B1 then B2 independent goldens/strict schemas/type-copy/hash/version/offset/EOS/resource attacks, no native/core imports. Prove old1024 sources/tests stay bit-identical; no broad historical reruns.",
+    "limits": "Per child180s/CPU1; inherited design campaign1800s/1GiB total is upper ceiling only. Freeze exact bounded small execution case list/count/artifact limits prospectively, no seed/cap/attempt expansion; supervised outer actual exit/fullwall/refs as reviewed C1 pattern, local markers provisional.",
+    "native": "Separate source+execution grants after corrected C1 Trainer compatibility evidence is reviewed. C2 varied rewards/loss/gradient/allstate tests with declared tolerances; C3 actual sampled token/RNG proof and no-generation-on-replay. Exact states/bytes/counters and next sampled IDs, never tolerance fallback for recovery. Missing actually-used globalTorch/optimizer negative ablations must show divergence when exercised; no fake missing-sampler test.",
+    "transaction_only": "Pure synthetic/excluded software packets: full-whitelist digest fixtures, dangling/foreign/half-step/false-seal rejects, idempotent DB/filesystem gaps, duplicate slots and K2 sevenready+onePending, write/read-only traps, two-writer competing commit and crash-prefix rules. Full graph independent checker, not store structural checks alone."
+  },
+  "status": "prospective_design_only_pending_PM_science_no_implementation_or_native_grant",
+  "transactions": {
+    "DAG": "Retain exact ordered S0v2 ParentCheckpoint -> RolloutCore -> G4snapshot/expectation -> Prepared -> ReadyVector/StepIntent -> PostCheckpoint -> Commit. Same closed manifests/domains and no future/self references; new profile semantics reside in leaves and verifier context.",
+    "authority_flags": "Static byte results remain restore_authorized=False. Graph permit authorizes only separately execution-granted synthetic CPU case; no Trainer.train resume/production/GPU recovery claim.",
+    "proof_obligations": "Resolve every source/data/ref/run/update/step link; validate all checkpoint leaves/profile/base/reference/policy digests and unchanged tokenizer; complete rollout IDs/order/task group identity, masks/raw/truncation/stats and RNG roles; rebuild accepted G4 expectation and verify actual immutable DB sealed vector/proof. Reject multiple committed children/update conflicts, dangling objects, guessed newest checkpoint, foreign config or untrusted standalone post-state.",
+    "publication": "Original generation intent durable before generator call; complete six-leaf rollout bundle fsynced and atomically published before G4. No originals authority from incomplete prefix. One cooperating store writer lock and commit child conflict check. Commit publication+fsync is logical visibility; head is derived, never authority. G2/G4 SQL transactions and filesystem publications not a cross-store ACID transaction: bridge by immutable refs, idempotent association and full revalidation.",
+    "restore": "Only graph+G4+profile verified permit authorizes native reconstruction. Load native model/adapter; construct scheduler BEFORE optimizer state load, then load deep-owned optimizer/scheduler states; map exact four param names/order. Restore Python/NumPy/globalTorch and actual used generator state LAST. Pending resume restores parent parameters plus complete post-rollout RNG/cursor/originals; does not regenerate or fetch nextdata.",
+    "verifier_API": "verify_committed_chain_2048(genesis_ref,immutable_artifact_bytes,g4_proof_bytes,profile_context)->VerifiedChain2048; prepare_restore_2048(verified_chain,pending_update_refs)->RestorePermit2048. Exact pinned types/canonical bytes and deep immutable ownership, no bare hashes or caller ticks as authority."
+  },
+  "unresolved_review_decisions": [
+    {
+      "decision_needed": "PM/science approve finite C2scripted256 versus C3sampled8 profile variants and proposed parser-private-mechanics reuse. Routine default chosen; do not widen old1024 or duplicate an unused sampler stream.",
+      "id": "R1"
+    },
+    {
+      "decision_needed": "Approve controlled accelerator/optimizer/training_step source plan before native implementation/execution; exact kwargs/current counters source-gated. Corrected C1 actual Trainer success remains pending and is not inferred from source acceptance.",
+      "id": "R2"
+    },
+    {
+      "decision_needed": "Execution campaign scheduling/counts and exact checkpoint comparison fixtures require separate prospective source/CPU grants after byte+transaction stages; no native attempt authorized by this document.",
+      "id": "R3"
+    }
+  ]
+}

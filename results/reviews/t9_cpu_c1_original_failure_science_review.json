@@ -1,0 +1,151 @@
+{
+  "C1_native_compatibility_accepted": false,
+  "C2_C3_design_implications": [
+    "C1 has no successful real Trainer/G4 iteration yet; do not treat this original as compatibility or recovery evidence.",
+    "Perform cheap exact core contract-construction checks before any native transaction proof. Keep scripted-valid varied reward tests separate from actual tiny random sampling and honor format-invalid zeros.",
+    "No change to pre/post rollout RNG, pending barriers, token replay or transactional recovery requirements is justified by this setup failure."
+  ],
+  "activity": {
+    "GPU": false,
+    "production_rows": false,
+    "rerun_or_execution_grant_created": false,
+    "review_child_launches": 0,
+    "review_core_imports": false,
+    "review_native_imports": false,
+    "source_or_original_artifacts_edited": false
+  },
+  "audit_quality_note": "Earlier source review missed the already-frozen stream requirement. Stdlib guards and source-only approval were insufficient to validate this cross-module constructor contract; they were never native compatibility acceptance.",
+  "blockers": [
+    {
+      "category": "harness metadata construction, before Trainer",
+      "correction": "Prospective versioned harness only: set parameters={\"stream\":False} for the never-submitted mock spec. Retain options={}, mock namespace, resolved defaults, zero total judge submissions and all policy/model/generation/training options unchanged. Do not weaken the accepted judge contract.",
+      "finding": "FrozenJudgeSpec.from_options receives parameters={}, whereas the accepted installed validator at line269 requires parameters.get(\"stream\") is False. This intentionally rejects unresolved/missing streaming behavior even for mock specs.",
+      "id": "C1-FAIL-1",
+      "line": 950,
+      "severity": "high",
+      "source_path": "tools/t9_cpu_recovery/c1_trainer_probe.py",
+      "source_sha256": "84582a34385e8f83b152cf8685c74e75a9a5cf32efa1cc21e8fec7003307246c"
+    }
+  ],
+  "causal_assessment": {
+    "classification": "harness setup defect; not a demonstrated native Trainer/TRL incompatibility and not a physics/reward failure",
+    "confidence": "direct traceback plus exact pinned source validator/call agreement",
+    "limitations": "Passing earlier setup statements proves only that original path reached this location; it does not qualify native training, sampled final handling, recovery or numerical trajectory. WANDB_DISABLED deprecation messages are nonfatal and do not explain the exception.",
+    "not_reached": [
+      "RewardLedger.create",
+      "GRPOConfig/ObserverTrainer construction",
+      "trainer.train",
+      "generation/sampling",
+      "G4 format validation/reward vector",
+      "backward/optimizer updates"
+    ],
+    "reached": "Original imported native libraries, encoded the fixed prompt/tokenizer, constructed random CPU model/LoRA and AdamW/StepLR, then failed at mock FrozenJudgeSpec construction."
+  },
+  "created_utc": "2026-11-18T09:14:18.799422+00:00",
+  "decision": "confirm_preserved_failed_original_harness_contract_setup_defect",
+  "evidence_sha256": {
+    "artifacts/t9-cpu-recovery/c1-native-original-pm-v1/audit-failure.json": {
+      "bytes": 210,
+      "sha256": "fd01132712d35e730f23db001c2b0296fbfb177399a9949948f5134031ef79b3"
+    },
+    "artifacts/t9-cpu-recovery/c1-native-original-pm-v1/audit-invocation.json": {
+      "bytes": 835,
+      "sha256": "92166e035cd5118a6557e8cf053a42ca9db011f7d372736486c99e3f5d7f2757"
+    },
+    "artifacts/t9-cpu-recovery/c1-native-original-pm-v1/outer-cleanup.json": {
+      "bytes": 163,
+      "sha256": "b6bb9de427a8d48331784402a4d2c5ed2525374628e49f3e3f527b39e0f3b148"
+    },
+    "artifacts/t9-cpu-recovery/c1-native-original-pm-v1/outer-observation.json": {
+      "bytes": 678,
+      "sha256": "4e890c455c0478497f3b55845e95264aa80389db78b7f4867f83652b288e7144"
+    },
+    "artifacts/t9-cpu-recovery/c1-native-original-pm-v1/owned-output.json": {
+      "bytes": 160,
+      "sha256": "8a22ada1f7f815b3ac0d158f21e5d0825c3464cede6f4b41d8670ded319eaa8e"
+    },
+    "artifacts/t9-cpu-recovery/c1-native-original-pm-v1/parent.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "artifacts/t9-cpu-recovery/c1-native-original-pm-v1/parent.stdout": {
+      "bytes": 273,
+      "sha256": "e42873e2d72ea0111196ae213db657991111a5867a5a781fb5ca71797b1e76a4"
+    },
+    "artifacts/t9-cpu-recovery/c1-native-trainer-v1/attempt.reserved": {
+      "bytes": 13,
+      "sha256": "f9c10f0f10bf23aea4e6c8f6694c7250f64a0214b004140e4991b1d256b78c04"
+    },
+    "artifacts/t9-cpu-recovery/c1-native-trainer-v1/child.log": {
+      "bytes": 2467,
+      "sha256": "9323ee261ad0cd07230c1e497c786f1baa0ee5bb4fdfe813996cf3b1dd5d45cd"
+    },
+    "artifacts/t9-cpu-recovery/c1-native-trainer-v1/execution-pins.json": {
+      "bytes": 12664,
+      "sha256": "bbe7d0892e08fe0895045cb6ee2706e95325a9379af3cb1599a4048d4b950e9a"
+    },
+    "artifacts/t9-cpu-recovery/c1-native-trainer-v1/failure.json": {
+      "bytes": 526,
+      "sha256": "0763ccd7d7b6fc37a227b77067dfd9217f25b617fadc1d28625ab204c33016ba"
+    },
+    "artifacts/t9-cpu-recovery/c1-native-trainer-v1/invocation.json": {
+      "bytes": 760,
+      "sha256": "a2a06013e3264dea5b1515fd95e35aa48f29a43ef0cab3afeeeb049fe5085177"
+    },
+    "artifacts/t9-cpu-recovery/c1-native-trainer-v1/public-task.json": {
+      "bytes": 2825,
+      "sha256": "7f3b188977b07a18a4aa40fb7fb468a911cea9a756151ef6810b0d0602f2e921"
+    },
+    "artifacts/t9-cpu-recovery/c1-native-trainer-v1/supervision.json": {
+      "bytes": 272,
+      "sha256": "50e32f3a5fe333c5883609a202b150935b26412712415dd72cdeac6f1cf9f067"
+    },
+    "artifacts/t9-cpu-recovery/c1-native-trainer-v1/tokenizer-spec.json": {
+      "bytes": 1064,
+      "sha256": "caad9769a274eab4dccf699952b3587472d92b277f50663ed597a88c7a484703"
+    },
+    "artifacts/t9-cpu-recovery/c1-native-trainer-v1/tokenizer.json": {
+      "bytes": 1009,
+      "sha256": "fbedcd9ea081a15ce96aa12d0cbbd551e4c1b089d564ffe4d00e01a43c4a33d3"
+    }
+  },
+  "observed_outcome": {
+    "attempts": 1,
+    "child_exit": 1,
+    "child_reaped": true,
+    "completion_markers_absent": true,
+    "failure_type": "ValidationError",
+    "fatal_message": "Explicit non-streaming request required",
+    "native_parent_elapsed_ns": 12944829938,
+    "native_parent_exit": 1,
+    "outer_cleanup": {
+      "direct_parent_reaped": true,
+      "groups_signalled": [
+        44
+      ],
+      "live_descendants_before_cleanup": []
+    },
+    "outer_wrapper_exit_reported_by_PM": 1,
+    "output_identity": {
+      "device": 66308,
+      "inode": 20732457
+    },
+    "retry_performed": false
+  },
+  "proposed_preflight": {
+    "requirements": [
+      "Build the exact proposed mock FrozenJudgeSpec and zero-budget RewardPolicy against the accepted installed58 wheel, preserving exact constructor fields and canonical parameter bytes. Reuse one metadata-only factory/constructor packet, or assert equality to actual source packet, so the smoke test cannot drift from the real path.",
+      "Use import traps and explicit sys.modules checks to prohibit Torch/NumPy/Transformers/TRL/PEFT/native model libraries; verify installed module origin/source pins.",
+      "Positive: explicit exact stream=False spec and RewardPolicy(total_update_submissions=0) construct. Negative: original omitted stream and non-bool stream=0/True reject. No schema weakening or uncalibrated judge use.",
+      "Preserve all16 original output bytes and old grant/source handoff. Any later native run must use a fresh version/namespace, reviewed narrow diff and separate prospective grant; do not overwrite or silently retry the failed original."
+    ],
+    "scope": "New low-cost installed58core contract-only test, separately source-reviewed; no native/Torch/model import, DB, format worker, rows, transport or provider call."
+  },
+  "schema_version": 1,
+  "source_and_gate_sha256": {
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/cmt_rl/judge_contracts.py": "52a8459c483787a17ceddfab3fad9496da4a8c9f6a0dc49da059006d184ba58b",
+    "results/reviews/t9_cpu_c1_execution_approval.json": "67534fca7755006a7b4fe2d0a2134540407f5dac7e462e4a356d6767a7379afe",
+    "results/reviews/t9_cpu_c1_original_failure_pm.json": "32088f2eb845957cdac20bad571f018e08698c916c245ac6211712206fb44ea4",
+    "tools/t9_cpu_recovery/c1_trainer_probe.py": "84582a34385e8f83b152cf8685c74e75a9a5cf32efa1cc21e8fec7003307246c"
+  }
+}

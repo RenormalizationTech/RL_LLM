@@ -1,0 +1,96 @@
+{
+  "example_id": "4f2d1612fe0031c0b2b20f7d902d21853e61b28ce2804366ccb5229786e1f535",
+  "family": "p1",
+  "problem": {
+    "basis": [
+      "b1",
+      "b0"
+    ],
+    "dimension": 2,
+    "energy_unit": "E_unit",
+    "expansion_variable": "lambda",
+    "family": "p1-energy-order2-v1",
+    "h0_diagonal": [
+      {
+        "denominator": 4,
+        "numerator": 21
+      },
+      {
+        "denominator": 4,
+        "numerator": 9
+      }
+    ],
+    "minimum_gap": {
+      "denominator": 2,
+      "numerator": 1
+    },
+    "order": 2,
+    "problem_id": "4f2d1612fe0031c0b2b20f7d902d21853e61b28ce2804366ccb5229786e1f535",
+    "schema_version": 1,
+    "target": 0,
+    "v": [
+      [
+        {
+          "imag": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "real": {
+            "denominator": 1,
+            "numerator": 2
+          }
+        },
+        {
+          "imag": {
+            "denominator": 4,
+            "numerator": -9
+          },
+          "real": {
+            "denominator": 3,
+            "numerator": -4
+          }
+        }
+      ],
+      [
+        {
+          "imag": {
+            "denominator": 4,
+            "numerator": 9
+          },
+          "real": {
+            "denominator": 3,
+            "numerator": -4
+          }
+        },
+        {
+          "imag": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "real": {
+            "denominator": 1,
+            "numerator": 0
+          }
+        }
+      ]
+    ]
+  },
+  "reference": {
+    "coefficients": [
+      {
+        "denominator": 4,
+        "numerator": 21
+      },
+      {
+        "denominator": 1,
+        "numerator": 2
+      },
+      {
+        "denominator": 432,
+        "numerator": 985
+      }
+    ],
+    "method": "nondegenerate-formula-v1",
+    "problem_digest": "4e18e405e91f1e8fd807302f43abef84c7a89fa7318c34edd21ae152382e897f"
+  }
+}

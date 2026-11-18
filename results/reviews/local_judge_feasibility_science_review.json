@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "decision": "failed_rubric_feasibility_operational_pass",
+  "training_or_calibration_accepted": false,
+  "scope": "Three correlated finals of one already-excluded P1 software problem; no reliability/generalization claim.",
+  "score_validation": "Whole inner JSON parsed using Decimal for both integer and fractional numeric tokens, duplicate/nonfinite rejection, exact anchor membership before any float conversion. Eight reject and five accept examples independently passed.",
+  "observations": [
+    {
+      "index": 1,
+      "inner_content_exact": "{\"score\": 1}",
+      "score_decimal": "1",
+      "expected_decimal": "1",
+      "anchor_matches": true,
+      "http_status": 200,
+      "termination": "stop",
+      "thinking_present": false,
+      "prompt_tokens": 389,
+      "cached_prompt_tokens": 0,
+      "generated_tokens": 7,
+      "wall_seconds": 129.10971139604226,
+      "prompt_eval_seconds": 125.700527,
+      "generation_seconds": 3.4025,
+      "cpu_size_vram_bytes_before_after": [
+        0,
+        0
+      ]
+    },
+    {
+      "index": 2,
+      "inner_content_exact": "{\"score\": 0}",
+      "score_decimal": "0",
+      "expected_decimal": "0",
+      "anchor_matches": true,
+      "http_status": 200,
+      "termination": "stop",
+      "thinking_present": false,
+      "prompt_tokens": 388,
+      "cached_prompt_tokens": 0,
+      "generated_tokens": 7,
+      "wall_seconds": 132.0260616708547,
+      "prompt_eval_seconds": 128.604997,
+      "generation_seconds": 3.414986,
+      "cpu_size_vram_bytes_before_after": [
+        0,
+        0
+      ]
+    },
+    {
+      "index": 3,
+      "inner_content_exact": "{\n  \"score\": 1\n}",
+      "score_decimal": "1",
+      "expected_decimal": "0.75",
+      "anchor_matches": false,
+      "http_status": 200,
+      "termination": "stop",
+      "thinking_present": false,
+      "prompt_tokens": 389,
+      "cached_prompt_tokens": 0,
+      "generated_tokens": 11,
+      "wall_seconds": 145.7927259961143,
+      "prompt_eval_seconds": 140.115781,
+      "generation_seconds": 5.671556,
+      "cpu_size_vram_bytes_before_after": [
+        0,
+        0
+      ]
+    }
+  ],
+  "expected_scores": [
+    "1",
+    "0",
+    "0.75"
+  ],
+  "observed_scores": [
+    "1",
+    "0",
+    "1"
+  ],
+  "failed_case": 3,
+  "failure": "Secondary first-order coefficient magnitude error was awarded full correctness instead of provisional0.75; binary score==1 also misclassifies this incorrect answer.",
+  "diagnosis": "Raw third answer is valid score1 JSON, with normal stop, only11 generated tokens and no thinking field/output. No evidence of truncation, float-rounding, CPU-placement or transport failure. Raw final alone cannot distinguish ignored rubric from mathematical evaluation failure. It does not expose a hidden derivation.",
+  "operational_checks": {
+    "http_and_strict_json": true,
+    "original_three_attempts_only": true,
+    "requests_and_preexecution_pins_preserved": true,
+    "runtime_files_rehashed": 36,
+    "no_gpu_placement": true,
+    "context_counts_match_native_add_special_false": true,
+    "zero_cached_prompt_tokens_all_cases": true,
+    "elapsed_from_original_render_start_seconds": 653.8468639961143,
+    "within_original2100_second_budget": true
+  },
+  "latency": {
+    "wall_seconds": [
+      129.10971139604226,
+      132.0260616708547,
+      145.7927259961143
+    ],
+    "mean_wall_seconds": 135.64283302100375,
+    "sum_inference_wall_seconds": 406.92849906301126,
+    "interpretation": "All prompts fully reprocessed; no measured prefix-cache speedup. These three short scores do not establish calibration throughput."
+  },
+  "pins": {
+    "results/reviews/local_judge_probe_preexecution_review.json": "cacbd6eb08511584523f86812df3fc86fe68f15319daf2d2b23fc080b5854a21",
+    "results/reviews/local_judge_feasibility_protocol.json": "889ed55b64d2bd7f68c74f0cda1d101d4d5f37e1216fa323e3f8581098174b27",
+    "results/reviews/probe_local_judge.py": "76bd1431fbae7f4c5935d54da1e920ed677aa960e7911b3a7db76ee3aba5cbbb",
+    "results/reviews/judge_score_parsing_requirements.json": "d9c2233781eddb229b58abe5359cc7dca57d866c780896cf09b1c94a84cce59e",
+    "artifacts/local-judge/cpu-feasibility-v1/inference-1.attempt.json": "f22dbc6ac9caed8c457e5ae610c53719b2905f68f24e4b4e2f7a95e2fe26dfec",
+    "artifacts/local-judge/cpu-feasibility-v1/inference-1.raw.json": "6c1d0aa3ef481034bb8ade8a6f09f77aa4d46b6fb1fe18d05fa397c6cdee2658",
+    "artifacts/local-judge/cpu-feasibility-v1/inference-1.outcome.json": "60d49e0a2fcf2a92f474e3e7e6ac8d75b1b641b8116e07431450ee905573970e",
+    "artifacts/local-judge/cpu-feasibility-v1/before-inference-1.raw.json": "95e4b9acd6442ea2f217b94a806c034c73b4f80fd8d99a7fceee5b633363daac",
+    "artifacts/local-judge/cpu-feasibility-v1/after-inference-1.raw.json": "3a55816a204f894b63613b9f3425f75e0ff65a5b870fe988974942826e07c72d",
+    "artifacts/local-judge/cpu-feasibility-v1/inference-2.attempt.json": "0fb9303bcdf5356098d849fa9f65cb1ef72d8b991d32224b9bf2acb55bc38bba",
+    "artifacts/local-judge/cpu-feasibility-v1/inference-2.raw.json": "575e0c211fbb51027d19f003ec2528ef10c9c97b6187b76756b44e348a165a77",
+    "artifacts/local-judge/cpu-feasibility-v1/inference-2.outcome.json": "ffbf8b8692bf3266e038ee045c9a6e11ceac4c5ce31f5938ac70d0c9122f8f81",
+    "artifacts/local-judge/cpu-feasibility-v1/before-inference-2.raw.json": "3a55816a204f894b63613b9f3425f75e0ff65a5b870fe988974942826e07c72d",
+    "artifacts/local-judge/cpu-feasibility-v1/after-inference-2.raw.json": "08c5143d0b0b4aa34298819003b02a1ffe45da531176e89d643a16714d5ceaf3",
+    "artifacts/local-judge/cpu-feasibility-v1/inference-3.attempt.json": "2cd8d0cb737ce6d480622b0885220ef01fa1a320ae7aa52b90bb2458622cff26",
+    "artifacts/local-judge/cpu-feasibility-v1/inference-3.raw.json": "13d67ef15b9bfb89a1005d81bff172a011b45f05c1b09377ff9b55e99e70cb50",
+    "artifacts/local-judge/cpu-feasibility-v1/inference-3.outcome.json": "a9592cfe484d51552099b871ed308cc7605dac7a731cbd107752d7a84fcb98b1",
+    "artifacts/local-judge/cpu-feasibility-v1/before-inference-3.raw.json": "08c5143d0b0b4aa34298819003b02a1ffe45da531176e89d643a16714d5ceaf3",
+    "artifacts/local-judge/cpu-feasibility-v1/after-inference-3.raw.json": "d1660cb2367395a5bba06f2dce88fa729628088ed65663db20a83633b6b6fe82"
+  },
+  "next_boundary": "No reruns, artifact/protocol edits or training launch. Any thinking-mode or rubric change requires an explicit new software-only version and independent preexecution gate. T8a2 offline work may continue.",
+  "activity": {
+    "inference_or_network_calls": false,
+    "new_attempts": 0,
+    "production_views_opened": false,
+    "new_physics_groups": 0,
+    "active_probe_or_protocol_or_rubric_edited": false
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "finding": "T1B-PM-EARLY-1",
+  "status": "reproduced_copied_resolver_accepts_original_permit",
+  "clone_consumed": true,
+  "original_still_unconsumed": true,
+  "clone_is_issuer_registered_owner": false,
+  "actual_core_SQL_worker_calls": 0,
+  "scope": "White-box private state injection only; not live authority. Shows _enter accepts a shallow-copied Resolver because it trusts cloned fields and skips owner registry when permit is self._permit.",
+  "resolver_source_sha256": "1b675b7da402f810c339a1c8db97b7f1705206442b60cb2ccc3252cb6a049e1d"
+}

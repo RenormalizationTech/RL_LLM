@@ -1,0 +1,86 @@
+{
+  "blockers": [],
+  "consequence": "For this exact immutable input/quota/domain, a future product checked quota_infeasible contradicts a directly validated feasible assignment. Preserve outcome and investigate solver/checker/adapter or witness provenance; do NOT accept as mathematically consistent integration, refill, seed solver, alter quotas or retry silently. No feasibility requirement generalized to other inputs.",
+  "custody": "Keep witness/this review outside actual solver input and source-grant fixed execution inputs. Do not seed canonical search, bypass actual solver/checker, or inject witness into child. Freeze all prior protocol/history; this is independent evaluation evidence, not a replacement proof or execution grant.",
+  "decision": "confirm_literal_23_row_feasible_witness_for_exact_frozen_input",
+  "family_checks": [
+    {
+      "algebraic_equivalences": 2,
+      "family": "p1",
+      "groups": 2,
+      "required_algebraic_minimum": 0,
+      "rows": 9
+    },
+    {
+      "algebraic_equivalences": 1,
+      "family": "sw",
+      "groups": 1,
+      "required_algebraic_minimum": 0,
+      "rows": 6
+    },
+    {
+      "algebraic_equivalences": 1,
+      "family": "normal_order",
+      "groups": 2,
+      "required_algebraic_minimum": 0,
+      "rows": 8
+    }
+  ],
+  "group_checks": [
+    {
+      "active_control_tier": "noncritical_zero",
+      "family": "p1",
+      "group_id": "swg-d1990f18dec0623eb9658b6e7ef51cabada673e4d3c60a91aa216ec93c752fba",
+      "rows": 4,
+      "unique_all_bytes": true,
+      "unique_negative_maps": true
+    },
+    {
+      "active_control_tier": "partial",
+      "family": "p1",
+      "group_id": "swg-d4eb4ad6d5214342e134609cc50508ad194e5cd62750cf4581146d56f4a0e183",
+      "rows": 5,
+      "unique_all_bytes": true,
+      "unique_negative_maps": true
+    },
+    {
+      "active_control_tier": "partial",
+      "family": "sw",
+      "group_id": "swg-7aa94cb5599e350d9d45bc2292f0e018b0a7e7f904f1c97c472406b06605a21b",
+      "rows": 6,
+      "unique_all_bytes": true,
+      "unique_negative_maps": true
+    },
+    {
+      "active_control_tier": "partial",
+      "family": "normal_order",
+      "group_id": "swg-6f3952831061af8ae9bb729b356a632276078e330b66088c1f5e32a22ea88974",
+      "rows": 4,
+      "unique_all_bytes": true,
+      "unique_negative_maps": true
+    },
+    {
+      "active_control_tier": "critical_fallback",
+      "family": "normal_order",
+      "group_id": "swg-fcba457ce0e688be7ba811d9c90d7050956e2ee62a38698ddbb92261db885d96",
+      "rows": 4,
+      "unique_all_bytes": true,
+      "unique_negative_maps": true
+    }
+  ],
+  "input_domain_sha256": "e3b7e4b7288f30fd5b4dee27e677ab91ca94a90c374d5297439c24ab43804937",
+  "input_raw_sha256": "1793caca0856a2b2f73548d153ac10db2ad8b66b727cc8c65c44cdd0e8d9c415",
+  "schema_version": 1,
+  "scope": "Straight-line stdlib validation of supplied literal rows only. No search, product/solver/checker imports or calls, no new data/certification and no canonical-optimum assertion. PM search node/time counters not independently measured.",
+  "slot_counts": {
+    "base_control": 5,
+    "critical": 5,
+    "equivalent": 5,
+    "exact": 5,
+    "panel_p1_75": 1,
+    "panel_sw_25": 1,
+    "panel_sw_50": 1
+  },
+  "validator_sha256": "b94405456932f496606c199dee127d6b873774b729b4053f13fe25ba88522bb7",
+  "witness_raw_sha256": "1bd504316017f0aff3063a3c29cb862cc754ddfe6abd824f400f6df4c412c3c9"
+}

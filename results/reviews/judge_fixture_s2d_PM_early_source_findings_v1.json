@@ -1,0 +1,17 @@
+{
+  "status": "in_progress_PM_source_findings_sent_not_final_audit",
+  "source_sha256_at_readback": {
+    "src/cmt_rl/fixture_adapter_contracts.py": "b531e2e5a7bda54edd9f3add4a62e8e44ef2c1214724ededd744ddf7f266f755",
+    "src/cmt_rl/fixture_adapter.py": "4a853732f97174fee97642aa5e99e1f019e5e9642e0a48ca7e5c8dda397e791b"
+  },
+  "findings": [
+    "UTF8Text byte caps must use encoded byte counts, not Pydantic character counts.",
+    "float.fromhex overflow must be bounded rejection.",
+    "owned_case must validate original exact tuple/items before cloning or iteration.",
+    "Cheap aggregate proof/count admission before retention; reserve bounded terminal failure evidence and represent overlarge delivery count by null refusal.",
+    "Checker nonnull wrong input or foreign EarlyFailure expected input remains integrity even alongside operational metadata.",
+    "Selected admitted raw FileRefs must resolve in returned owned evidence.",
+    "Prepared.evidence must not expose issuer-owned mutable-by-bypass objects; consumption validates before any capture/iteration."
+  ],
+  "scope": "Implement frozen v4 requirements; no protocol change or new physical data. Actual solver remains mocked until separate source gate."
+}

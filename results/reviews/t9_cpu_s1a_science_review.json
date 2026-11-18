@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "decision": "accept_narrow_S1a_stdlib_tensor_byte_parser",
+  "blockers": [],
+  "handoff_sha256": "eae6ebc301728a94e8ae33f7943a28e024d59da732a16961578970a66a675da1",
+  "candidate_source_and_test_sha256": {
+    "tools/t9_cpu_recovery/leaf_contracts.py": "e459c2b7d2077d13272ffa329ee2100ad0d486030c78af937b4a8d96a0f76ff7",
+    "tools/t9_cpu_recovery/safetensors_bytes.py": "34e3d70b9087f41c605e27f61dc62a36065ce5c6961f063e2a865c10d0913247",
+    "tests/test_t9_cpu_leaf_contracts.py": "280351a79a22531cb37970cd8ec4a936bc477157160f58645be9558c1c7dd128",
+    "tests/test_t9_cpu_safetensors_bytes.py": "bc940444f11ba4ee6fc49f1d8b722e02d37465780e62b45f5aff78dcbb78e0c8"
+  },
+  "candidate_snapshot_match": true,
+  "S0_unchanged": true,
+  "accepted_core_modules_unchanged": 60,
+  "reviewed": [
+    "All2source/2testfiles read against accepted addendum/golden. Hash-first exactfilebytes/ref before interpretation; owned fullyrevalidated layout binds independently of untrustedheader.",
+    "Named14base/4adapter/12postoptimizer/fourtoken/twostat schemas and synthetic-onlyrole; strictscalars/types/phase/rank/dim/count/ranges/equalpairs, finite bounded64tensor/64KiBheader/32MiBfile policy.",
+    "StrictUTF8header/framing/depth/intlexeme/duplicate/float/metadata checks; exact gapless disjointpartition before scanning or dataSHA. Scalarshape[]works; unsupportedzerodims rejected.",
+    "Bounded64KiB scan checks everyF32 including maskedvalues and I64rules; step/nonnegative/logprob/zeroranges honored. Exacttiebytes and sorted nameddataSHA preservebits, not numeric normalization.",
+    "Immutableownedlayout+layoutSHA binds rules separately from rawfileSHA/semanticcontentSHA. Outputrecord constructors/copies/statuses grant no restoration/training/G4authority; actualmodel/native compatibility unassessed.",
+    "No IO/native/Torch/NumPy/model imports or state restoration. S0helper dependency frozen."
+  ],
+  "independent_probe": {
+    "path": "results/reviews/audit_t9_cpu_s1a_science.py",
+    "sha256": "3df03b28cf15bdaf116962fd1b18c8dc1c4794e331f6fd60e87a25eaeb2be87e",
+    "command": "PYTHONPATH=. .venv/bin/python /tmp/rl_llm_s1a_science_probe.py",
+    "exit_code": 0,
+    "cases": 11,
+    "coverage": "8literalpositive/negativevectors; samewire understrongerrule changeslayoutSHA notcontentSHA; empty-metadata/headerpadding wire-onlydifference; requiredzero-range rejectsvalidnegative logprob."
+  },
+  "recorded_tests": {
+    "path": "artifacts/t9-cpu-recovery/s1a-pytest-expanded.txt",
+    "sha256": "695f2d434b611714bb5afc7ab94401ed1be6a97d92adf4ae86748680343f44c5",
+    "focused_passes": 59,
+    "rerun": false
+  },
+  "golden_pins": {
+    "results/reviews/t9_cpu_tensor_reference.json": "86fbc22b950598f4c15005af1d4dedbe5ae1f4302335075c1624417247e04f70",
+    "results/reviews/t9_cpu_tensor_reference_science_review.json": "4f016908b49e23d6b5d2d16683050e9e7c69e06ae1d26ca8498f17829eb846e3",
+    "results/reviews/t9_cpu_s1a_tensor_parser_addendum.json": "db3a9272731f85c67a3b8625297d5cfa659ef206056aaa733634033d734d74ab",
+    "results/reviews/t9_cpu_s1a_tensor_parser_design_science_review.json": "209c2b11feedf9bed5d0cb3b26ca1dc3948933992880ba15848857a4188aad00"
+  },
+  "scope": "Only2newstdlibtensorbyte/layoutmodules+2tests accepted. No fullSafetensorssupport/modelnative/PEFTlayout interoperability, config/RNG/cursor/optimizerJSON/bundle/G4proof semantics, tensor restoration or training/recovery acceptance. Futureexecutionconsumption must rehash/revalidate under separatelyreviewed runtimecontext.",
+  "activity": {
+    "product_edits": false,
+    "production_rows": false,
+    "new_physics_groups": 0,
+    "native_Torch_models_GPU_HTTP": false,
+    "broad_tests": false
+  }
+}

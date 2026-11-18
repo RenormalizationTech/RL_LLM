@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "status": "Prospective CPU-only trainer recovery harness PM requirements, not implementation or T9aGPU acceptance",
+  "inputs_sha256": {
+    "results/reviews/judge_fixture_s1_acceptance.json": "69d058b16d492f727d0f6a0cfb98efa9800902b614540d90d823d8eafcb12cb0",
+    "results/reviews/t8a2_g4_acceptance.json": "b205fe6701ec1303e644a731e9cb1c972fd78083b6f18a353e1d4c2a27b4327a",
+    "results/reviews/cpu_grpo_loss_acceptance.json": "897256e3463b2aa4b9e2c26b90b482e22addd258f76739f77bc21d2121c4d0d5",
+    "results/reviews/cpu_checkpoint_continuation_acceptance.json": "e89972dcb3e61040c6e4e988c339f835c6420351501483c0c5e5e0ceac087dc6"
+  },
+  "scope": "Random tiny locally instantiated model; existing excluded/manual public task only; mock judge or policyzero, no production rows/downloaded policy/localteacher/GPU. Separate CPU environment with exact pinned wheels.",
+  "requirements": [
+    "Distinguish happy-path actual pinned Trainer.train compatibility from narrower controlled update transaction harness. Do not call isolated loss/checkpoint math probes full Trainer resume.",
+    "Exact B=K*G originals and task/prompt/tokenizer/policy/reference/code/config/data provenance persisted before judge/cache work. Keep raw UTF8/final bytes and tokenIDs/masks with independent size/hash bounds; no dictionary order assumptions.",
+    "Pending prohibits consuming partial rewards, advantage/backward/step/scheduler/data advancement after post-generation snapshot. Generation consumes RNG legitimately: retain pre/post-generation state and restore correct post-rollout state on replay; sampler-call counters prove no regeneration.",
+    "Actual random tiny sampled finals may be malformed. Honor G4 formatpolicyzero; use explicitly scripted valid-final rollouts for varied reward and loss integration where needed, never misrepresent as naturally sampled structured answers.",
+    "Complete vectors only; sample-standard-deviation normalization and exact constant-group handling; independent full-softmax loss and LoRA gradient comparison on varied/clipped/unequal-length/KL cases reused within scoped new harness if necessary.",
+    "Immutable pre-update checkpoint and all original rollouts before resolving rewards; post-update bundle commit manifest last. Test crash after ready reward, backward, optimizer, scheduler, post-files-before-commit and commit-before-ledger-mark. Recovery from pre may physically recompute; claim one durable logical update only, not exactly-once physical execution/provider.",
+    "Reconstruct pristine randombase/model/config/tokenizer explicitly; base/ref/adaptertensor digests verified. Optimizer/scheduler state deepcopied per restore branch to prevent sharedCPUtensor aliasing (prior checkpoint-v1finding). Capture all actually used RNGs and finite data/sampler cursors, compare final states and next-step results.",
+    "Use only own trusted checkpoint data with bounded closed schema/safe tensor or weights_only serialization; no arbitrary checkpoint unpickling/import or executing persisted data. Validate base/code/policy/update/lineage/reward seal and all size/hash identity before loading; tampered/foreign checkpoints fail closed.",
+    "Atomic local storage documented with fsync/rename/commit marker behavior; explicit read-only status/replay and no overwrite/colliding update IDs. Noncommitted partial artifacts never advance stablehead. No filesystem-wide distributed durability claim.",
+    "Use subprocess crash probes for claimed fresh-process recovery, not only exceptions or a retained in-memory pristinebase. Wrong/missing RNG/optimizer/lineage negative controls independent and evidence retained.",
+    "Preserve58core modules and all accepted envs; standalone new harness/tests may depend on frozen wheel. Separate reviewed source/hash/environment and truthful limits; no production adapter artifacts uploaded.",
+    "No CPU result authorizes T7model feasibility, actual singleGPU T9a acceptance, realteacher calibration, training, T10choices or publication. GPU work waits usernotice."
+  ]
+}

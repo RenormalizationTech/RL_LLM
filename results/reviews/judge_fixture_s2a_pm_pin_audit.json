@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "handoff_sha256": "bfc44960b03a168e8d3beefe2dbae8881d75d069481443fc4614ae75905a3fd0",
+  "verified_declared_hashes": 103,
+  "source_snapshot_wheel_installed_modules": 60,
+  "unchanged_S1_modules": 58,
+  "typing_markers": 2,
+  "wheel_sha256": "17f4fa580a1c182326d33baac8ec862a9e27d311450d78ecde1ddf033e07ac93",
+  "scope": "Metadata planner final pin audit; no additional behavior rerun.",
+  "full_wheel_entries_verified": 67
+}

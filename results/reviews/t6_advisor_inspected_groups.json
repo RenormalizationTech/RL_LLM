@@ -1,0 +1,872 @@
+{
+  "schema_version": 1,
+  "purpose": "Advisor T6 software-validation probes; exclude from future ML partitions; no model or judge outputs",
+  "provenance": "Reconstructed exactly from the read-only inline dataset_keys audit preceding dataset_build review",
+  "key_source_sha256": "e1a4ebbe48ebc934625f0965c7e848c9d5585fdbdfda29e12ff3f81aefe50a4d",
+  "cases": [
+    {
+      "case_id": "p1_same_answer_base",
+      "family": "p1",
+      "leakage_group_id": "639e24572a8e08ead6cea5140d8f10cb1a91a3b02fb11d7642d2753d8cddcb76",
+      "already_in_registry": true,
+      "problem": {
+        "schema_version": 1,
+        "family": "p1-energy-order2-v1",
+        "problem_id": "p",
+        "dimension": 2,
+        "basis": [
+          "a",
+          "b"
+        ],
+        "h0_diagonal": [
+          {
+            "numerator": 0,
+            "denominator": 1
+          },
+          {
+            "numerator": 2,
+            "denominator": 1
+          }
+        ],
+        "v": [
+          [
+            {
+              "real": {
+                "numerator": 0,
+                "denominator": 1
+              },
+              "imag": {
+                "numerator": 0,
+                "denominator": 1
+              }
+            },
+            {
+              "real": {
+                "numerator": 1,
+                "denominator": 1
+              },
+              "imag": {
+                "numerator": 0,
+                "denominator": 1
+              }
+            }
+          ],
+          [
+            {
+              "real": {
+                "numerator": 1,
+                "denominator": 1
+              },
+              "imag": {
+                "numerator": 0,
+                "denominator": 1
+              }
+            },
+            {
+              "real": {
+                "numerator": 0,
+                "denominator": 1
+              },
+              "imag": {
+                "numerator": 0,
+                "denominator": 1
+              }
+            }
+          ]
+        ],
+        "target": 0,
+        "minimum_gap": {
+          "numerator": 1,
+          "denominator": 2
+        },
+        "energy_unit": "E_unit",
+        "expansion_variable": "lambda",
+        "order": 2
+      }
+    },
+    {
+      "case_id": "p1_same_answer_other",
+      "family": "p1",
+      "leakage_group_id": "4462b0a96353cdaf3d2e8ef75d3e1672ab2564cab14856fbf88dfcfee421ab03",
+      "already_in_registry": false,
+      "problem": {
+        "schema_version": 1,
+        "family": "p1-energy-order2-v1",
+        "problem_id": "p",
+        "dimension": 2,
+        "basis": [
+          "a",
+          "b"
+        ],
+        "h0_diagonal": [
+          {
+            "numerator": 0,
+            "denominator": 1
+          },
+          {
+            "numerator": 8,
+            "denominator": 1
+          }
+        ],
+        "v": [
+          [
+            {
+              "real": {
+                "numerator": 0,
+                "denominator": 1
+              },
+              "imag": {
+                "numerator": 0,
+                "denominator": 1
+              }
+            },
+            {
+              "real": {
+                "numerator": 2,
+                "denominator": 1
+              },
+              "imag": {
+                "numerator": 0,
+                "denominator": 1
+              }
+            }
+          ],
+          [
+            {
+              "real": {
+                "numerator": 2,
+                "denominator": 1
+              },
+              "imag": {
+                "numerator": 0,
+                "denominator": 1
+              }
+            },
+            {
+              "real": {
+                "numerator": 0,
+                "denominator": 1
+              },
+              "imag": {
+                "numerator": 0,
+                "denominator": 1
+              }
+            }
+          ]
+        ],
+        "target": 0,
+        "minimum_gap": {
+          "numerator": 1,
+          "denominator": 2
+        },
+        "energy_unit": "E_unit",
+        "expansion_variable": "lambda",
+        "order": 2
+      }
+    },
+    {
+      "case_id": "sw_same_answer_base",
+      "family": "sw",
+      "leakage_group_id": "2064da1dd07fa3630e0692491de8a232113b87040747dbe9876a0d70b2f3e73b",
+      "already_in_registry": false,
+      "problem": {
+        "schema_version": 1,
+        "family": "sw-real-order2-v1",
+        "problem_id": "s",
+        "dimension": 3,
+        "basis": [
+          "a",
+          "b",
+          "c"
+        ],
+        "h0_diagonal": [
+          {
+            "numerator": 0,
+            "denominator": 1
+          },
+          {
+            "numerator": 0,
+            "denominator": 1
+          },
+          {
+            "numerator": 2,
+            "denominator": 1
+          }
+        ],
+        "v": [
+          [
+            {
+              "numerator": 0,
+              "denominator": 1
+            },
+            {
+              "numerator": 0,
+              "denominator": 1
+            },
+            {
+              "numerator": 1,
+              "denominator": 1
+            }
+          ],
+          [
+            {
+              "numerator": 0,
+              "denominator": 1
+            },
+            {
+              "numerator": 0,
+              "denominator": 1
+            },
+            {
+              "numerator": 1,
+              "denominator": 1
+            }
+          ],
+          [
+            {
+              "numerator": 1,
+              "denominator": 1
+            },
+            {
+              "numerator": 1,
+              "denominator": 1
+            },
+            {
+              "numerator": 0,
+              "denominator": 1
+            }
+          ]
+        ],
+        "retained": [
+          0,
+          1
+        ],
+        "minimum_gap": {
+          "numerator": 1,
+          "denominator": 2
+        },
+        "energy_unit": "E_unit",
+        "expansion_variable": "lambda",
+        "order": 2,
+        "convention": "exp(S)Hexp(-S);offblock-skew-gauge"
+      }
+    },
+    {
+      "case_id": "sw_same_answer_other",
+      "family": "sw",
+      "leakage_group_id": "a35a8eb77573ed153fa3f7fd2e4e647ccc2b0cce7caabc5070c9c4c7d3f4a761",
+      "already_in_registry": false,
+      "problem": {
+        "schema_version": 1,
+        "family": "sw-real-order2-v1",
+        "problem_id": "s",
+        "dimension": 3,
+        "basis": [
+          "a",
+          "b",
+          "c"
+        ],
+        "h0_diagonal": [
+          {
+            "numerator": 0,
+            "denominator": 1
+          },
+          {
+            "numerator": 0,
+            "denominator": 1
+          },
+          {
+            "numerator": 8,
+            "denominator": 1
+          }
+        ],
+        "v": [
+          [
+            {
+              "numerator": 0,
+              "denominator": 1
+            },
+            {
+              "numerator": 0,
+              "denominator": 1
+            },
+            {
+              "numerator": 2,
+              "denominator": 1
+            }
+          ],
+          [
+            {
+              "numerator": 0,
+              "denominator": 1
+            },
+            {
+              "numerator": 0,
+              "denominator": 1
+            },
+            {
+              "numerator": 2,
+              "denominator": 1
+            }
+          ],
+          [
+            {
+              "numerator": 2,
+              "denominator": 1
+            },
+            {
+              "numerator": 2,
+              "denominator": 1
+            },
+            {
+              "numerator": 0,
+              "denominator": 1
+            }
+          ]
+        ],
+        "retained": [
+          0,
+          1
+        ],
+        "minimum_gap": {
+          "numerator": 1,
+          "denominator": 2
+        },
+        "energy_unit": "E_unit",
+        "expansion_variable": "lambda",
+        "order": 2,
+        "convention": "exp(S)Hexp(-S);offblock-skew-gauge"
+      }
+    },
+    {
+      "case_id": "sw_retained_swap",
+      "family": "sw",
+      "leakage_group_id": "2064da1dd07fa3630e0692491de8a232113b87040747dbe9876a0d70b2f3e73b",
+      "already_in_registry": false,
+      "problem": {
+        "schema_version": 1,
+        "family": "sw-real-order2-v1",
+        "problem_id": "s",
+        "dimension": 3,
+        "basis": [
+          "a",
+          "b",
+          "c"
+        ],
+        "h0_diagonal": [
+          {
+            "numerator": 0,
+            "denominator": 1
+          },
+          {
+            "numerator": 0,
+            "denominator": 1
+          },
+          {
+            "numerator": 2,
+            "denominator": 1
+          }
+        ],
+        "v": [
+          [
+            {
+              "numerator": 0,
+              "denominator": 1
+            },
+            {
+              "numerator": 0,
+              "denominator": 1
+            },
+            {
+              "numerator": 1,
+              "denominator": 1
+            }
+          ],
+          [
+            {
+              "numerator": 0,
+              "denominator": 1
+            },
+            {
+              "numerator": 0,
+              "denominator": 1
+            },
+            {
+              "numerator": 1,
+              "denominator": 1
+            }
+          ],
+          [
+            {
+              "numerator": 1,
+              "denominator": 1
+            },
+            {
+              "numerator": 1,
+              "denominator": 1
+            },
+            {
+              "numerator": 0,
+              "denominator": 1
+            }
+          ]
+        ],
+        "retained": [
+          1,
+          0
+        ],
+        "minimum_gap": {
+          "numerator": 1,
+          "denominator": 2
+        },
+        "energy_unit": "E_unit",
+        "expansion_variable": "lambda",
+        "order": 2,
+        "convention": "exp(S)Hexp(-S);offblock-skew-gauge"
+      }
+    },
+    {
+      "case_id": "sw_origin_shift",
+      "family": "sw",
+      "leakage_group_id": "2064da1dd07fa3630e0692491de8a232113b87040747dbe9876a0d70b2f3e73b",
+      "already_in_registry": false,
+      "problem": {
+        "schema_version": 1,
+        "family": "sw-real-order2-v1",
+        "problem_id": "s",
+        "dimension": 3,
+        "basis": [
+          "a",
+          "b",
+          "c"
+        ],
+        "h0_diagonal": [
+          {
+            "numerator": 3,
+            "denominator": 2
+          },
+          {
+            "numerator": 3,
+            "denominator": 2
+          },
+          {
+            "numerator": 7,
+            "denominator": 2
+          }
+        ],
+        "v": [
+          [
+            {
+              "numerator": 0,
+              "denominator": 1
+            },
+            {
+              "numerator": 0,
+              "denominator": 1
+            },
+            {
+              "numerator": 1,
+              "denominator": 1
+            }
+          ],
+          [
+            {
+              "numerator": 0,
+              "denominator": 1
+            },
+            {
+              "numerator": 0,
+              "denominator": 1
+            },
+            {
+              "numerator": 1,
+              "denominator": 1
+            }
+          ],
+          [
+            {
+              "numerator": 1,
+              "denominator": 1
+            },
+            {
+              "numerator": 1,
+              "denominator": 1
+            },
+            {
+              "numerator": 0,
+              "denominator": 1
+            }
+          ]
+        ],
+        "retained": [
+          0,
+          1
+        ],
+        "minimum_gap": {
+          "numerator": 1,
+          "denominator": 2
+        },
+        "energy_unit": "E_unit",
+        "expansion_variable": "lambda",
+        "order": 2,
+        "convention": "exp(S)Hexp(-S);offblock-skew-gauge"
+      }
+    },
+    {
+      "case_id": "sw_v_sign",
+      "family": "sw",
+      "leakage_group_id": "2064da1dd07fa3630e0692491de8a232113b87040747dbe9876a0d70b2f3e73b",
+      "already_in_registry": false,
+      "problem": {
+        "schema_version": 1,
+        "family": "sw-real-order2-v1",
+        "problem_id": "s",
+        "dimension": 3,
+        "basis": [
+          "a",
+          "b",
+          "c"
+        ],
+        "h0_diagonal": [
+          {
+            "numerator": 0,
+            "denominator": 1
+          },
+          {
+            "numerator": 0,
+            "denominator": 1
+          },
+          {
+            "numerator": 2,
+            "denominator": 1
+          }
+        ],
+        "v": [
+          [
+            {
+              "numerator": 0,
+              "denominator": 1
+            },
+            {
+              "numerator": 0,
+              "denominator": 1
+            },
+            {
+              "numerator": -1,
+              "denominator": 1
+            }
+          ],
+          [
+            {
+              "numerator": 0,
+              "denominator": 1
+            },
+            {
+              "numerator": 0,
+              "denominator": 1
+            },
+            {
+              "numerator": -1,
+              "denominator": 1
+            }
+          ],
+          [
+            {
+              "numerator": -1,
+              "denominator": 1
+            },
+            {
+              "numerator": -1,
+              "denominator": 1
+            },
+            {
+              "numerator": 0,
+              "denominator": 1
+            }
+          ]
+        ],
+        "retained": [
+          0,
+          1
+        ],
+        "minimum_gap": {
+          "numerator": 1,
+          "denominator": 2
+        },
+        "energy_unit": "E_unit",
+        "expansion_variable": "lambda",
+        "order": 2,
+        "convention": "exp(S)Hexp(-S);offblock-skew-gauge"
+      }
+    },
+    {
+      "case_id": "sw_basis_sign",
+      "family": "sw",
+      "leakage_group_id": "2064da1dd07fa3630e0692491de8a232113b87040747dbe9876a0d70b2f3e73b",
+      "already_in_registry": false,
+      "problem": {
+        "schema_version": 1,
+        "family": "sw-real-order2-v1",
+        "problem_id": "s",
+        "dimension": 3,
+        "basis": [
+          "a",
+          "b",
+          "c"
+        ],
+        "h0_diagonal": [
+          {
+            "numerator": 0,
+            "denominator": 1
+          },
+          {
+            "numerator": 0,
+            "denominator": 1
+          },
+          {
+            "numerator": 2,
+            "denominator": 1
+          }
+        ],
+        "v": [
+          [
+            {
+              "numerator": 0,
+              "denominator": 1
+            },
+            {
+              "numerator": 0,
+              "denominator": 1
+            },
+            {
+              "numerator": -1,
+              "denominator": 1
+            }
+          ],
+          [
+            {
+              "numerator": 0,
+              "denominator": 1
+            },
+            {
+              "numerator": 0,
+              "denominator": 1
+            },
+            {
+              "numerator": 1,
+              "denominator": 1
+            }
+          ],
+          [
+            {
+              "numerator": -1,
+              "denominator": 1
+            },
+            {
+              "numerator": 1,
+              "denominator": 1
+            },
+            {
+              "numerator": 0,
+              "denominator": 1
+            }
+          ]
+        ],
+        "retained": [
+          0,
+          1
+        ],
+        "minimum_gap": {
+          "numerator": 1,
+          "denominator": 2
+        },
+        "energy_unit": "E_unit",
+        "expansion_variable": "lambda",
+        "order": 2,
+        "convention": "exp(S)Hexp(-S);offblock-skew-gauge"
+      }
+    },
+    {
+      "case_id": "normal_adjoint_base",
+      "family": "normal_order",
+      "leakage_group_id": "e3c1eaa027f28056bf3c613bc628d948e58b2ec08b4dff2161bec8cb4059f9cd",
+      "already_in_registry": false,
+      "problem": {
+        "schema_version": 1,
+        "family": "single-mode-degree4-hp1-v1",
+        "problem_id": "o",
+        "task": "normal_order",
+        "input_terms": [
+          {
+            "coefficient": {
+              "numerator": 1,
+              "denominator": 1
+            },
+            "word": [
+              "a"
+            ]
+          },
+          {
+            "coefficient": {
+              "numerator": 2,
+              "denominator": 1
+            },
+            "word": [
+              "adag"
+            ]
+          }
+        ],
+        "commutator": "[a,adag]=1",
+        "eta": "1/S"
+      }
+    },
+    {
+      "case_id": "normal_adjoint_partner",
+      "family": "normal_order",
+      "leakage_group_id": "e3c1eaa027f28056bf3c613bc628d948e58b2ec08b4dff2161bec8cb4059f9cd",
+      "already_in_registry": false,
+      "problem": {
+        "schema_version": 1,
+        "family": "single-mode-degree4-hp1-v1",
+        "problem_id": "o",
+        "task": "normal_order",
+        "input_terms": [
+          {
+            "coefficient": {
+              "numerator": 2,
+              "denominator": 1
+            },
+            "word": [
+              "a"
+            ]
+          },
+          {
+            "coefficient": {
+              "numerator": 1,
+              "denominator": 1
+            },
+            "word": [
+              "adag"
+            ]
+          }
+        ],
+        "commutator": "[a,adag]=1",
+        "eta": "1/S"
+      }
+    },
+    {
+      "case_id": "zero_weight_high_word",
+      "family": "normal_order",
+      "leakage_group_id": "6f29a5dd2ac91410174060db44fdf22fd068d7ea93032d12a822ded0a203fe88",
+      "already_in_registry": true,
+      "problem": {
+        "schema_version": 1,
+        "family": "single-mode-degree4-hp1-v1",
+        "problem_id": "weights",
+        "task": "normal_order",
+        "input_terms": [
+          {
+            "coefficient": {
+              "numerator": 0,
+              "denominator": 1
+            },
+            "word": [
+              "a",
+              "a",
+              "a",
+              "adag"
+            ]
+          },
+          {
+            "coefficient": {
+              "numerator": 1,
+              "denominator": 1
+            },
+            "word": [
+              "a"
+            ]
+          }
+        ],
+        "commutator": "[a,adag]=1",
+        "eta": "1/S"
+      }
+    },
+    {
+      "case_id": "cancelled_high_word",
+      "family": "normal_order",
+      "leakage_group_id": "b7092800aed023006e040dd66da64758ef1e60a3e7ff95bb7c5208301ff13b46",
+      "already_in_registry": true,
+      "problem": {
+        "schema_version": 1,
+        "family": "single-mode-degree4-hp1-v1",
+        "problem_id": "weights",
+        "task": "normal_order",
+        "input_terms": [
+          {
+            "coefficient": {
+              "numerator": 1,
+              "denominator": 1
+            },
+            "word": [
+              "a",
+              "a",
+              "a",
+              "adag"
+            ]
+          },
+          {
+            "coefficient": {
+              "numerator": -1,
+              "denominator": 1
+            },
+            "word": [
+              "a",
+              "a",
+              "a",
+              "adag"
+            ]
+          }
+        ],
+        "commutator": "[a,adag]=1",
+        "eta": "1/S"
+      }
+    }
+  ],
+  "groups": [
+    {
+      "family": "sw",
+      "leakage_group_id": "2064da1dd07fa3630e0692491de8a232113b87040747dbe9876a0d70b2f3e73b",
+      "already_in_registry": false
+    },
+    {
+      "family": "p1",
+      "leakage_group_id": "4462b0a96353cdaf3d2e8ef75d3e1672ab2564cab14856fbf88dfcfee421ab03",
+      "already_in_registry": false
+    },
+    {
+      "family": "p1",
+      "leakage_group_id": "639e24572a8e08ead6cea5140d8f10cb1a91a3b02fb11d7642d2753d8cddcb76",
+      "already_in_registry": true
+    },
+    {
+      "family": "normal_order",
+      "leakage_group_id": "6f29a5dd2ac91410174060db44fdf22fd068d7ea93032d12a822ded0a203fe88",
+      "already_in_registry": true
+    },
+    {
+      "family": "sw",
+      "leakage_group_id": "a35a8eb77573ed153fa3f7fd2e4e647ccc2b0cce7caabc5070c9c4c7d3f4a761",
+      "already_in_registry": false
+    },
+    {
+      "family": "normal_order",
+      "leakage_group_id": "b7092800aed023006e040dd66da64758ef1e60a3e7ff95bb7c5208301ff13b46",
+      "already_in_registry": true
+    },
+    {
+      "family": "normal_order",
+      "leakage_group_id": "e3c1eaa027f28056bf3c613bc628d948e58b2ec08b4dff2161bec8cb4059f9cd",
+      "already_in_registry": false
+    }
+  ]
+}

@@ -1,0 +1,560 @@
+{
+  "actual_activity": {
+    "DB_workers_proofs_solver_native_calls": 0,
+    "core_imports": 0,
+    "design_JSON_only": true,
+    "live_ids_or_runtime_pins_invented": false
+  },
+  "acyclic_checks": [
+    "Dependencies are fixed finite role/index edges: genesis checkpoint0 first; each update core from parent checkpoint(i-1), preparation from core, accepted seal return captured, declared intent from preparation/vector, checkpoint(i) from intent, commit from parent+post. Enforce exact accepted field/link schema, not arbitrary topological claims.",
+    "Physical accepted seal vector may embed UUID-backed cache pointers. Capture determines its exact raw identity; binder does not force deterministic UUIDs. Different fixture enrollment produces separately pinned bound goldens, never changes pre-frozen expected semantic labels.",
+    "Wrong-vector base preserves genuine accepted_seal vector separately from deliberately forged declared StepIntent vector, then independently repins permitted descendants according frozen recipe. Expected integrity remains SCI semantic expectation.",
+    "Compute in dependency order, reject missing dependency, cycle, ambiguous duplicate logical key, conflicting raw ref, wrong role/index/base, unsupported op or multiple candidates. No newest/nearest/fallback selection or automatic recapture.",
+    "No requirements depend on hashes of future expected outputs being inputs to their own fixture generation. Runtime claims and actual fixture observation are separate DAG roots."
+  ],
+  "authority_limits": [
+    "A FixtureRef, an enrolled hash, a bound expected receipt or a capture manifest cannot certify current readiness. T1b still calls accepted readonly proof APIs independently under live managed custody at resolve/consume.",
+    "External approved manifest provenance authenticates which observed software fixture supplied bytes, not native restore/training authority or hostile same-account runtime attestation. No live physical custody identities appear in this design.",
+    "No production rows, new physics, new provider/model calls, forced UUID monkeypatch or accepted source modifications. APIv2 and SCI semantic19 ownership unchanged."
+  ],
+  "binding_order": [
+    {
+      "forbidden": "No future UUID, live inode, new runtime hash, invented valid packet placeholder or resolver-derived expected result.",
+      "inputs": "SCI19 semantic templates, exact role/op refs, fixed controller/policy/G4 source-independent goldens",
+      "name": "freeze_independent_templates",
+      "stage": 0
+    },
+    {
+      "inputs": "Reviewed actual new3 + accepted old14 + accepted core58, actual interpreter/dependency enrollment",
+      "name": "freeze_new_source_and_runtime",
+      "output": "independent actual RuntimePinContext and runtime digest (87 owned artifacts). Separate from fixture enrollment; no runtime hash enters accepted G4 source claim.",
+      "stage": 1
+    },
+    {
+      "inputs": "Separate future fixed setup-source/capture grant; six bases, count ceilings323/13",
+      "name": "approved_fixture_capture",
+      "output": "Actual G2 UUID-backed seal raw bytes and immutable DAG/core/prepared/intent/commit raw bytes, provenance and manifest; no new resolver or extra G4 resume as oracle. Runtime1 may precede capture; independent control dependencies only.",
+      "stage": 2
+    },
+    {
+      "inputs": "Externally pinned enrollment manifest/report/recipes and complete byte bundle",
+      "name": "verify_capture_and_raw_graph",
+      "output": "All count/hash identities first; closed manifest/link/run/index checks; exact byte leaves and accepted domain identities. Forged declared vector recipe marked explicitly; never replaced by actual seal.",
+      "stage": 3
+    },
+    {
+      "inputs": "Verified raw graph and closed selectors",
+      "name": "derive_source_independent_values",
+      "output": "Tensor semantic/policy/raw/domain refs; captured accepted-seal vector actual raw ref; no regenerated attempt IDs/tokens/proof hashes.",
+      "stage": 4
+    },
+    {
+      "inputs": "Independent SCI expected fields plus derived actual selectors and actual runtime binding",
+      "name": "instantiate_semantic_templates",
+      "output": "Exact owned actual obligations, receipts, views and selected byte-plan expectations. Build actual inner records first, receipt raw/domain hash second, outer view/private-plan projections last; no reference can depend on its enclosing packet digest.",
+      "stage": 5
+    },
+    {
+      "inputs": "Entire independently derived actual packet inventory",
+      "name": "freeze_bound_goldens",
+      "output": "External manifest of full exact bytes/ref/hash, pins to original template and enrollment/runtime/binder sources. Only now compare future resolver outputs; binder never invokes it.",
+      "stage": 6
+    }
+  ],
+  "closed_artifact_roles": {
+    "accepted_seal.reward-vector.json": {
+      "indices": [
+        1,
+        2,
+        3
+      ],
+      "meaning": "actual accepted sealer return bytes captured during authorized setup, independently of declared intent"
+    },
+    "checkpoint.adapter.safetensors": {
+      "indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "leaf_field": [
+        "files",
+        "adapter.safetensors"
+      ],
+      "owner_role": "checkpoint.manifest"
+    },
+    "checkpoint.base.safetensors": {
+      "indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "leaf_field": [
+        "files",
+        "base.safetensors"
+      ],
+      "owner_role": "checkpoint.manifest"
+    },
+    "checkpoint.config.json": {
+      "indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "leaf_field": [
+        "files",
+        "config.json"
+      ],
+      "owner_role": "checkpoint.manifest"
+    },
+    "checkpoint.cursor.json": {
+      "indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "leaf_field": [
+        "files",
+        "cursor.json"
+      ],
+      "owner_role": "checkpoint.manifest"
+    },
+    "checkpoint.manifest": {
+      "indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "object_kind": "checkpoint"
+    },
+    "checkpoint.optimizer.json": {
+      "indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "leaf_field": [
+        "files",
+        "optimizer.json"
+      ],
+      "owner_role": "checkpoint.manifest"
+    },
+    "checkpoint.optimizer.safetensors": {
+      "indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "leaf_field": [
+        "files",
+        "optimizer.safetensors"
+      ],
+      "owner_role": "checkpoint.manifest"
+    },
+    "checkpoint.rng.json": {
+      "indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "leaf_field": [
+        "files",
+        "rng.json"
+      ],
+      "owner_role": "checkpoint.manifest"
+    },
+    "checkpoint.scheduler.json": {
+      "indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "leaf_field": [
+        "files",
+        "scheduler.json"
+      ],
+      "owner_role": "checkpoint.manifest"
+    },
+    "commit.manifest": {
+      "indices": [
+        1,
+        2,
+        3
+      ],
+      "object_kind": "commit"
+    },
+    "generation_attempt.intent.json": {
+      "indices": [
+        1,
+        2,
+        3
+      ],
+      "meaning": "only if explicitly captured for approved case; no default from core"
+    },
+    "generation_attempt.pre-generation-rng.json": {
+      "indices": [
+        1,
+        2,
+        3
+      ],
+      "meaning": "only if explicitly captured; no inference from missing bytes"
+    },
+    "prepared_update.g4-expectation.json": {
+      "indices": [
+        1,
+        2,
+        3
+      ],
+      "owner_role": "prepared_update.manifest",
+      "ref_field": "g4_expectation"
+    },
+    "prepared_update.g4-snapshot.json": {
+      "indices": [
+        1,
+        2,
+        3
+      ],
+      "owner_role": "prepared_update.manifest",
+      "ref_field": "g4_snapshot"
+    },
+    "prepared_update.manifest": {
+      "indices": [
+        1,
+        2,
+        3
+      ],
+      "object_kind": "prepared_update"
+    },
+    "rollout_core.completions.json": {
+      "indices": [
+        1,
+        2,
+        3
+      ],
+      "leaf_field": [
+        "files",
+        "completions.json"
+      ],
+      "owner_role": "rollout_core.manifest"
+    },
+    "rollout_core.manifest": {
+      "indices": [
+        1,
+        2,
+        3
+      ],
+      "object_kind": "rollout_core"
+    },
+    "rollout_core.rng-boundaries.json": {
+      "indices": [
+        1,
+        2,
+        3
+      ],
+      "leaf_field": [
+        "files",
+        "rng-boundaries.json"
+      ],
+      "owner_role": "rollout_core.manifest"
+    },
+    "rollout_core.sampler-boundaries.json": {
+      "indices": [
+        1,
+        2,
+        3
+      ],
+      "leaf_field": [
+        "files",
+        "sampler-boundaries.json"
+      ],
+      "owner_role": "rollout_core.manifest"
+    },
+    "rollout_core.stats.safetensors": {
+      "indices": [
+        1,
+        2,
+        3
+      ],
+      "leaf_field": [
+        "files",
+        "stats.safetensors"
+      ],
+      "owner_role": "rollout_core.manifest"
+    },
+    "rollout_core.tasks.json": {
+      "indices": [
+        1,
+        2,
+        3
+      ],
+      "leaf_field": [
+        "files",
+        "tasks.json"
+      ],
+      "owner_role": "rollout_core.manifest"
+    },
+    "rollout_core.tokens.safetensors": {
+      "indices": [
+        1,
+        2,
+        3
+      ],
+      "leaf_field": [
+        "files",
+        "tokens.safetensors"
+      ],
+      "owner_role": "rollout_core.manifest"
+    },
+    "step_intent.manifest": {
+      "indices": [
+        1,
+        2,
+        3
+      ],
+      "object_kind": "step_intent"
+    },
+    "step_intent.reward-vector.json": {
+      "indices": [
+        1,
+        2,
+        3
+      ],
+      "meaning": "declared durable vector, may be deliberately false in forged base",
+      "owner_role": "step_intent.manifest",
+      "ref_field": "reward_vector"
+    }
+  },
+  "closed_base_ids": [
+    "ZERO3_GOOD",
+    "ZERO3_FORGED_DECLARED_VECTOR1",
+    "JUDGE8_FRESH",
+    "JUDGE4_FRESH",
+    "UNKNOWN4_MIXED",
+    "ZERO8_FORMAT_FAULT"
+  ],
+  "failure_codes": [
+    "binding_schema",
+    "missing_binding",
+    "ambiguous_binding",
+    "raw_identity",
+    "role_index_mismatch",
+    "unsupported_selector",
+    "domain_mismatch",
+    "backlink_mismatch",
+    "forbidden_alias",
+    "dependency_cycle",
+    "capture_provenance_mismatch",
+    "capture_count_mismatch",
+    "resource_bound",
+    "unresolved_template"
+  ],
+  "failure_contract": "All failures terminal for this binding run: no actual packet publication/partial expected permit, no substituted zero/hash/null, no capture retry or new accepted calls. Preserve bounded metadata evidence separately; do not classify binder observations as live G4 proof.",
+  "fixed_domain_mechanics": {
+    "S0_object": "For closed kind checkpoint|rollout_core|prepared_update|step_intent|commit, preimage ASCII(rl-llm/t9cpu/ + kind.replace(_,-) + /v2) + single00 byte + exact manifest raw bytes. Fixed accepted contracts source pinned externally; no caller domain string.",
+    "T1b_packets": "Use exact prefix_plus_separator_hex from correctionv2 PM2_domains, never printable backslash-zero. Whole actual closed packet hashed only after substitution; no digest-of-self.",
+    "policy_state": "SHA256(ASCII(t9cpu-policy-state-v1)+00+canonical({config_sha256: raw configSHA, base_tensor_sha256: derived semanticSHA, adapter_tensor_sha256: derived semanticSHA})).",
+    "tensor_semantic": "SHA256(ASCII(t9cpu-tensor-semantic-v1)+00+exact accepted semantic projection canonical bytes), independently implemented from pinned source/goldens; no native array imports."
+  },
+  "inputs": {
+    "results/reviews/t9_cpu_t1b_SG3_custody_checkpoint_v1.json": {
+      "bytes": 18621,
+      "sha256": "76c36dd3671ba0894a95e889d02d4e6974f83edb477dce9056ebd9d153bbe3ac"
+    },
+    "results/reviews/t9_cpu_t1b_SG4_fixedcase_count_checkpoint_v1.json": {
+      "bytes": 10537,
+      "sha256": "7cc45bda94d74ca426fc05db000ea471795840a34d687c27d6667d0dbf0d0c6d"
+    },
+    "results/reviews/t9_cpu_t1b_api_lifecycle_negative_vectors_proposal_v2.json": {
+      "bytes": 65485,
+      "sha256": "fd7d1ba2e6f946cb3b6a4c21c68021f6d7f1876301d6b46c9632189e5f417e55"
+    },
+    "results/reviews/t9_cpu_t1b_exact_packet_correction_v2.json": {
+      "bytes": 15516,
+      "sha256": "cdaa3f0c09e6c7cf7a43199a0ff29189a691378c5b6ed5c379512f65fba9f575"
+    },
+    "results/reviews/t9_cpu_t1b_exact_packet_proposal_v1.json": {
+      "bytes": 37971,
+      "sha256": "396484ac42482dbd576df934e741604d75f5afa3ca1b4611bcbc1906df5c0aaf"
+    }
+  },
+  "prospective_counts": {
+    "binder_extra_format_resume_SQL_calls": 0,
+    "main_consume_formats": 36,
+    "main_resolve_formats": 64,
+    "overall_formats": 443,
+    "provider_calls": 0,
+    "setup_Mock_sends": 13,
+    "setup_formats": 323,
+    "suffix_consume_formats": 8,
+    "suffix_resolve_formats": 12
+  },
+  "protocol": "t9cpu-t1b-template-fixture-binding-proposal-v1",
+  "purpose": "Companion selector/enrollment contract for SCI19 independent semantic templates. Template placeholders are typed symbolic terms, never values accepted as Hash/RawRef/ObjectRef/ResolutionView. Does not implement or authorize setup, binder or resolver.",
+  "schema_version": 1,
+  "schemas": {
+    "BaseEnrollment": {
+      "exact_fields": {
+        "base_id": "closed member",
+        "capture_record_ref": "raw ref actual bounded capture record for this base",
+        "profile_id": "sampled-K1|sampled-K2|scripted-K1|scripted-K2 from frozen schedule",
+        "required_artifacts_ref": "raw ref finite role/index availability declaration",
+        "run_id": "actual fixed schedule S0 run ID, not caller interpolation"
+      },
+      "rules": [
+        "Base profile, artifact availability and run IDs must match reviewed schedule. No aliasing one base capture as another, no selecting a base from UUID/hash coincidence.",
+        "Intentional shared pristine bytes may deduplicate storage; base ownership and object backlinks remain separately checked."
+      ]
+    },
+    "BoundFixtureSelection": {
+      "exact_fields": {
+        "enrollment_manifest_ref": "actual external raw ref",
+        "op": "closed op",
+        "source": "exact FixtureRef",
+        "value": "op-specific actual bytes/RawRef/ObjectRef/hash"
+      },
+      "rules": [
+        "Internal binder output only, no proof/capability. Field value independently derived from enrolled verified bytes, not copied from caller-provided expected hash.",
+        "Actual packet instantiation removes ALL template nodes, validates closed actual schemas and accepted nullability; an unresolved template never substitutes null or zero."
+      ]
+    },
+    "CountReport": {
+      "exact_fields": {
+        "extra_binding_G4_resume": "exact int0",
+        "extra_binding_format_invocations": "exact int0",
+        "provider_sends": "exact int0",
+        "setup_Mock_sends": "exact int13",
+        "setup_format_invocations": "exact int323"
+      },
+      "scope": "Setup counters only; resolve/consume campaign independent 120-format total, fixed overall443. Capture uses sealer returned vector bytes already on execution path; binder never calls resume to reacquire them."
+    },
+    "EnrollmentOrigin": {
+      "exact_fields": {
+        "capture_id": "closed ID from frozen setup schedule",
+        "derivation_id": "null or closed derivation ID from separately pinned finite setup derivation table",
+        "origin_kind": "one of original_capture,accepted_seal_return,reviewed_derivation",
+        "source_entries": "sorted unique tuple<FixtureRef>, empty only original/accepted capture"
+      },
+      "rules": [
+        "accepted_seal_return only for actual accepted_seal.reward-vector.json with accepted invocation correlation; no new resolver output, handwritten tick record or arbitrary supplied digest.",
+        "reviewed_derivation records exact frozen recipe, changed fields and dependencies; forged declared vector distinct from unchanged genuine accepted seal vector. No free-form patch operations."
+      ]
+    },
+    "FixtureBindingEntry": {
+      "exact_fields": {
+        "origin": "exact EnrollmentOrigin",
+        "raw_ref": "actual positive exact {bytes,sha256}",
+        "source": "exact FixtureRef"
+      },
+      "ordering": "sorted unique tuple by (base_id,update_index,artifact_role); no duplicate refs even same raw hash"
+    },
+    "FixtureBundleCarrier": {
+      "exact_fields": {
+        "blobs": "exact sorted unique tuple<(sha64, exact immutable positive bytes)>",
+        "manifest_raw": "exact bytes, positive <=1MiB",
+        "trusted_enrollment_manifest_ref": "actual externally pinned raw count/hash"
+      },
+      "rules": [
+        "All shapes/count/caps checked before hashing, all raw refs hash/count checked before decode. No paths, open handles, callbacks, sqlite connections or borrowed mutable mappings. Logical artifact names must not be interpreted as filesystem paths.",
+        "Blob hashes unique; different bytes under same key fail; missing/unreferenced extra blobs fail. Cross-artifact identical bytes may share one hash only when every role-specific expected raw ref/link agrees. This byte dedup is not physical custody enrollment.",
+        "Binder bounds: <=6 bases, <=128 artifact entries per base, <=768 unique blobs, <=64MiB aggregate owned bytes, each<=64MiB, metadata<=1MiB; packet/domain/canonical limits remain accepted T1b limits. Counts include external manifest/report/recipe dependency blobs inside bound; no arbitrary recursive dependency loader."
+      ]
+    },
+    "FixtureEnrollmentManifest": {
+      "exact_fields": {
+        "accepted_core_handoff_ref": "exact accepted58 S1 handoff raw ref",
+        "accepted_core_source_pins": "exact58 externally pinned source hashes",
+        "artifacts": "sorted unique tuple<FixtureBindingEntry>",
+        "base_inventory": "exact sorted six-entry tuple<BaseEnrollment>",
+        "capture_report_ref": "raw ref externally captured setup observations/counters",
+        "count_report": "exact CountReport",
+        "derivation_table_ref": "raw ref pinned closed derivation table",
+        "execution_grant_ref": "actual pinned raw ref of separate setup execution grant",
+        "protocol": "literal t9cpu-t1b-approved-fixture-enrollment-v1",
+        "purpose": "literal software_fixture_enrollment",
+        "schema_version": "exact int1",
+        "setup_schedule_ref": "raw ref frozen six-base schedule including counted case copies",
+        "setup_source_pins": "exact externally approved setup/capture sources raw hash map"
+      },
+      "rules": [
+        "Manifest file itself has raw byte count/hash pinned externally by future binder approval; self-hash absent. No manifest self-attestation substitutes for external trusted grant/source/capture pins.",
+        "Requires exact six base IDs, no missing/additional base; each source/ref resolves from complete supplied owned byte bundle. Actual artifacts may differ in availability as frozen schedule declares; UNKNOWN4_MIXED has no fabricated successful seal.",
+        "Enrolled baseline fixtures are software-only. No production/manually relabeled ML data, no policy/prompt/reference derivation from new physical groups."
+      ]
+    },
+    "FixtureRef": {
+      "exact_fields": {
+        "artifact_role": "closed_artifact_roles exact member",
+        "base_id": "closed_base_ids exact member",
+        "type": "literal t1b-fixture-ref-template-v1",
+        "update_index": "exact int0..3, bool/float forbidden"
+      },
+      "rules": [
+        "Artifact role index allowlist enforced before selection. Checkpoint index names state step; other indices name update index. Base enrollment may have fewer indices/roles; absence is failure, never nearest-step/other-base fallback.",
+        "These are template-only records; passing one to actual packet/carrier validators is a schema failure. No validHash placeholder, zeroHash, UUID literal or fabricated live identity."
+      ]
+    },
+    "FixtureSelect": {
+      "exact_fields": {
+        "op": "closed selector_ops member",
+        "source": "exact FixtureRef",
+        "type": "literal t1b-fixture-select-template-v1"
+      },
+      "rules": [
+        "No caller hash, path, dotted field expression, JSONPath, eval, callback, SQL query or executable code. No user-defined domain prefix.",
+        "Result type fixed by op and role. Invalid pairing fails before reading/decoding raw blobs."
+      ]
+    }
+  },
+  "selector_ops": {
+    "object_ref": {
+      "input_roles": [
+        "checkpoint.manifest",
+        "rollout_core.manifest",
+        "prepared_update.manifest",
+        "step_intent.manifest",
+        "commit.manifest"
+      ],
+      "mechanics": "Derive raw ref and SHA256(fixed accepted S0 kind domain+raw). Kind inferred solely role; reject nonmanifest role, wrong run/index/backlinks or manifest byte identity.",
+      "output": "actual {bytes,sha256,object_id}"
+    },
+    "policy_snapshot_sha256": {
+      "input_roles": [
+        "checkpoint.manifest"
+      ],
+      "mechanics": "Resolve same-base/same-step config/base/adapter entries; compute raw configSHA and independently checked base/adapter semanticSHAs. Compute fixed t9cpu-policy-state-v1 projection; require equality to manifest claim. Never hash checkpoint raw in place of policy state.",
+      "output": "actual policy sha64"
+    },
+    "raw_bytes": {
+      "input_roles": "any available role",
+      "mechanics": "Select exactly one enrollment entry; resolve uniquely verified raw blob. Used for actual OwnedLeaf raw_hex or exact canonical vector bytes; hex encoding performed only at final actual schema field.",
+      "output": "exact immutable bytes"
+    },
+    "raw_ref": {
+      "input_roles": "any available role",
+      "mechanics": "Compute len(raw) and SHA256(raw) independently; compare enrollment raw ref and all owning manifest leaf refs. No semantic-hash substitution.",
+      "output": "actual {bytes,sha256}"
+    },
+    "raw_sha256": {
+      "input_roles": "any available role",
+      "mechanics": "SHA256 selected exact raw bytes, e.g parent checkpoint MANIFEST rawSHA; never domain objectID.",
+      "output": "actual raw sha64"
+    },
+    "tensor_semantic_sha256": {
+      "input_roles": [
+        "checkpoint.base.safetensors",
+        "checkpoint.adapter.safetensors"
+      ],
+      "mechanics": "Independent stdlib bounded parser following pinned accepted named base/adapter layouts and tensor-semantic-v1 projection (no importing validator/resolver). Verify full dtype/shape/offset/value and raw identity before semantic projection. Fixed projection/layout goldens pinned separately; no caller-supplied semantic digest.",
+      "output": "actual tensor semantic sha64"
+    }
+  },
+  "status": "DESIGN_ONLY_PENDING_PM_SCI_REVIEW"
+}

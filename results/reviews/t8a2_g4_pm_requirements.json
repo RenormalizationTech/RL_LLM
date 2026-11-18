@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "status": "PM requirements for later concrete G4 design; no source implementation approval",
+  "source_design_sha256": "5259af561e5d5faea3d7ebd71ff08b5a12ead09889aba6697b795b77d87ab0b1",
+  "scope": "Offline mock-only reward routing, immutable full original rollout snapshots, ordered per-slot associations, and complete-vector barrier. No trainer/optimizer or live HTTP.",
+  "inherited_update_barrier": {
+    "supported_metadata_mode": {
+      "processes": 1,
+      "gradient_accumulation_steps": 1,
+      "steps_per_generation": 1,
+      "num_iterations": 1,
+      "asynchronous_generation": false,
+      "vllm": false,
+      "batch": "B=K*G; integer G>1; contiguous complete groups"
+    },
+    "snapshot_fields": [
+      "update_id",
+      "run metadata (not judge cache key)",
+      "policy snapshot/adapter/base identity digest",
+      "parent checkpoint/update lineage",
+      "frozen reward/config/format/spec versions",
+      "data/content/role purpose provenance",
+      "original ordered slot IDs/group/sample/problem IDs",
+      "raw completions/truncation flags and hashes",
+      "public tasks/answer contracts",
+      "references to hashed old-policy statistics/RNG/sampler artifacts where supplied by T9a",
+      "frozen ambiguity/retry policy and per-request budget identity",
+      "separate immutable total-update/plan budget caps and durable reservation lineage"
+    ],
+    "atomic_snapshot": "Persist the complete original B-slot rollout snapshot and validate cardinality/order/group structure before any format/judge submission. Partial registration rolls back.",
+    "API": "require_complete_rewards(update_id, expected_policy_snapshot, expected_batch_digest) returns CompleteRewardVector or raises recoverable PendingRewards containing only status/count/ID diagnostics, never a partial numerical array.",
+    "ready_rule": "All B original slots must have coherent ready records matching the immutable snapshot, request/format bindings and finite anchor values. Atomically persist and return exact original order; no None/NaN/drop/resize/reorder.",
+    "duplicates": "Cache/request coalescing is not slot coalescing. One identical successful request must fill every distinct original slot position; group denominators/cardinality remain unchanged.",
+    "resume": "Load the exact original raw completions/tasks/prepared requests and policy/batch identity. Preserve ready successes, resolve unavailable original slots only, and reject new policy, changed completion, foreign/missing/extra IDs or altered order. Never regenerate rollouts or skip difficult slots.",
+    "required_example": {
+      "original_slots": [
+        1,
+        0,
+        "unavailable",
+        0.75
+      ],
+      "first_result": "PendingRewards; no consumable vector or placeholder array. Preserve the three ready records.",
+      "resume": "Same four slots, original policy and original requests. If the missing slot later resolves to .5, return exactly[1,0,.5,.75]. Previously ready slots are not regraded or replaced."
+    },
+    "constant_groups": "Retain complete constant-score groups and all slot accounting. Advantage/KL/loss behavior belongs to T9a; no training implementation or proof is claimed here.",
+    "operational_bounds": "Require explicit bounded UpdateLimits for max slots, per-slot raw bytes and total snapshot bytes; cap raw snapshots independently from the format32768-byte validity cap so a slightly oversized candidate can be persisted and receive a policy zero. Final live bounds belong to T9a.",
+    "trainer_boundary": "No optimizer/scheduler/data-position advancement is implemented here. Actual pinned-TRL halt/replay and checkpoint transactions remain T9a acceptance gates.",
+    "binding_before_any_ready": "Require format_outcome_binding for every original slot outcome, including format-policy zero and persisted replay. Foreign/stale/corrupt receipts cannot contribute a ready slot or vector.",
+    "retry_budget_scope": "Persist one logical request budget for (original update snapshot, fingerprint), shared by duplicate slots, plus a separate total-update submission budget. Both are reserved with claim and attempt intent; restart/new run ID cannot reset either."
+  },
+  "inherited_reward_resolution": {
+    "format_invalid": "After mandatory original task/request/IDs/versions/digests/raw/truncation binding and explicit raw_limit checks pass: ready exact zero with source=shared_format_policy. Otherwise integrity failure/unavailable, never zero. No judge request/cache claim/transport.",
+    "format_unavailable": "After original binding validation: unavailable/no score, never zero; no judge call. A foreign/stale/incoherent unavailable result cannot become ready-zero.",
+    "format_valid": "After mandatory original bindings, accepted span boundaries and exact original raw[start:end] == final_json verification: prepare the public judge request from those bytes and resolve through immutable success cache or mock transport.",
+    "judge_failure": "Unavailable/no score for invalid strict score, refused/truncated result, transport/identity/deadline/storage error or cache-only miss; never use a private verifier label.",
+    "ready_judge": "Exact validated anchor with immutable outcome/cache provenance; physically wrong format-valid finals still reach the mock/transport.",
+    "binding_gate": "Mandatory format_outcome_binding protocol applies to every outcome, including invalid-zero, and to stored replay. Backend invokes accepted validate_format on immutable original inputs; bare caller validations are not authoritative."
+  },
+  "implementation_constraints": [
+    "New modules and separate batch-ledger schema, preserving accepted G2 exact DDL and G3 observation schema. Training reward uses G2 request cache; G3 calibration observation ledger is not a training reward source.",
+    "All original slots, tasks/contracts/raw bytes/truncation and independent identities recorded atomically before format/judge work. Do not register a partial batch, regenerate a rollout or manufacture a missing slot.",
+    "Every outcome including format-invalid zero and persisted replay receives fresh all-status original binding. Invalid zero comes from shared format policy only; well-formed wrong physics still reaches public-only judge.",
+    "Separate batch ledger and G2 cache are not one distributed transaction: exact immutable parent/snapshot registration must be idempotent; cache success before slot association is repaired from the same immutable success with no resend. No cross-DB exactly-once claim.",
+    "Request duplicates coalesce judge work only; preserve every original group/sample slot, byte binding and vector position. Constant groups stay complete.",
+    "Complete vectors contain strict integer ticks0..4; conversion to floats only after the sealed ordered record has passed all identities and cardinalities. Pending diagnostics expose IDs/status/counts only, no partial numeric vector.",
+    "Atomic seal after full revalidation; interrupted seal cannot expose a partial consumable vector. Conflicting prior ready association/vector fails closed, never overwritten.",
+    "Global cache-only service setting dominates every call and storage path: no new ledger/cache DB, snapshot/parent registration, recovery, claims, attempts, slot associations or vector seals; zero transport. Exact already sealed vector may be returned read-only after revalidation. Unsealed batch remains pending under this strict initial policy even if cache has individual hits; concrete design must make this explicit.",
+    "Snapshot limits must be explicit bounded integers, including max slots/per-slot raw/total serialized size. Allow raw32769 within a larger snapshot bound to test legitimate oversized-format zero; do not truncate originals to fit.",
+    "No private reference/oracle/grader/data-role builder imports or callbacks in AIF reward route. Existing excluded software inputs and mocks only.",
+    "Complete reward vector is eligibility evidence for future trainer, not proof that optimizer/scheduler/RNG/data position advanced exactly once. T9 must journal pending rollout plus checkpoint transitions separately."
+  ],
+  "required_tests": [
+    "Original4slots1,0,unavailable,.75 yield PendingRewards with no numeric partial; recover same original slots to1,0,.5,.75 with prior successes unchanged.",
+    "Reject changed policy, checkpoint lineage, batch bytes/order/cardinality, foreign/missing/extra IDs, contract/raw/truncation and forged invalid-zero binding before any ready association.",
+    "Duplicate final with distinct reasoning/raw has shared request charge but distinct associations and fixed B=K*G accounting.",
+    "Format invalid0 never calls transport; format unavailable or corrupt receipt never contributes0; unavailable judge never invokes deterministic oracle fallback.",
+    "Crash cache success-before-association and during vector seal; process restart makes no replacement calls for completed requests and preserves original snapshot.",
+    "Read-only/cache-only all DB file hashes and total changes unchanged, including absent paths and incomplete sealed state.",
+    "Race vector seals, immutable update/delete failures, bounded raw/snapshot cases and writer progress while G1 validates outside transactions."
+  ],
+  "next_gate": "Worker writes concrete G4 API/contracts/schema/transaction/test design after G3 handoff; scientific review and PM gate before implementation. No change to accepted scope from this file alone.",
+  "GPU_and_production_activity": false
+}

@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-18T08:10:18.685090+00:00",
+  "decision": "approve_tools_only_S2c_operational_runner_source_implementation",
+  "input_sha256": {
+    "results/reviews/judge_fixture_s2c_operational_runner_design.json": "d7ea0c59d07dad185f5391ae436264a892088fc8b0425d8921178f26f1e82585",
+    "results/reviews/judge_fixture_s2c_operational_runner_design_science_review.json": "8007e6302caa9c2ddb7647e0681d92da4f57f8a7d2333a13e4b171bd346e9d70",
+    "results/reviews/judge_fixture_s2c_acceptance.json": "f5e7e61dca119a4c330d6e8aa4b72c78307e52ef844f43dd248e43c0dcec4db0",
+    "results/reviews/judge_fixture_s2c_science_acceptance_v3.json": "8a1561daaa9bf4086ed74bce6ea832c77c78bbb1d10f40a583c07d4b100ee6b9",
+    "artifacts/judge-fixtures/s2c/implementation/handoff-v3.json": "8a4b021379289571c65531bb380f9cbbf6cb28ad93acc0f84331c11e8cafe4dd",
+    "results/reviews/judge_fixture_s2c_os_limits_preflight_pm.json": "0faa7f93a00535f912ac6e60e3cc29744febc830edc303602ed63d66408d750f",
+    "results/reviews/judge_fixture_s2c_operational_runner_source_science_review.json": "294adf26a96575e387534d5ccb1b19c8ce24380b74f3fc0c3e78688371ff1a31"
+  },
+  "source_files": [
+    "tools/judge_fixture_solver/__init__.py",
+    "tools/judge_fixture_solver/run_abstract.py",
+    "tools/judge_fixture_solver/child_abstract.py"
+  ],
+  "test_files": [
+    "tests/test_fixture_solver_supervision.py"
+  ],
+  "limits": {
+    "wall_seconds": 180,
+    "cpu_seconds": 120,
+    "address_space_bytes": 536870912,
+    "file_bytes": 16777216,
+    "input_bytes": 4194304,
+    "proof_bytes": 8388608,
+    "aggregate_bytes": 134217728,
+    "log_bytes": 1048576,
+    "failure_reserve_bytes": 65536
+  },
+  "closed_protocol": {
+    "encoding": "Canonical UTF8 JSON ensure_asciiFalse, sort_keysTrue, compact separators, allow_nanFalse; exactclosedfields, duplicatekeys forbidden, no arbitrary model_dump projection.",
+    "primitives": {
+      "Hash": "exact lowercase64hex",
+      "Ref": "exact{bytes:exactint0..134217728,sha256:Hash}; zero is needed for empty child.log only; invocation/control/input/proof records enforce positive byte counts separately",
+      "Identity": "exact{device:exactint>=0,inode:exactint>0}",
+      "ProcessIdentity": "exact{pid:exactint>0,group:exactint>0,session:exactint>0}",
+      "Case": "five_groups_panel|six_groups_saturation|zero",
+      "SolverState": "software_graph_feasible|quota_infeasible|allocation_unavailable|input_integrity_error|null",
+      "ProofRef": "exact{kind:local|family|summary,name:proof-[0-4].json,bytes:exactint1..8388608,sha256:rawHash,packet_sha256:domainHash}; max5 sumbytes<=8388608",
+      "Stop": "null or accepted explicitStop{stage,reason,family,group_id}; observermetadata only",
+      "Reason": "null|absolute_wall_limit|log_byte_limit|aggregate_byte_limit|artifact_integrity_error|spawn_failure|child_signal_unknown_cause|child_nonzero|owned_descendants_after_leader|source_or_gate_error|child_result_invalid|solver_checker_mismatch|solver_unavailable|input_integrity_error|checker_unavailable|publication_failure",
+      "Inventory": "ordered map scope/flatfilename->Ref for priorregularfiles only, max256entries; no ownoutcome entry",
+      "ExactCorePins": "exact66module path->Hash from frozenacceptedhandoff",
+      "ExactToolPins": "exact3newsource+1test path->Hash"
+    },
+    "invocation": {
+      "protocol": "fixture-s2c-run-invocation-v1",
+      "fields": [
+        "schema_version",
+        "protocol",
+        "case",
+        "approval_sha256",
+        "source_sha256",
+        "core_acceptance_sha256",
+        "handoff_sha256",
+        "input_ref",
+        "input_domain_sha256",
+        "limits",
+        "output_identity",
+        "output_path",
+        "started_wall_ns"
+      ],
+      "rules": "schema_version exactint1; started_wall_ns nonnegativeint; limits exactfrozenmap; fixedcase/path; no child/result/future/outcome hashes. Persistfsync before launch."
+    },
+    "child_result": {
+      "protocol": "fixture-s2c-child-result-v1",
+      "fields": [
+        "schema_version",
+        "protocol",
+        "invocation_ref",
+        "solver_state",
+        "checker_state",
+        "verified_input_sha256",
+        "proofs",
+        "operational_stop",
+        "failure_reason",
+        "effective_limits",
+        "process",
+        "installed_core_sha256",
+        "tool_source_sha256",
+        "elapsed_ns"
+      ],
+      "rules": "<=65536bytes; exactbool/int types, elapsed_ns>=0. effective_limits exact3name->[soft,hard]; all returnedsuccess refs must bind actualownedfiles. Unavailableprefix never checked; no checkerstate/acceptedproofclaim then. No own/futurehashes."
+    },
+    "external_outcome": {
+      "protocol": "fixture-s2c-external-outcome-v2",
+      "fields": [
+        "schema_version",
+        "protocol",
+        "case",
+        "invocation_ref",
+        "child_pid",
+        "child_exit",
+        "signal",
+        "parent_reason",
+        "execution_disposition",
+        "solver_state",
+        "checker_state",
+        "operational_stop",
+        "direct_child_reaped",
+        "owned_group_cleanup",
+        "output_identity",
+        "identity_intact",
+        "inventory",
+        "prior_artifact_bytes",
+        "elapsed_ns",
+        "child_result_ref",
+        "core_acceptance_sha256",
+        "source_sha256",
+        "inventory_complete",
+        "publication_rule"
+      ],
+      "rules": "<=65536bytes. disposition completed|allocation_unavailable|execution_integrity_error. Nullablepid/exit/signal exactboundedints, boolexact. prior_artifact_bytes excludes thisreceiptbody only; parentchecks prior+actualencodedreceiptlength<=128MiB, outsidepayload receiptRef/total includesreceipt. No selfSHA/futuremarker. Completionrequiresactualchildexit0+hash/schema/originbindings+checkerstate==solvestate and externalwallchecks, never justsolverfeasible. inventory_complete exactbool; true only when every owned prior artifact is regular/fullyhashverified and both owned directory identities remain valid. On unsafe/missing/replaced output, retain safe prior regularfile refs as partial diagnostics, inventory_completeFalse/prior_artifact_bytesNone; never claim completed or a verified aggregate total. Preserve bounded external failure publication even when exact failed-output inventory is unavailable. Outputroot replacement never grants authority to its replacement. receiptRef stillcomputed outsidepayload. publication_rule literalrequires_external_parent_exit0_and_wall_observation. Body alone is provisional evidence and never authoritative timely completion. Independent consumer must verify captured actual parentexit0, wholeattempt wall<=180s, matching returnedreceiptRef/actualreceiptbytes, successful postpublication status and no publicationexception. Failure/stopped prefix cannotqualify."
+    },
+    "attempt_policy": "Exactlyoneowned child/original per namedcase, exclusive invocation/output/outcome; existingprefix means no replay. Unavailablediagnosticprefix not sent tochecker; completefeasible/infeasible certificate checkedonce. Parent externaloriginalmonotonicdeadline across allstages; corebudgets do not resetit.",
+    "parent_publication_status": {
+      "protocol": "fixture-s2c-parent-publication-v1",
+      "fields": [
+        "schema_version",
+        "protocol",
+        "receipt_ref",
+        "execution_disposition",
+        "total_artifact_bytes",
+        "post_publication_elapsed_ns"
+      ],
+      "rules": "Single canonical stdoutJSON<=64KiB. schema_version strict1, refactualexternaloutcomebytes, totalnullableonlyforfailure, exactnonnegativeintelapsedmeasuredAFTER fsync. Completed requires <=180s; latecompletedbody triggerscallerexception without status. Outer observer must independentlycapture realparentexit and elapsed, not infer from files/status. Returnstatuscontains no own/futurehash."
+    },
+    "completion_consumer": "validate_completed_publication accepts actualreceipt/statusbytes plus independentlyobserved parentexit/wholeelapsed and frozenexpectedcontext; failclosed onmissing/late/nonzero/unknownouterobservations, standalonebody, mismatchingRefs/case/input/source/summaryclassification, incompleteinventory or resource/integrity failures. Durableactualoperationalaudit mustsave outerobservations/status/receiptrefs; no hardreal-time fsync or parentdeath guarantee."
+  },
+  "mandatory_conditions": "All OR-1 throughOR-10 in scientificdesignreview mandatory. Accepted66core and C1files remain frozen/no dependency. No models, GPU, network, productionroles or catalogadapter. Only harmlessstdlib testchildren permitted before fullsourceaudit; actualsolveroperationalcase launches require separatepinned executionapproval.",
+  "operational_case_launch_authorized": false,
+  "native_model_or_GPU_authorized": false,
+  "predecessor": {
+    "path": "results/reviews/judge_fixture_s2c_operational_runner_implementation_approval_v3.json",
+    "sha256": "4e977a5d05a74e38f7db3e427627c2a5a57fa745d094e2b8aa51d0f991887cbf"
+  },
+  "revision_note": "OR-SCI-P1/P2/P3 targetedsourceclosure: nonoverwriting reviewedpinmerge+actualancestorchecks, match reportedcompletedclassification to pinnedSummarybytes/identity, explicitprovisionalbody/externalcompletionconsumerrule with postpublicationelapsedstatus. v1negativehistorykept; nobudget/caps/core/sourceauthoritychanges, no operational launches."
+}

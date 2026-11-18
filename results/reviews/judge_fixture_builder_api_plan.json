@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "status": "API/annotation outline only; separate concrete builder gate required before production-row access or materialization",
+  "scope": "CPU-only fixture construction on existing50 tuning and50 acceptance groups under accepted blueprint; no new problem groups or judge inference.",
+  "pins": {
+    "data/manifests/judge_role_inventory_v1.json": "5c308714dc7b78016df325e1db287988d10ce0538e9225396c44ca9d3efd43c7",
+    "results/reviews/judge_calibration_blueprint.json": "f39cfdd45fcae5c3b481edee6e88a94e9417e18c1b5d769e78a03f16bc770315",
+    "results/reviews/judge_calibration_blueprint_pm_review.json": "c88ac200899146e7d44ecc39fbb5030f34ca7225ef5fe4dc90223a88f56cde4a",
+    "results/reviews/t8a2_g1_acceptance.json": "3d60d6e689b554a22592a0ca3a9974f76a02e539a525e68dcdc158ad59d532f2"
+  },
+  "content_sha256": "bd58dc2e2a271e0c793062cd0f585700eeed3032a3b7f7b24ec6ebe4f89cd7ab",
+  "counts": "Each role20P1/20SW/10normal; blueprint200 base+20 graded-panel distinct finals and40 scheduled repeats =260 observations/role. Coverage/anchor feasibility unproven until separately gated builder.",
+  "proposed_API": [
+    {
+      "name": "plan_from_inventory(inventory, BlueprintConfig) -> ImmutableFixturePlan",
+      "boundary": "Metadata-only: verify content/role/group pins, exact counts/disjoint IDs, fixed transform order/cap32 and deterministic hash selection; no public/private loader calls."
+    },
+    {
+      "name": "materialize_role(plan, role, RoleAccessHandle) -> PrivateFixtureDraft",
+      "boundary": "Only after concrete builder gate. Exact role loader selection, content pin and access audit. Tuning role selectable by tuners; acceptance materialization only by designated custodian, never generic all-roles loading."
+    },
+    {
+      "name": "independently_annotate(draft, IndependentAuditConfig) -> PrivateAnnotationManifest",
+      "boundary": "Separate audit implementation recomputes truth/component masks/critical predicates and expected anchors; no judge outputs. Disagreement blocks freeze."
+    },
+    {
+      "name": "freeze_fixtures(plan, draft, annotations) -> PublicCaseManifest + SealedAnnotationManifest",
+      "boundary": "Freeze case IDs, original group/role/provenance, exact final bytes/hash, transforms/all candidate attempt inventories, reachable anchors, expected class and private grades. Enforce blueprint exact coverage or fail before calls; no new seeds/caps/groups."
+    },
+    {
+      "name": "prepare_public_requests(frozen_public_cases, FrozenJudgeSpec) -> ImmutableRequestManifest",
+      "boundary": "Frozen G1 PublicTask/original completion/contract binding; only public problem+exact validated final enter messages. No references, masks, fixture labels/expected scores, prior outcomes or model identity. Observation IDs remain transport metadata."
+    },
+    {
+      "name": "audit_fixture_freeze(public_manifest, sealed_annotations) -> FixtureGateReport",
+      "boundary": "Independent privacy/sentinel/access-trap checks, exact numerical equivalence/format, group/role separation and deterministic repeatability. No judge inference; acceptance content/labels stay sealed from selectors."
+    }
+  ],
+  "independent_methods": {
+    "P1": "Independent characteristic-polynomial substitution for target branch/simple-root derivative and coefficients through required order; no product energy_reference call. Exact rationals/SymPy already available, no CAS string parsing.",
+    "SW": "Independent exact off-block linear solves plus BCH through order2 in fixed retained basis, checking all12 entries; no sw_reference helper call.",
+    "normal_order": "Independent exact unnormalized number-state action on raw words and candidate monomials, all retained eta orders/shifts, five n=4..8 points with cutoff13/17; compare complete bounded signature including zero map, not only present sparse terms. No product rewrite/reference helper.",
+    "graded_annotations": "Using independently verified exact truth, count nonzero essential independent components, secondary/identity/required-zero slots; exact-first, visible critical/alternative rules, then family-reachable anchors. SW paired off-diagonal is one component and stays symmetric. Normal masks come from merged commuting baseline. No hidden-derivation inference.",
+    "two_tracks": "Constructor proposes deterministic transforms; independent annotator recomputes their value and label under separately reviewed code. Product verifier can be a supplementary format/binary check, never sole graded-label oracle."
+  },
+  "coverage_and_custody": [
+    "Use all50 fixed groups/role; exact/equivalent/critical/noncritical base slots plus blueprint fixed P1.75 and SW.25/.5 panel. Required anchor or algebraic-equivalence shortage is a mathematical feasibility failure, not permission for posthoc replacements.",
+    "Binary zero-core/P1-zero-e2 groups cannot manufacture partial anchors. Export reachable masks and explicit fallback categories; protect expected-zero obligations.",
+    "Use deterministic bounded transforms of finals only, with original problem/group unchanged. Preserve failed/duplicate/ineligible transform inventories; never select by judge outcomes.",
+    "Acceptance builder may inspect under custodial role gate but must not release content/annotations to model/rubric selectors. Identifiers already visible do not expose content. Freeze access logs.",
+    "After acceptance outcomes influence a change, all50 groups are consumed for adaptation; new mutations or another model cannot restore untouched status. New disjoint acceptance would need a separately authorized data plan.",
+    "Before builder implementation: freeze exact signatures/artifact schemas/independent audit source, accepted software-only tests, private-file deny rules, role authorization and no-live-call requirements. Then obtain recorded PM/science concrete builder gate within existing user authorization."
+  ],
+  "activity": {
+    "production_rows_opened": false,
+    "fixtures_generated": false,
+    "new_physics_groups": 0,
+    "inference_or_network_or_GPU_calls": false,
+    "source_implementation": false
+  }
+}

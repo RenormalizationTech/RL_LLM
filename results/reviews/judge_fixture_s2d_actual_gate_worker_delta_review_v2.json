@@ -1,0 +1,39 @@
+{
+  "blockers": [
+    "only_fixed_inputs_changed"
+  ],
+  "checks": {
+    "39_fixed_inputs_all_match": true,
+    "68_core_source_hashes_unchanged_and_current": true,
+    "68_installed_hashes_current": true,
+    "candidate_remains_unauthorized": true,
+    "controls_two_accept_three_reject": true,
+    "four_harness_hashes_unchanged_and_current": true,
+    "only_fixed_inputs_changed": false,
+    "only_outer_path_and_hash_swapped": true
+  },
+  "execution_calls": 0,
+  "reviewed": {
+    "results/reviews/capture_s2d_actual_outer_pm_v3.py": {
+      "bytes": 7382,
+      "sha256": "53ef0997c1e4076dad2413b5b65336ce6e78c08c4f6d51c88ae165daf8a27a17"
+    },
+    "results/reviews/judge_fixture_s2d_actual_execution_gate_candidate_v1.json": {
+      "bytes": 16186,
+      "sha256": "4f785ccf66a5ac8824efe52af185f8edbd8e24096df2261a57019a97b668e7a8"
+    },
+    "results/reviews/judge_fixture_s2d_actual_execution_gate_candidate_v2.json": {
+      "bytes": 16187,
+      "sha256": "3d96e147f67988a10c1643c5415b249ed3927f5dcc4c7a2b47804733bded7998"
+    },
+    "results/reviews/judge_fixture_s2d_closed_layout_PM_controls_v3.json": {
+      "bytes": 662,
+      "sha256": "7f71d600198a3330678b8a58b1cbb09c7f5ae4f0d97aa0910406b5f137ee7b37"
+    }
+  },
+  "reviewed_files_changed": false,
+  "schema_version": 1,
+  "scope": "Metadata-only delta review; no preflight/launch/core imports",
+  "source_delta_assessment": "Outer v3 adds exact output root, flat blobs and audit root entry whitelists, rejects unlisted empty directories, then counts files plus blobs directory and external receipt. Called after closed snapshots and receipt fsync before final identity/deadline checks. Parent/consumer/child protocol unchanged.",
+  "status": "blockers"
+}

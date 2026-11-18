@@ -1,0 +1,27 @@
+{
+  "action": "quarantine_only_two_postrun_reviewer_created_SQLite_bookkeeping_files",
+  "connections_closed_statement": "Both earlier connections closed explicitly; no original database will be reopened.",
+  "created_utc": "2026-11-18T10:46:24.747285+00:00",
+  "incident_sha256": "871ec1e33c5ca8f73c67ff4ebc0015a2692096ef93ba8f275aa87a1280889dab",
+  "moved": {
+    "g4-ledger.sqlite-shm": {
+      "bytes": 32768,
+      "mtime_ns": 1794998451306461374,
+      "original_device": 66308,
+      "original_inode": 20739430,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    "g4-ledger.sqlite-wal": {
+      "bytes": 0,
+      "mtime_ns": 1794998426048956988,
+      "original_device": 66308,
+      "original_inode": 20739422,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "moved_files_preserved_by_same_inode_and_bytes": true,
+  "native_rerun": false,
+  "original_108_files_unchanged": true,
+  "original_exact_inventory_restored": true,
+  "schema_version": 1
+}

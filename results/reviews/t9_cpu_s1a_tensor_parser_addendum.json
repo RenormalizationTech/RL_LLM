@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "protocol": "t9cpu-s1a-tensor-byte-parser-v1",
+  "status": "Concrete narrowed proposal, no implementation approval yet",
+  "parent_design_sha256": "ea4ed67af74d19c4e5c8d5500ff604aced7736e14d2586b210a9bd7b59a89ffc",
+  "new_source": [
+    "tools/t9_cpu_recovery/leaf_contracts.py",
+    "tools/t9_cpu_recovery/safetensors_bytes.py"
+  ],
+  "new_tests": [
+    "tests/test_t9_cpu_leaf_contracts.py",
+    "tests/test_t9_cpu_safetensors_bytes.py"
+  ],
+  "scope": "ONLY immutable expectedlayout/validateddescriptor contracts plus hash-first safetensors bytes parser/valuechecks. Config/RNG/cursor/tasks/bundle JSON validation deferred to S1b. No Torch/NumPy/nativeSafetensors/model imports, no IO/runtime/state restoration. Preserve S0modules/tests and acceptedcore.",
+  "format_reference": {
+    "url": "https://github.com/safetensors/safetensors#format",
+    "consulted": "2026-11-18",
+    "scope": "Primary format docs support unsigned64little headerlength, UTF8object, relativeoffsets, noholes, scalarshape, littleendianCorder. Our profile intentionally narrower dtypes/zero-shapes/metadata and rejects nonfinite values that generalformat permits."
+  },
+  "frozen_types": {
+    "TensorExpectation": "Frozen dataclass(name ASCII<=256,dtype F32|I64,shape tuple exactint dims1..4096 rank0..2 product<=8388608, value_rule finite|nonnegative|exact_step|token_id|binary_mask|log_probability, exact_step strictint0..3 orNone, zero_ranges tuple of nonoverlapping bounded flat [start,end) intervals). Revalidate every instance, do not treat constructor/dataclass copy as authority.",
+    "FrozenTensorLayout": "Frozen dataclass(role from closed5roles, tensors canonical namesorted tuple<=64 ofTensorExpectation, equal_pairs tupleof namepairs). Base14/adapter4 layouts exactlyparentdesign declarations; optimizer genesis empty or12strictmoment/step tensors atlogicalstep1..3. Tokens/stats shapes mustmatch explicitB=4|8,P1..1024,C1..256(scopeprofilelimitcontext caller); no inferreduntrustedheaderlayout. Custombounded syntheticexpectedlayouts separate explicitpurpose fortests, never treated frozenTiny-model compatibility.",
+    "ValidatedTensorLeaf": "Frozen immutable role/protocol/rawbytes/FileRef/descriptors tuple/semantic_sha256/counts, runtime_compatibility_unassessedTrue,restore_authorizedFalse,training_authorizedFalse,G4_proof_verifiedFalse. No mutablemap/array/numericmasslist. Returnedbytes immutable; summaries nevergrant authority."
+  },
+  "hash_first": "Exactbytes<=33554432, expectedFileRef schema/bytes/SHA then compareobserved before parseheader/value. Own snapshots oflayout/context/ref beforevalidation; validateexactlayoutprior payloadinterpretation. Wronghash mustraise before headerdecoder evenonmaliciousfile.",
+  "header_and_payload": {
+    "framing": "At least8bytes; first8 unsigned little-endian header length N. Require2<=N<=65536 and8+N<=filebytes BEFORE slicing/parsing. Header must startASCII{, strictUTF8 one JSONobject with only trailingASCIIspace padding; reject BOM/NUL/tabs/newlines outside object, duplicate/escapedduplicate keys, nonfinite/float lexemes and excessive depth/ints. Accept serializer padding but do not infer tensor identity from header-key order.",
+    "header_schema": "Header tensor keys exactly equal role layout. Each descriptor exactly{dtype,shape,data_offsets}; dtype literalF32|I64; shape exact bounded inttuple; offsets exact2uint integers. __metadata__ absent or exactemptydict only; nonempty metadata unsupported. Empty tensor map is permitted ONLY genesis optimizer layout and requires empty payload.",
+    "offsets": "Offsets relative to payload start8+N, not file start. end>=start>=0; end<=payloadbytes; end-start==checked_product(shape)*dtypebytes. Scalar shape[]product1. Sort by start/end/name; require contiguous exact partition[0,payloadbytes), no overlaps, holes, duplicate slices, trailing bytes or wraparound. Reject zerodim shapes for these specific nonempty layouts. Check each dimension/count/product bound BEFORE multiplying/allocating; no arbitrary shape-derived allocation.",
+    "value_checks": "F32 decode using struct.iter_unpack(<f) in bounded chunks or equivalent zero-copy scan; reject everyNaN/+Inf/-Inf, including masked positions. I64 decode signed little-endian via struct; role-specific ranges below. Negative finitefloat is generally allowed; -0.0 is finite. No Torch tensor instantiation/native pointer/view execution.",
+    "outputs": "Immutable descriptors sorted by exact key, role/key/shape/dtype/valuecheck summary and original immutablebytes; do not materialize multi-million Python-float lists. A readonly byte view may be internal only, never a mutable owner."
+  },
+  "semantic_digest": {
+    "domain": "t9cpu-tensor-semantic-v1 followedbyNUL",
+    "canonical_whitelist": "Ordered list of {name,dtype,shape,data_sha256}; eachdataSHA fromexact littleendianpayloadslice (rowmajor). C=sortkeys compactensure_asciiTrue noNaN. Excludesheader order/padding/offsets/rawfileSHA/source/validationdiagnostics. Semantic equality doesnotimplywire/fileequality.",
+    "equal_pair": "Checkexactdata bytes fortiedembed/head; sameF32dtype/shaperequired, no alias offsets. Explicitclones allowed; modeltie interoperability remainslater."
+  },
+  "rule_values": {
+    "finite": "EveryF32 finite includingmasked slots; scan64KiBchunks withstruct noallocfloatlists.",
+    "nonnegative": "FiniteF32>=0, negativezeroaccepted.",
+    "exact_step": "FiniteF32 equals exact declared0..3 integral.",
+    "token_id": "I64 in0..100, internalPAD/UNK allowed.",
+    "binary_mask": "I64 exactly0or1.",
+    "log_probability": "FiniteF32<=1e-6; declaredflat zero_ranges values numerically0; no probabilityrecomputation."
+  },
+  "layout_identity": "Parentdesign prospective plainbase14 keys andPEFTwrapperadapter4 keys are schema expectationsonly. ActualarchitectureandTensorRNG/native loading unchecked untillaterTinygate. Semantic sourceandfieldlimits frozeninproposal/golden beforecode.",
+  "remaining_before_gate": [
+    "Independent manuallystructpacked tiny tensor vectors with literalhashes/headers/layout/semanticdigest; include shuffledheader/slices samevalues mustsame semanticdigest",
+    "Independentscience review of narrowedproposal andgolden; then explicitPM2module+2test implementation gate"
+  ],
+  "deferred": [
+    "leaf_validation.py",
+    "closedconfig/RNG/optimizerJSON/cursor/tasks/completion schemas andgoldenconfig",
+    "actualTensor/modelconstruction/nativeinterop/G4proof/training/recoveryexecution"
+  ],
+  "closed_layout_records": {
+    "TensorExpectation_fields": [
+      "name",
+      "dtype",
+      "shape",
+      "value_rule",
+      "exact_step",
+      "zero_ranges"
+    ],
+    "TensorExpectation_rules": "Shape/ranges tuples only; exact_stepNoneunless exact_step rule. F32 supportsfinite/nonnegative/exact_step/log_probability; I64supports token_id/binary_mask. zero_rangesonlylog_probability, sorted/disjoint/nooverlap and withinflatnumel. Scalarshape()product1; nozerodim.",
+    "FrozenTensorLayout_fields": [
+      "protocol",
+      "purpose",
+      "role",
+      "tensors",
+      "equal_pairs",
+      "logical_step",
+      "B",
+      "P",
+      "C",
+      "generation_mode"
+    ],
+    "protocol": "t9cpu-tensor-layout-v1",
+    "purpose_roles": "prospective_tiny forbase|adapter|optimizer|tokens|stats; synthetic_parser_test ONLYrole=synthetic, no namedTiny-compatibility claim.",
+    "phase": "base/adapter:logical_step/B/P/C/generation_modeNone; optimizer:logical_step0..3,othersNone. tokens:B4|8,P1..1024,C1..256,gen scripted|sampled withC<=8forsampled;logicalstepNone. stats:B4|8,C1..256,genmode as tokens,P/logicalstepNone. synthetic:allphasecontextNone.",
+    "named_layouts": "Everynamedrole layout mustexactlymatch parentdesign14base/4adapter/12optimizer/fourtoken/twostat keys/shapes/rules/equalpairs, withonlyprospectivelybounded stats zero_ranges supplied by trustedcaller. Namedrole schema substitution/model_copy/dataclassreplace not silently accepted.",
+    "equal_pairs": "Tupleoflexicallyordereduniquenamepairs, eachnameexists,samedtypeandshape; checkexactpayloadbytesequality. Baseonlypair(lm_head.weight,model.embed_tokens.weight) becauselexicalsort. Othernamedrolesnone."
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "decision": "G4_v2_design_clear_D1_D2_resolved_no_remaining_blockers_PM_implementation_gate_remains",
+  "design_sha256": "b1ccd2c8e7fbb02290a84f42a0c87a45916d6b77efc0893f9679f6311e13a148",
+  "blockers": [],
+  "revision_identity": "Reviewed current design including explicit persisted standalone batch_input_json_utf8. Earlier announced569933... was superseded during review; acceptance in this record binds ONLY currentb1ccd2... matching independent PM fixture.",
+  "resolved_findings": [
+    {
+      "id": "G4-D1",
+      "status": "resolved",
+      "basis": "Exact2/6/9-key whitelist, typed independent primitives, sorted compact UTF8/no normalization and exact single-NUL domain. No expected/batch-dependent packets or generic nested exclusion. Collector hash then batch hash then populated original/expected identity then full snapshot digests. Exact standalone payload persisted and recomputed/recompared on load."
+    },
+    {
+      "id": "G4-D2",
+      "status": "resolved",
+      "basis": "Each contiguous G group requires exact physical public-task key AND actual original prompt UTF8 bytes AND canonical AnswerContract bytes, under one immutable header policy/model/template/conditioning configuration. No stripping/repair/regrouping; compare direct bytes and revalidate explicit stored fields. T9 tokenized inputs remain separate."
+    }
+  ],
+  "whole_design_checks": [
+    "Atomic complete bounded B=K*G original registration before candidate format/judge preparation/cache parent/transport, no partial group/batch.",
+    "All-status authoritative fresh original binding, exact spans, invalid-policy0 versus unavailable separation; raw32769 retained with independent collector digest and format digestNone.",
+    "Shared G2 winning proof may have different original/policy/parent; bind current slot separately and exact visible fp/spec/wire with full immutable proof, no caller ticks/G3/private fallback.",
+    "Lazy idempotent G2 parent registration/link and success-association crash-gap repair preserve exact snapshot/budgets; unknown execution does not license replacement.",
+    "Complete originalB ordered strict-tick vector only after fresh proof checks outside writer and exact snapshot/ready-set CAS seal. No partial scores in pending exceptions; no loss/optimizer advancement claims.",
+    "Strict global cache-only returns preexisting sealed vectors only, no main DB creation/registration/recovery/association/seal/transport. Missing/unsealed stays pending despite cache hits; pinned SQLite bookkeeping scope retained.",
+    "Bounded predecode/serialization/operation checks; G1/subprocess/scorer/G2 methods outside both writer transactions.",
+    "All49 accepted G3 modules unchanged; actual G3 PM/science acceptance and preserved v1 negative design/review pinned."
+  ],
+  "independent_reference_fixture_review": {
+    "status": "verified_serialization_and_binding_fixture_not_product_implementation",
+    "source_sha256": "36c79a85bda02eae44b4100eb83e2b148953e328f9d3cce1772afbd61a1bf275",
+    "fixture_sha256": "40fae864c4ab96433a7417586957268c3bdc89edcdd4420983607ab5307b2f2f",
+    "source_independence": "PM source explicitly assembles whitelisted dictionary without G4 helpers, canonicalizes/hashes via stdlib, then creates G1 original/expected packets only AFTER batch digest. It loads only the accepted software-validation public task. No oracle/format worker/SQLite/model/generator call. Future product must not copy this auditor as its own oracle.",
+    "canonical_payload_bytes": 10464,
+    "batch_sha256": "8bd0246b8580a0148ef6f3be92f171ec16df64fbfa08e4e94f61e32797dc1a3a",
+    "reversed_order_batch_sha256": "5f9c621c4775d01a0bbed3c083774c7d4902508a03d73bab626729f598c19908",
+    "checks": [
+      "Exact whitelist2top/6entry/9identity, raw lengths/hashes, Unicode-preserving canonical UTF8 and exact domain recomputed independently.",
+      "Both completed expected packet identities use computed batch hash; decoded task/request/raw/truncation match exact standalone payload.",
+      "Two slots use same accepted excluded public problem/prompt/contract with distinct original sample/request/slot IDs.",
+      "No claim these two candidates are correct physics or provide ML/judge evidence.",
+      "Literal design codec goldens also independently recomputed."
+    ],
+    "codec_goldens": [
+      {
+        "name": "two-independent-entries",
+        "canonical_bytes": 1362,
+        "domain_sha256": "0ece8fadb4cc6e17108882bf04448231037918fda4b69c9df4b4135e3dbaa7c2"
+      },
+      {
+        "name": "same-entries-reversed",
+        "canonical_bytes": 1362,
+        "domain_sha256": "bf9cca00bfdeacf613391f64cb2a7c3aa450bbab0e2acdd36ffbd30dc7d4c392"
+      }
+    ]
+  },
+  "verification": {
+    "design_input_pins_matched": 14,
+    "accepted_G3_source_modules_unchanged": 49,
+    "no_tests_needed_or_run": true
+  },
+  "remaining_gates": [
+    "PM implementation approval must pin this CURRENT design hash, scientific review, independent digest fixture/source and actual G3 acceptance.",
+    "Worker implements independently and checks fixed literal payload/bytes/hash plus mutation/no-traversal tests, not self-generated expected values.",
+    "Final source/tests/isolated-wheel and PM/science audit before G4 software acceptance. No production/model/Trainer authority follows from this design clearance."
+  ],
+  "pins": {
+    "artifacts/t8a2/g4/design.json": "b1ccd2c8e7fbb02290a84f42a0c87a45916d6b77efc0893f9679f6311e13a148",
+    "results/reviews/g4_batch_digest_reference.json": "40fae864c4ab96433a7417586957268c3bdc89edcdd4420983607ab5307b2f2f",
+    "results/reviews/prepare_g4_digest_reference.py": "36c79a85bda02eae44b4100eb83e2b148953e328f9d3cce1772afbd61a1bf275",
+    "results/reviews/t8a2_g4_pm_requirements.json": "2364df3ffb2ba7fc6353750776447be219e3e8f91ad942c3563e78e63308c772",
+    "results/reviews/t8a2_g4_requirements_science_review.json": "d0aff1a8c5fda1ffc70bec24da2008832a5b34b2a2e811ff9208d0d20c0004cf",
+    "artifacts/t8a2/design.json": "5259af561e5d5faea3d7ebd71ff08b5a12ead09889aba6697b795b77d87ab0b1",
+    "artifacts/t8a2/reviewed-plan-v2.md": "e41af545cd6193155218cbf5dd612f2d854a924def28c6df848683abf8d32104",
+    "artifacts/t8a2/g2/handoff.json": "aee81b05e892c2d44c2bd68c7579fc31a3ffc87a845b275191a39ab001d863d8",
+    "results/reviews/t8a2_g2_acceptance.json": "4fde0f34e3456e19d7c63ff4e2eae77b07f9156eeb0ed3d0f45d7cd316d823f2",
+    "artifacts/t8a2/g3/handoff.json": "84b463279b9ba07892992877e2672efae3e953a48de2e654aba22fb7b524ebad",
+    "results/reviews/t8a2_g3_pm_audit.json": "47aa77166d264995b3aa5759400f7ed2ee8d91907b3ce806ac3ff03a15d019c0",
+    "results/reviews/t8a2_g3_science_fix_review.json": "f01f3416edc2ba3aaaa1c74e7de48a31d1f8496028fdb0ca8daa360199bcd4b1",
+    "results/reviews/t8a2_g3_cache_only_storage_clarification.json": "f8a8ff46ead1879d7bd0842168027a3670620ec8afa7ca7f1273211e56eda42d",
+    "results/reviews/t8a2_g3_acceptance.json": "fae68ef0ce22ba1e79ca2d74f375c055c57e617fab13c5d38ae3e547b5a5831b",
+    "results/reviews/t8a2_g3_science_acceptance.json": "fa910ba2e5a03ab13dce0d0a924e5106c2c04e1cd4d79ba6875e7f3f10bd5f69",
+    "results/reviews/t8a2_g4_design_science_review.json": "c0b63eeb9cf09c8cbae3de81f6668b68a19860430c10cb4da16b136411f69e1e",
+    "artifacts/t8a2/g4/design-v1.json": "86927c3a5cdb66e2408c7671dc32b840a9ddc8a1c8e08e263dd6f8419e791700"
+  },
+  "activity": {
+    "product_implementation_or_edits": false,
+    "test_runner_SQL_or_model": false,
+    "production_rows": false,
+    "new_physics_groups": 0,
+    "offline_existing_fixture_hash_and_JSON_checks": true
+  }
+}

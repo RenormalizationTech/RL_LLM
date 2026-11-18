@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "decision": "clear_S2a_metadata_only_design_no_scientific_blockers_full_golden_fixture_gate_still_required",
+  "blockers": [],
+  "addendum_sha256": "b525f19342754ea77f558a6c5570a7b836870641159ff4bb8d7c7ad3fba7aa16",
+  "input_pins_verified": 7,
+  "verified_literal_vectors": [
+    "originalinventorysemantic",
+    "firstassignmentcanonicalbytes/hash",
+    "bothroleassignmenthashes"
+  ],
+  "scope": "Exactly2new metadata-only modules and1newtest after separate PM implementation approval; no oracle/row/capability/catalog/solver/export/request/observation execution.",
+  "accepted": [
+    "Exact original100IDs and per-role assignment/semantic commitments bind direct constructors and reloads, not just counts.",
+    "All14plan fields closed; hashes have explicit acyclic whitelists and canonical UTF8+NUL domains; source claims are caller provenance only, never attested runtime or row authority.",
+    "StrictJSON lexical duplicate/nonfinite/float/depth/size guards preserve JSONarray->tuple semantics; all public APIs revalidate copied/nested instance state and exact inventory/source expectations.",
+    "Fixed repeat4/4/2groups chosen before content, exact quotas recorded only as requirements; no eligibility/feasibility success/selectedpanels/publiccase IDs/access authority can be represented.",
+    "PM S2-D1/D2 clarifications correct: storage8192 vs admitted4096, qualifiedjudge is calibration output; latercatalog reconstruction requirement remains S2bc only."
+  ],
+  "remaining_preimplementation_gate": "As addendum explicitly requires, freeze independent literal full100-ID normalized plan/body/digest vector with exact fixed dummy source hashes before authorizing two-module implementation. This review verifies supplied component vectors; it does not claim a full vector already exists. Spec actual reviewedhash may then be compiled as external constant; do not edit spec to embed ownhash.",
+  "future_boundaries": "FamilydecomposedDP is discussion-only S2bc; S3custody/actualroletruth/rowmaterialization and calibration all remain separate gates. Modelselectiondisjoint flag remains pinned provenance, not newly reproved.",
+  "pins": {
+    "artifacts/judge-fixtures/s2/s2a-addendum.json": "b525f19342754ea77f558a6c5570a7b836870641159ff4bb8d7c7ad3fba7aa16",
+    "results/reviews/judge_fixture_s2_design_science_review.json": "e1da88213d9b97f818809271032da3113f55ea9267d9a233b66538c8cc17b274"
+  },
+  "activity": {
+    "metadata_only": true,
+    "production_rows": false,
+    "tests_or_oracles": false,
+    "new_physics_groups": 0,
+    "source_edits": false,
+    "model_HTTP_GPU": false
+  }
+}

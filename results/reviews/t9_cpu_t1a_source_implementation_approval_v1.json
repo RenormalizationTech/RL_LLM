@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "decision": "approve_T1a_source_only_two_new_modules_two_tests",
+  "created_utc": "2026-11-18T11:36:45.453003+00:00",
+  "input_sha256": {
+    "results/reviews/t9_cpu_t1a_fixture_schema_proposal_v1.json": "c571bee3581236729c9c41e16f57d96c2e0467d0f879fbd7a39410a003a05f1b",
+    "results/reviews/t9_cpu_t1a_exact_packet_addendum_v2.json": "ecac8720584cfc28c0df8b3fa15ca8c9019f4bf828a22c486e30301de6b6db3e",
+    "results/reviews/t9_cpu_t1a_exact_packet_science_closure_v2.json": "a0b18df56b6768d343033feda7baf3c5f57e58b653cfe54365b249de6349cf17",
+    "results/reviews/t9_cpu_t1a_independent_reference_v1.json": "361bbd9127a40149bf030a1dc5c0b01b257152dcee009950484e713ade797c37",
+    "results/reviews/t9_cpu_t1a_reference_science_readback_v1.json": "d4d95693f85f0c83f6e4a1012f4726ca866776f7e7b8edd280521377faaaad60",
+    "artifacts/t9-cpu-recovery/t1a-independent-reference-v1/manifest.json": "5033f8f5ba213f8b531ba144247acc011fbde403e8d560f0d4a6ad4b7429d314"
+  },
+  "source_scope": [
+    "tools/t9_cpu_recovery/transaction_contracts_2048.py",
+    "tools/t9_cpu_recovery/transaction_inspect_2048.py"
+  ],
+  "test_scope": [
+    "tests/test_t9_cpu_transaction_contracts_2048.py",
+    "tests/test_t9_cpu_transaction_inspect_2048.py"
+  ],
+  "PM_readback": {
+    "files": 201,
+    "bytes": 1320745,
+    "input_pins": 36,
+    "all_verified": true
+  },
+  "requirements": [
+    "Implement exact normative proposal plus v2 addendum and complete frozen literal 24-case expected views/bindings. Do not import/copy the independent preparer as validator or oracle.",
+    "Owned exact immutable carriers, hash-first semantics, consumption-time revalidation, bounded deterministic failures, no selected refs on errors.",
+    "G4 opaque bytes never confer structure/proof/reward/restore/training authority.",
+    "Run focused pytest and Ruff; preserve command outputs, snapshot sources and hash-pinned handoff under a new t1a-implementation directory.",
+    "Existing accepted tools/core/tests/evidence remain unchanged. No filesystem loading in product API, SQL/core/native imports, format workers, permits, inference or GPU.",
+    "Separate T1b source/integration gate remains required."
+  ],
+  "native_execution_authorized": false,
+  "GPU_authorized": false
+}

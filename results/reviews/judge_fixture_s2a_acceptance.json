@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "decision": "accepted S2a metadata-only fixture planner",
+  "handoff_sha256": "bfc44960b03a168e8d3beefe2dbae8881d75d069481443fc4614ae75905a3fd0",
+  "wheel_sha256": "17f4fa580a1c182326d33baac8ec862a9e27d311450d78ecde1ddf033e07ac93",
+  "source_snapshot_wheel_installed_modules": 60,
+  "verified": {
+    "declared_hashes": 103,
+    "source_snapshot_wheel_installed_modules": 60,
+    "full_wheel_entries": 67,
+    "typing_markers": 2,
+    "accepted_S1_modules_unchanged": 58,
+    "focused_tests_recorded": 87,
+    "installed_worker_checks_recorded": 34,
+    "independent_science_installed_checks_previously_passed": 11,
+    "PM_behavioral_audit": "passed_actual_installed_source_bindings_match"
+  },
+  "evidence_sha256": {
+    "results/reviews/judge_fixture_s2a_science_acceptance.json": "92f72d3e6c1711e2ca1c599faaa17f26ee92d17eeee288e7c5f225417c438a32",
+    "results/reviews/judge_fixture_s2a_pm_audit.json": "1163d74dbd5be7ad218406abd7b546d100bc88bf74c7cdcc1cde0d344d77b01a",
+    "results/reviews/judge_fixture_s2a_pm_pin_audit.json": "b674df045629ba26d87f1284b7d6adfdae50e1eabe7fad313b9fc1d218c7e119"
+  },
+  "blockers": [],
+  "scope": "Puremetadata100-IDinventory+plan contracts/derivation/validation/canonical serialization. Exact reviewed roles/assignments/repeats/requirements/hashwhitelists and raw/semantic commitments; no numericaleligibility, candidate/catalog/solver/export, role data/capability or request/observation implementation.",
+  "frozen": "60 modules, accepted tests, wheel, snapshot and .venv-judge-fixture-s2a-core frozen; subsequent work separate modules/environment",
+  "production_rows_authorized": false,
+  "qualified_judge": false,
+  "remaining_gates": [
+    "S2bc exactcatalog/independentannotation/matching/solver/bundle/custody designs and implementations require separate review.",
+    "S3role-scoped materialization with realcustody and access grant remains separate; no productionquestion/reference views inspected.",
+    "Actualcalibration/qualifiedjudge/training/GPU/T9acceptance remains separate."
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "decision": "accept_27_fixed_Fraction_vector_traces_only",
+  "unresolved_blockers": [],
+  "scope": "Independent read-only review of standalone software predicate audit on existing/manual trace vectors. Not a parser, CertifiedTruth validator, arbitrary-problem private grader, fixture builder, AIF reward path or calibration evidence.",
+  "pins": {
+    "results/reviews/audit_component_rubric.py": "a84387acae2487ea61c9f73483793e090191f3073dc9f8763d8ad5f2ed0b873d",
+    "results/reviews/component_rubric_trace_audit.json": "b7f1594380ce58e5cc2a00febdee64b813844cfdf7af50ac452e24b7e5dc9276",
+    "results/reviews/judge_fixture_trace_audit_approval.json": "0a67446a39d96aa7a1c0d09059e2f164c2315fa7833cba9592ba22ada9330868",
+    "results/reviews/judge_fixture_software_design.json": "e66e9269c292f5660072a8cd810fd2291553ee2e1b5741e57466dce79e6897da",
+    "results/reviews/judge_rubric_proposal.json": "8f12b81800205df62983f69984dc5a2a08d22fbb795d3cfa1e218bf6df5ad138",
+    "results/reviews/p1_reference_fixtures.json": "de0b47935cad380a04c792d70956ee1194b8189a074bf5e6479f5ba3ff2c0ef4",
+    "results/reviews/sw_reference_fixtures.json": "7bf580907f7c2cad18cd632eff34c9e2b8c747087d7ece0467f484edaf2eb8d7",
+    "results/reviews/boson_reference_fixtures.json": "ec36167dcd45f0a35621b0a681c59bd222bf543a3c8de643c09282731de137a3"
+  },
+  "checks": {
+    "source_and_authorization": "Recorded source/design hashes match actual files and concrete approval; every pinned upstream software-design source matches. Audit remains outside cmt_rl/cmt_verifier.",
+    "trace_results": "27 distinct case IDs checked against independently reviewed expected integer ticks. Every stored tick matches; all five anchors exercised. No invocation of audit main and no overwrite of its result.",
+    "P1": "Nonzero core e2, e0 mandatory and e1 secondary mapping gives exact1, same-sign secondary magnitude.75, omitted secondary0, opposite sign0 and absent essential0. Zero-e2 diagonal task correctly binary.",
+    "SW": "12-entry flattening correct; independent A2 indices8,9,11 count symmetric pair once, symmetry couples9/10. Retained baseline all mandatory. One/three exact essential gives.25, two/three gives.5, exact core plus same-sign A1 magnitude gives.75; asymmetry/sign controls0.",
+    "normal": "All15 eta0 degree<=4 coordinates included; essential adag*a/identity coefficients4/2 and secondary leading coefficient1 match commuting-baseline distinction. Leading-only0; one/two essential exact.5; same-sign nonzero leading magnitude.75; missing leading0. Empty full map exact1 and spurious identity0, not vacuous.",
+    "HP": "All30 eta0/1 coordinates included, existing plus/minus anchors exact1; wrong-order extra terms violate required-zero slots and get0. HP remains demonstration-only.",
+    "finite_alternatives": "Permutation/sign formula is U A_k U^T for every order; global sign duplicates deduplicated and identical-to-truth alternatives excluded. Synthetic coordinate wrong-basis control otherwise appears.75 but is correctly0; exact-first coincident alternative remains1. Synthetic vectors do not instantiate new Hamiltonians.",
+    "exact_predicates": "Fraction sign products distinguish opposite sign from zero omission; partial threshold uses integer3*k<=m, with no float tolerance. Exact-first and required-zero/spurious precedence agree with reviewed rubric.",
+    "independent_small_arithmetic": "Checked known P1 coupling/gap coefficient-1/2, SW coupling Gram entries(-1/2,-1,-2), and n4..8 identity (n+2)(n+1)=n(n-1)+4n+2 for existing a2_adagger2 anchor. These checks corroborate named anchors, not new generic truth certification."
+  },
+  "limitations": [
+    "Trace trusts manually supplied gold/components/symmetry/alternatives; it does not derive or certify masks or physics from arbitrary public inputs.",
+    "Trace metadata validation is intentionally incomplete for a general API: mask indices/uniqueness/exhaustiveness, complete coordinate coverage and certified truth bindings are assumed for the fixed traces. Do not generalize this grade function unchanged.",
+    "No arbitrary-expression/duplicate-monomial parsing, bounded-resource worker, transform inventory/allocation, role custody/materialization, fresh judge observations or real calibration are exercised.",
+    "Fixed set does not exercise every predicate branch (for example mandatory-identity failure or partial-core with inexact secondary). Future independent evaluator software gate should cover these using existing excluded/manual vectors; no additional problem groups are needed."
+  ],
+  "independence_and_future_gate": "Keep this audit as a private independent annotation-check prototype outside runtime. Future worker constructor/scorer must be independently implemented from the reviewed specification and must not copy this audit as its own oracle. Reusing frozen manual trace expectations is acceptable; truth certification, generalized scorer/builder and production-role access require separate concrete gates. No private labels/answers may enter G1 requests or serve as RLAIF reward fallback.",
+  "activity": {
+    "audit_main_or_new_implementation_executed": false,
+    "pure_stdlib_expected_tick_and_anchor_arithmetic_checks": true,
+    "production_rows_opened": false,
+    "new_Hamiltonians_or_operator_inputs": false,
+    "models_or_network_or_GPU_calls": false,
+    "package_files_or_existing_results_edited": false
+  }
+}

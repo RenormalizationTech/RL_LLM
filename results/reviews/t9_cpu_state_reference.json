@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "purpose": "independent preimplementation literal vectors",
+  "generator_sha256": "d27b2d76d665499b5eaf566d5b088684ae68973ae7ee689f681f2ae8c006f36e",
+  "native_RNG_or_optimizer_compatibility": false,
+  "vectors": [
+    {
+      "path": "artifacts/t9-cpu-recovery/state-reference-v1/optimizer-step0.json",
+      "kind": "optimizer",
+      "step": 0,
+      "bytes": 712,
+      "sha256": "c7a87f0dbab8637ac84c58946c40f1e43b0441ef033ab246deaa56a87f5d6c9d",
+      "expected": "valid_static_schema_only"
+    },
+    {
+      "path": "artifacts/t9-cpu-recovery/state-reference-v1/scheduler-step0.json",
+      "kind": "scheduler",
+      "step": 0,
+      "bytes": 263,
+      "sha256": "01f03c928c294dbf552f527065a000ae9356edc5b580595afa25ed891ba6c619",
+      "expected": "valid_static_schema_only"
+    },
+    {
+      "path": "artifacts/t9-cpu-recovery/state-reference-v1/cursor-step0.json",
+      "kind": "cursor",
+      "step": 0,
+      "bytes": 263,
+      "sha256": "d90b7afbee6e2cb64a0e98857204ecebfa9854c7b15b188522bb20fb22dc6d4e",
+      "expected": "valid_static_schema_only"
+    },
+    {
+      "path": "artifacts/t9-cpu-recovery/state-reference-v1/optimizer-step1.json",
+      "kind": "optimizer",
+      "step": 1,
+      "bytes": 712,
+      "sha256": "0fa228be1fb0b43101e5f0187313cc4842d1e7a06352c41239a25f00ba69adfd",
+      "expected": "valid_static_schema_only"
+    },
+    {
+      "path": "artifacts/t9-cpu-recovery/state-reference-v1/scheduler-step1.json",
+      "kind": "scheduler",
+      "step": 1,
+      "bytes": 263,
+      "sha256": "df8b41a49a368e3757b9d6113e51a09f12645c8ee18eeef103a683300eacb9cd",
+      "expected": "valid_static_schema_only"
+    },
+    {
+      "path": "artifacts/t9-cpu-recovery/state-reference-v1/cursor-step1.json",
+      "kind": "cursor",
+      "step": 1,
+      "bytes": 263,
+      "sha256": "43d479ee6c32c48a1a33a25ea741506c06520824cbcc2a980a6b1027561e7a0f",
+      "expected": "valid_static_schema_only"
+    },
+    {
+      "path": "artifacts/t9-cpu-recovery/state-reference-v1/optimizer-step3.json",
+      "kind": "optimizer",
+      "step": 3,
+      "bytes": 713,
+      "sha256": "fc87f49e8b861b898baf709248a9216c214afbb21f34e16ff531bb41d1578bb8",
+      "expected": "valid_static_schema_only"
+    },
+    {
+      "path": "artifacts/t9-cpu-recovery/state-reference-v1/scheduler-step3.json",
+      "kind": "scheduler",
+      "step": 3,
+      "bytes": 264,
+      "sha256": "d36ae4717d09b13c4185267a16113f83468101ce725b91bad0b56f57ef9fa7a7",
+      "expected": "valid_static_schema_only"
+    },
+    {
+      "path": "artifacts/t9-cpu-recovery/state-reference-v1/cursor-step3.json",
+      "kind": "cursor",
+      "step": 3,
+      "bytes": 263,
+      "sha256": "77920fc8101e2645363998515d26e4840132d828e1d57576b3e5b814feda28c0",
+      "expected": "valid_static_schema_only"
+    },
+    {
+      "path": "artifacts/t9-cpu-recovery/state-reference-v1/rng-synthetic.json",
+      "kind": "rng",
+      "step": 0,
+      "bytes": 2819,
+      "sha256": "4b187209a86a74fb4f5c835d8914b17a0fac3624d23c2279e3c11d4ae9cda5d7",
+      "expected": "valid_static_schema_only_native_compatibility_unassessed"
+    }
+  ],
+  "learning_rates_hex": [
+    "0x1.89374bc6a7efap-9",
+    "0x1.3a92a30553262p-9",
+    "0x1.f75104d551d6ap-10",
+    "0x1.92a737110e455p-10"
+  ],
+  "note": "Iterative native-float multiplication, not closed-form pow; synthetic RNG bytes are intentionally short and not restorable native states."
+}

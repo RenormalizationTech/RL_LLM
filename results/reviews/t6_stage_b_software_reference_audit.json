@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "scope": "T6 stage-B service round trip; generated references, no model evaluation",
+  "content_sha256": "04a08d2050c04cf787df51a0a2d437efe2ae92a4de0c99489d07a412deb0f69b",
+  "correct_references_by_family": {
+    "p1": 20,
+    "sw": 20,
+    "normal_order": 16
+  },
+  "mutated_answer_rejected_by_family": [
+    "normal_order",
+    "p1",
+    "sw"
+  ],
+  "new_physics_groups_created": false,
+  "purpose": "software_validation",
+  "source_sha256": "b7557d1325e65969c195449d69e761c5cd1b89899434d3ead2deb3413a460311"
+}

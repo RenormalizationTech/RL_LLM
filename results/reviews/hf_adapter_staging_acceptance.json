@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "decision": "accept standalone local adapter staging software only",
+  "science_review_sha256": "01251d5e548984be285541ddca34041491813eb3720ad7b5c0d4fc9d5ca80f7f",
+  "source_sha256": "c6abd465510a3d22fb6ceb0eeb001ddea3eb3b0af62308fc65fd22496fdc5971",
+  "tests_sha256": "87ca314a4d6f65170a674ed455cf294cdfc4b9aae27fa484c9f23fe67c1b9413",
+  "verification": "49synthetic tests passed independently by PM and science; lint passed. No real adapters, network, credentials or model loading.",
+  "limits": {
+    "manifest_bytes": 262144,
+    "metadata_bytes": 1048576,
+    "adapter_bytes": 2147483648,
+    "copy_chunk_bytes": 1048576,
+    "rank_max": 256,
+    "targets_max": 64,
+    "target_ascii_max": 128
+  },
+  "release_ready": false,
+  "remaining": [
+    "Actual trained/evaluated RLVR and RLAIF adapters",
+    "Safe tensor/base/PEFT reload and exact tensor/provenance/license validation",
+    "Exact Hub repositories/visibility; durable publication and pinned clean-download verification"
+  ]
+}

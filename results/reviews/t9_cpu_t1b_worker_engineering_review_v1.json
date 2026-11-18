@@ -1,0 +1,114 @@
+{
+  "accepted_choices": [
+    "Actual accepted build_snapshot/SnapshotExpectation/status/load_original/resume, canonical equality before lookup, all committed ancestry verified; no caller ticks or raw SQL proof.",
+    "One proof phase per resolve, fresh proof after consume burn, same original deadline, no byte-plan on STOP/WAIT/TERMINAL and no native restore/training authority.",
+    "Managed SQLite only; shared filesystem lock released before imports/SQLite/workers; explicit trusted-cooperating-writer threat limits and mutable sidecar exception.",
+    "Stage A serializer closure establishes actual model-byte compatibility, not live DB proof or runtime attestation.",
+    "Proposed three new tools stay separate from unchanged T1a/B1/B2/core; actual new hashes externally supplied after review."
+  ],
+  "activity": {
+    "DB_workers_proofs_native_model_calls": 0,
+    "S2d_frozen_files_modified": false,
+    "core_imports_or_calls": 0,
+    "live_identity_or_runtime_pins_invented": false,
+    "new_source_implementation": false,
+    "physical_cases_added": 0
+  },
+  "count_arithmetic": {
+    "all_formats": 443,
+    "main_consume_formats": 36,
+    "main_resolve_formats": 64,
+    "setup_Mock_sends": 13,
+    "setup_formats": 323,
+    "suffix_formats": 20
+  },
+  "findings": [
+    {
+      "id": "T1B-ENG1",
+      "issue": "Four controller carriers and serializer bytes are frozen, but no complete independent per-case semantic packet/selection inventory is supplied for the 16 main cases and 3 suffixes. Case status/count rows alone cannot decide all view fields, obligation links, receipt nullability or selected exact bytes.",
+      "required_artifact": "Finite case manifest pinning existing source inventories/attempt role-basename maps/controller profile, literal expected resolution/failure/view fields, exact ordered obligations and expected selected checkpoint/original/vector refs (or none), and resolve/consume bounds. Keep runtime-dependent digests explicitly unbound until Stage B; no fabricated runtime or inode values.",
+      "severity": "source_gate_required"
+    },
+    {
+      "id": "T1B-ENG2",
+      "issue": "Custody and negative-handle rules remain prose rather than a closed finite input/action/expected-output suite; handle lifecycle after burn/close and failure paths needs exact API outcomes.",
+      "required_artifact": "Freeze typed vectors for wrong-class/list/lazy/subclass/bypass-mutated carriers, raw count/hash mismatch before decode; forged/copied/foreign resolver/PID/reentrant/reused/closed handles; resolve-after-consume and consume-failure replay behavior. Freeze custody transition vectors for absent->present, present->missing/replaced, immutable byte-identical inode replacement, parent/symlink/hardlink aliases, sidecars, busy lock, tip change, deadline/final expiry clearing. Each vector specifies fixed reason/stage/status, burn state and zero proof/private-byte exposure. Pure structural expectations first; real inode enrollment only under a later fixture gate.",
+      "severity": "source_gate_required"
+    },
+    {
+      "id": "T1B-ENG3",
+      "issue": "323 setup validations / 13 Mock sends / 443 total is internally consistent arithmetic, not yet an executable-count guarantee. Extra resume, cache-hit revalidation, test helpers or retry could exceed it.",
+      "required_artifact": "Review and freeze fixed setup/copy/backup/corruption script plus counted campaign schedule before integration execution. Name all six bases, clone derivations and immutable original preservation, exact instrumentation entrypoints and alias coverage, fault-hook position (especially TB13), and call ceilings on failure. Keep successful proof cases unpatched; unit negative cases add no live proof calls. Any extra actual resolve/consume requires prospective accounting, never quiet reuse of 443.",
+      "severity": "source_and_execution_gate_separation"
+    },
+    {
+      "id": "T1B-ENG4",
+      "issue": "Full runtime-dependent golden packets cannot truthfully be complete before the three new source hashes and actual selected environment exist. This is an intentional staged dependency, not a reason to fabricate pins or weaken verification.",
+      "required_artifact": "After source snapshot freeze, independent Stage-B binder hashes actual new3 + old14 + core58 + executable/dependency records, fills exact 87 owned runtime artifacts and runtime context, and binds pre-frozen semantic vectors into full expected packets without calling new resolver as oracle. Separately enroll actual custody identities under future approved setup; verify module origins before/after proof. No actual source grant or integration grant is implied by this review.",
+      "severity": "post_source_acceptance_gate"
+    }
+  ],
+  "inputs": {
+    "results/reviews/t9_cpu_t1b_SG3_SG4_PM_checkpoint_review_v1.json": {
+      "bytes": 918,
+      "sha256": "e95f3da8a35794106e90cc766ace57dcadac66e2df58168e0ee8effd281b4b8a"
+    },
+    "results/reviews/t9_cpu_t1b_SG3_custody_checkpoint_v1.json": {
+      "bytes": 18621,
+      "sha256": "76c36dd3671ba0894a95e889d02d4e6974f83edb477dce9056ebd9d153bbe3ac"
+    },
+    "results/reviews/t9_cpu_t1b_SG4_fixedcase_count_checkpoint_v1.json": {
+      "bytes": 10537,
+      "sha256": "7cc45bda94d74ca426fc05db000ea471795840a34d687c27d6667d0dbf0d0c6d"
+    },
+    "results/reviews/t9_cpu_t1b_controller_PM_readback_v1.json": {
+      "bytes": 1485,
+      "sha256": "af085b8587c4142967adce0e35d6c77e6cbce20f06718e01ea7b963de6d25d7c"
+    },
+    "results/reviews/t9_cpu_t1b_controller_reference_v1.json": {
+      "bytes": 5060,
+      "sha256": "be051325f78b360248b614a49fc3d55f5cab6a3d4a5c10020aa02e6d9e7ebf64"
+    },
+    "results/reviews/t9_cpu_t1b_exact_packet_correction_v2.json": {
+      "bytes": 15516,
+      "sha256": "cdaa3f0c09e6c7cf7a43199a0ff29189a691378c5b6ed5c379512f65fba9f575"
+    },
+    "results/reviews/t9_cpu_t1b_exact_packet_proposal_v1.json": {
+      "bytes": 37971,
+      "sha256": "396484ac42482dbd576df934e741604d75f5afa3ca1b4611bcbc1906df5c0aaf"
+    },
+    "results/reviews/t9_cpu_t1b_g4_stage_a_reference_v1.json": {
+      "bytes": 20844,
+      "sha256": "85deefb2ced9ae57ea88fba3a14274a5d4d2fc80d59162dffa79b4728906ae9f"
+    },
+    "results/reviews/t9_cpu_t1b_g4_stage_a_serializer_science_closure_v1.json": {
+      "bytes": 5248,
+      "sha256": "5ce8f3bd7ea0832d3c07b4d56d54e11058e772cfeaf8871c897a2240672899e0"
+    }
+  },
+  "metadata_verification": {
+    "controller_reference_v1": {
+      "files": 13,
+      "mismatches": []
+    },
+    "g4_stage_a_reference_v1": {
+      "files": 67,
+      "mismatches": []
+    }
+  },
+  "new_algorithm_or_core_API_blockers": [],
+  "required_next_artifacts_in_order": [
+    "Independent finite case/handle/custody semantic-vector packet (ENG1/ENG2), exact Python API lifecycle signatures and explicit source/test scope.",
+    "Prospective scoped source grant; new3 source snapshot and review with mock-only fault tests.",
+    "Independent Stage-B real source/runtime hash binding and full packet goldens (ENG4).",
+    "Frozen setup/campaign source and external enrollment/limits grant before any DB/worker/proof execution (ENG3)."
+  ],
+  "review_harness_history": [
+    {
+      "event": "Metadata helper assumed Stage-A record used root; actual field reference_root. KeyError before that record verification; corrected helper then verified all declared files. No input or product mutation."
+    }
+  ],
+  "schema_version": 1,
+  "scope": "Independent read-only T1b engineering review; existing T1a/core APIs unchanged",
+  "status": "engineering_review_complete_source_gate_artifacts_required"
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "decision": "LOW-S1_resolved_clear_preparation_native_render_only",
+  "blockers": [],
+  "preparation_render_clearance": true,
+  "inference_clearance": false,
+  "resolved_finding": {
+    "id": "LOW-S1",
+    "status": "resolved",
+    "basis": "Finally covers HTTP and post-call ownership. Bounded available prefix plus sampled offset/end/length/hash scope/completeness/overflow/read/save errors retained before halting. Original HTTP/ownership exception preserved even if logging fails. Incomplete evidence with no prior error raises before further observations. Complete sampled interval explicitly does not claim complete execution."
+  },
+  "reviewed_evidence": {
+    "source_pins_verified": 43,
+    "archived_history_pins_verified": 3,
+    "all_six_failure_smokes_passed": true,
+    "separate_positive_capture_passed": true,
+    "strict_one_factor_three_current_requests_independently_verified": true,
+    "historical_request_smoke": "Source smoke still pins archived acbe34 runner, not revised3b05 runner. This is treated as historical evidence only. Current request mapping was independently recomputed against all three completed768 requests; all functions except infer are AST-identical to archive, so no unverified stale-smoke pass is claimed.",
+    "capture_smoke_current_source_hash_matches": true,
+    "HTTP900_helper_unchanged": true,
+    "review_method": "Read pinned fault-probe source and six recorded outcomes plus positive evidence; source/contract/request invariants independently checked offline. No model/network or fault-probe rerun."
+  },
+  "retained_resource_conditions": [
+    "RC-1:3external observations/up2internal passes each,N768perpass,provisional1536perobservation/4608campaign compute allowance; aggregate<=768 scoreadmission. Unknown usage staysunknown; no hard cancellation/prevention claim.",
+    "Reported aggregate strict integer0..1536 assertion remains outside scoretry; overflow halts. <=768/normalstop/strictDecimal final admission remains inside scoretry; no score salvage.",
+    "Exact actual low banner and unchanged old prompt remainder/openthinkblock; no public-theory addendum. Native maxcount+1664<=4096 with explicit no shift/truncation; API prompt_eval_count alone is not restart-size proof.",
+    "900s percall limited by original3000s campaign anchor, all loads/reviews/controls count; no resets/retries/replacements. Bounded diagnostic file I/O does not imply independent hard cancellation of backend work.",
+    "CPU4/ngl0/draft0/noCloud/project-owned loopback only. All prior failed/paused observations preserved; no calibration/training/model-quality claim."
+  ],
+  "next_gate": "Preparation/render source clearance only. Fresh frozen execution pins, actual owned CPU/model/runtime, all3low native renders/6tokenizers, context bounds and remaining SAME3000s anchor require separate scientific/PM runtime review before inference. No service/campaign launch is performed here; offline G4/S1 remainpriority.",
+  "pins": {
+    "results/reviews/local_qwen_low768_protocol.json": "d06ace537f82b41e1a0289ae67b9e92967b84a66c6621799794dc1f8d09b2a8b",
+    "results/reviews/probe_local_qwen_low768.py": "3b05ce00b85be94192f94d929b78fd14be287091287d9144e34d015de8f0c3b3",
+    "artifacts/local-judge/qwen-low-source-history/v1/probe_local_qwen_low768.py": "acbe34fe49daddfd5466bef8d4b67e8238248e98c0231f6b5927d1037586e595",
+    "results/reviews/local_qwen_low768_failure_capture_smoke.json": "5a8402e0a29425e62c7a01b09597114e4d67e4dc67b923106446c632579fb2c9",
+    "results/reviews/local_qwen_low768_success_capture_smoke.json": "3d3b8ba0a3b6b6d6a8cede82bef4d9e7e003bb711eaeb33381db50d3aed1a6d2",
+    "results/reviews/local_qwen_low768_source_smoke.json": "b7c162acd12028404d6e7eca21dfdebae6ea91a407e78c535e257660c16a56f5",
+    "results/reviews/probe_low_backend_capture_offline.py": "96fc59119ef272ba3218fa12d5a2912935c18d714f4249820545defe64c3d50d",
+    "results/reviews/probe_local_judge_http900.py": "83efe18b9020a0a9f6875caf82b47d310614d9673ef4464fd0b4bd3f1da9ec74",
+    "results/reviews/local_qwen_low768_source_review.json": "7d7f1e56e9c74472c69d6fa8420cc54136365c317f847ae4150661254688ed5c",
+    "results/reviews/local_judge_compute_budget_correction.json": "ad12b42fc04a29ce5d3bf79b51d640ff888989cc76c717edb035233edad9d39a"
+  },
+  "activity": {
+    "service_preparation_render_inference": false,
+    "HTTP_models_GPU_downloads": false,
+    "production_rows": false,
+    "source_edits": false
+  }
+}

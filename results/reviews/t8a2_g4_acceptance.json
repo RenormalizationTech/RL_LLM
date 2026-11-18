@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "decision": "accepted G4 only",
+  "scope": "Offline complete original-slot reward barrier with reference-free G1/G2 mock routing. No live judge, calibration, private fixture or trainer acceptance.",
+  "handoff_sha256": "8c605ee03af675da8f1e58ad3b08228ba597c96a8b214a13a09ecb6c938e7d48",
+  "wheel_sha256": "d0dfa73840b31f8234acee20011606603fd8d936751d9ba469041f8f1d81fd44",
+  "tests": "527 selected tests,90 new G4;117 isolated-wheel checks;9 independent installed PM cases",
+  "source_wheel_installed_modules": 53,
+  "evidence_sha256": {
+    "results/reviews/t8a2_g4_science_acceptance.json": "9e9188e2a79c833297f4f478cfc21323623baee70ca18f7e1d8a00ca8a64a872",
+    "results/reviews/t8a2_g4_pm_audit.json": "d764f238aa82b613da21b04d6f736b8fa3335b354daca4b9b879fd150fc56d23",
+    "results/reviews/t8a2_g4_pm_pin_audit.json": "38a650ec7cbddb247dd027db14573a78f7df85648c6a7ef66cf8c28cbf0ce9ea",
+    "artifacts/t8a2/g4/handoff.json": "8c605ee03af675da8f1e58ad3b08228ba597c96a8b214a13a09ecb6c938e7d48"
+  },
+  "full_T8_accepted": false,
+  "frozen": "53modules, prior tests, wheel/snapshot/.venv-t8a2-g4-core immutable; separate modules/environment for new work.",
+  "remaining": [
+    "S1 private fixture software",
+    "Qualified local judge and untouched calibration",
+    "Live transport envelope codec",
+    "Trainer/checkpoint integration"
+  ],
+  "blockers": []
+}

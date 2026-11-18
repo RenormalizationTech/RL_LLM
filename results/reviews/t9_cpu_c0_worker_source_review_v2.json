@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-18T05:27:25.577027+00:00",
+  "decision": "V2 bitwise finding closed; two artifact-integrity findings still block source clearance before original native execution",
+  "reviewed_source_sha256": {
+    "results/reviews/probe_t9_cpu_native_layouts_v2.py": "9931a56d2ac5b0e991b5ff9c35a4f8e741fa0447562c40a5c3b1f03fdfd717ec",
+    "results/reviews/run_t9_cpu_native_layouts_v2.py": "62ac963ec631eed8d5ed8afad3fdd69d30227a7a5a38a09bc09504e03ee3e3d9"
+  },
+  "reviewed_source_snapshot": "artifacts/t9-cpu-recovery/c0-worker-source-v2",
+  "prior_review": {
+    "path": "results/reviews/t9_cpu_c0_worker_source_review.json",
+    "sha256": "0f451752eac1ab7e2f5a48d8b3ac4d8ecbba762348acb2f0ab187956a1e104a5",
+    "original_source_unchanged": true
+  },
+  "closed_findings": [
+    {
+      "ids": [
+        "C0-W3",
+        "C0-PM-P1"
+      ],
+      "basis": "Reviewed same_bits: explicit CPU guard, exact dtype+shape, detached contiguous flattened uint8 views before torch.equal. Scalar-safe flatten occurs before dtype view. Frozen params, adapter change and native roundtrip now use it. This resolves numeric-equality versus bitwise source gap; no native test executed."
+    }
+  ],
+  "findings": [
+    {
+      "id": "C0-W1",
+      "severity": "medium",
+      "source": "results/reviews/probe_t9_cpu_native_layouts_v2.py",
+      "lines": [
+        67,
+        68,
+        414,
+        418,
+        426
+      ],
+      "finding": "Preflight rejection can modify an output directory not created by this invocation. If OUTPUT already exists and has no failure.json, the freshness assertion raises, but the module-level exception handler sees OUTPUT.is_dir() and calls save(failure.json). It appends a new artifact to a prior completed/partial original, with WRITTEN reset0.",
+      "basis": "Static control-flow reproduction only; no script function or native code executed.",
+      "correction": "Track explicit output_created_by_this_child/ownership, set only AFTER this invocation successfully mkdir(exist_ok=False). Write child failure evidence only when that ownership flag is true; preflight failures before ownership leave existing OUTPUT byte-for-byte/file-set unchanged and are recorded by supervisor. Do not loosen freshness or one-attempt rules.",
+      "regression": "Harmless stub/std-source test: preexisting output with sentinel/report but no failure.json; fail preflight and require no directory/content change. Fresh owned-output failure must still retain failure/partial evidence.",
+      "v2_status": "unresolved; v2diff changes only bitwise helper/comparisons, not this path"
+    },
+    {
+      "id": "C0-W2",
+      "severity": "medium",
+      "source": "results/reviews/probe_t9_cpu_native_layouts_v2.py",
+      "lines": [
+        259,
+        271,
+        290,
+        301,
+        313,
+        319,
+        347,
+        386,
+        417,
+        426
+      ],
+      "finding": "Unexpected native keysets are asserted before they enter persistent failure evidence. native_keys is appended only AFTER normalization, tensor writes and S1b validation, and written only in final successful report. A failing group/scheduler/moment keyset assertion retains only a generic assertion traceback/partial file names; the observed keyset that caused the single-original interoperability failure is lost.",
+      "correction": "Before each native shape/keyset check or normalization, snapshot bounded primitive diagnostics: capture step, expected/observed group/scheduler and per-parameter moment keysets, parameter identities/names and relevant dtype/device/shape metadata. Persist them before risky checks or include a maintained bounded diagnostic_context in the owned-output failure record. Do not serialize arbitrary native objects, coerce/strip fields, rerun, or adapt parsers.",
+      "regression": "Harmless mock/stub capture paths with extra/missing group, scheduler and moment keys must halt and retain exact observed keysets in bounded immutable failure evidence. Keep overall16MiB bound.",
+      "v2_status": "unresolved; v2diff changes only bitwise helper/comparisons, not this path"
+    }
+  ],
+  "candidate_record_review": {
+    "path": "artifacts/t9-cpu-recovery/c0-execution-candidate-v1.json",
+    "sha256": "69b7a3f7cb892bc8b1d76cfd37322df1b06de3051b4dfeac4acbf827a4aa52e7",
+    "decision": "pending NOT execution approval",
+    "input_pins_verified": 20,
+    "all_match": true,
+    "source_pins": "Candidate v1 intentionally pins ORIGINAL scripts; actual execution approval must pin final corrected source pair, not original/v2 if further fixed.",
+    "required_followup": "Final execution inputs must directly include accepted S1b science report results/reviews/t9_cpu_s1b_state_science_review.json as required by C0source gate; candidate v1 has PM acceptance and exact state.py/test pins, but omits direct science-report file verification. Its expected hash is already pinned transitively in S1bacceptance. This is a future approval-record correction, not a native runtime result.",
+    "assertion_assumption": "All current budget/gate guards use assert; final invocation must ensure normal nonoptimized Python (__debug__ true, no inherited PYTHONOPTIMIZE), or source must enforce that explicitly. No approval is inferred from a pending candidate."
+  },
+  "supervisor_evidence_review": {
+    "test": "tests/test_t9_cpu_c0_supervision.py",
+    "test_sha256": "5e8da71c4b09ed6fa456dc51c964677c0c9d713d8bf7d4dd1e2e7aed3b495cdd",
+    "log": "artifacts/t9-cpu-recovery/c0-supervision-pytest-v1.txt",
+    "log_sha256": "566b533769efda184c621fadcbb3499a3de7b732897627c27b430e8565082bbb",
+    "recorded_result": "4passed in0.14s (read existing log only)",
+    "coverage": "Original supervisor clean/repeat refusal, exit7,32KiBlog kill/reap and simulated elapsed-deadline kill/reap. V2 supervisor differs only child path, so control-flow source reasoning carries over. These tests do NOT exercise probe preflight failure into preexisting output or native-keyset diagnostic capture, hence do not close C0-W1/W2."
+  },
+  "other_source_conditions": "Prior actual5runtime/Qwen2source hashes and55distribution metadata checks remain valid; source v2diff does not alter config,seeds,3CEsteps,CPU/offline/no-network guards, normalization/staticparser use,180s supervisor deadline or16MiB/log bounds. No further full-runtime-source search performed.",
+  "activity": {
+    "review_only": true,
+    "source_edits": false,
+    "new_tests_run": 0,
+    "native_imports": 0,
+    "probe_supervisor_execution": 0,
+    "native_model_GPU_network_production": 0
+  }
+}

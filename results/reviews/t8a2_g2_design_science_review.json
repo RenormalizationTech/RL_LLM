@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "decision": "G2_scientific_design_gate_clear",
+  "unresolved_blockers": [],
+  "design_version": "t8a2-g2-cache-proposal-v1",
+  "design_sha256": "3a6cece1cccce1d2543d9f071a51a64f183310a7c5268142900d37736dc26823",
+  "scope": "Single-request training cache, durable attempts/budgets, mocks and recovery only. G3 fresh calibration observations, G4 complete update vector and actual trainer/live transport remain unaccepted.",
+  "pins": {
+    "artifacts/t8a2/g2/design.json": "3a6cece1cccce1d2543d9f071a51a64f183310a7c5268142900d37736dc26823",
+    "artifacts/t8a2/design.json": "5259af561e5d5faea3d7ebd71ff08b5a12ead09889aba6697b795b77d87ab0b1",
+    "results/reviews/t8a2_g1_acceptance.json": "3d60d6e689b554a22592a0ca3a9974f76a02e539a525e68dcdc158ad59d532f2",
+    "results/reviews/t8a2_g1_science_acceptance.json": "76c722200d4a39bb4d97695c4de854752dbaaecbf9ad06114ad8598d312e823d",
+    "artifacts/t8a2/g1/handoff.json": "ca877dcdbf9125435b9d091fc6b85e80a01cdc2d33a92824054864a46195b818",
+    "results/reviews/t8a2_g1_pm_audit.json": "fde5c1d9e8380f8e64dc579bdfc1637a8bfe4810ec0dfbfa1f75ffa6f81c89be"
+  },
+  "checks": {
+    "atomic_reservation": "Prior-intent uncertainty/policy eligibility, per-resolution and separate parent submission charges, ambiguity allowance, fence/token/attempt/deadline/intent reserved in one BEGIN IMMEDIATE. Shared fingerprint arbitration examines prior unresolved intents across parents, so a new run/parent cannot bypass stop policy.",
+    "uncertainty": "Crash, missing dispatch, lease expiry or client cancellation do not prove nonexecution. Default stop sends nothing. recover issues no permit. Explicit bounded_duplicate requires both root and claimant opt-in and persistent caps.",
+    "no_idempotency_claim": "RetryPolicy excludes idempotent_replay because frozen G1 reliable_idempotency is false. Reject before submission; no guarantee inferred from request/provider IDs.",
+    "deadlines_and_fencing": "Stored now<attempt deadline<lease expiry; single-use live process permit, immediate pre-send check, matching active fence/token/attempt at commit, local timing and strict attempt+lease deadlines. No lease extension or old permit reconstruction.",
+    "validated_outcome_only": "No public success(ticks/ScoreValidation) entry. Private commit internally validates original packet, G1 executed/direct-score-v1/raw-content/identity/finish/Decimal proof. Late, malformed or stale returns remain append-only evidence without cache success or closing a new claimant.",
+    "write_lock_boundary": "Fresh G1 format/request/score validation, workers, transport and callbacks outside SQLite writer. Inside transaction only bounded immutable byte/hash/association, clock, fence and budget checks plus SQL writes.",
+    "store": "WAL/FULL/FK effective verification, STRICT schema, immutable facts/triggers, sole mutable fenced claim head, append-only charges, bounded busy timeout and rollback. Supported write/replay consistency checks supplement DDL; no arbitrary hostile DB replacement protection claimed.",
+    "cache_only": "No transport, claims, attempts, registration, reservations, recovery or access-time writes; missing file miss without creation. Stored success proof and per-call original binding revalidated, with completion/slot identity separate from reusable content fingerprint.",
+    "recovery_and_budget": "Committed reservation remains charged without refunds through crash/uncertainty. Duplicate slots share parent/request resolution budget; different requests compete for separate parent total. Existing committed success resumes with zero calls; no bare caller ticks."
+  },
+  "implementation_acceptance_obligations": [
+    "Instrument fresh G1 validator and scorer/worker/transport to assert no SQLite write transaction is active; slow validation must not hold writer lock. Validate packet outside transaction, compare immutable bytes/digests inside.",
+    "Race two connections AND fresh processes for last per-request and last parent-budget units; at most one durable permit/charge/send. Rollback fault at every reservation write must leave complete old/new state.",
+    "Default expired/unknown old intent blocks across restart/new run/new parent; idempotent_replay rejected before call. Explicit bounded_duplicate fixture retains all root/descendant ambiguous charges and cannot reset caps by branching or new parents.",
+    "Reject direct/replayed/rehashed raw/content or execution contradictions and bare ticks injection. Preserve malformed returned raw evidence even if fresh format/request revalidation fails or becomes unavailable.",
+    "Late receive/local commit after attempt deadline but before lease expiry cannot win; stale A cannot close B. Retain all delivered raw/usage with correct complete/prefix hash scope.",
+    "Cache-only hit/miss/inflight must have zero application writes/claims/calls and no missing-file creation. Corrupt proof fails closed; committed success after caller crash is reused.",
+    "Verify WAL/FULL/FK per connection, bounded busy/operation deadlines, immutable UPDATE/DELETE and claim-reset rejection. Do not use INSERT OR REPLACE on immutable facts.",
+    "G1 six modules/tests/wheel/environments and earlier accepted baselines remain hash-identical; no production views/generators/network/models/GPU in tests."
+  ],
+  "nonblocking_housekeeping": [
+    {
+      "issue": "Design status still says G1 scientific acceptance pending.",
+      "correction": "Refresh status and pin actual G1 PM/science acceptance records in the implementation approval/input freeze; both now exist and were verified for this review."
+    }
+  ],
+  "next_gate": "PM may record G2 implementation approval within existing authorization; design clearance is not storage-code acceptance. Concrete G2 source/tests/wheel/recovery evidence require review before later gates.",
+  "activity": {
+    "sqlite_created_or_executed": false,
+    "production_views_opened": false,
+    "model_or_network_or_GPU_calls": false,
+    "new_physics_groups": 0,
+    "worker_source_edited": false
+  }
+}

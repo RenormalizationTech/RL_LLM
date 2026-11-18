@@ -1,0 +1,36 @@
+{
+  "PM_review": {
+    "path": "results/reviews/t9_cpu_t1b_api_lifecycle_PM_review_v1.json",
+    "sha256": "51e806b668129c7206102887034aa45acff798877af8c39a7f27b0c8abf9ed36"
+  },
+  "checks": {
+    "V1_unchanged": true,
+    "all_other_vectors_unchanged": true,
+    "argument_shape_remaining": false,
+    "controls": 10,
+    "negative_vectors": 57,
+    "valid_json": true
+  },
+  "dependent_vector_note": "Actual frozen V1 C20 referenced argument_shape. Contrary to PM note that no vector depended on it, this single dependent vector was necessarily aligned with normal pre-entry TypeError. Its zero-call/no-authority expectations and other fields are unchanged.",
+  "exact_changed_fields": [
+    "api.argument_errors",
+    "contract_error_codes.ControllerContractError (remove argument_shape)",
+    "negative_vectors[C20].action_or_mutation",
+    "negative_vectors[C20].expected.exception_type (TypeError)",
+    "negative_vectors[C20].expected.code (null)"
+  ],
+  "implementation_or_runtime_calls": 0,
+  "predecessor": {
+    "path": "results/reviews/t9_cpu_t1b_api_lifecycle_negative_vectors_proposal_v1.json",
+    "sha256": "5e0b0b9106af96934b6edf954ce848fd29b4ab640baf7cc64cd09c628f5f0136"
+  },
+  "proposal": {
+    "bytes": 65485,
+    "path": "results/reviews/t9_cpu_t1b_api_lifecycle_negative_vectors_proposal_v2.json",
+    "sha256": "fd7d1ba2e6f946cb3b6a4c21c68021f6d7f1876301d6b46c9632189e5f417e55"
+  },
+  "schema_version": 1,
+  "source_grant": false,
+  "status": "frozen_design_only_pending_science_source_gate",
+  "unchanged": "All other proposal fields,56other negative vectors,10controls and lifecycle choices; V1 preserved byte-for-byte."
+}

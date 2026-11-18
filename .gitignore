@@ -1,0 +1,15 @@
+.venv*/
+__pycache__/
+*.py[cod]
+*.egg-info/
+/build/
+/dist/
+/artifacts/
+/.hf/
+.pytest_cache/
+.hypothesis/
+.mypy_cache/
+.ruff_cache/
+.env
+.env.*
+

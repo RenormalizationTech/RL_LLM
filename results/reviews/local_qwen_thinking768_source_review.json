@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "decision": "blocked_source_gate_fix_missing_strict_JSON_hook_before_preparation_render",
+  "scope": "Source-only review; no preparation, service, native render or inference executed. Separate native/runtime gate remains required even after correction.",
+  "blockers": [
+    {
+      "id": "Q768-S1",
+      "severity": "high",
+      "source": "results/reviews/probe_local_qwen_thinking768.py",
+      "source_sha256": "570b6babaca2f67768724ea920f64dc53955751e3763956b0781ad39bf75818b",
+      "line": 356,
+      "helper": "results/reviews/probe_local_judge_http900.py",
+      "helper_sha256": "84267e09c5d74bcc9cae4c744e173803bb8b437ff99731c077ba63f0f27c880b",
+      "finding": "Runner passes object_pairs_hook=h.unique, but new extracted helper does not define unique. Every otherwise usable final raises AttributeError inside the score try/except and is incorrectly recorded unavailable. All three original observations would be spent without a parsed score.",
+      "reproduction": "Extracted helper has no unique attribute; runner h.unique raises AttributeError before json.loads, caught as unavailable for every complete response.",
+      "correction": "Include the unchanged duplicate-key-rejecting unique function from the pinned original helper (or a reviewed local equivalent), refresh helper/runner/protocol pins before any campaign preparation, and run a pure offline parser smoke covering a valid score plus duplicate/escaped-duplicate keys. Do not issue model calls to test this."
+    }
+  ],
+  "verified_without_blockers": [
+    "All30 protocol source pins match current bytes.",
+    "All six extracted helper functions have identical AST to original pinned helper after changing integer900 back to600; missing unique is an extraction omission, not a changed HTTP algorithm.",
+    "Constructed public request mappings match each M1 Qwen request exactly after only num_predict512->768; expected labels and prior outputs never enter request construction.",
+    "Absolute900s SIGALRM covers connect/headers/body and is capped by persisted3000s whole deadline. Same boot/anchor reused with no reset. HTTP200/completeness/65536-byte bound and exclusive attempt/raw/outcome paths retained.",
+    "New namespace; three renders/six tokenizes/three administrative controls/three original inferences, no retry path. Exact M1 native open-thinking prompt equality and max(token counts)+768+128<=4096 checked before inference.",
+    "Strict final-only Decimal five-anchor scoring; stop-length stays unavailable; thinking retained only as output evidence. CPU-only loopback ownership/resource checks inherited; actual runtime assertions still require fresh evidence."
+  ],
+  "pins": {
+    "results/reviews/probe_local_qwen_thinking768.py": "570b6babaca2f67768724ea920f64dc53955751e3763956b0781ad39bf75818b",
+    "results/reviews/probe_local_judge_http900.py": "84267e09c5d74bcc9cae4c744e173803bb8b437ff99731c077ba63f0f27c880b",
+    "results/reviews/local_qwen_thinking768_protocol.json": "b7191069c99fc970862952a1705dab6b5c00943c67c89d6e9ca03faad5593603",
+    "results/reviews/probe_local_judge.py": "76bd1431fbae7f4c5935d54da1e920ed677aa960e7911b3a7db76ee3aba5cbbb",
+    "results/reviews/local_qwen_no_thinking_science_review.json": "6172bc708672c751ae20c4edd8ef4e1072b1e5be47a174b20ed0d7e4f9543b20"
+  },
+  "activity": {
+    "HTTP_or_model_calls": false,
+    "service_start": false,
+    "GPU": false,
+    "production_rows": false,
+    "worker_or_probe_source_edits": false,
+    "pure_offline_helper_namespace_check": true
+  }
+}

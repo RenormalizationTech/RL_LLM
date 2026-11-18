@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "decision": "clear_corrected_S1_source_candidate_for_final_freeze_no_remaining_P1_P2_blockers",
+  "blockers": [],
+  "candidate_sha256": "7a50ddf8ee4229685f458ed4feb2e020b79fbfd4d4eb2e912400d2e22c230132",
+  "source_sha256": {
+    "src/cmt_rl/private_rubric_contracts.py": "6844b2f49460c71bb1865c6965e5f5830d978efb3a0a0ccb225609be3dfdaabc",
+    "src/cmt_rl/private_truth_worker.py": "98381d4e03cb1879c9d91f93f22a0636ea0681ec8370f4788061661f49698376",
+    "src/cmt_rl/_private_truth_worker_entry.py": "ed10aae4433df0ea71a5cdb99488824d984c71be3d78afba7830be7f52b6038b",
+    "src/cmt_rl/private_rubric.py": "6bf8324235e60715d0848fd33e4c9bbab49b7b16f02f7b8c56f8468f36e3e4e3",
+    "src/cmt_rl/private_fixture_transforms.py": "be6d2ec519651db277e93889eeff8850f55a4225bd8e4cb4f14ba48108570469"
+  },
+  "wheel_sha256": "ccd70acd2d9df9cb7a5873bac85affaf68e60d23907c648a557f92c15afb4fed",
+  "source_snapshot_wheel_installed_modules_matched": 58,
+  "typing_markers": 2,
+  "accepted_G4_modules_unchanged": 53,
+  "residual_probe_review": {
+    "path": "results/reviews/judge_fixture_s1_p2_closure_science_review.json",
+    "sha256": "0ff05352d084566336a4241b05c42dffde5869b274468ae2842d526038b477ff"
+  },
+  "final_PM_installed_audit": {
+    "path": "results/reviews/judge_fixture_s1_pm_final_audit.json",
+    "sha256": "ab45b445ad6fd023a03a6cef33631c3e6058dc4d0ce20d604b8d45f1ef27a03f",
+    "script_sha256": "d2eebf3b5089a9a6d0343a8345af342cd1b8c5e1c13e21c4d5a029d74960abda",
+    "status": "passed",
+    "certified_anchors": 7,
+    "literal_cases": 25,
+    "transforms": 167,
+    "infeasible_slots": 15
+  },
+  "candidate_metadata_note": "167 of168 candidate declared hashes still match; handoff-status.json alone changed from candidate status to final-freeze status after the candidate audit. All source/test/wheel evidence unaffected. Final formal handoff must pin the current status bytes; no product defect or behavior rerun required.",
+  "scope": "Residual-P2 and candidate source gate only; final handoff acceptance remains separate. Original negative reviews/reproductions preserved.",
+  "activity": {
+    "production_rows": false,
+    "new_physics_groups": 0,
+    "models_HTTP_GPU": false,
+    "worker_source_edits": false
+  }
+}

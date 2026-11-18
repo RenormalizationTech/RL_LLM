@@ -1,0 +1,8 @@
+{
+  "matching_pinned_environment_format_workers_now": [],
+  "original_tracked_identities_still_present": [],
+  "read_only": true,
+  "schema_version": 1,
+  "scope": "Read-only postcleanup check, not a guarantee for escaped/unobserved processes.",
+  "signals_sent": 0
+}

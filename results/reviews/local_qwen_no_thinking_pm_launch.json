@@ -1,0 +1,6 @@
+{
+  "decision": "authorize exactly3 original CPU inference calls after scientific source/runtime clearance",
+  "runtime_review_sha256": "ac370886160c744b1132bc1fb0b27160eee4186bef299270dd0ee49deea0bd80",
+  "budget": "Original persisted2100s deadline; no reset or retry; remaining controls2/3 only",
+  "GPU_use": false
+}

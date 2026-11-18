@@ -1,0 +1,29 @@
+{
+  "aggregate_bytes": 56086,
+  "external_source_pin_cases": 5,
+  "files": {
+    "manifest.json": {
+      "bytes": 45233,
+      "sha256": "8e4e494a645b269306bbcbcffca748aec0aa2728b9a706a8663fe54a569bf093"
+    },
+    "prepare_reference.py": {
+      "bytes": 10226,
+      "sha256": "a937d1a3b840e28d46cbd209599022efd49a3a82f22973ce2c2e5d93d8b0697d"
+    },
+    "raw/2bc7ebef1b88200c17ef2d5c15be9b4e28daa9d8dea3256fd69355279d65b681.bin": {
+      "bytes": 339,
+      "sha256": "2bc7ebef1b88200c17ef2d5c15be9b4e28daa9d8dea3256fd69355279d65b681"
+    },
+    "raw/ff191e3da5fbe1036232e448e87b3573d3ab8067c26a030daa7aff516880c0e7.bin": {
+      "bytes": 288,
+      "sha256": "ff191e3da5fbe1036232e448e87b3573d3ab8067c26a030daa7aff516880c0e7"
+    }
+  },
+  "independent_PM_review_required": true,
+  "mock_result_cases": 8,
+  "proposal_sha256": "ccd80be14f30f3e728aadbf8142fe11d37c694a9b1ba7fc79530e4b8f96b6818",
+  "root": "artifacts/judge-fixtures/s2d/engineering-failure-vectors-v1",
+  "schema_version": 1,
+  "source_gate": false,
+  "status": "proposed_literal_mock_expectations_for_independent_PM_review_no_execution"
+}

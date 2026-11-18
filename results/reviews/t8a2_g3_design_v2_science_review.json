@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "decision": "G3_v2_scientific_design_gate_clear",
+  "unresolved_blockers": [],
+  "design_version": "t8a2-g3-fresh-observations-proposal-v2",
+  "design_sha256": "90f5ae82b2f56c318955f3bb1c21b4d1ea79347202eeca114af3cd488749de09",
+  "resolved_findings": {
+    "G3-D1": "Resolved at design level. Typed plan-level clock/integrity stops permit NULL attempt without creating claims/intents/charges. Attempt-bound uncertain stops require exact existing same-plan attempt through strict union and composite FK, backed by new UNIQUE(attempt_id,plan_digest). Stop occurrence evidence/hash/clock retained; halt commits without raising it away, persists across healthy-clock reopen, and cache-only never writes it."
+  },
+  "preserved_previous_review": {
+    "path": "results/reviews/t8a2_g3_design_science_review.json",
+    "sha256": "28119c67f0f782e11012e4439277cfc72486655c2649cc9dcc26e859ad78f174",
+    "design_v1_path": "artifacts/t8a2/g3/design-v1.json",
+    "design_v1_sha256": "2de009e8052860f6205141047ea40ab2b9d77bda2395cd0649a2349ea98720e9"
+  },
+  "checked_principles": [
+    "Sequential fixed plan order; one attempt/charge/dispatch per scheduled observation with atomic plan cap and intent/fence/token/deadline reservation. No retries, replacement, lease renewal or reconstructible send permits.",
+    "Immutable pinned plan-key/full schedule/input/policy identity; distinct observation IDs for identical request fingerprints. No G2 training cache reads/writes/coalescing.",
+    "Unknown intent produces immutable unavailable terminal plus latched plan stop atomically; lease expiry is not nonexecution. No v1 stop-clear/reconciliation authority.",
+    "Late outcomes append exact evidence without terminal replacement or stop clearing. Known complete malformed response can remain unavailable without falsely declaring unknown execution.",
+    "Full executed/G1/direct-score/Decimal/identity/deadline/complete bounded envelope validated outside writes; raw capture before revalidation,262144/262145 and65536 diagnostics included. No bare ticks acceptance API.",
+    "Read-only global cache-only overrides execute and forbids registration/recovery/claims/attempts/stops/calls or missing-file creation. Completed reuse is historical, not a new measurement.",
+    "New D1 tests cover pre-attempt clock/integrity stop with0 attempts/charges/claims/calls, restart persistence, wrong/missing/foreign attempt binding, exact idempotent occurrence, immutable stops, rollback and cache-only no writes.",
+    "Separate exact-DDL observation DB preserves frozen G2 schema/environments. No cross-DB atomicity or full G4 vector guarantee implied."
+  ],
+  "input_pins": {
+    "artifacts/t8a2/design.json": "5259af561e5d5faea3d7ebd71ff08b5a12ead09889aba6697b795b77d87ab0b1",
+    "artifacts/t8a2/g2/design.json": "3a6cece1cccce1d2543d9f071a51a64f183310a7c5268142900d37736dc26823",
+    "artifacts/t8a2/g2/handoff.json": "aee81b05e892c2d44c2bd68c7579fc31a3ffc87a845b275191a39ab001d863d8",
+    "results/reviews/t8a2_g2_implementation_approval.json": "66a68b84be6e8118d682066795851434af5c62a4358e8588878114ba0e9148c9",
+    "results/reviews/t8a2_g2_pm_audit.json": "8bcd8a5d121567e99ba8d855d09b562e93fd91d09fef60c0f99041bda5afec0c",
+    "artifacts/t8a2/g1/handoff.json": "ca877dcdbf9125435b9d091fc6b85e80a01cdc2d33a92824054864a46195b818",
+    "results/reviews/t8a2_g1_acceptance.json": "3d60d6e689b554a22592a0ca3a9974f76a02e539a525e68dcdc158ad59d532f2",
+    "results/reviews/t8a2_g3_design_science_review.json": "28119c67f0f782e11012e4439277cfc72486655c2649cc9dcc26e859ad78f174",
+    "results/reviews/t8a2_g2_acceptance.json": "4fde0f34e3456e19d7c63ff4e2eae77b07f9156eeb0ed3d0f45d7cd316d823f2",
+    "results/reviews/t8a2_g2_science_acceptance.json": "91d0de4a594c6616dcde371d21280c25890a68f0dc0b9812ac8fbaf154631017",
+    "artifacts/t8a2/g3/design-v1.json": "2de009e8052860f6205141047ea40ab2b9d77bda2395cd0649a2349ea98720e9"
+  },
+  "scope": "Design clearance only. PM may record G3 CPU implementation gate within existing authorization; source/tests/wheel/storage recovery still require later acceptance. No live inference, ML-role eligibility/fixture builder, G4 or trainer acceptance.",
+  "activity": {
+    "SQLite_or_tests_or_source_implementation": false,
+    "inference_or_network_or_GPU_calls": false,
+    "production_rows_opened": false,
+    "new_physics_groups": 0,
+    "worker_files_or_prior_reviews_edited": false
+  }
+}

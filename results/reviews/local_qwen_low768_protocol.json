@@ -1,0 +1,268 @@
+{
+  "schema_version": 1,
+  "protocol": "cmt-local-qwen-low768-v1",
+  "status": "PROSPECTIVE SOURCE ONLY; no service/preparation/render/inference authorized by this file",
+  "scope": "One future low-effort condition relative completed medium-equivalent thinking768, same weights/publicmessages/schema/scoring/options. Software feasibility only; no calibration/training qualification.",
+  "source_pins": {
+    "artifacts/local-judge/qwen38-provenance.json": "e724aa9c7f02757b6e5249c18304a3bc15f2cddc94ce98e6bfaf54a88e41c536",
+    "artifacts/local-judge/qwen38-current-official-manifest.json": "25b843619e944cd0ae6069f94ff4e5e26a16e109ccbc0a66a0f05979ed70098e",
+    "artifacts/local-judge/qwen38-metadata.json": "10f4b39c12ab325c45ba90b1313e5af972c3d835c9d0c76304bed51ba0d26263",
+    "artifacts/local-judge/official-metadata/sha256-448d29437397713495b408d51b4ccbc5ba95240a7583643efb2304921950b111": "448d29437397713495b408d51b4ccbc5ba95240a7583643efb2304921950b111",
+    "artifacts/local-judge/isolated-store.json": "0ab9d3a1b969421da4aec8e38149ef84d9a21932c08138c9c11b44100475b35b",
+    "artifacts/local-judge/version-discovery.json": "6b3415559eb45aa947e218e3dc3c0c064c83b0768aa1d7d3aa9b1699b8d3ae60",
+    "artifacts/local-judge/cpu-feasibility-v1/execution-pins.json": "57b7943b04377db0b35131c95a95dfafbd0d284c8b5abd3e939a5f6f165feeed",
+    "results/reviews/local_judge_feasibility_protocol.json": "889ed55b64d2bd7f68c74f0cda1d101d4d5f37e1216fa323e3f8581098174b27",
+    "results/reviews/local_judge_feasibility_science_review.json": "669b7477842a7a2def6f74dffa6736da9c3670a370b7479100416708418d66a2",
+    "artifacts/local-judge/cpu-feasibility-v2-thinking/USER_PAUSED.json": "5e1ecd485509527502345ac90e8ee418ede131b6326eeb6811ef615ac068b527",
+    "artifacts/local-judge/ollama-source/api_types.go": "2f38141506af42d3ece12a89517ace40077e6327b034128ef7d0ee054ab83d3e",
+    "artifacts/local-judge/ollama-source/llm_llama_server.go": "2ab9b14c525ef31bdd8ada548326330b3cba096c8ccda863a895bc836cf117f9",
+    "artifacts/local-judge/ollama-source/server_routes.go": "fe40523b0a35b03c12bb8d530d3478e9d08a32e4723366ccaed0148ac8705e5a",
+    "artifacts/local-judge/cpu-feasibility-v1/request-1.json": "a7992dacae5e59445bf61cd860018284adb2821f93295b2d4361e8ef69e80881",
+    "artifacts/local-judge/cpu-feasibility-v1/request-2.json": "9d405c850b291583426758f5998c70a74dc14b17f09f17c3fc8892d6a9585b09",
+    "artifacts/local-judge/cpu-feasibility-v1/request-3.json": "cd74e5a785bc30486674d214bf04f39aa4ed120a550525cb2a30148c99ec03d5",
+    "results/reviews/probe_local_multi_judge.py": "669c71339d6cf057d1ef65a3144290e4a8a0b2784c2f9a66a8b3500db5b32f8d",
+    "results/reviews/local_multi_judge_m1_results.json": "0a057e7592eff4977f42f002133e71dd5796e3c2c950cd3ca3bdbbcf7bf1c7bf",
+    "results/reviews/local_multi_judge_m1_science_review.json": "73a463d11f03a99282f97fd0ad2f855eb62a715f1b7369b09f683963ce6bb6e5",
+    "results/reviews/local_multi_judge_next_cpu_proposal.json": "9cbfa5d255531a35b8fe61546183c15569eb95d2616f407545b1b038ff3008d4",
+    "artifacts/local-judge/multi-m1-v1/service-closed.json": "79dbd642fd7ef5bfc0909f99d66ee50870344c0a79e35ede77d26dd254e198c0",
+    "artifacts/local-judge/multi-m1-v1/rendered-qwen-1.txt": "937ae95501ed545db02c543fd6d5003fdd858d12eb21ff05b2420ce329efd17f",
+    "artifacts/local-judge/multi-m1-v1/rendered-qwen-2.txt": "e25469be22a1c5ff44b691c46d333b6a0101177d08462db82ee952fdfc3b1b24",
+    "artifacts/local-judge/multi-m1-v1/rendered-qwen-3.txt": "4d4c9fd379627884759c8b8737ba16a45b5c767368e468e41f656f481d5f2ef0",
+    "results/reviews/probe_local_qwen_no_thinking.py": "050d7443ec3b983304c218b2b9b5d8866dfc4a9f185f47e92e01db0cfd4cc530",
+    "results/reviews/probe_local_judge_http900.py": "83efe18b9020a0a9f6875caf82b47d310614d9673ef4464fd0b4bd3f1da9ec74",
+    "results/reviews/probe_local_qwen_thinking768.py": "f3c56435c62fa2f2549288ef4dbc43f0d8f7ddc329f214e4eaa7d546d716b403",
+    "results/reviews/local_qwen_no_thinking_results.json": "7459408922fe69e439187e12ecaebcc3ddb34cbf06eeb94f92fd90394f5d48c0",
+    "artifacts/local-judge/m1-followup-qwen-no-thinking-v1/service-closed.json": "152c7d6482ee969b053ece10b37a8acf317ae8129a22e8d1ef1ead6b1bb80267",
+    "results/reviews/local_qwen_no_thinking_science_review.json": "6172bc708672c751ae20c4edd8ef4e1072b1e5be47a174b20ed0d7e4f9543b20",
+    "results/reviews/local_qwen_thinking768_parser_smoke.json": "a86893ae5b7e66b08abc6adce1eda54632f0cc5d8c2953b3d55e585d950e097a",
+    "results/reviews/local_qwen_thinking768_source_review.json": "a077acf5aa51db6886d6ef5d8e9bd56b08b423019a5a2100080ace99fdbe5853",
+    "results/reviews/probe_local_qwen_low768.py": "3b05ce00b85be94192f94d929b78fd14be287091287d9144e34d015de8f0c3b3",
+    "results/reviews/local_judge_compute_budget_correction.json": "ad12b42fc04a29ce5d3bf79b51d640ff888989cc76c717edb035233edad9d39a",
+    "results/reviews/local_judge_reasoning_control_science_review.json": "cdc6ca8cd7289fa68b25eda392bbe17c3da3f1bf5f26612bffae0edb6219ac90",
+    "results/reviews/local_qwen_thinking768_evidence_acceptance.json": "4d9c0cca06c6fcd31167be11e69156399fc0e5abbfefe9912fe31e67dc10dea1",
+    "artifacts/local-judge/ollama-source/model_renderers_qwen35.go": "a37c9ccf217c01e2558dce439198e9446e163e7f7a18e48e4848f6a6e2e35b23",
+    "artifacts/local-judge/qwen-thinking-768-v1/service-closed.json": "9d9330251a643d24644a31fff3b991a6625118090a8e330ae26e25f7d0be7fc1",
+    "results/reviews/local_qwen_low768_source_smoke.json": "b7c162acd12028404d6e7eca21dfdebae6ea91a407e78c535e257660c16a56f5",
+    "results/reviews/local_qwen_low768_source_review.json": "7d7f1e56e9c74472c69d6fa8420cc54136365c317f847ae4150661254688ed5c",
+    "results/reviews/probe_low_backend_capture_offline.py": "96fc59119ef272ba3218fa12d5a2912935c18d714f4249820545defe64c3d50d",
+    "results/reviews/local_qwen_low768_failure_capture_smoke.json": "5a8402e0a29425e62c7a01b09597114e4d67e4dc67b923106446c632579fb2c9",
+    "results/reviews/local_qwen_low768_success_capture_smoke.json": "3d3b8ba0a3b6b6d6a8cede82bef4d9e7e003bb711eaeb33381db50d3aed1a6d2"
+  },
+  "models_in_fixed_order": [
+    {
+      "member_id": "qwen",
+      "request_model": "qwen3.8:27b-q4_K_M",
+      "manifest_sha256": "25b843619e944cd0ae6069f94ff4e5e26a16e109ccbc0a66a0f05979ed70098e",
+      "installed_catalog_manifest_sha256_not_used": "22130167c4c20e20c7b71454612966ca8e8171e9b3cc8ab6ce8aa6cbfec79643",
+      "quantization": "Q4_K_M",
+      "store_manifest_path": "manifests/registry.ollama.ai/library/qwen3.8/27b-q4_K_M",
+      "provenance": "Use exact official standard manifest in project-owned store. Model/projector/license payload digest, size and media type match installed layers; from annotations differ. Config identical; use official92-byte params rather than installed params with extra draft_num_predict4. The two manifests are NOT byte-identical. No uncensored aliases.",
+      "official_config": {
+        "mediaType": "application/vnd.docker.container.image.v1+json",
+        "digest": "sha256:492b2922d38e553cabc2d319345644ed482874fbf5e5c9e4495cbf8e17b0cf5f",
+        "size": 215
+      },
+      "official_layers": [
+        {
+          "mediaType": "application/vnd.ollama.image.projector",
+          "digest": "sha256:ac3714bfdddeca31351f2752bf1a63f266f4df87c0b68c895e44945ca704448e",
+          "size": 931146016,
+          "from": "mmproj-qwen3.8-27b-bf16.gguf"
+        },
+        {
+          "mediaType": "application/vnd.ollama.image.model",
+          "digest": "sha256:f5f1dd8920d417aac2718b0bda3403da274301efdd6760b4f0f4b864ff2ad57d",
+          "size": 16810714464
+        },
+        {
+          "mediaType": "application/vnd.ollama.image.license",
+          "digest": "sha256:4c6a8e842ef0d8504549facfb03f1273a8d0022991519bc1888522cc1a5517d1",
+          "size": 11345
+        },
+        {
+          "mediaType": "application/vnd.ollama.image.params",
+          "digest": "sha256:448d29437397713495b408d51b4ccbc5ba95240a7583643efb2304921950b111",
+          "size": 92
+        }
+      ]
+    }
+  ],
+  "provenance_gate": {
+    "advisor_check": "Current provenance JSON pinned after explicit payload-comparison correction; official manifest SHA256 independently recomputed; three payload descriptors compared against installed metadata; official params blob SHA/size verified. No weight bytes loaded.",
+    "before_execution": "PM freezes exact project-store manifest/blob links, all full blob SHA verifications, native tokenizer/template/config/params identities and exact Ollama binary/backend/source hashes. Model display names are not identities. No downloads, global catalog modifications or silent metadata refresh during campaign.",
+    "draft_support": "Pinned api_types.go has DraftNumPredict/draft_num_predict; appendDraftArgs returns without draft arguments when value<=0. Explicit0 overrides inherited default4. Require actual owned runner command/runtime evidence of no speculative draft mode, model or backend. Fail before inference on unsupported/ignored option; never silently omit it."
+  },
+  "shared_request_settings": {
+    "decoding_policy": "No retries, sampling overrides, tools, fallback model, rubric changes or automatic repair. Freeze all remaining effective defaults before execution.",
+    "format": {
+      "additionalProperties": false,
+      "properties": {
+        "score": {
+          "enum": [
+            0,
+            0.25,
+            0.5,
+            0.75,
+            1
+          ],
+          "type": "number"
+        }
+      },
+      "required": [
+        "score"
+      ],
+      "type": "object"
+    },
+    "keep_alive": "10m",
+    "options": {
+      "frequency_penalty": 0,
+      "min_p": 0,
+      "num_batch": 512,
+      "num_ctx": 4096,
+      "num_gpu": 0,
+      "num_keep": 4,
+      "num_predict": 768,
+      "num_thread": 4,
+      "presence_penalty": 0,
+      "repeat_last_n": 64,
+      "repeat_penalty": 1,
+      "seed": 20261123,
+      "stop": [],
+      "temperature": 0,
+      "top_k": 64,
+      "top_p": 0.95,
+      "draft_num_predict": 0
+    },
+    "shift": false,
+    "stream": false,
+    "think": "low",
+    "truncate": false
+  },
+  "settings_rule": "Only request think:true->think:low changes relative completedthinking768. Same user/system messages, rubric, schema, modelmanifest/runtime, seed/temp/options/768NumPredict. Resource accounting corrected prospectively perRC-1: up2internalpasses, NumPredict768perpass, totalreported<=768 scoreadmission, conservative1536backend compute allowance. No public-theory addendum or sampling change.",
+  "cases": [
+    {
+      "index": 1,
+      "source_request_path": "artifacts/local-judge/cpu-feasibility-v1/request-1.json",
+      "messages_sha256": "df30768159e01aa02e5dcc02fd995183575e31bbbcdf278747dd1ac3024c7ea9",
+      "private_expected_score": 1,
+      "candidate_final_utf8": "{\"kind\":\"series\",\"coefficients\":[\"0\",\"1\",\"-1/2\"]}"
+    },
+    {
+      "index": 2,
+      "source_request_path": "artifacts/local-judge/cpu-feasibility-v1/request-2.json",
+      "messages_sha256": "52d0ba05c00bf768fd2786c65faa9f911e647112c0ba895078a0526161ffa06c",
+      "private_expected_score": 0,
+      "candidate_final_utf8": "{\"kind\":\"series\",\"coefficients\":[\"0\",\"1\",\"1/2\"]}"
+    },
+    {
+      "index": 3,
+      "source_request_path": "artifacts/local-judge/cpu-feasibility-v1/request-3.json",
+      "messages_sha256": "4fb81dd02eb5c6e4e373b4a839c0455df081a544204ea59f232415cf9299a2ec",
+      "private_expected_score": 0.75,
+      "candidate_final_utf8": "{\"kind\":\"series\",\"coefficients\":[\"0\",\"2\",\"-1/2\"]}"
+    }
+  ],
+  "privacy": "Use exact frozen publicmessages/candidate data in originalcaseorder. No expectedanchors, private labels/masks/references, policyreasoning or previous-observation/member outputs as judgeinput. The framework may internally reuse THIS judge observation's own thinking for structured finalization; this is part of its disclosed two-pass algorithm, not a fresh observation or cross-observation feedback.",
+  "campaign_identity": {
+    "namespace": "artifacts/local-judge/qwen-low-768-v1/",
+    "observation_ids": [
+      "qwen-low768-v1-1",
+      "qwen-low768-v1-2",
+      "qwen-low768-v1-3"
+    ],
+    "freshness": "Each scheduled observation is one fresh submission in this new campaign. Do not import v1/v2 scores or caches. New observation IDs are transport ledger metadata, not messages.",
+    "prior_uncertainty": "Before ANY new model-loading/render request, PM must record all prior project-owned probe/helper/runner processes stopped or reconciled, while preserving USER_PAUSED and uncertain v2 first attempt. Do not count unknown outcome as success, retry or fresh observation. Planning/CPU resumption does not authorize automatic continuation of an old attempt. Never stop/unload shared/global jobs. M1 completed and its service closed. Prior paused v2 stays unknown and never resumes. No-thinking followup completed1/1/1 vs1/0/.75, own service closed. This is a distinct larger-output thinking condition, never a replacement or relabel of failed observations. Medium768 completed1/0/unavailable(length768), owned service closed. No old observation resubmitted or score invented."
+  },
+  "resource_controls": {
+    "endpoint": "http://127.0.0.1:11435/api/chat",
+    "ownership": "Project-owned loopback-only daemon/store; verify exact daemon PID/command/environment and owned runner child/loopback port. Never access shared11434.",
+    "environment": {
+      "CUDA_VISIBLE_DEVICES": "-1",
+      "OLLAMA_NO_CLOUD": "1",
+      "OLLAMA_HOST": "127.0.0.1:11435",
+      "OLLAMA_NUM_PARALLEL": "1",
+      "OLLAMA_MAX_LOADED_MODELS": "1"
+    },
+    "placement": "One own CPUmodel resident/request atonce,4CPUdecode threads,num_gpu0,draft0,source/runtime/model pinned; both internalpasses part of same observation bounded by sharedHTTPwall/campaign deadline. No GPU/shareddaemon.",
+    "memory": "At least64GiB available before first model load; stop further requests below32GiB available. No additional stress jobs or thread/config sweeps.",
+    "model_switches": "One Qwen model only; unload after renders, reload before inference, unload after three. No other models or global daemon operations.",
+    "warmups": "Zero generated warmups beyond three planned original observations."
+  },
+  "budgets": {
+    "inference_submissions_max": 3,
+    "native_debug_render_requests_max": 3,
+    "native_tokenize_requests_max": 6,
+    "retries": 0,
+    "concurrency": 1,
+    "connect_timeout_seconds": 5,
+    "per_request_wall_seconds": 900,
+    "whole_campaign_wall_seconds": 3000,
+    "deadline_anchor": "New3000s UTC/monotonic/boot anchor before FIRST native render; all controls/loading/render/review/inference share it, no resets.",
+    "per_call": "Absolute monotonic/SIGALRM900s over connect/headers/body, shortened to remaining3000s campaign; no retries.",
+    "raw_response_cap_bytes": 65536,
+    "strict_final_content_cap_bytes": 4096,
+    "token_semantics": "RC-1: NumPredict768 applies to EACH internal Completion call. Structured-output thinking path can cancel at first final-content transition, append own judge thinking and issue a second schema-constrained completion with sameNumPredict. Aggregate API EvalCount includes both when complete. Final admission requires aggregate<=768; total potential backend generated-token allowance is2*768, not768. Unknown usage staysunknown, never0.",
+    "model_control_calls_max": 3,
+    "metadata_calls_max": 256,
+    "backend_completions_per_external_observation_max": 2,
+    "backend_prediction_tokens_per_completion_max": 768,
+    "aggregate_backend_prediction_tokens_per_external_observation_max": 1536,
+    "aggregate_reported_eval_tokens_for_score_admission_max": 768,
+    "backend_completion_calls_whole_campaign_max": 6,
+    "aggregate_backend_prediction_tokens_whole_campaign_max": 4608,
+    "context_semantics": "Actual initial native token counts plus conservative2*768+128restart/template allowance must fit4096. Explicit shift:false/truncate:false retained; actual internal rerender and backend context checks must fail closed, never silently shorten. API prompt_eval_count reflects original prompt, not a proof of second-stage prompt size; save per-observation backend logs for audit. This is a conservative prospective source-based guard, not a new claim of cryptographic binary/source correspondence.",
+    "backend_log_capture_bytes_per_observation": 524288,
+    "backend_log_capture_scope": "Finally capture covers API and post-call ownership failures. Save exact availableprefix<=524288 plus sampled offset/end/length/hash-scope/overflow/readerror/prefixsaveerror/APIcompleted/phaseerror metadata. Complete sampled interval is NOT complete observation execution. Metadata/prefix storage failure halts; original API/placement error retained, never replaced by a logging exception."
+  },
+  "phase_order": [
+    "P0 verify prior cleanup/source/runtime/blob/request pins and fresh namespace, no inference",
+    "P1 anchor3000s, native render3/tokenize6 then empty-prompt unload control1",
+    "P2 scientific/PM native-render gate within same deadline, no inference until cleared",
+    "P3 empty-prompt load control2; infer cases1,2,3 once; unload control3",
+    "P4 independent Decimal/outcome audit; retain all three originals, no replacement"
+  ],
+  "render_and_context_gate": {
+    "exact_native_render": "Actual pinned Ollama qwen3.8 compiled renderer, not directGGUF/HFJinja. Each prompt must equal corresponding frozenM1prompt with exact public qwen38LowReasoningInstructions plus twoLF prepended to system content, unchanged user/scoreschema and open thinkblock. No generic startupChatML inference. Sourceconstant/pins fixed before preparation.",
+    "screen": "ASCII native rendered prompt <=2048bytes as conservative screen; no edits/normalization/truncation to make it fit.",
+    "tokenize": "Discover internal tokenizer port from verified owned runner command/PID; POST exact rendered content with parse_special:true and both add_special:false/true. Retain exact args, raw responses and token arrays. Require max(counts)+2*768+128<=4096 for every request. No public /api/tokenize assumption.",
+    "all_members_before_inference": "All3low-condition rendered prompts/tokens/context/CPU/pins pass before any inference. No rerender/refill after outcomes.",
+    "thinking": "Requested low reasoning retains thinking; actual added publicbrevityinstruction independently verified. Do not infer low means no-thinking or guaranteed short/correct hidden work."
+  },
+  "outcomes_and_scoring": {
+    "attempt_files": "Exclusive durable per-observation intent before send, raw bytes/partial bytes and separate transport outcome afterward. Persist UTC/monotonic timing, exact request hash, member digest, resource placement and global deadline. Duplicate attempt IDs cannot send again; no replacement/resampling.",
+    "transport": "Require completeHTTP200 bounded body and exact owned runtime/model/context. Record aggregateEvalCount and per-observation boundedbackendlog including internal passes. Reportedaggregate>1536 is resource/integrity failure that halts future submissions; aggregate>768but<=1536 is unavailable/no score while retaining actual usage. No retry/clip/relabel.",
+    "strict_score": "Parse entire message.content as a single JSON object using parse_int=Decimal and parse_float=Decimal; reject duplicate/escaped duplicate keys/nonfinite/extra keys/bool/string/null. Exactly score at0,.25,.5,.75,1; compare exact Decimal before optional trainer float. No regex salvage, clipping, rounding or thinking-to-score extraction.",
+    "thinking": "Separate own judge thinking is retained as evidence; internal framework continuation within the SAME external observation may reuse it for constrained finalization. Never send policy reasoning or previous-observation/member outputs as feedback.",
+    "private_comparison": "Independently compare each member case to unchanged private expected1,0,.75. All three must match for that member rubric-feasibility pass; unavailable or mismatch is retained failure.",
+    "campaign_pass": "All three complete strict final scores equal original private1,0,.75; otherwise feasibility fails. Even pass is not judge calibration.",
+    "disagreement": "Compare diagnostically with preserved M1 outcomes only; no ensemble, resampling or training reward.",
+    "cache": "No training success-cache reads/writes or cached outcomes as fresh measurements.",
+    "counts": "Exactly3external original APIobservations, not exactly3backend generations. Up6internalcompletionpasses, separately budgeted; a second internalstage is not a new measurement or uncharged client retry."
+  },
+  "stop_and_partial_policy": {
+    "transport_timeout_or_disconnect_or_capture_overflow": "Close client, retain partial bytes/uncertain execution, stop all further campaign submissions. Do not assume server stopped, retry, cancel/unload automatically or switch to another model while execution is uncertain. PM reconciles only project-owned processes.",
+    "user_pause": "Persist explicit pause/attempt inventory; halt further submissions, preserve unknown in-flight status. No automatic resumption/retry or fresh-measurement relabeling.",
+    "resource_or_integrity_or_budget_failure": "Stop further submissions and retain completed/remaining-slot statuses. No smaller context/output, new seed, alternate aliases or extended deadline.",
+    "wrong_or_invalid_score": "Retain known complete malformed/mismatch and continue only remaining three ORIGINAL scheduled cases if integrity/resource gates hold. No replacements.",
+    "resume": "Read immutable completed evidence only. No attempted observation is re-sent. A future campaign is explicitly versioned and must disclose the failed/paused/partial campaign; no silent3000s reset."
+  },
+  "approval_and_claims": {
+    "next_gate": "First independent source/resource review of RC-1 correction, then PM preparation/native-render gate, then separate actual runtime/science/PM clearance before any originalinferences. OfflineG4/S1 remainpriority; no launch now.",
+    "no_acceptance_data": "No production row access; no50-group tuning or untouched acceptance use in M1. Any later multi-judge tuning/selection/calibration is separately frozen.",
+    "no_training": "GPU jobs wait for user availability notice. These CPU software results cannot authorize RL training or establish a judge reward pipeline."
+  },
+  "activity": {
+    "service_start": false,
+    "model_load_or_inference": false,
+    "production_rows": false,
+    "new_groups": 0,
+    "GPU_calls": 0
+  },
+  "source_revision": "v2: LOW-S1 finally capture covers HTTP/post-placement failures; bounded prefix and explicit sampled-interval metadata retained before halt, original exception preserved",
+  "source_history": {
+    "artifacts/local-judge/qwen-low-source-history/v1/probe_local_qwen_low768.py": "acbe34fe49daddfd5466bef8d4b67e8238248e98c0231f6b5927d1037586e595",
+    "artifacts/local-judge/qwen-low-source-history/v1/local_qwen_low768_protocol.json": "f4217cefbf97636f9f65d39a3882a2fae4d289376c1fdb00ecaf8128ab03ddef",
+    "artifacts/local-judge/qwen-low-source-history/v1/local_qwen_low768_source_smoke.json": "b7c162acd12028404d6e7eca21dfdebae6ea91a407e78c535e257660c16a56f5"
+  },
+  "source_history_note": "Earlier protocols retain their historical per-request token interpretation; RC-1 is append-only corrected here. Do not alter their raw outcomes or count missing scores aswrong. This new profile discloses every earlier failed/pausedcondition."
+}

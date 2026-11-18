@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "status": "CPU preflight passed for candidate CUDA training build; GPU validation pending",
+  "environment": ".venv-train",
+  "versions": {
+    "torch": "2.9.1+cu128",
+    "transformers": "4.57.6",
+    "peft": "0.18.1",
+    "accelerate": "1.12.0",
+    "trl": "0.24.0",
+    "datasets": "5.0.1"
+  },
+  "cuda_build": "12.8",
+  "observed_driver": "580.178.04",
+  "wheel_count": 65,
+  "hash_install": true,
+  "pip_check": "no broken requirements",
+  "tests": "four tiny randomly initialized CPU LoRA/GRPO cases: varied, nonzero KL, constant rewards, unavailable reward; preliminary only",
+  "gpu_context_initialized": false,
+  "real_policy_weights_loaded": false,
+  "project_data_used": false,
+  "pending": [
+    "Actual GPU/policy memory and generation gates from T7",
+    "Durable optimizer/recovery integration from T9a"
+  ],
+  "source_urls": [
+    "https://pytorch.org/get-started/previous-versions/",
+    "https://docs.nvidia.com/cuda/archive/12.8.0/cuda-toolkit-release-notes/index.html",
+    "https://docs.nvidia.com/aitune/latest/learn/install/"
+  ],
+  "compatibility_note": "Official PyTorch build and observed driver make this a candidate; CPU execution does not establish GPU runtime compatibility.",
+  "evidence_sha256": {
+    "artifacts/t7/cuda-probe-wheel-requirements.txt": "6f37ff0df59869162cac737dd97e72646ba95da6d976222f308ecca08ac77036",
+    "results/reviews/cuda_probe_wheels.txt": "6f37ff0df59869162cac737dd97e72646ba95da6d976222f308ecca08ac77036",
+    "artifacts/t7/cuda-build-cpu-smoke/report.json": "d434c10100ceb8053b7b848a8ca0a51b6ee8c7f28e4f695778bb47bac44adc0d",
+    "artifacts/t7/cuda-stack-resolution.json": "0082976a78f7e010d04421f5088fd83c5b1eb060672148bf0c5f04a18ceaba2c",
+    "artifacts/t7/cuda-stack-install-verified.log": "038b86b82818b1532c677c22bed0987df8a0251bececb4d34dba9e2aad32bfaa",
+    "artifacts/t7/cuda-pip-check.txt": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09",
+    "artifacts/t7/cuda-runtime-import.txt": "dff3e4c2d82fee739b39c2d590b75f5cd0c85548d655ade8067ab6f5b5a70f81",
+    "artifacts/t7/run_cuda_build_cpu_smoke.py": "af0471ba7e4516d01a86e878edc63fa1bc677025915bfb68fcd006f4b145805a",
+    "artifacts/t7/train-core-install.txt": "85cb99a39a7f9aef9ad0505a7d2160419f34638e1803cec6cefc654d7276b553",
+    "artifacts/t7/train-cmt-install.txt": "135a1e6d93df8d4197f5440131eafbda52676188a46f6510e15ae552efb24e7d",
+    "artifacts/t7/train-integrated-pip-check.txt": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09",
+    "artifacts/t7/train-integrated-import.json": "fb33adbf87ca26675d2e4a6dd45c5436b0ded6740f0017cb04fed5a92b2ab3e9"
+  },
+  "core_integration": {
+    "reviewed_CMT_wheel_sha256": "017ede7c9e45b22b3bee8742c29b77bcda79be216c90d4e76e65d00c1762ca49",
+    "locked_core_dependencies_installed": true,
+    "pip_check": "no broken requirements",
+    "format_worker_after_torch_import": "passed pure-contract smoke",
+    "cuda_context_initialized": false
+  }
+}

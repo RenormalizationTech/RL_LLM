@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "status": "PM source pre-review: narrow change required before native execution",
+  "handoff": "artifacts/t9-cpu-recovery/c1-worker-implementation/handoff-v2.json",
+  "supervisor_sha256": "798dc65299b7527b124864901c3f4114834dd0fd602f9b5e61d066c6a35c89a1",
+  "blockers": [
+    {
+      "id": "C1-PM-S1",
+      "function": "launch_environment",
+      "finding": "env[\"HOME\"] is assigned the project WORKSPACE, repurposing HOME. Developer instruction explicitly prohibits repurposing HOME/home/CODEX_HOME. No native execution has occurred.",
+      "correction": "Remove this assignment. Use the existing CPU/offline allowlist and task-specific cache/output variables only if necessary; do not redefine HOME. Keep credentials excluded and no model/network operations."
+    }
+  ],
+  "review_questions": [
+    {
+      "id": "C1-PM-Q1",
+      "function": "main/_native_verdict/supervise",
+      "question": "Verify original180s full-campaign accounting includes settled artifact hashing/evidence/marker publication after supervise returns; _native_verdict currently has no explicit originaldeadline. A whole-supervisor external observation may be needed for qualification, analogous to runnerP3. Do not claim hardreal-time fsync/parentdeath guarantees."
+    }
+  ],
+  "source_edited": false,
+  "native_or_GPU_calls": 0
+}

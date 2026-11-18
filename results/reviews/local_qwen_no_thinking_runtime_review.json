@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "decision": "clear_exact_three_prepared_Qwen_no_thinking_CPU_inferences_within_original2100s_budget",
+  "unresolved_blockers": [],
+  "scope": "Known-software feasibility only; no calibration/training/quality acceptance.",
+  "pins": {
+    "results/reviews/local_qwen_no_thinking_source_review.json": "9a6615865eb86dbaae565e00fcc231058df8ca235ef5bf06d210a933af97e977",
+    "results/reviews/local_qwen_no_thinking_protocol.json": "b1791f582d052d71a23c42ee44d444a0ab005ce297ff28db980389894d964416",
+    "results/reviews/probe_local_qwen_no_thinking.py": "050d7443ec3b983304c218b2b9b5d8866dfc4a9f185f47e92e01db0cfd4cc530",
+    "artifacts/local-judge/m1-followup-qwen-no-thinking-v1/execution-pins.json": "b90b9f27ed1d0bf761faf14fa666267857675de300db39152f191989ecfdd37f",
+    "artifacts/local-judge/m1-followup-qwen-no-thinking-v1/render-gate.json": "35d2db7f567b5db1742f9a8c8027f7f01fb777efc008945202d9fe09efcc23e0",
+    "artifacts/local-judge/m1-followup-qwen-no-thinking-v1/campaign-budget.json": "3ec09ba39021aeb4e1e5c7b2fbcf3a6cbdda235c60162b81393c7709cfdd704e",
+    "artifacts/local-judge/m1-followup-qwen-no-thinking-v1/control-1-unload.raw.json": "0a829505958fc079717dbdab1f53007abb5dec28b4c42f853279010cbe0ff530",
+    "artifacts/local-judge/m1-followup-qwen-no-thinking-v1/control-placement-1.raw.json": "a6fe9ec6e26a38d99fca418b69826e0238b7a2bb319ff05eb153a6fcfd1fa28d"
+  },
+  "checks": {
+    "gate_evidence_hashes_matched": 92,
+    "runtime_files_rehashed": 36,
+    "source_protocol_request_manifest_bloblink_pins": "All matched. Prepared runner performed full blob SHA checks; reviewer independently rechecked exact official manifest, link targets/sizes and runtime binaries, without loading weights.",
+    "native_prompts": [
+      {
+        "case": 1,
+        "rendered_bytes": 1533,
+        "native_token_counts": [
+          382,
+          382
+        ],
+        "exact_old_prompt_plus_empty_closed_block": true
+      },
+      {
+        "case": 2,
+        "rendered_bytes": 1532,
+        "native_token_counts": [
+          381,
+          381
+        ],
+        "exact_old_prompt_plus_empty_closed_block": true
+      },
+      {
+        "case": 3,
+        "rendered_bytes": 1533,
+        "native_token_counts": [
+          382,
+          382
+        ],
+        "exact_old_prompt_plus_empty_closed_block": true
+      }
+    ],
+    "mode": "Exact old thinking-mode Qwen prompt plus real newline </think> newline newline closes empty think block. Requested disabled mode verified, not a claim of unobservable internal reasoning. Returned nonempty thinking remains unavailable.",
+    "CPU_recorded_ownership": "All render/tokenize actual-namespace records show same daemon3301788, own child PPID/port, official25b843 digest,size_vram0,ngl0,t4,no spec flags and loopback.",
+    "live_process_independent_recheck": {
+      "method": "Scoped require_escalated read-only /proc and executable hash; no socket/model calls",
+      "daemon_pid": 3301788,
+      "exe": "/usr/local/bin/ollama",
+      "expected_environment_all_matched": true,
+      "binary_SHA_matched": true,
+      "process_start_ticks": "303749545"
+    },
+    "control1": "Complete HTTP200 empty-prompt unload, zero generated tokens, final PS models empty. No model inference attempted.",
+    "context": "382/381/382 tokens for both native variants; each max+512+128<=4096.",
+    "counts_at_review": {
+      "renders": 3,
+      "tokenizations": 6,
+      "controls": 1,
+      "inference_attempts": 0
+    },
+    "original_budget_remaining_seconds": 1889
+  },
+  "conditions": [
+    "Only cases1,2,3 once in original order; no retries/replacements/warmups or thought salvage",
+    "Remaining zero-token controls2load/3unload only, project-owned daemon, no shared server/GPU use",
+    "Run actual namespace ownership/CPU/memory checks around every observation and revalidate prepared/gate pins before consumption",
+    "Original2100s anchor includes all loading/review/control/inference; per-call600s cannot extend it; no deadline reset",
+    "Exact Decimal final anchors and unchanged private1,0,.75 comparison; preserve incomplete/length/unknown outcomes without zero fallback",
+    "No training or acceptance-role use; priorM1/v1 failures and paused-v2 uncertainty stay preserved"
+  ],
+  "activity": {
+    "inference_or_network_calls": false,
+    "read_only_actual_namespace_process_check": true,
+    "service_or_process_changes": false,
+    "production_views_opened": false,
+    "new_physics_groups": 0,
+    "source_protocol_or_original_evidence_edited": false
+  }
+}

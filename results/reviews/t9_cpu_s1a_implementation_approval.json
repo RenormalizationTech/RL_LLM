@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "decision": "authorize T9CPU S1a restricted tensor byte parser/layoutcontracts ONLY",
+  "inputs_sha256": {
+    "results/reviews/t9_cpu_s1a_tensor_parser_addendum.json": "db3a9272731f85c67a3b8625297d5cfa659ef206056aaa733634033d734d74ab",
+    "results/reviews/t9_cpu_s1a_tensor_parser_design_science_review.json": "209c2b11feedf9bed5d0cb3b26ca1dc3948933992880ba15848857a4188aad00",
+    "results/reviews/t9_cpu_tensor_reference.json": "86fbc22b950598f4c15005af1d4dedbe5ae1f4302335075c1624417247e04f70",
+    "results/reviews/t9_cpu_tensor_reference_science_review.json": "4f016908b49e23d6b5d2d16683050e9e7c69e06ae1d26ca8498f17829eb846e3",
+    "results/reviews/t9_cpu_s0_acceptance.json": "2af4a2b0ecdd63ce5c28ba950ebe139862ac0f6ec85ea52f54a17f840cbfd188"
+  },
+  "new_sources": [
+    "tools/t9_cpu_recovery/leaf_contracts.py",
+    "tools/t9_cpu_recovery/safetensors_bytes.py"
+  ],
+  "new_tests": [
+    "tests/test_t9_cpu_leaf_contracts.py",
+    "tests/test_t9_cpu_safetensors_bytes.py"
+  ],
+  "scope": "Stdlib suppliedbytes-only layout/filehash/header/offset/scalar finite/range/zero/tied equality validation. No IO/model/Torch/NumPy/nativeSafetensors/GPU/network or state restoration; no config/RNG/bundle JSON decoder yet.",
+  "scope_bindings": "Outputs bindfullimmutablelayout+itsdigest alongside bit-preserving semanticdigest andwireSHA. No summary/copy confers authority; runtimecompatibilityunassessedTrue, restore/training/G4false.",
+  "finite_rules": "Parentlimits retained; zero-range intervals capped256 (JSONrecord cap) and equalpairs capped64(tensorcountcap), sorteddisjoint and bounded. Scan withlinear intervalcursor, not quadraticallranges pervalue.",
+  "frozen": "S0source/tests,accepted58core,stage49tool andoldenvs unchanged.",
+  "validation": "Independent8literalvectors inclwire-order semanticpair, synthetictypedmetadata/shape/offset/nonfinite/hashfirst/mutation tests, exactliteral14+4prospective layouts. Actualmodelcompatibilitydeferred."
+}

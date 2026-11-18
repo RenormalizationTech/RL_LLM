@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "decision": "accepted",
+  "scope": "T8a1: bounded reference-free format validation and typed public-task loading only",
+  "full_T8_accepted": false,
+  "evidence_sha256": {
+    "artifacts/t8a/handoff.json": "d5da973e6b2ea86b9b391d9c6afb4e390ec533e84190ae1bc0833764c56e0b72",
+    "results/reviews/t8_format_pm_audit.json": "17cf7c053401032dfe0f5bd079b1418839684d2894c5e58814607b5fb6b277ae",
+    "results/reviews/t8_format_science_review.json": "a5d64ef38dfb4a5e453ae7247d93cd797243a6b9f922af43e3a5baf341bc9bdc"
+  },
+  "wheel_sha256": "017ede7c9e45b22b3bee8742c29b77bcda79be216c90d4e76e65d00c1762ca49",
+  "validation": "355 selected tests; clean core-wheel checks; lint and source types; independent PM fault/recovery and advisor audits",
+  "preserved": "32 accepted T6 source modules, immutable T6 core environment and frozen production dataset",
+  "limitations": [
+    "Existing unchanged T6 test unused mypy-ignore warning remains recorded",
+    "No judge/cache/calibration/training acceptance in this subtask"
+  ]
+}

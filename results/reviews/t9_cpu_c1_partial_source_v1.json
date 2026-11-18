@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "scope": "Partial stdlib-only boundaries, native implementation absent and launches disabled. Not native trainer compatibility evidence.",
+  "source_sha256": {
+    "tools/t9_cpu_recovery/c1_trainer_probe.py": "3af1a88f33dc1492aea04626c06f0a9a093bbaaafb565bd518a1170b795eb9c3",
+    "tools/t9_cpu_recovery/run_c1_trainer_probe.py": "85f3b3073668c0ff25896aa648557d2991e3596a0f3e2476574570ccbee64bc1",
+    "tests/test_t9_cpu_c1_metadata.py": "99a73332fef5b8eed43e2335b33381e9dda7d3ed062c7e07854dc7dd13b81899",
+    "tests/test_t9_cpu_c1_supervision.py": "7b50e2c80e1669ed3a5b4ef32fc23da0583f356f3e53c6ca24d3675b46250a5b"
+  },
+  "test_command": "python3 -B -m unittest tests.test_t9_cpu_c1_metadata tests.test_t9_cpu_c1_supervision",
+  "result": {
+    "passed": 11,
+    "native_model_calls": 0,
+    "GPU_calls": 0
+  },
+  "snapshot": "artifacts/t9-cpu-recovery/c1-partial-source-v1",
+  "remaining": "Scientific source review, supervisor corrections if needed, full native trainer probe, strict launch preflight, independent full source audit, separate one-original CPU execution gate."
+}

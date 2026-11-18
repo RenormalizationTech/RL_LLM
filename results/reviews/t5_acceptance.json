@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "task": "T5",
+  "status": "accepted",
+  "accepted_at_utc": "2026-11-17T21:01:56.918321+00:00",
+  "worker_evidence": {
+    "all_bounded_single_words_checked": 31,
+    "blockers": [],
+    "checks": [
+      "Ruff",
+      "format",
+      "strict mypy",
+      "pip check",
+      "sdist-to-wheel build",
+      "core-only wheel reload"
+    ],
+    "coefficient_checks": 30,
+    "independent_anchors": 7,
+    "independent_fixture_sha256": "ec36167dcd45f0a35621b0a681c59bd222bf543a3c8de643c09282731de137a3",
+    "limitations": [
+      "No multimode/fermionic/general noncommutative algebra",
+      "No higher-degree words or HP orders",
+      "No exact finite-spin claims",
+      "Development pilot only; no sealed datasets/splits",
+      "Literal-only reference renderer can reject large values that bounded candidate expressions can represent"
+    ],
+    "mathematical_scope_evidence": "ladder-proof.json",
+    "nontrivial_mutations_rejected": 10,
+    "oracle_independent_of_rewrite": true,
+    "pilot": {
+      "config": {
+        "coefficient_bound": 3,
+        "count": 48,
+        "generator_version": "operator-python-mt19937-v1",
+        "max_denominator": 4,
+        "max_input_terms": 2,
+        "max_word_length": 4,
+        "schema_version": 1,
+        "seed": 20261119,
+        "tasks": [
+          "normal_order",
+          "hp_plus",
+          "hp_minus"
+        ]
+      },
+      "count": 48,
+      "independent_oracle_passed": 48,
+      "proof": {
+        "coefficient_checks_per_answer": 30,
+        "cutoffs": [
+          13,
+          17
+        ],
+        "degree_bound": 4,
+        "exact_action_checks_per_oracle": 180,
+        "occupations": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "purpose": "bounded operator/HP development only; no sealed splits",
+      "schema_version": 1,
+      "sha256": {
+        "private.jsonl": "af0cdd1d56ae0683733c3f1420a39939c7ed9f9e943cf8e68602009807ea0a69",
+        "public.jsonl": "6df3021333660153666d28d3b1676c55dfbb5d847ad155144d7b03dca9f35adc"
+      },
+      "tasks": {
+        "hp_minus": 20,
+        "hp_plus": 14,
+        "normal_order": 14
+      }
+    },
+    "pilot_byte_identical_regeneration": true,
+    "pilot_service_passed": 48,
+    "pytest_passed": 462,
+    "recorded_at_utc": "2026-11-17T20:53:50.770469+00:00",
+    "scope": "Bounded single-mode normal ordering and normalized HP through eta order one",
+    "source_sha256": {
+      "configs/foundation.json": "479c5e3faeb17df7b31679cb01ac54f005c5d477cc843ee1e3628ac30880b70d",
+      "configs/operator_development.json": "bee5f6b1a554161eefb48c3b024788cf98ea9cb76456aa054cc4762f8c51c025",
+      "configs/p1_development.json": "a892600d3192b86b4c7b3e72024c3be8831295a57a796498cc332d069e038f79",
+      "configs/sw_development.json": "44fd8588cbb3998608ba2a48eafd4b10152a6310f2a096420060fb1431c7333f",
+      "src/cmt_rl/__init__.py": "9a2aeb23ad8eb39ca02f18e4459cc653ddf830106682d099497a7a272190c0f0",
+      "src/cmt_rl/config.py": "20267c5f0e6d8e605f3a2910d8f205aa834e8576c9bfb7dbb7df5a47525451d9",
+      "src/cmt_rl/operator_development.py": "55ea50d0fca40c55043fc0cd26bb02c2b6e25d03b9b24700731c871dd3973abb",
+      "src/cmt_rl/p1_development.py": "c4a72a3231278ef97c42b42018d3e6e8aa43fafe2f19e46ffba111c9a6266cf4",
+      "src/cmt_rl/rewards.py": "133370293f9d82d29bb5907955ad62d128a4107230192603ba077fa6aaf3640e",
+      "src/cmt_rl/sw_development.py": "1df93424a518a05cfd3fae7dff27d52e5e6b5c37689cfbe7a86ed45dbc10fe11",
+      "src/cmt_verifier/__init__.py": "a9fc162a30bc4eb5b16935902cb957a724fed9753e3db02fb9a563ea315cff10",
+      "src/cmt_verifier/_worker_entry.py": "c541a19f0c905ef9a86ee7e5b3ac96a2f1dd2d051ee797ca883b80b1b80613d1",
+      "src/cmt_verifier/contracts.py": "fb731bc1013395593160407f5d605705bdd9ccc85e1ac6dbdce302fd37a03fa6",
+      "src/cmt_verifier/operator_contracts.py": "a387287c89855346462f3f20a4e8729e90a6760e881da5d10ed21be4d94dbf29",
+      "src/cmt_verifier/operator_oracle.py": "8ec0d7fc9f8d1d60062ff65d7317771070ba4de079fcbd64485b8a9c34a3135c",
+      "src/cmt_verifier/operators.py": "1c584526fcb4a502a17d82c4eb7a7866454e3b06cb125e37fd5ca9eec3f2abdb",
+      "src/cmt_verifier/p1_contracts.py": "d7b0b80043adafa3aec00590cd8e90353d29f4b557a58ac6762b28d3e75dc326",
+      "src/cmt_verifier/p1_oracle.py": "7b3702bcfecff417c73de455fcffd158027f8fbf1e5c76bb26dc190204418943",
+      "src/cmt_verifier/perturbation.py": "48d6d108afa414568a66801cf17b3b3995124a439d7dcfa7948ecf01f17e9f2d",
+      "src/cmt_verifier/rational.py": "3f0ab7e3666a191d185e0853b050de6e3fc3a475fe92a84ab551cc08f74e3dc0",
+      "src/cmt_verifier/schrieffer_wolff.py": "f5a63dca05072b3e39bc5f5956f63de25c6f1a85c9a2c2f35710b180e0fb7840",
+      "src/cmt_verifier/sw_contracts.py": "7454690c7d54d611ad2c8e232ad3670d704775d0bcea230a05c5749ee9e8d5d4",
+      "src/cmt_verifier/sw_oracle.py": "cc8670a5bde21d41065a0d682dc3e04faa4b6baaf7214858e4017aa1178ead72",
+      "src/cmt_verifier/worker.py": "1ce5242d750ed29d773bc76d8380e3a348cbcd68815d235ffc9aa0b8c2fa7f12",
+      "tests/conftest.py": "c57042c94e4ebd774024551b06945142cf102146c0408cc6a1e60683e9052dd1",
+      "tests/operator_fault_worker.py": "f41409608728ed5085457ea83d966ba0cd4e697c2801dbeb05fedfed50d790ee",
+      "tests/sw_fault_worker.py": "6f89c5ccdd0f99a5f40bd5d7d800658398d66e8683e82c3e767a30750bde8623",
+      "tests/test_config.py": "c093c8175771e133ac403aa669021eb5432ad3c2838cd4297f606319c5e01797",
+      "tests/test_matrix_protocol.py": "7e970217ff0bdae00869c1f32fc0d39a9c6d8c94a1f2d9c943dde5f5aa2a5d20",
+      "tests/test_operator_development.py": "a676a49d2530c9a0d1561a67df4746515d42a04c5925c55a2f21f14f7e0e88b0",
+      "tests/test_operator_protocol.py": "a0dce61c20e49de14c802a7c3f983dcd15475f671b72973daea65e26f298dd29",
+      "tests/test_operators.py": "9e6c9d45a5fdf13b41573eb81483346faf59bb8a7c2f96aa68d230d0bed181ee",
+      "tests/test_p1.py": "aa88055f208b0d03d64cdf409e74c7a47bb8fa8fab88b4aa811fb554c43c6061",
+      "tests/test_p1_generation.py": "eac998ea4a2b53cab2db4608d272b3af3a520d12c9ca503a6d3daa5960db8b0f",
+      "tests/test_p1_numeric.py": "353dc265abc8c1a155ee7c8a961b2b1ec39df2ed6ec71d7cafc959ee5deca960",
+      "tests/test_package.py": "48920afcde668183c1701306b32a3cc834491a0c8e722d5e91007b1ed511a0d7",
+      "tests/test_rational.py": "121bf4a6798bacdde420b0b25de001382bb4c27d090302b5d203a57daf1f3158",
+      "tests/test_sw.py": "ea5686538bcb0a783c197f79b07ceafbaf1a6dca8838a84d486335121e15fb7f",
+      "tests/test_sw_development.py": "16b8c7cf6a2bf416054a9845078bcc9ae07e74ac1453b425e3fecdd9d91b7d5e",
+      "tests/test_sw_numeric.py": "7abe34f9ec0e9f6edaf3acfb4a7e4df7a8f2b7a5a0b84fb49c9d683db0074d3c",
+      "tests/test_verifier.py": "6155362ab87d5b83f34fe7756b421cd298db03a54172e91f8b75d866e6c6abc9",
+      "tests/test_verifier_contracts.py": "79eb43b3229410edb6ce577c94c2f9bca94da0a240d7d864dff42c0dc63653ea",
+      "tests/test_worker.py": "e5991612a9d814b73fefc6a92a8f7d0705049356bd429e2f8fd8bc59c7977899",
+      "tests/worker_faults.py": "1dcf41f2dbdbc3e7d8f7108f16f3588e6f9583ff7032f6e2b0d0dd8552c2dd4c"
+    },
+    "targeted_t5_tests": 134,
+    "task": "T5",
+    "transport_evidence": "transport-proof.json",
+    "wheel_sha256": "8f293398625151524bec557cd48f6b810afb0f727d59b6aba67cde391b7837e9",
+    "zero_map_nonvacuous": true
+  },
+  "advisor_review": "Final hashes and bounded proof/transport reviewed; no blockers",
+  "pm_independent_audit": "results/reviews/t5_operator_audit.json",
+  "limitations": [
+    "Bounded single-mode degree4 and normalized HP order1 only",
+    "HP examples are demonstrations, not independent primary ML test groups",
+    "No model training, sealed data splits or model performance evaluation yet"
+  ]
+}

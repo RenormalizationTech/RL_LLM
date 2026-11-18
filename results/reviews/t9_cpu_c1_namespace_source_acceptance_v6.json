@@ -1,0 +1,19 @@
+{
+  "decision": "accept_exact_C1_namespace_only_source_v6",
+  "evidence_sha256": {
+    "artifacts/t9-cpu-recovery/c1-worker-implementation/handoff-v6.json": "18d092c590cab98b80fde100a72e55fa6db93429218171d80db5fa36293b10a6",
+    "results/reviews/t9_cpu_c1_namespace_pm_source_audit_v6.json": "730d6f975193d7e67eac25b8ab469b86c37a04971635d3c063db0485389ac1ad",
+    "results/reviews/t9_cpu_c1_namespace_source_science_review_v6.json": "63b25971fc67f44cfd7206df2935de14a5fec1503d78e3c2655520703ab495d4"
+  },
+  "fresh_scoped_tests": 3,
+  "historical41_fullsuite_rerun": false,
+  "native_execution_authorized": false,
+  "schema_version": 1,
+  "scope": "Only namespace source constants/teststrings. Native funcs unchanged. Separate finaltracker/capture/execution grants required.",
+  "source_sha256": {
+    "tests/test_t9_cpu_c1_metadata.py": "9bf7107bd15fd8ee73a13609c9254c1fb11e6a270a2dc158e8fdf2413ae93345",
+    "tests/test_t9_cpu_c1_supervision.py": "342f0cdab775e74d88f264d8915c7ed8b1612cce3d055a7c41c61843be1094a3",
+    "tools/t9_cpu_recovery/c1_trainer_probe.py": "7507dfc7fe385c97e955ec51e5467bcf9d781d435aacbcd5ee144ea9c8949a29",
+    "tools/t9_cpu_recovery/run_c1_trainer_probe.py": "58c347f328150fe2567ceec0ea4cb973dfa20f325f393a5b1138ca624fda7a6b"
+  }
+}

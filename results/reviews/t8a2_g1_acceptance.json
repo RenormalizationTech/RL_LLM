@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "decision": "accepted G1 only",
+  "scope": "Offline strict contracts, all-status original format binding, immutable public-only judge requests, exact score parser, transport protocol and scripted mocks only.",
+  "wheel_sha256": "054ffa6c8d6aba4d18bd3cf30fd3dc7f4ff6a65013bc6fbe4c410c5af42460b3",
+  "source_modules_verified": 43,
+  "tests": "276 targeted/integration tests;88 clean-wheel checks",
+  "independent_pm_audit": "passed original-binding,deep-mutation,cache-identity,unknown-execution and raw-content forgery cases in installed wheel",
+  "evidence_sha256": {
+    "artifacts/t8a2/g1/handoff.json": "ca877dcdbf9125435b9d091fc6b85e80a01cdc2d33a92824054864a46195b818",
+    "results/reviews/t8a2_g1_science_acceptance.json": "76c722200d4a39bb4d97695c4de854752dbaaecbf9ad06114ad8598d312e823d",
+    "results/reviews/t8a2_g1_pm_audit.json": "fde5c1d9e8380f8e64dc579bdfc1637a8bfe4810ec0dfbfa1f75ffa6f81c89be"
+  },
+  "full_T8_accepted": false,
+  "remaining": [
+    "G2 SQLite/cache/durable attempt budgets",
+    "G3 fresh calibration observations",
+    "G4 complete ordered reward barrier",
+    "real Ollama extraction/transport and calibrated judge",
+    "T9 actual trainer/recovery integration"
+  ],
+  "frozen": "Preserve G1 wheel/source snapshot and .venv-t8a2-core; later storage code builds in separate environment."
+}

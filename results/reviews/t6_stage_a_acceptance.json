@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "task": "T6 stage A",
+  "status": "accepted",
+  "scope": "software-only grouping, split, storage and fixed-pool feasibility; T6 sealed dataset remains pending",
+  "scientific_review": "Advisor found no remaining source/test blockers and independently verified fixed-pool counts, pins, exclusion export and absence of sealed rows.",
+  "tests": {
+    "full": "497 passed in 110.20s",
+    "targeted": "35 passed in 30.53s",
+    "ruff": "All checks passed",
+    "format": "50 files already formatted",
+    "mypy": "Success: no issues found in 50 source files",
+    "pip_check_dev_and_core": "No broken requirements found"
+  },
+  "wheel": {
+    "build": "no-isolation wheel and sdist",
+    "isolated_install": ".venv-core --no-index --no-deps --force-reinstall",
+    "checks": [
+      "both packages imported from site-packages under -I",
+      "both py.typed present",
+      "no Torch/Transformers/TRL/OpenAI imported",
+      "worker-count=2 installed-wheel CLI matches source worker-count=1 content"
+    ],
+    "all_27_production_source_hashes_match_wheel": true
+  },
+  "pilot": {
+    "rows": 56,
+    "content_sha256": "0c2cbf7c8cdd9db40be39763a8e729685543559ea2ca2d2e10e9be56f54fcf68",
+    "repeat_same_content": true,
+    "execution_sha256": [
+      "046120d2e6ba0f692c845f1c7249767879a10b168f3287afeb3660f3fb22087b",
+      "fdad124264e9e63d486abcfe79a76a7b74bd94bd30797ccfe10054bae532a7e4"
+    ],
+    "independently_graded_references": {
+      "p1": 20,
+      "sw": 20,
+      "normal_order": 16
+    },
+    "mutated_answers_rejected": 3,
+    "storage_privacy_case_groups": 11
+  },
+  "feasibility": {
+    "config": "configs/dataset_stage_a_feasibility.json",
+    "config_sha256": "9f0e0ebb041595f49a30d8980d2df936b9709d491933309ac9835d4b0dadd9bc",
+    "content_sha256": "4cc6daffe3542c9a4aacadba1ae0a7126e239e99eeced679f8801cea9e29afaf",
+    "execution_sha256": "4a139f04c3ad4a00d21bb05da12c90398b0c7724951be2ee8c1ad928a9335005",
+    "candidate_caps": {
+      "p1": 1000,
+      "sw": 1000,
+      "normal_order": 1000
+    },
+    "seed": 20261121,
+    "salt": "t6-stage-a-feasibility-v1",
+    "attempted": 3000,
+    "construction_failures": 0,
+    "unique_observed_groups": 2948,
+    "certified_ml_rows": 0,
+    "available_after_exclusions": [
+      [
+        "normal_order",
+        "normal_ordinary",
+        465
+      ],
+      [
+        "normal_order",
+        "normal_structural",
+        450
+      ],
+      [
+        "p1",
+        "p1_cancellation",
+        166
+      ],
+      [
+        "p1",
+        "p1_d2",
+        167
+      ],
+      [
+        "p1",
+        "p1_d3_extreme",
+        167
+      ],
+      [
+        "p1",
+        "p1_d3_interior",
+        167
+      ],
+      [
+        "p1",
+        "p1_d4_extreme",
+        167
+      ],
+      [
+        "p1",
+        "p1_d4_interior",
+        166
+      ],
+      [
+        "sw",
+        "sw_ordinary",
+        667
+      ],
+      [
+        "sw",
+        "sw_structural",
+        328
+      ]
+    ],
+    "final_target_shortfalls": [],
+    "raw_boson_structural_patterns": 4,
+    "raw_boson_adjoint_classes": 3
+  },
+  "cumulative_exclusions": {
+    "path": "data/manifests/software_exclusions_t6_stage_a.json",
+    "groups": 3624,
+    "sha256": "341de8956528aad99e30704c9366dc9455cf6bc08b7f5b4b9e72de54ca43469b",
+    "by_family": {
+      "p1": 1289,
+      "sw": 1163,
+      "normal_order": 1171,
+      "hp_demo": 1
+    }
+  },
+  "pm_verification": [
+    "Every handoff file/source/test hash matched current evidence",
+    "Cumulative registry exactly equals all3624 prior/inspected groups exported by the feasibility inventory",
+    "Independent core-only wheel storage audit traps private/unselected-file/oracle access",
+    "Private-field and prompt injection rejected even with updated file/manifest hashes",
+    "Bounded grading service accepted all56 references and rejected a mutation in each family"
+  ],
+  "material_fixes": [
+    "resolution valid-prefix retained and durably exported on later invalid row",
+    "allocation/reference/encoding/oracle failure retains inspected inventory",
+    "synthetic P1 and normal-order structural promotions choose genuinely structural representatives",
+    "registry canonical-byte pin at CLI, direct build, publish and embedded load",
+    "selected-public-view-only policy loader; separate full independent audit",
+    "unrelated source additions compatible; unsupported schema/protocol/descriptor rejected",
+    "tamper/incomplete/symlink/ambiguous-role/private-field/injected-prompt rejection"
+  ],
+  "versioned_audits": [
+    "results/reviews/t6_stage_a_storage_audit.json",
+    "results/reviews/t6_stage_a_reference_audit.json",
+    "results/reviews/t6_advisor_inspected_groups.json"
+  ],
+  "source_hashes": [
+    {
+      "path": "cmt_rl/dataset_build.py",
+      "sha256": "9a145636e263559403d16c8e3042cf8514cc7ef87b238ccb649148f4d1e6341a"
+    },
+    {
+      "path": "cmt_rl/dataset_exclusions.py",
+      "sha256": "95cbc28343d997cc7b25c7ebee368ac5ea223aa0d40b584568455fb3662f2fb4"
+    },
+    {
+      "path": "cmt_rl/dataset_io.py",
+      "sha256": "a435775605c82448e4989425f9b6779a02ffb34f61bab9cb568d5deaf28c8f2d"
+    },
+    {
+      "path": "cmt_rl/dataset_keys.py",
+      "sha256": "f4914abc2e70281b4011b9f8bb60262669e542b3d2918c1e202c497af093ce51"
+    },
+    {
+      "path": "cmt_rl/dataset_pool.py",
+      "sha256": "18876c672c038da1fe94feb04abec6a64c119d31686ad74f13eaf6b0e6332693"
+    },
+    {
+      "path": "cmt_rl/dataset_protocol.py",
+      "sha256": "f08bbabba4bb07472d5493c582845ad9929fe02bcf8b71d25e7be84d1e874abc"
+    },
+    {
+      "path": "cmt_rl/dataset_stage_a.py",
+      "sha256": "5f28e5c8cf7b8c2c4c6585a27354d3d2171519078ae796172cc71812568eab60"
+    }
+  ],
+  "evidence": {
+    "handoff": "artifacts/t6/handoff.json",
+    "handoff_sha256": "0392b5362382078f55677f18e43c5fa96513ef3483c49aa8a4504572a60a2d2f",
+    "file_hashes": {
+      "configs/dataset_stage_a.json": "545e633e16bd81cd099e3ed7fd0a7487fa7da37d2ecbb9de19df79a0fb0bdcca",
+      "configs/dataset_stage_a_feasibility.json": "9f0e0ebb041595f49a30d8980d2df936b9709d491933309ac9835d4b0dadd9bc",
+      "data/manifests/software_exclusions_v1.json": "fd3f93068b2ad73ae301bd60795cfd9904817a08fefbc9b1147f8241ea1bd493",
+      "data/manifests/software_exclusions_t6_pre_feasibility.json": "8156abf1c493e2d0a9ace186d841c2ad9c75fd0a7dda2b0f673d675a6eb277b3",
+      "data/manifests/software_exclusions_t6_stage_a.json": "341de8956528aad99e30704c9366dc9455cf6bc08b7f5b4b9e72de54ca43469b",
+      "artifacts/t6/dist/cmt_rl-0.1.0-py3-none-any.whl": "a6ec0103a844b491ffa155107bb6b533ee3e58e44e91aad82a4a3695a7430f6f",
+      "artifacts/t6/pytest-full.txt": "7cedf647b7e71b2880bdfd8ea2c0e7d41d379844aa2df13bf62d35e9e5ade1bf"
+    }
+  },
+  "next_gate": "Implement/review a distinct stage-B protocol before executing the untouched prespecified pool. Retain1000 caps/family, seed20261122, salt t6-stage-b-sealed-v1,64 proposal attempts, and unchanged1640-group quotas. Freeze all subsequent software/test/failure/advisor exclusions first. Any shortage stops this protocol without refill or seed/cap search.",
+  "limitations": [
+    "Software-only feasibility counts, not sealed data or model evaluation.",
+    "All inspected software groups are retired from every future ML partition.",
+    "A later prespecified untouched sealed candidate pool must independently pass its quotas with cumulative exclusions.",
+    "Normal structural raw catalog has four words and three adjoint classes; group counts include distinct coefficient ratios.",
+    "No GPU, training dependencies, model downloads, judge API, paid calls or benchmark questions."
+  ]
+}

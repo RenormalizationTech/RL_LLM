@@ -1,0 +1,149 @@
+{
+  "status": "passed",
+  "source_sha256": "3b05ce00b85be94192f94d929b78fd14be287091287d9144e34d015de8f0c3b3",
+  "audit_source_sha256": "96fc59119ef272ba3218fa12d5a2912935c18d714f4249820545defe64c3d50d",
+  "cases": [
+    {
+      "case": "http_failure",
+      "status": "passed",
+      "raised_type": "RuntimeError",
+      "capture": {
+        "api_call_completed": false,
+        "capture_cap_bytes": 524288,
+        "captured_bytes": 13,
+        "complete_interval": true,
+        "execution_completeness_claim": false,
+        "hash_scope": "sampled_complete_interval",
+        "overflow": false,
+        "phase": "http",
+        "phase_error": {
+          "message": "original-http-error",
+          "type": "RuntimeError"
+        },
+        "prefix_save_error": null,
+        "read_error": null,
+        "sampled_end_offset": 19,
+        "sampled_interval_bytes": 13,
+        "sha256": "833f3bd031b65a274e76778e481592c77ba964c513b3de5220842f9bcd4b533a",
+        "start_offset": 6
+      }
+    },
+    {
+      "case": "placement_failure",
+      "status": "passed",
+      "raised_type": "ValueError",
+      "capture": {
+        "api_call_completed": true,
+        "capture_cap_bytes": 524288,
+        "captured_bytes": 31,
+        "complete_interval": true,
+        "execution_completeness_claim": false,
+        "hash_scope": "sampled_complete_interval",
+        "overflow": false,
+        "phase": "post_call_placement",
+        "phase_error": {
+          "message": "original-placement-error",
+          "type": "ValueError"
+        },
+        "prefix_save_error": null,
+        "read_error": null,
+        "sampled_end_offset": 37,
+        "sampled_interval_bytes": 31,
+        "sha256": "a939f7dcbe64846cf10caab5792253a8cdf088b7bac505dfa55aa82a3baf5fc8",
+        "start_offset": 6
+      }
+    },
+    {
+      "case": "overflow",
+      "status": "passed",
+      "raised_type": "RuntimeError",
+      "capture": {
+        "api_call_completed": true,
+        "capture_cap_bytes": 524288,
+        "captured_bytes": 524288,
+        "complete_interval": false,
+        "execution_completeness_claim": false,
+        "hash_scope": "sampled_prefix",
+        "overflow": true,
+        "phase": "post_call_placement",
+        "phase_error": null,
+        "prefix_save_error": null,
+        "read_error": null,
+        "sampled_end_offset": 524295,
+        "sampled_interval_bytes": 524289,
+        "sha256": "0d57ce7e6f299b77f1aa75b8b0198aaaa910b6fd2ea09bfc4a5fcc4d2023f5d2",
+        "start_offset": 6
+      }
+    },
+    {
+      "case": "log_disappears",
+      "status": "passed",
+      "raised_type": "RuntimeError",
+      "capture": {
+        "api_call_completed": true,
+        "capture_cap_bytes": 524288,
+        "captured_bytes": 0,
+        "complete_interval": false,
+        "execution_completeness_claim": false,
+        "hash_scope": "empty_or_unknown",
+        "overflow": false,
+        "phase": "post_call_placement",
+        "phase_error": null,
+        "prefix_save_error": null,
+        "read_error": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmp3i2dbzck/server.log'",
+        "sampled_end_offset": null,
+        "sampled_interval_bytes": null,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "start_offset": 6
+      }
+    },
+    {
+      "case": "partial_read",
+      "status": "passed",
+      "raised_type": "RuntimeError",
+      "capture": {
+        "api_call_completed": true,
+        "capture_cap_bytes": 524288,
+        "captured_bytes": 4096,
+        "complete_interval": false,
+        "execution_completeness_claim": false,
+        "hash_scope": "sampled_prefix",
+        "overflow": false,
+        "phase": "post_call_placement",
+        "phase_error": null,
+        "prefix_save_error": null,
+        "read_error": "OSError: injected-read-failure",
+        "sampled_end_offset": 8198,
+        "sampled_interval_bytes": 8192,
+        "sha256": "d349a508c76fad12956a99adc3346b607f2309a4e6f546872d04345ba781088c",
+        "start_offset": 6
+      }
+    },
+    {
+      "case": "prefix_save_failure",
+      "status": "passed",
+      "raised_type": "RuntimeError",
+      "capture": {
+        "api_call_completed": false,
+        "capture_cap_bytes": 524288,
+        "captured_bytes": 13,
+        "complete_interval": false,
+        "execution_completeness_claim": false,
+        "hash_scope": "sampled_prefix",
+        "overflow": false,
+        "phase": "http",
+        "phase_error": {
+          "message": "original-http-error",
+          "type": "RuntimeError"
+        },
+        "prefix_save_error": "OSError: injected-prefix-save-failure",
+        "read_error": null,
+        "sampled_end_offset": 19,
+        "sampled_interval_bytes": 13,
+        "sha256": "833f3bd031b65a274e76778e481592c77ba964c513b3de5220842f9bcd4b533a",
+        "start_offset": 6
+      }
+    }
+  ],
+  "actual_HTTP_model_or_placement_calls": 0
+}

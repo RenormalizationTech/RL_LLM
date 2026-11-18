@@ -1,0 +1,38 @@
+{
+  "status": "accepted_actual_S2d_CPU_software_catalog_adapter_V2",
+  "refs_sha256": {
+    "results/reviews/judge_fixture_s2d_actual_v2_science_acceptance.json": "0bc5c7165ec93cb34d0f98b511fa4f3ebfe49b3ace312b66f054a1cf7b516eac",
+    "results/reviews/judge_fixture_s2d_actual_v2_PM_audit.json": "a8c1e94e70ea731651085c08d203348a242cacdc5902a4fb941b25925a3fd178",
+    "results/reviews/judge_fixture_s2d_actual_execution_approval_v2.json": "1c345cc9921224eef93316d982e66ef1675fac6b693c220f26c0dd38ae117fde",
+    "results/reviews/judge_fixture_s2d_actual_outer_observation_v2.json": "42acc78d1b37996223dd9d008a7fb5966fc6a497cebd6050fe63478ab0b15526",
+    "results/reviews/judge_fixture_s2d_source_acceptance_v3.json": "09a514e1350387fb3acb488e766b379a35cf26a3017d0fe76a60ef9a5f39f6c9",
+    "results/reviews/judge_fixture_s2d_PM_consumer_mutations_v2.json": "54f6e80aa1cadbb6de97d6b56adffe048ea05d48226ae7124068a5fbeb057e96"
+  },
+  "observed": {
+    "original_cases": 7,
+    "all_catalogs_validated": 49,
+    "positions": 1183,
+    "primary_groups": 5,
+    "primary_candidates": 845,
+    "selected_rows": 23,
+    "actual_solver_calls": 1,
+    "actual_checker_calls": 1,
+    "captured_proofs": 5,
+    "resolved_raw_refs": 137,
+    "child_files": 157,
+    "audit_files": 7,
+    "external_receipts": 1,
+    "tree_entries_including_directory": 166,
+    "final_bytes": 2613474,
+    "outer_final_elapsed_ns": 57033592771,
+    "child_parent_outer_exits": [
+      0,
+      0,
+      0
+    ]
+  },
+  "validation": "Independent PM+SCI full raw-byte/inventory/identity/provenance/counter/clock/cleanup audit,14rehashed metadata negatives,5proofbytes23rows stable across two genuine child runs with fresh distinct execution bindings.",
+  "history": "V1child valid but surrounding parent/outer audit failed due PM CandidateRef reconstruction error; preserved165originalrefs and all oldsource. V2newprospectivegrant closes correctedwholeworkflow, no retroactive originalsuccess.",
+  "scope": "Manual/excluded software-only fixed quotas/input, no production calibration, ML/GPU/model training, native recovery or adapter publication.",
+  "next": "T1b finite semantic/custody/handle vectors and exact API before source grant; GPU tasks stay paused until user."
+}

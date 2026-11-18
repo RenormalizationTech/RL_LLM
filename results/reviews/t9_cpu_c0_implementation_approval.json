@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "decision": "approve C0 probe source only; execution remains separate",
+  "science_sha256": "8e60a4095f9ecf78c87d6e8683eac8061a162de02990f23f2c8c0fc3a7be847a",
+  "accepted_S1b_sha256": "362a380cb7e950dbe435c36a0274d032e8799cc5e7ee38382dad3e53fe1d78c0",
+  "source": "results/reviews/probe_t9_cpu_native_layouts.py",
+  "conditions": [
+    "Pin actual acceptedS1bscience/PMacceptance and exactstate_bytes.py/testhashes in C0source/execution inputs, in addition toS1bdesign. PreserveS0/S1a/S1b60core and acceptedenvs.",
+    "Freeze C0executablehash, complete config/defaults andseed calls before any import/modelconstruction: base+adapterinit20261130, declarewhether training20261201 reset used (mustfollow frozenv2or explicitreviewedC0scope), sampler20261202. No seeding/limit/source/output retry after failure.",
+    "Include expectedQwenmodel/configsourcehashes as well as5pinnedtrainer/optimizer sources and resolvedCPUwheelmetadata. Hash/compare against prior reviewedsource values before nativeimports; recordingobservedhashes alone is notverification.",
+    "Before numericimportsset all declaredCPU/offline/thread environment and install networking audit guards. AssertCPU-onlytorchbuild,cudauninitialized, allparameters/tensors/optimizerstateCPUfloat32; no from_pretrained/base/tokenizer downloads.",
+    "Make original180second wall deadline cover imports/model/serialization/checks; enforce with external supervision or absolute deadline+kill/reap whenneeded. Bound totaloutput16MiB before writes includingreports/logs and preservefailure/partialinventory. No peakmemory/hardcancellation claim unless actually measured/enforced.",
+    "Deepclone capturedtensor/reference evidence before latersteps canmutate it, checkcomplete native state keysets before normalization and actualartifactbytes against frozenparsers. NativeS1aprospectivelayout mismatch mustremainnegative; do not patchacceptedparser/schema duringcampaign.",
+    "Independent sourceaudit then concretePMexecutionrecord still required. Outputrootfresh andoneoriginalattempt; no native/model calls authorized by thisdesign review."
+  ],
+  "native_execution": false
+}

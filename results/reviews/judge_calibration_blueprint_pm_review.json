@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "decision": "accepted as prospective blueprint; not calibration launch or evidence",
+  "blueprint_sha256": "f39cfdd45fcae5c3b481edee6e88a94e9417e18c1b5d769e78a03f16bc770315",
+  "scope": "50 tuning and50 untouched acceptance groups;220 unique cases and40 fresh repeats per role",
+  "checked": [
+    "200-case primary binary balance and per-family denominators match fixed20/20/10 group roles",
+    "Graded anchor reachability and mathematical shortfalls stop before calls; no outcome-based replacement",
+    "Five-anchor grades, criticalexact0, equivalents and fresh repeat stability all required",
+    "Separate role custody, private annotation and full-request construction; no reference leakage",
+    "Failed acceptance cannot be refreshed using new mutations of the same groups"
+  ],
+  "clarifications": [
+    "Launch authorization means the recorded PM/scientific acceptance gate within the user-authorized work, not a new routine permission request. No paid API is permitted or required.",
+    "520 observations is a maximum blueprint, not an execution authorization or evidence of affordable/fast CPU throughput. Freeze compute/request budgets after operational measurements.",
+    "Use exact decimal numeric-anchor parsing per judge_score_parsing_requirements.json before converting to trainer floats."
+  ],
+  "activity": {
+    "production_public_or_private_rows_read": false,
+    "fixtures_generated": false,
+    "calibration_inference_calls": 0
+  }
+}

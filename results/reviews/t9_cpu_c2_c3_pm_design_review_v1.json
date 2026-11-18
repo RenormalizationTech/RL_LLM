@@ -1,0 +1,26 @@
+{
+  "GPU_authorized": false,
+  "decision": "accept_R1_design_choices_in_principle_pending_scientific_closure",
+  "deferred": [
+    "Exact controlled native source and accelerator setup",
+    "Exact prospective run/campaign case list and bounds after byte+transaction acceptance"
+  ],
+  "design_sha256": "98d4b72f39701a5d96f80fbb241387b4534203e9e17a462376ea15f5e4cf93ee",
+  "independent_arithmetic": {
+    "centred": [
+      "9/16",
+      "-7/16",
+      "-7/16",
+      "5/16"
+    ],
+    "mean": "7/16",
+    "sample_variance": "17/64"
+  },
+  "native_execution_authorized": false,
+  "parser_reuse": "only pinned low-level header/scalar mechanics; new exact typed semantic/result protocols; no synthetic-role qualification",
+  "profile_strategy": "new explicit2048 versioned profiles C2scripted256/C3sampled8; K1/K2 closed variants; old validators and contexts immutable",
+  "schema_version": 1,
+  "selection": "fixed indexed [0,0,0], cursor-only; no sampler RNG/unused Generator",
+  "source_implementation_authorized": false,
+  "user_response_required": false
+}

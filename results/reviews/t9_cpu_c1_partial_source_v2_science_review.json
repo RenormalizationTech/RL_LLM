@@ -1,0 +1,60 @@
+{
+  "blockers": [],
+  "closed_findings": [
+    {
+      "evidence": "Exact built-in list/tuple required; copiedtuple is sole source for length/type/range/EOS/decode checks. Original ChangingOnRead subclass rejects; 14literalvectors stillmatch.",
+      "id": "C1-PARTIAL-P1",
+      "status": "resolved"
+    },
+    {
+      "evidence": "Original leaderexit/closedpipes/backgrounddescendant reproduction returns failed_original_preserved reasonowned_descendants_after_leader. Artifactsymlink exception also returns failure and retainsdiagnostic while originalgroupcleanup runs despite reapedleader. Directchild reaped; own descendantsconfirmednotrunning. No falseclaim allgrandchildren reaped or arbitrarynew-sessiondescendant containment.",
+      "id": "C1-PARTIAL-P2",
+      "status": "resolved_within_original_owned_process_group_scope"
+    },
+    {
+      "evidence": "Directoryfd openednofollow, device/inode pinned, fd-relative exclusive reservation/log creation, verified fd-based recursive scans and finalpathidentitycheck. Rootrename+replacement nowfails with output_identity_changed, originalreservationretained and replacementrootnotappendedto.",
+      "id": "C1-PARTIAL-P3",
+      "status": "resolved_within_declared_cooperative_output_scope"
+    }
+  ],
+  "decision": "accept_corrected_partial_C1_v2_boundaries_only",
+  "history": {
+    "PM_ESRCH_harness_history": "artifacts/t9-cpu-recovery/c1-partial-v2-test-history retained",
+    "advisor_harness_history": "artifacts/t9-cpu-recovery/c1-partial-science-v2-history: initial assertion expected only supervision_integrity_error for symlink fault; source correctly preserved earlierowned_descendants_after_leader plus artifactdiagnostic. Corrected assertion, negative/scriptSHA retained; not a productdefect.",
+    "v1_negative_review_unchanged": true
+  },
+  "remaining_scope": [
+    "Only frozen partialstdlibmetadata and reusable supervisor boundaries accepted. Both snapshotmain launchpaths disabled; no fullnativeTrainer/G4/observer/source/execution acceptance.",
+    "CurrentworkerC1fourfiles maydiffer and were intentionallynotused. Fullnative candidate/source/evidencepins must be reviewed separately.",
+    "Durable bounded external supervisorreceipt on lostoutputidentity, completegate/origin/envguard, writerbudget/settledDBinventory, nativeobserverfunctionality and original180s/16MiB campaign remain full-launcher gates.",
+    "Cooperative bytepolling is not hard aggregate diskquota or same-account-adversary filesystem sandboxing; processcleanup scope is originalownedPG, with directchildwait only.",
+    "No model/nativeimports or actualpolicygeneration/training/G4/role/production/GPU/network calls. Only harmlessstdlibtemporarychild probes; no productedits."
+  ],
+  "reviewed_sha256": {
+    "artifacts/t9-cpu-recovery/c1-partial-science-v2-reproductions.json": "1d5aca68933e816fec365d6687fb3d9f085ec8c1128f841d0027d8e3a7eb4ec0",
+    "artifacts/t9-cpu-recovery/c1-partial-source-v2/c1_trainer_probe.py": "292e4694d5dbd9fa28d4dc23e93fa24ff996f76594e3d6d07d37e9442ce22fe9",
+    "artifacts/t9-cpu-recovery/c1-partial-source-v2/run_c1_trainer_probe.py": "84f5e73dd1a494b193e0c176390b9609781647e3e59d330fceab37e93211d73d",
+    "artifacts/t9-cpu-recovery/c1-partial-source-v2/test_t9_cpu_c1_metadata.py": "cad80bda64f9f976622d44fb04aa9521235d1b5547d506f8958ca4d8f2d4e85b",
+    "artifacts/t9-cpu-recovery/c1-partial-source-v2/test_t9_cpu_c1_supervision.py": "40e4baa674a3b259a396dbf75f759338d28649ccf314f7bebb668e8d80479cc2",
+    "results/reviews/audit_c1_partial_v2_science.py": "d3cad02ceabe1612218345be11452c92bcb065e19d70bda714d18e30e867a4b9",
+    "results/reviews/t9_cpu_c1_partial_correction_plan_v2.json": "d1d4a65bbf812b2b935b614df3bbee402e5918d6a7794ad92448f3437b05d158",
+    "results/reviews/t9_cpu_c1_partial_source_science_review.json": "eeb2403e7a0a04cecfff9ae6e8ea15f3acc6b591419bfe393f953c5191a084b5",
+    "results/reviews/t9_cpu_c1_partial_source_v2.json": "ea8239efcf2330e20dec14526693433edfbc1ad8f5308e303240440115e23399"
+  },
+  "reviewed_snapshot": "artifacts/t9-cpu-recovery/c1-partial-source-v2",
+  "schema_version": 1,
+  "verification": {
+    "PM_reported_focused_tests": 16,
+    "all4_snapshot_hashes_match_receipt": true,
+    "current_worker_files_read_or_imported_for_this_fix_audit": false,
+    "independent_original_token_vectors": 14,
+    "independent_targeted_fix_cases": [
+      "changing list subclass",
+      "normal-exit owned descendant",
+      "artifactsymlink with reapedleader+owned descendant",
+      "renamed/replaced output root"
+    ],
+    "native_imports": false,
+    "reported_Ruff": "passed; source/testreceipt only, not rerun here"
+  }
+}

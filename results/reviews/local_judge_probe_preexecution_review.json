@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "decision": "clear_three_fixed_cpu_only_inference_attempts_within_existing_budget",
+  "scope": "Local software-fixture feasibility only; no calibration or training acceptance.",
+  "unresolved_blockers": [],
+  "pins": {
+    "results/reviews/probe_local_judge.py": "76bd1431fbae7f4c5935d54da1e920ed677aa960e7911b3a7db76ee3aba5cbbb",
+    "results/reviews/local_judge_feasibility_protocol.json": "889ed55b64d2bd7f68c74f0cda1d101d4d5f37e1216fa323e3f8581098174b27",
+    "artifacts/local-judge/cpu-feasibility-v1/execution-pins.json": "57b7943b04377db0b35131c95a95dfafbd0d284c8b5abd3e939a5f6f165feeed",
+    "artifacts/local-judge/cpu-feasibility-v1/render-gate.json": "9f4042512573877e051389694cd98d9048a613c25a557268279c1ac6a502b713",
+    "artifacts/local-judge/cpu-feasibility-v1/probe-budget.json": "0a0d6fbbc770131e29cfc305f581d03ec02aca48f304d0e8f0e5aacb8b29f1bb",
+    "artifacts/local-judge/cpu-feasibility-v1/render-1.reuse-approved.json": "50edfa743681e4babac4018537069f2d4cff7e80a07a470fa8e270569b220907",
+    "artifacts/local-judge/isolated-store.json": "0ab9d3a1b969421da4aec8e38149ef84d9a21932c08138c9c11b44100475b35b"
+  },
+  "fixes_verified": [
+    "Completed/short HTTP body handling and HTTP200 requirement",
+    "Absolute SIGALRM request deadline and original-start 2100-second persisted overall budget",
+    "Prepared request/runtime pins plus completed render/evidence gate revalidated before inference"
+  ],
+  "render_review": {
+    "evidence_file_hashes_matched": 45,
+    "runtime_file_hashes_matched": 36,
+    "rendered_ascii_bytes": [
+      1522,
+      1521,
+      1522
+    ],
+    "token_counts_add_special_false_true": [
+      [
+        389,
+        390
+      ],
+      [
+        388,
+        389
+      ],
+      [
+        389,
+        390
+      ]
+    ],
+    "context_rule": "max(counts)+128 output+128 safety<=4096",
+    "cpu_placement": "Every recorded model digest matches; size_vram=0; recorded runner command uses -ngl0, four threads and loopback",
+    "render1_reuse": "Explicit PM approval; complete HTTP200 raw response hash matched, empty assistant, original EOF bookkeeping failure preserved; no resubmission",
+    "no_inference_attempts_present_at_review": true
+  },
+  "conditions": [
+    "Only original three frozen requests in order, no retries or replacements",
+    "Original overall deadline remains in force; expiry stops further submissions, never reset",
+    "Continue per-request CPU/memory placement checks; retain all raw and unavailable outcomes",
+    "No changes to shared daemon/global jobs; no GPU use/downloads",
+    "Strict five-anchor score parsing; compare privately against 1,0,0.75 without sending labels"
+  ],
+  "limitations": [
+    "Three correlated finals of one excluded problem do not estimate judge reliability",
+    "Runtime blob content hashes rely on prior PM full SHA verification; advisor independently checked manifest, immutable link targets and sizes without rereading model weights"
+  ],
+  "activity": {
+    "model_inference": false,
+    "network_calls": false,
+    "new_physics_groups": 0,
+    "sealed_views_read": false,
+    "worker_source_edits": false
+  }
+}

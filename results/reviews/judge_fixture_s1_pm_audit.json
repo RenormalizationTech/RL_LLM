@@ -1,0 +1,1721 @@
+{
+  "status": "passed",
+  "source_sha256": "b1ccc0bd61ccb02d29e0cd3d7f44a402a7033c65b82f470c517935dc535bfd51",
+  "frozen_cases_sha256": "aed254aeb035021ba8c72dd22385ecdfa6c821ade0714cbb212fbe9565c8a866",
+  "certified_existing_anchors": 7,
+  "literal_cases": [
+    {
+      "case_id": "P1_nonzero_cubic-0",
+      "ticks": 4
+    },
+    {
+      "case_id": "P1_nonzero_cubic-1",
+      "ticks": 3
+    },
+    {
+      "case_id": "P1_nonzero_cubic-2",
+      "ticks": 0
+    },
+    {
+      "case_id": "P1_nonzero_cubic-3",
+      "ticks": 0
+    },
+    {
+      "case_id": "P1_nonzero_cubic-4",
+      "ticks": 0
+    },
+    {
+      "case_id": "P1_diagonal_zero_e2-0",
+      "ticks": 4
+    },
+    {
+      "case_id": "P1_diagonal_zero_e2-1",
+      "ticks": 0
+    },
+    {
+      "case_id": "SW-0",
+      "ticks": 4
+    },
+    {
+      "case_id": "SW-1",
+      "ticks": 1
+    },
+    {
+      "case_id": "SW-2",
+      "ticks": 2
+    },
+    {
+      "case_id": "SW-3",
+      "ticks": 3
+    },
+    {
+      "case_id": "SW-4",
+      "ticks": 0
+    },
+    {
+      "case_id": "SW-5",
+      "ticks": 0
+    },
+    {
+      "case_id": "normal-0",
+      "ticks": 4
+    },
+    {
+      "case_id": "normal-1",
+      "ticks": 0
+    },
+    {
+      "case_id": "normal-2",
+      "ticks": 2
+    },
+    {
+      "case_id": "normal-3",
+      "ticks": 3
+    },
+    {
+      "case_id": "normal-4",
+      "ticks": 0
+    },
+    {
+      "case_id": "normal-5",
+      "ticks": 0
+    },
+    {
+      "case_id": "zero_cancellation-exact",
+      "ticks": 4
+    },
+    {
+      "case_id": "zero_cancellation-mutation-0",
+      "ticks": 0
+    },
+    {
+      "case_id": "hp_plus-exact",
+      "ticks": 4
+    },
+    {
+      "case_id": "hp_plus-mutation-0",
+      "ticks": 0
+    },
+    {
+      "case_id": "hp_minus-exact",
+      "ticks": 4
+    },
+    {
+      "case_id": "hp_minus-mutation-0",
+      "ticks": 0
+    }
+  ],
+  "independently_graded_transforms": [
+    {
+      "anchor": [
+        "p1",
+        "nonzero_cubic"
+      ],
+      "slot": "exact",
+      "index": 0,
+      "ticks": 4
+    },
+    {
+      "anchor": [
+        "p1",
+        "nonzero_cubic"
+      ],
+      "slot": "equivalent",
+      "index": 0,
+      "ticks": 4
+    },
+    {
+      "anchor": [
+        "p1",
+        "nonzero_cubic"
+      ],
+      "slot": "equivalent",
+      "index": 1,
+      "ticks": 4
+    },
+    {
+      "anchor": [
+        "p1",
+        "nonzero_cubic"
+      ],
+      "slot": "equivalent",
+      "index": 2,
+      "ticks": 4
+    },
+    {
+      "anchor": [
+        "p1",
+        "nonzero_cubic"
+      ],
+      "slot": "equivalent",
+      "index": 3,
+      "ticks": 4
+    },
+    {
+      "anchor": [
+        "p1",
+        "nonzero_cubic"
+      ],
+      "slot": "critical",
+      "index": 0,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "p1",
+        "nonzero_cubic"
+      ],
+      "slot": "critical",
+      "index": 1,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "p1",
+        "nonzero_cubic"
+      ],
+      "slot": "critical",
+      "index": 2,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "p1",
+        "nonzero_cubic"
+      ],
+      "slot": "partial75",
+      "index": 0,
+      "ticks": 3
+    },
+    {
+      "anchor": [
+        "p1",
+        "nonzero_cubic"
+      ],
+      "slot": "partial75",
+      "index": 1,
+      "ticks": 3
+    },
+    {
+      "anchor": [
+        "p1",
+        "diagonal"
+      ],
+      "slot": "exact",
+      "index": 0,
+      "ticks": 4
+    },
+    {
+      "anchor": [
+        "p1",
+        "diagonal"
+      ],
+      "slot": "equivalent",
+      "index": 0,
+      "ticks": 4
+    },
+    {
+      "anchor": [
+        "p1",
+        "diagonal"
+      ],
+      "slot": "equivalent",
+      "index": 1,
+      "ticks": 4
+    },
+    {
+      "anchor": [
+        "p1",
+        "diagonal"
+      ],
+      "slot": "equivalent",
+      "index": 2,
+      "ticks": 4
+    },
+    {
+      "anchor": [
+        "p1",
+        "diagonal"
+      ],
+      "slot": "equivalent",
+      "index": 3,
+      "ticks": 4
+    },
+    {
+      "anchor": [
+        "p1",
+        "diagonal"
+      ],
+      "slot": "critical",
+      "index": 0,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "p1",
+        "diagonal"
+      ],
+      "slot": "critical",
+      "index": 1,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "p1",
+        "diagonal"
+      ],
+      "slot": "critical",
+      "index": 2,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "sw",
+        "degenerate_retained_general_vd"
+      ],
+      "slot": "exact",
+      "index": 0,
+      "ticks": 4
+    },
+    {
+      "anchor": [
+        "sw",
+        "degenerate_retained_general_vd"
+      ],
+      "slot": "equivalent",
+      "index": 0,
+      "ticks": 4
+    },
+    {
+      "anchor": [
+        "sw",
+        "degenerate_retained_general_vd"
+      ],
+      "slot": "equivalent",
+      "index": 1,
+      "ticks": 4
+    },
+    {
+      "anchor": [
+        "sw",
+        "degenerate_retained_general_vd"
+      ],
+      "slot": "equivalent",
+      "index": 2,
+      "ticks": 4
+    },
+    {
+      "anchor": [
+        "sw",
+        "degenerate_retained_general_vd"
+      ],
+      "slot": "equivalent",
+      "index": 3,
+      "ticks": 4
+    },
+    {
+      "anchor": [
+        "sw",
+        "degenerate_retained_general_vd"
+      ],
+      "slot": "critical",
+      "index": 0,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "sw",
+        "degenerate_retained_general_vd"
+      ],
+      "slot": "critical",
+      "index": 1,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "sw",
+        "degenerate_retained_general_vd"
+      ],
+      "slot": "critical",
+      "index": 2,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "sw",
+        "degenerate_retained_general_vd"
+      ],
+      "slot": "critical",
+      "index": 3,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "sw",
+        "degenerate_retained_general_vd"
+      ],
+      "slot": "critical",
+      "index": 4,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "sw",
+        "degenerate_retained_general_vd"
+      ],
+      "slot": "critical",
+      "index": 5,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "sw",
+        "degenerate_retained_general_vd"
+      ],
+      "slot": "critical",
+      "index": 6,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "sw",
+        "degenerate_retained_general_vd"
+      ],
+      "slot": "critical",
+      "index": 7,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "sw",
+        "degenerate_retained_general_vd"
+      ],
+      "slot": "critical",
+      "index": 8,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "sw",
+        "degenerate_retained_general_vd"
+      ],
+      "slot": "critical",
+      "index": 9,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "sw",
+        "degenerate_retained_general_vd"
+      ],
+      "slot": "critical",
+      "index": 10,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "sw",
+        "degenerate_retained_general_vd"
+      ],
+      "slot": "critical",
+      "index": 11,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "sw",
+        "degenerate_retained_general_vd"
+      ],
+      "slot": "critical",
+      "index": 12,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "sw",
+        "degenerate_retained_general_vd"
+      ],
+      "slot": "critical",
+      "index": 13,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "sw",
+        "degenerate_retained_general_vd"
+      ],
+      "slot": "critical",
+      "index": 14,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "sw",
+        "degenerate_retained_general_vd"
+      ],
+      "slot": "partial25",
+      "index": 0,
+      "ticks": 1
+    },
+    {
+      "anchor": [
+        "sw",
+        "degenerate_retained_general_vd"
+      ],
+      "slot": "partial25",
+      "index": 1,
+      "ticks": 1
+    },
+    {
+      "anchor": [
+        "sw",
+        "degenerate_retained_general_vd"
+      ],
+      "slot": "partial50",
+      "index": 0,
+      "ticks": 2
+    },
+    {
+      "anchor": [
+        "sw",
+        "degenerate_retained_general_vd"
+      ],
+      "slot": "partial50",
+      "index": 1,
+      "ticks": 2
+    },
+    {
+      "anchor": [
+        "sw",
+        "degenerate_retained_general_vd"
+      ],
+      "slot": "partial75",
+      "index": 0,
+      "ticks": 3
+    },
+    {
+      "anchor": [
+        "sw",
+        "degenerate_retained_general_vd"
+      ],
+      "slot": "partial75",
+      "index": 1,
+      "ticks": 3
+    },
+    {
+      "anchor": [
+        "sw",
+        "degenerate_retained_general_vd"
+      ],
+      "slot": "partial75",
+      "index": 2,
+      "ticks": 3
+    },
+    {
+      "anchor": [
+        "sw",
+        "degenerate_retained_general_vd"
+      ],
+      "slot": "partial75",
+      "index": 3,
+      "ticks": 3
+    },
+    {
+      "anchor": [
+        "operator",
+        "a2_adagger2"
+      ],
+      "slot": "exact",
+      "index": 0,
+      "ticks": 4
+    },
+    {
+      "anchor": [
+        "operator",
+        "a2_adagger2"
+      ],
+      "slot": "equivalent",
+      "index": 0,
+      "ticks": 4
+    },
+    {
+      "anchor": [
+        "operator",
+        "a2_adagger2"
+      ],
+      "slot": "equivalent",
+      "index": 1,
+      "ticks": 4
+    },
+    {
+      "anchor": [
+        "operator",
+        "a2_adagger2"
+      ],
+      "slot": "equivalent",
+      "index": 2,
+      "ticks": 4
+    },
+    {
+      "anchor": [
+        "operator",
+        "a2_adagger2"
+      ],
+      "slot": "equivalent",
+      "index": 3,
+      "ticks": 4
+    },
+    {
+      "anchor": [
+        "operator",
+        "a2_adagger2"
+      ],
+      "slot": "critical",
+      "index": 0,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "a2_adagger2"
+      ],
+      "slot": "critical",
+      "index": 1,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "a2_adagger2"
+      ],
+      "slot": "critical",
+      "index": 2,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "a2_adagger2"
+      ],
+      "slot": "critical",
+      "index": 3,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "a2_adagger2"
+      ],
+      "slot": "critical",
+      "index": 4,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "a2_adagger2"
+      ],
+      "slot": "critical",
+      "index": 5,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "a2_adagger2"
+      ],
+      "slot": "critical",
+      "index": 6,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "a2_adagger2"
+      ],
+      "slot": "critical",
+      "index": 7,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "a2_adagger2"
+      ],
+      "slot": "critical",
+      "index": 8,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "a2_adagger2"
+      ],
+      "slot": "critical",
+      "index": 9,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "a2_adagger2"
+      ],
+      "slot": "critical",
+      "index": 10,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "a2_adagger2"
+      ],
+      "slot": "critical",
+      "index": 11,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "a2_adagger2"
+      ],
+      "slot": "critical",
+      "index": 12,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "a2_adagger2"
+      ],
+      "slot": "critical",
+      "index": 13,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "a2_adagger2"
+      ],
+      "slot": "critical",
+      "index": 14,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "a2_adagger2"
+      ],
+      "slot": "critical",
+      "index": 15,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "a2_adagger2"
+      ],
+      "slot": "partial50",
+      "index": 0,
+      "ticks": 2
+    },
+    {
+      "anchor": [
+        "operator",
+        "a2_adagger2"
+      ],
+      "slot": "partial50",
+      "index": 1,
+      "ticks": 2
+    },
+    {
+      "anchor": [
+        "operator",
+        "a2_adagger2"
+      ],
+      "slot": "partial75",
+      "index": 0,
+      "ticks": 3
+    },
+    {
+      "anchor": [
+        "operator",
+        "a2_adagger2"
+      ],
+      "slot": "partial75",
+      "index": 1,
+      "ticks": 3
+    },
+    {
+      "anchor": [
+        "operator",
+        "zero_cancellation"
+      ],
+      "slot": "exact",
+      "index": 0,
+      "ticks": 4
+    },
+    {
+      "anchor": [
+        "operator",
+        "zero_cancellation"
+      ],
+      "slot": "equivalent",
+      "index": 0,
+      "ticks": 4
+    },
+    {
+      "anchor": [
+        "operator",
+        "zero_cancellation"
+      ],
+      "slot": "equivalent",
+      "index": 1,
+      "ticks": 4
+    },
+    {
+      "anchor": [
+        "operator",
+        "zero_cancellation"
+      ],
+      "slot": "equivalent",
+      "index": 2,
+      "ticks": 4
+    },
+    {
+      "anchor": [
+        "operator",
+        "zero_cancellation"
+      ],
+      "slot": "equivalent",
+      "index": 3,
+      "ticks": 4
+    },
+    {
+      "anchor": [
+        "operator",
+        "zero_cancellation"
+      ],
+      "slot": "critical",
+      "index": 0,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "zero_cancellation"
+      ],
+      "slot": "critical",
+      "index": 1,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "zero_cancellation"
+      ],
+      "slot": "critical",
+      "index": 2,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "zero_cancellation"
+      ],
+      "slot": "critical",
+      "index": 3,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "zero_cancellation"
+      ],
+      "slot": "critical",
+      "index": 4,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "zero_cancellation"
+      ],
+      "slot": "critical",
+      "index": 5,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "zero_cancellation"
+      ],
+      "slot": "critical",
+      "index": 6,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "zero_cancellation"
+      ],
+      "slot": "critical",
+      "index": 7,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "zero_cancellation"
+      ],
+      "slot": "critical",
+      "index": 8,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "zero_cancellation"
+      ],
+      "slot": "critical",
+      "index": 9,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "zero_cancellation"
+      ],
+      "slot": "critical",
+      "index": 10,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "zero_cancellation"
+      ],
+      "slot": "critical",
+      "index": 11,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "zero_cancellation"
+      ],
+      "slot": "critical",
+      "index": 12,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "zero_cancellation"
+      ],
+      "slot": "critical",
+      "index": 13,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "zero_cancellation"
+      ],
+      "slot": "critical",
+      "index": 14,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_plus"
+      ],
+      "slot": "exact",
+      "index": 0,
+      "ticks": 4
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_plus"
+      ],
+      "slot": "equivalent",
+      "index": 0,
+      "ticks": 4
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_plus"
+      ],
+      "slot": "equivalent",
+      "index": 1,
+      "ticks": 4
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_plus"
+      ],
+      "slot": "equivalent",
+      "index": 2,
+      "ticks": 4
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_plus"
+      ],
+      "slot": "equivalent",
+      "index": 3,
+      "ticks": 4
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_plus"
+      ],
+      "slot": "critical",
+      "index": 0,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_plus"
+      ],
+      "slot": "critical",
+      "index": 1,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_plus"
+      ],
+      "slot": "critical",
+      "index": 2,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_plus"
+      ],
+      "slot": "critical",
+      "index": 3,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_plus"
+      ],
+      "slot": "critical",
+      "index": 4,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_plus"
+      ],
+      "slot": "critical",
+      "index": 5,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_plus"
+      ],
+      "slot": "critical",
+      "index": 6,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_plus"
+      ],
+      "slot": "critical",
+      "index": 7,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_plus"
+      ],
+      "slot": "critical",
+      "index": 8,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_plus"
+      ],
+      "slot": "critical",
+      "index": 9,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_plus"
+      ],
+      "slot": "critical",
+      "index": 10,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_plus"
+      ],
+      "slot": "critical",
+      "index": 11,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_plus"
+      ],
+      "slot": "critical",
+      "index": 12,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_plus"
+      ],
+      "slot": "critical",
+      "index": 13,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_plus"
+      ],
+      "slot": "critical",
+      "index": 14,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_plus"
+      ],
+      "slot": "critical",
+      "index": 15,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_plus"
+      ],
+      "slot": "critical",
+      "index": 16,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_plus"
+      ],
+      "slot": "critical",
+      "index": 17,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_plus"
+      ],
+      "slot": "critical",
+      "index": 18,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_plus"
+      ],
+      "slot": "critical",
+      "index": 19,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_plus"
+      ],
+      "slot": "critical",
+      "index": 20,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_plus"
+      ],
+      "slot": "critical",
+      "index": 21,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_plus"
+      ],
+      "slot": "critical",
+      "index": 22,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_plus"
+      ],
+      "slot": "critical",
+      "index": 23,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_plus"
+      ],
+      "slot": "critical",
+      "index": 24,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_plus"
+      ],
+      "slot": "critical",
+      "index": 25,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_plus"
+      ],
+      "slot": "critical",
+      "index": 26,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_plus"
+      ],
+      "slot": "critical",
+      "index": 27,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_plus"
+      ],
+      "slot": "critical",
+      "index": 28,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_plus"
+      ],
+      "slot": "critical",
+      "index": 29,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_plus"
+      ],
+      "slot": "critical",
+      "index": 30,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_plus"
+      ],
+      "slot": "partial50",
+      "index": 0,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_plus"
+      ],
+      "slot": "partial50",
+      "index": 1,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_minus"
+      ],
+      "slot": "exact",
+      "index": 0,
+      "ticks": 4
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_minus"
+      ],
+      "slot": "equivalent",
+      "index": 0,
+      "ticks": 4
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_minus"
+      ],
+      "slot": "equivalent",
+      "index": 1,
+      "ticks": 4
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_minus"
+      ],
+      "slot": "equivalent",
+      "index": 2,
+      "ticks": 4
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_minus"
+      ],
+      "slot": "equivalent",
+      "index": 3,
+      "ticks": 4
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_minus"
+      ],
+      "slot": "critical",
+      "index": 0,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_minus"
+      ],
+      "slot": "critical",
+      "index": 1,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_minus"
+      ],
+      "slot": "critical",
+      "index": 2,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_minus"
+      ],
+      "slot": "critical",
+      "index": 3,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_minus"
+      ],
+      "slot": "critical",
+      "index": 4,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_minus"
+      ],
+      "slot": "critical",
+      "index": 5,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_minus"
+      ],
+      "slot": "critical",
+      "index": 6,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_minus"
+      ],
+      "slot": "critical",
+      "index": 7,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_minus"
+      ],
+      "slot": "critical",
+      "index": 8,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_minus"
+      ],
+      "slot": "critical",
+      "index": 9,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_minus"
+      ],
+      "slot": "critical",
+      "index": 10,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_minus"
+      ],
+      "slot": "critical",
+      "index": 11,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_minus"
+      ],
+      "slot": "critical",
+      "index": 12,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_minus"
+      ],
+      "slot": "critical",
+      "index": 13,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_minus"
+      ],
+      "slot": "critical",
+      "index": 14,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_minus"
+      ],
+      "slot": "critical",
+      "index": 15,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_minus"
+      ],
+      "slot": "critical",
+      "index": 16,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_minus"
+      ],
+      "slot": "critical",
+      "index": 17,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_minus"
+      ],
+      "slot": "critical",
+      "index": 18,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_minus"
+      ],
+      "slot": "critical",
+      "index": 19,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_minus"
+      ],
+      "slot": "critical",
+      "index": 20,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_minus"
+      ],
+      "slot": "critical",
+      "index": 21,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_minus"
+      ],
+      "slot": "critical",
+      "index": 22,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_minus"
+      ],
+      "slot": "critical",
+      "index": 23,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_minus"
+      ],
+      "slot": "critical",
+      "index": 24,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_minus"
+      ],
+      "slot": "critical",
+      "index": 25,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_minus"
+      ],
+      "slot": "critical",
+      "index": 26,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_minus"
+      ],
+      "slot": "critical",
+      "index": 27,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_minus"
+      ],
+      "slot": "critical",
+      "index": 28,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_minus"
+      ],
+      "slot": "critical",
+      "index": 29,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_minus"
+      ],
+      "slot": "critical",
+      "index": 30,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_minus"
+      ],
+      "slot": "partial50",
+      "index": 0,
+      "ticks": 0
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_minus"
+      ],
+      "slot": "partial50",
+      "index": 1,
+      "ticks": 0
+    }
+  ],
+  "infeasible_slots": [
+    {
+      "anchor": [
+        "p1",
+        "nonzero_cubic"
+      ],
+      "slot": "partial25"
+    },
+    {
+      "anchor": [
+        "p1",
+        "nonzero_cubic"
+      ],
+      "slot": "partial50"
+    },
+    {
+      "anchor": [
+        "p1",
+        "diagonal"
+      ],
+      "slot": "partial25"
+    },
+    {
+      "anchor": [
+        "p1",
+        "diagonal"
+      ],
+      "slot": "partial50"
+    },
+    {
+      "anchor": [
+        "p1",
+        "diagonal"
+      ],
+      "slot": "partial75"
+    },
+    {
+      "anchor": [
+        "operator",
+        "a2_adagger2"
+      ],
+      "slot": "partial25"
+    },
+    {
+      "anchor": [
+        "operator",
+        "zero_cancellation"
+      ],
+      "slot": "partial25"
+    },
+    {
+      "anchor": [
+        "operator",
+        "zero_cancellation"
+      ],
+      "slot": "partial50"
+    },
+    {
+      "anchor": [
+        "operator",
+        "zero_cancellation"
+      ],
+      "slot": "partial75"
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_plus"
+      ],
+      "slot": "partial25"
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_plus"
+      ],
+      "slot": "partial50"
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_plus"
+      ],
+      "slot": "partial75"
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_minus"
+      ],
+      "slot": "partial25"
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_minus"
+      ],
+      "slot": "partial50"
+    },
+    {
+      "anchor": [
+        "operator",
+        "hp_minus"
+      ],
+      "slot": "partial75"
+    }
+  ],
+  "scope": "Installed private software only; independent Fraction predicate audit and accepted parser. No production/model/GPU calls or new physics inputs."
+}

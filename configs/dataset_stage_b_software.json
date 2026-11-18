@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "seed": 20261120,
+  "salt": "t6-stage-a-software-v1",
+  "pool_caps": {
+    "p1": 180,
+    "sw": 120,
+    "normal_order": 240
+  },
+  "counts": {
+    "p1": {
+      "train": 8,
+      "ml_development": 4,
+      "parameter_test": 4,
+      "structural_test": 4
+    },
+    "sw": {
+      "train": 8,
+      "ml_development": 4,
+      "parameter_test": 4,
+      "structural_test": 4
+    },
+    "normal_order": {
+      "train": 4,
+      "ml_development": 4,
+      "parameter_test": 4,
+      "structural_test": 4
+    }
+  },
+  "proposal_attempts": 64,
+  "exclusion_registry_sha256": "fd3f93068b2ad73ae301bd60795cfd9904817a08fefbc9b1147f8241ea1bd493",
+  "stage": "software_validation",
+  "protocol": "cmt-dataset-stage-b-v1",
+  "exclusion_freeze_sha256": null
+}

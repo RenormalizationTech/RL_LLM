@@ -1,0 +1,97 @@
+{
+  "cases": [
+    {
+      "case_id": "b4-p1024",
+      "decoded_errors": []
+    },
+    {
+      "case_id": "b4-p1025",
+      "decoded_errors": []
+    },
+    {
+      "case_id": "b4-p1618",
+      "decoded_errors": []
+    },
+    {
+      "case_id": "b4-p2048",
+      "decoded_errors": []
+    },
+    {
+      "case_id": "b4-p2049-reject",
+      "decoded_errors": [
+        "prompt_bound"
+      ]
+    },
+    {
+      "case_id": "b8-p1024",
+      "decoded_errors": []
+    },
+    {
+      "case_id": "b8-p1025",
+      "decoded_errors": []
+    },
+    {
+      "case_id": "b8-p1618",
+      "decoded_errors": []
+    },
+    {
+      "case_id": "b8-p2048",
+      "decoded_errors": []
+    },
+    {
+      "case_id": "b8-p2049-reject",
+      "decoded_errors": [
+        "prompt_bound"
+      ]
+    },
+    {
+      "case_id": "edge-invisible_length",
+      "decoded_errors": []
+    },
+    {
+      "case_id": "edge-bad_tail",
+      "decoded_errors": [
+        "post_eos_tail"
+      ]
+    },
+    {
+      "case_id": "edge-extra_eos_tail",
+      "decoded_errors": [
+        "post_eos_tail"
+      ]
+    },
+    {
+      "case_id": "edge-short_no_eos",
+      "decoded_errors": [
+        "incomplete_generation"
+      ]
+    },
+    {
+      "case_id": "edge-bad_mask",
+      "decoded_errors": [
+        "completion_mask"
+      ]
+    },
+    {
+      "case_id": "edge-masked_stat",
+      "decoded_errors": [
+        "masked_stat_nonzero"
+      ]
+    },
+    {
+      "case_id": "edge-nan_stat",
+      "decoded_errors": [
+        "stat_nonfinite"
+      ]
+    },
+    {
+      "case_id": "edge-bad_vocab",
+      "decoded_errors": [
+        "token_range"
+      ]
+    }
+  ],
+  "manifest_sha256": "faafdc515fa1dd4150e005200b5c8d63fd7e2285479e723055955e301a4814d6",
+  "method": "Separate stdlib raw I64/F32 decode and semantic checks; no product/native imports",
+  "status": "passed"
+}

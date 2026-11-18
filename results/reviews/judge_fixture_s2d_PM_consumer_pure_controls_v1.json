@@ -1,0 +1,14 @@
+{
+  "status": "passed_five_pure_negative_controls_and_domain_control",
+  "checks": [
+    "invalid_JSON_rejected",
+    "invalid_JSON_rejected",
+    "invalid_JSON_rejected",
+    "missing_publication_rejected",
+    "missing_publication_rejected"
+  ],
+  "domain_control": true,
+  "native_product_imports": false,
+  "actual_launches": 0,
+  "scope": "Basic parser/import/publication-boundary controls only; full source review and child interoperability remain pending."
+}

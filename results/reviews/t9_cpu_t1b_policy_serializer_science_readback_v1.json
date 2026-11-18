@@ -1,0 +1,38 @@
+{
+  "blockers": [],
+  "byte_exact_outputs": [
+    {
+      "bytes": 5475,
+      "name": "mock-judge-spec.json",
+      "sha256": "4597098a7d63954a84c3acb427903165fc46156b371f0a94be66b039243f1611"
+    },
+    {
+      "bytes": 178,
+      "name": "retry-policy.json",
+      "sha256": "d15cedfffae2dc03eca134a95d2a3a3fb521ca8719f3a0ccda4b59149a3d8a8a"
+    },
+    {
+      "bytes": 5782,
+      "name": "reward-policy-K1.json",
+      "sha256": "55b614be438763df4edcace81f6bb65e90403234b710b140e9ec4e317de9b7bd"
+    },
+    {
+      "bytes": 5782,
+      "name": "reward-policy-K2.json",
+      "sha256": "edaf6b66f7c0f973784acedef35240236149437a5714614a1b5403a28db7b4c2"
+    }
+  ],
+  "created_utc": "2026-11-18T13:10:48.109833+00:00",
+  "current58installed_hashes_match": true,
+  "decision": "accept_narrow_four_policy_serializer_readback_only",
+  "historical_process_observation": "PM reports actualexit0/.763s; this metadata review verifies script/report/raw bytes and current installed pins, not an independent process observation.",
+  "reviewed_sha256": {
+    "artifacts/judge-fixtures/s1/implementation/handoff.json": "a5e40985c7c684a4802a7e2a3d5675076b5adfdf78050b26bcb0cb205cf741d3",
+    "artifacts/t9-cpu-recovery/t1b-policy-core-readback-v1/report.json": "6dc81968621aae4b8232c681f601904865ea89db81574e2a9c00e24e801be890",
+    "results/reviews/capture_t1b_policy_core_pm_v1.py": "4463ca020c6adae7fa04208fe2313a3a36a9b74844c141bb73e03943e82872dc",
+    "results/reviews/t9_cpu_t1b_policy_serializer_readback_approval_v1.json": "c9aed57af6d6d208759e6e6b83f27b7d5f74514ba89dc58a35776c095bd82e8c"
+  },
+  "schema_version": 1,
+  "scope": "No snapshot/build_snapshot/reward/SQL/worker/native/model/provider/GPU qualification. No serializers/product imports executed by science. Fixed independent expected files unchanged.",
+  "script_review": "Exactly four from_json/model_bytes roundtrips; verifies58source bytes before/after; -B asserted, selected accepted environment asserted; SQL/subprocess/socket audit traps installed before product imports."
+}

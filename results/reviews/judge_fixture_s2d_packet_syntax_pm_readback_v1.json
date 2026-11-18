@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "vectors": 14,
+  "files": 124,
+  "bytes": 231154,
+  "actual_catalog_projection_or_authority_proven": false,
+  "proposal_sha256": "099442c63d1fa2c828d010416f76ed4522feca986bef08a9694eeabe76d14388",
+  "source_sha256": "e75c455e7060fac75a45933283c29993252b7f28f1c2ee271d11ee239cece0f4"
+}

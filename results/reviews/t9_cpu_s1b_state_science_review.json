@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "decision": "accept_narrow_S1b_static_state_bytes_validation",
+  "blockers": [],
+  "handoff_sha256": "4ee27dcd8a1c482801f641cbd786b12c1a0352c422ea3ad94cece52cc804ea24",
+  "source_test_sha256": {
+    "tools/t9_cpu_recovery/state_bytes.py": "740ecaf8d84a2a0984a37975d675419cd602229b36c60cdd2c6426c6a48a33d8",
+    "tests/test_t9_cpu_state_bytes.py": "b7d8526f49da5a6d0680f3d7c1485a86a4f11967ec501a151a5c7c629af2f176"
+  },
+  "source_snapshot_match": true,
+  "evidence_pins_verified": 4,
+  "S0_S1a_unchanged": true,
+  "accepted_core_modules_unchanged": 60,
+  "reviewed": [
+    "Complete state_bytes.py andtest read against revieweddesign/goldens. Onlystdlib+frozenS0/S1acontract helpers; no files/nativepackages/state restoration.",
+    "Exactimmutablebytes/FileRef boundbeforecontext/rawdecoder; ownstrictFrozenStateContext revalidates protocol/step/canonicalcursor andoptional individual RNGlengthpins, preventing shallowcopyfieldforgeries.",
+    "Depth12/object256/intdigit20/lexicalstring guardbeforeparse; exactcanonicalwholefile, recursive256decodedstring/16384arraybound, duplicates/float/nonfinite rejection and exactrecursive fieldsets. Fixedtype/hexfloatcanonicality and counters checked.",
+    "Optimizerexact4paramorder/frozenflags/betas/eps/step plusiterativeLR; StepLR counters/flags/LR trajectory sourceconsistent. No nativeoptimizer state_dict load inferred.",
+    "Python625/NumPy624 schema/range/index and Torch/sampleruint8 device/length validation only. Each optional length checked individually, both required for summarycheckedTrue. NativeRNGvalidity alwaysunassessed.",
+    "Cursorallcountersstrictfinite plusstable4step fields and fullraw equality toexternalexpectedcursor. Othertrajectories intentionally not inferred; expectation/contextSHA cannotbeprovenance orcorrectprogress authority.",
+    "Outputs onlyimmutablebytes/scalars andfixedexecutionfalse flags. Rawfile/context identities separate; constructor/copiedrecords/serializedproofs never grant executionpermission."
+  ],
+  "independent_probe": {
+    "path": "results/reviews/audit_t9_cpu_s1b_science.py",
+    "sha256": "2a43323c447d90892e49eb817e0ef730f2f739cb1bf5b4c51ec0ef1a31512bba",
+    "command": "PYTHONPATH=. .venv/bin/python /tmp/rl_llm_s1b_science_probe.py",
+    "cases": 23,
+    "status": "passed",
+    "coverage": "10frozenvectors,3independentcontextgoldens,wronghashbeforeanydecoder,3partiallengthflags,individualbadlength,nestedextra,powvsiterativeLR,cursorexternalexpectation/drift,frozenoutput"
+  },
+  "recorded_tests": {
+    "path": "artifacts/t9-cpu-recovery/s1b-pytest-v1.txt",
+    "sha256": "6571e72c0624fbae19952a465f76c5ce37dc5b37794aa5e1cb7285fecaac59eb",
+    "focused_passes": 61,
+    "rerun": false,
+    "final_source_change_note": "Split one source string literal across two lines to resolve E501; exact string unchanged, no behavioral rerun"
+  },
+  "scope": "Only1newstatebytesmodule+1test accepted. No config/tasks/bundle/tensorcrossleaf/nativeRNG/optimizer/schema interoperability or actualcheckpoint/training/recovery proof. Later runtimecontext/authority must independently rehash/revalidate andrestore only underseparate gate.",
+  "activity": {
+    "product_edits": false,
+    "production_rows": false,
+    "new_physics_groups": 0,
+    "native_Torch_NumPy_models_GPU_HTTP": false,
+    "broad_tests": false
+  }
+}

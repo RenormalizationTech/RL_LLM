@@ -1,0 +1,87 @@
+{
+  "accepted_dependency": {
+    "accepted_handoff_sha256": "8a4b021379289571c65531bb380f9cbbf6cb28ad93acc0f84331c11e8cafe4dd",
+    "accepted_wheel_sha256": "dcc0b28f8d487f0a28d9dab9920ecab8280f27a2ea69559823a430ec04ce9224",
+    "root_acceptance_path": "results/reviews/judge_fixture_s2c_acceptance.json",
+    "sha256": "f5e7e61dca119a4c330d6e8aa4b72c78307e52ef844f43dd248e43c0dcec4db0",
+    "source_gate_correction": "Design predates rootacceptance. New implementation/source/execution grants MUST add this actualrootacceptance and scienceacceptance rawSHA plus exactnewtool/test/sourcepins. Candidate3 .venv-judge-fixture-s2c-core-v3/66core/test/wheel files remain immutable."
+  },
+  "activity": {
+    "accepted66core_files_changed": false,
+    "child_launched": false,
+    "core_solver_or_checker_called": false,
+    "model_or_GPU": false,
+    "new_source_written": false,
+    "rlimits_changed": false,
+    "role_or_production_rows": false
+  },
+  "blockers": [],
+  "decision": "clear_narrow_tools_only_operational_runner_design_with_mandatory_source_gate_conditions",
+  "mandatory_source_gate_conditions": [
+    {
+      "area": "Exact scope and imports",
+      "correction": "Exactly the three proposed tools/judge_fixture_solver files and one supervisiontest, newfiles only. Use no mutableC1source dependency; reviewed partialv2 patterns may be independently reimplemented/pinned. Parent/child import-safe stdlib until explicitgated main. No catalogadapter, loader/custody, physics/grader/generator, model/NumPy/Torch/HTTP/GPU or accepted66core edits. Source/dependency/origin guards verify genuineinstalled66core and exactwheel without repo/src/user-site/PYTHONPATH shadow; -I/-B/nonoptimized exactinterpreter/no shell.",
+      "id": "OR-1"
+    },
+    {
+      "area": "Limits before core import, clocks and environment",
+      "correction": "Set/readback child soft/hard CPU120/120,AS536870912/536870912,FSIZE16777216/16777216 before anycoreimport; refuse unsupported or insufficient inheritedhardlimits, no raising parentlimits or relaxingconstants. One parent monotonic180s deadline begins at durableattempt reservation BEFORE staging/launch and covers childpreflight/imports/solve/check/settling/receipt. Separate fresh core budgets doNOT reset thatexternaldeadline or OSCPUbudget. Sanitized declared environment allowlist/offline/thread1/visibility-1 plus pre-core networkauditguard. Never log inheritedcredentials. The child must record limits and PID/group/session evidence; core hard_CPU_or_AS_isolation_proven flag remainsFalse, externalrlimit receipt is separate.",
+      "id": "OR-2"
+    },
+    {
+      "area": "Ownership and no-repeat invocation",
+      "correction": "Fresh exclusive attemptroot plus independent fresh externalinvocation/outcome paths. Open/pin nofollow directoryFD/dev/inode; FD-relative exclusiveboundedwrites, reject symlink/nonregularfile/pathreplacement, check identity throughout and beforecompletion. Externalinvocation durablefsync(file AND parentdir) BEFORE launch; rawbody contains no futurechild/result/receipt hash. Existing invocation/output/receipt means stop without append/overwrite/relaunch. Afterreservedintent without settledoutcome, report unknown/stopped and retainprefix, no implicit replay or exactly-once claim. Parent-crash cleanup or hardwall after parentdeath is not newly guaranteed.",
+      "id": "OR-3"
+    },
+    {
+      "area": "Staged input and bounded transport",
+      "correction": "Parent checks exactimmutableinputbytes<=4MiB and externallyexpected inputdomainSHA, stages exactbytes with exclusivefile/ref; child uses boundednofollowregularFDread and rechecks exactbytes/ref/hash. Parent doesnotreplace rawinput or infer actualrole authority from labels. Only core rawabstract/software API validates contexts/scope. No large proof/input payload over wait-before-read IPC: proofbytes are boundedowned files, stdout/stderr activelydrained under1MiB logcap. Controlreport bounded<=64KiB, never unlimitedJSONstdout.",
+      "id": "OR-4"
+    },
+    {
+      "area": "Closed acyclic invocation/result/receipt schemas",
+      "correction": "Freeze closed primitivefieldsets/reason/null/tag rules in implementationapproval beforecode: invocation(originalcase/approval/input/domainrefs/limits/outputidentity); childresult(actualsolve/checkstates,exactproofrefs,verifiedinput-orNone,operationalstop-orNone,actualRlimits/core/sourcepins); externaloutcome(invocationref,actualchildexit/signal/cleanup,ownedrootidentity,settledfileinventory,totalbytes,clock,executiondisposition/solverstate). Each requiredtypedfield bounded; exactints/bools, canonicalUTF8, duplicate/nonfinite rejection. Finalreceipt binds priorbodies/rawfilehashes but never its own SHA or a futuremarker/receipt; compute receiptselfSHA outsidepayload. Any COMPLETE marker/manifest excludes ownentry or uses fixedacyclic projection. Do not use arbitrary model_dump as newhashprotocol.",
+      "id": "OR-5"
+    },
+    {
+      "area": "Solver/checker agreement and result semantics",
+      "correction": "Call solve_abstract ONCE. For feasible or quota_infeasible with completecertificate, check_abstract ONCE on exactreturnedbytes+refs; canonicalinfeasiblecertificate may stop at firstfailedfamily, which is complete underacceptedcoreprotocol. A completed runneroutcome requires childexit0, exactreturnedinput/ref/sourcebindings and checkerstate==solverstate. Checker unavailable/operational_stop/failure/mismatch must NEVER publish solverfeasible/infeasible as completed. Preserve sourceoperational_stop and verifiedinputNone semantics. If solver returnsunavailable/invalidinput or completeprefix/unavailableSummary, retain diagnosticprefix as unacceptedmetadata; do not force a second solve/check to manufacture success. Freeze whether unavailableprefix is checkedduringthisoneattempt; no repeatedchecks or clockreset. No wrapper can turn sharedcorecheck into an independentphysicsoracle.",
+      "id": "OR-6"
+    },
+    {
+      "area": "Resource/signal attribution",
+      "correction": "CPU/AS/FSIZE/wall/log/entry/byte/memory failures =>allocation_unavailable executiondisposition and retainedreason/counters, never quota_infeasible/grade0. SIGKILL alone doesnotproveCPUlimit ratherthanexternal/OOMkill; record actualsignal and installedlimits/parentterminationreason separately, use unknowncause whennotobserved. Only a fullyverified mathematicalcertificate permits quota_infeasible. Unsupportedsource/environment/outputidentity is an execution/integrity stop, not physicsincorrectness.",
+      "id": "OR-7"
+    },
+    {
+      "area": "Cleanup and settled accounting",
+      "correction": "Track originalnewsession/PG; stopunexpectedowned-group survivors evenafterleaderexit and onall exceptions, preserveprimaryfault, tolerateESRCH and reapactualdirectchild. Do not selectbycommandname or killotherprojectsessions; no all-descendantreaping or escaped-sessioncontainment claim. Only afterwritersare stopped/settled verify exactregularfile inventory and source/datahashes. Parent monitors wholeownedtree+sidecars; child writer counts stagedinput/proofs/controlmetadata. Aggregate128MiB includes logs/invocation/receipt overhead, including independentexternalfiles (count once), with64KiB failurepublication reserve. Coreproof8MiB remains independent. RLIMIT_FSIZE is per-file, not aggregate quota; no hardaggregateOSdiskclaim.",
+      "id": "OR-8"
+    },
+    {
+      "area": "Failure publication",
+      "correction": "Parent emits bounded durable externaloutcome even if child OOM/killed/launchfailed/outputreplaced; childmemory/report is not needed for thatreceipt. FD-relative nofollow exclusivepublication into separatelyownedexternalarea, fsyncfile+parentdir. Never write failures into existing/foreign/replacementroot. If receiptpublication itself fails, propagate/report publicationfailure, retain originalinvocation/prefix, never claim completed/return apath as though durable. No automaticcleanup erasesnegativeevidence. In-memory return alone is insufficient for this fullrunner.",
+      "id": "OR-9"
+    },
+    {
+      "area": "Tests and later launch gate",
+      "correction": "Focus harmlessstdlib tests on originalC1-descendant/symlink/rootreplacement/EOF/log/spawn/duplicateintent gaps, durableexternalreceipt failure, exactlimitreadbacks/short mechanismprobes, resource/admission classification and solver/checker mismatch/unavailable. Never vary productioncaps after afailedoriginal. Freeze exactsource/test/closedprotocol hashes; independent sourceaudit BEFORE launching acceptedcore operationalcases. Later originalsmoke grants mustpin the three existingabstractinput/domain hashes and nineexpectedproofrefs, oneattempt/case and unchangedenvironment, not arbitrarycase discovery. No childlaunch/sourceapproval is granted by this designreview.",
+      "id": "OR-10"
+    }
+  ],
+  "platform_preflight_assessment": {
+    "claim_limit": "Platformmechanism readiness only, not actual512MiB solver feasibility, operationalrunner/source/launch acceptance, aggregateOSdiskquota, same-accountcontainment or independentmathverification.",
+    "evidence": "Existing4owned stdlibchildren and source inspected, not rerun. Exact CPU120/AS512MiB/FSIZE16MiB readbacks; separate CPU1sSIGKILL, AS64MiB allocationMemoryError and FSIZE1024EFBIG mechanisms; allreaped and parentlimits unchanged."
+  },
+  "review_scope": "Design and existingharmlesspreflight source/evidence reads only. This record clears the implementation direction with explicitconditions for rootimplementationgrant; concrete source and every operational launch remain separatelygated.",
+  "reviewed_design_sha256": "d7ea0c59d07dad185f5391ae436264a892088fc8b0425d8921178f26f1e82585",
+  "reviewed_sha256": {
+    "results/reviews/judge_fixture_s2c_acceptance.json": "f5e7e61dca119a4c330d6e8aa4b72c78307e52ef844f43dd248e43c0dcec4db0",
+    "results/reviews/judge_fixture_s2c_operational_runner_design.json": "d7ea0c59d07dad185f5391ae436264a892088fc8b0425d8921178f26f1e82585",
+    "results/reviews/judge_fixture_s2c_os_limits_preflight_pm.json": "0faa7f93a00535f912ac6e60e3cc29744febc830edc303602ed63d66408d750f",
+    "results/reviews/judge_fixture_s2c_science_acceptance_v3.json": "8a1561daaa9bf4086ed74bce6ea832c77c78bbb1d10f40a583c07d4b100ee6b9",
+    "results/reviews/probe_solver_os_limits_pm.py": "c86da6a11047293733359e87603e9db39ecb3e44bfef6d52738223619cae6287",
+    "results/reviews/t9_cpu_c1_partial_source_v2_science_review.json": "9b7ef5044a869b79caa1f5c0edd6b9ed959b305d1d4f2c725725b928334a2913"
+  },
+  "schema_version": 1
+}

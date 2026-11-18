@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "decision": "authorize fresh .venv-t9-cpu-recovery offline preparation only",
+  "dependency_wheels": 53,
+  "core_wheel": "artifacts/judge-fixtures/s1/implementation/dist-v3/cmt_rl-0.1.0-py3-none-any.whl",
+  "core_wheel_sha256": "ccd70acd2d9df9cb7a5873bac85affaf68e60d23907c648a557f92c15afb4fed",
+  "offline_requirements_sha256": "bfd5313c79b5e037297b464834a6ec182224ab6e38e42bfe0296950d9997a222",
+  "source_reports_sha256": {
+    "results/reviews/t9_cpu_wheel_preparation.json": "2905918c250c84e55020a6b6adf7cdab1c1972bcb7d5aad9dab7fcaf32e18381",
+    "results/reviews/t9_cpu_additional_core_wheels.json": "a695c1d3451aba0784975ce660792c04882b3964f71e3e36ff179327db7c3714"
+  },
+  "scope": "No model/Torch imports, GPU, network, core/probe env mutations or harness execution. pipcheck/runtime package metadata only. Source/harness execution needs subsequent gate."
+}

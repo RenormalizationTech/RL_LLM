@@ -1,0 +1,68 @@
+{
+  "checkpoint": "New exact context owns accepted B1 FrozenProfile2048 + new state context; require state.phase=stable and matching profile/logical step. Same S0 manifest schema2/eight filenames; all8actual raw hashes before any actual leaf decode, config3/RNG3/cursor3 plus neutral old base/adapter/optimizer roles. Policy hash unchanged domain but binds new config fileSHA. PRISTINE38a... unchanged; no graph/G4/runtime/restore authority.",
+  "cursor": {
+    "fields": [
+      "next_update_index",
+      "selection_cursor",
+      "rollout_calls",
+      "scripted_provider_calls",
+      "trainer_global_step",
+      "trainer_private_step",
+      "num_input_tokens_seen",
+      "scheduler_steps",
+      "optimizer_steps"
+    ],
+    "future_graph": "Later T1 semantic checker independently derives phase/cursor from verified config, original token masks, parent checkpoint and transaction links. Pure B2 byte validation keeps provenance/graph/restore/training unassessed or false.",
+    "kind": "t9cpu_cursor_v3",
+    "rollout_reserved": "s in0..2; rollout_calls=s+1; scripted_provider_calls=s+1 for scripted,0 for sampled. selection/global/private/optimizer/scheduler remain s. num_input_tokens_seen stays committed-parent count. Full original bundle already published; Pending admits no training/input-advance work.",
+    "schema_version": 3,
+    "shared": "Exact nonnegative integer fields, bounded counters. next_update_index/selection_cursor/trainer_global_step/trainer_private_step/optimizer_steps/scheduler_steps all equal parent logical_step s. Externally supplied canonical expected_cursor bytes must match actual bytes exactly; context itself is not provenance authority.",
+    "stable": "s in0..3; rollout_calls=s; scripted_provider_calls=s for scripted,0 for sampled. num_input_tokens_seen independently supplied from fixed verified original inputs at stable boundary."
+  },
+  "decision_proposed": "Two explicit state-context phases avoid conflating committed counters and retained completed rollout events.",
+  "input_sha256": {
+    "results/reviews/t9_cpu_c2_c3_extension_design_science_review_v2.json": "c8fd0fa1f835b38e0d040c6cf1b2e9e52dd74857dbe68348b34a14798b9cb6b8",
+    "results/reviews/t9_cpu_c2_c3_extension_design_v2.json": "5470e39c04517567d02f3f5b958d8aed899888575e3412fca4e2e5ce15a4314d"
+  },
+  "native_execution_authorized": false,
+  "optimizer_scheduler": "Retain exact schema2/kinds and pinned pure optimizer/scheduler validation for logical_step s. No old RNG/cursor context fabricated.",
+  "rng": {
+    "closed_fields": [
+      "schema_version",
+      "kind",
+      "python",
+      "numpy",
+      "torch_cpu",
+      "selection",
+      "explicit_generators"
+    ],
+    "explicit_generators": [],
+    "global_streams": "Same strict PythonMT625/NumPyMT624/cursors/finite canonical hex as accepted parser; Torch CPU exact5056bytes. Reuse pinned lexical/hex/array mechanics but no fake legacy sampler context.",
+    "kind": "t9cpu_rng_v3",
+    "schedule": "[0,0,0] identity comes from exact profile, not guessed RNG. Missing/unknown/null semantics remain distinct. No extra dataloader or Generator.",
+    "schema_version": 3,
+    "selection": {
+      "generator_state": null,
+      "mode": "fixed_indexed",
+      "rng_role": "none",
+      "seed_consumed": false,
+      "shuffle": false
+    }
+  },
+  "schema_version": 1,
+  "source_implementation_authorized": false,
+  "state_context": {
+    "fields": [
+      "protocol",
+      "phase",
+      "logical_step",
+      "profile_context",
+      "expected_cursor"
+    ],
+    "phase": "stable or rollout_reserved; exact immutable owned types, full context/profile/phase/cursor digest",
+    "protocol": "t9cpu-state-context2048-v1",
+    "torch_rng_bytes": 5056
+  },
+  "status": "prospective_B2_schema_detail_pending_scientific_review_no_implementation",
+  "user_response_required": false
+}

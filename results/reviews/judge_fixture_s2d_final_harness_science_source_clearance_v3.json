@@ -1,0 +1,39 @@
+{
+  "SG3_SG4": "Existing controller literals and custody/count checkpoints remain separate design artifacts with no proof/DB/worker implementation or execution grant.",
+  "blockers": [],
+  "closure": "INT-OUTER-SCI-B2 resolved by exact allowed8flatfiles+blobs root, flat listed blobfiles only and listed auditflatfiles only, rejecting every additional directory. Actual files+blobsdir+externalreceipt count now exact under closed layout; source cap256 unchanged.",
+  "created_utc": "2026-11-18T13:56:08.947136+00:00",
+  "decision": "clear_exact_S2d_final_harness_sources_child_parent_consumer_helper_outer_v3",
+  "exact_source_sha256": {
+    "results/reviews/capture_s2d_actual_outer_pm_v3.py": "53ef0997c1e4076dad2413b5b65336ce6e78c08c4f6d51c88ae165daf8a27a17",
+    "results/reviews/consume_s2d_actual_pm_v2.py": "56bce064201ac8df04d3f3e1b32a8d621b7225301b07d469645ba8e5639f4601",
+    "results/reviews/run_s2d_actual_pm_v3.py": "7dac78f231fc16e3877568dbfac6d4e25b229f51a25ecff239a4e0611026c2f4",
+    "results/reviews/s2d_outer_mechanism_pm_v1.py": "71f61794b9a1152f1e462d38005b112050faf042ab504c9eb43aaac03c439a2a",
+    "tools/judge_fixture_solver/child_software_adapter.py": "3ec52d7c7d86aab60f29a7fab8d0a415e7d17715f8779970a5c2fc4a65573619"
+  },
+  "independent_checks": {
+    "240empty_output_dirs_blob_subdir_audit_empty_dir_reject": true,
+    "main_inverse_AST": "Only new closed_layout declaration plus replacing prior combinedentry check call; inverse full outerV2 AST identical.",
+    "normal_and_empty_blobs_controls_pass": true,
+    "other4sources_unchanged": true
+  },
+  "probe_refs": {
+    "artifacts/judge-fixtures/s2d/science-final-source-closure-v3/probes.json": "334b8c6985580568e83d9d5daf6d454367017b570b9691aaa841dfff77636d6e",
+    "results/reviews/audit_s2d_closed_layout_science_v3.py": "4a7fd272cf35e463290cb87d5392e742582321bc3721331322f75a02bf15b1ce",
+    "results/reviews/judge_fixture_s2d_closed_layout_PM_controls_v3.json": "7f71d600198a3330678b8a58b1cbb09c7f5ae4f0d97aa0910406b5f137ee7b37"
+  },
+  "remaining_before_launch": [
+    "PM independently verifies finalsource/wheel/installed68/evidence/protocol pins and creates exact one-attempt execution grant; science has not created or authorized such a grant.",
+    "Use exact outerV3 as fixed gate input; predecessor versions retained. Actual outer tool exit0 and original fullmonotonic<=180 including receipts/cleanup required in addition to source-reported parentexit0.",
+    "Keep independent feasible witness OUTSIDE child inputs/sourcegrant fixedinputs/solver nomination. For this exact frozen input, any checkedinfeasible is preserved contradiction requiring audit, not final integration acceptance.",
+    "Preserve any failure/mismatch/rawprefix, no retries/quota/cap/seed changes. Parentdeath/escaped-session hardcontainment remains unproven, no same-user hostile-proof claim."
+  ],
+  "review_chain": {
+    "results/reviews/judge_fixture_s2d_final_integration_source_science_review_v1.json": "58f6db8981d56445c81aa60f55a564fd845f7a929f72b319db8c3a293cd6dac7",
+    "results/reviews/judge_fixture_s2d_independent_witness_science_review_v1.json": "f455e4998f37d1110a785767637553a594e5b55e4ff628c386976be7513a44df",
+    "results/reviews/judge_fixture_s2d_parent_consumer_science_closure_v2.json": "0fdb69d745759a4f13f6104fdec9acd17c2c5fa7077cc93f5e875dc4cdaac33a",
+    "results/reviews/judge_fixture_s2d_science_source_closure_v3.json": "9203f941ab84d1921e73c09848e94e05c54a5f52bb17b4a9599304d285ab3200"
+  },
+  "schema_version": 1,
+  "scope": "Exact source clearance only for one prospectively gated CPU software integration. Source child/bootstrap/effective-limit/profile/real-capability use reviewed in prior chain; independent tests only harmless stdlib directories and AST. No actual child/parent/core/solver/checker/certification/worker/model/SQL/provider/GPU calls."
+}

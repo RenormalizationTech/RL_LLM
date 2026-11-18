@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "scope": "NEW independent one-group ABSTRACT minimum0 reference; v2files untouched; no role/physics/corpus authority",
+  "source_sha256": "daa120d1b61aec1fa5f76098406f86113f584c92030dd2a32aa06724b9ac6c65",
+  "source_boundary_addendum_sha256": "f2f35185f1e936ae98c7026b10259c0efed82853bfb3a86d08d42f19219f1f89",
+  "old_input_raw_sha256": "c9d28559d2321d05ca2b4267bb65fee6b4c03bc481a649c8016624269acd153b",
+  "unchanged_v2_sha256": {
+    "results/reviews/judge_fixture_s2c_solver_design_v2.json": "dd22cc9bc7c6d7201ecc48731075236faa0cb258bc6c9821ff39ec0582029903",
+    "results/reviews/judge_fixture_s2c_packet_spec_v2.json": "ac46f8a294fa05e4a9ad90ed36efa3b21724584d4177a942718457a709116a52",
+    "results/reviews/judge_fixture_s2c_abstract_reference.json": "069936e36ac35ed9d390073a2239c5d104852790f34c5946fb8263a16295c04a"
+  },
+  "files": {
+    "input": {
+      "path": "artifacts/judge-fixtures/s2c/zero-min-reference-v1/input.canonical.json",
+      "bytes": 2562,
+      "raw_sha256": "eb66891a9c13f66054a5b400357cf4b5e6a705ca9e90e3bc7989f35277fe7c37",
+      "domain": "fixture-s2c-input-v2",
+      "packet_sha256": "af37e7a9a9342d8b6a3a98e8b67118b533bb6f20a23cb2134ea324f8259e37a0"
+    },
+    "local": {
+      "path": "artifacts/judge-fixtures/s2c/zero-min-reference-v1/local.canonical.json",
+      "bytes": 3608,
+      "raw_sha256": "5878a680d6772d4276ccd2fa506567d4fb21e69df788073017bc90dae8cded6d",
+      "domain": "fixture-s2c-local-proof-v2",
+      "packet_sha256": "710805c4df77819751bf2d8c3f90258c2424d4a96cafb0e05e92520f4ea41ccb"
+    },
+    "family": {
+      "path": "artifacts/judge-fixtures/s2c/zero-min-reference-v1/family.canonical.json",
+      "bytes": 1150,
+      "raw_sha256": "f7ce53d19403ff16377f8f4791e6b13b6370e64e53cba11b5978a5e682ad9a9e",
+      "domain": "fixture-s2c-family-proof-v2",
+      "packet_sha256": "19decbbc97224891b6cde11be12af72f9ca1fceac8a9a2e6decf8ae30dfb1d5d"
+    },
+    "summary": {
+      "path": "artifacts/judge-fixtures/s2c/zero-min-reference-v1/summary.canonical.json",
+      "bytes": 1052,
+      "raw_sha256": "2d61356991a1cca7bf911dbf1824acfd0caa650b58221496ff45c4ae3ca4c95e",
+      "domain": "fixture-s2c-summary-v2",
+      "packet_sha256": "db7885274f59c409cbf8d21acb44e012e87e8b165232df6b2e5a0b56fc175d7d"
+    }
+  },
+  "expected_state": "software_graph_feasible",
+  "expected_profiles": [
+    [
+      0,
+      0
+    ]
+  ],
+  "expected_counts": {
+    "groups": 1,
+    "base_cases": 4,
+    "panel_cases": 0,
+    "unique_cases": 4,
+    "algebraic_by_family": [
+      {
+        "family": "p1",
+        "count": 0
+      }
+    ],
+    "control_tiers": [
+      {
+        "tier": "partial",
+        "count": 0
+      },
+      {
+        "tier": "noncritical_zero",
+        "count": 0
+      },
+      {
+        "tier": "critical_fallback",
+        "count": 1
+      },
+      {
+        "tier": "none",
+        "count": 0
+      }
+    ]
+  },
+  "expected_option_rank_sha256": "4d5f52a384280fd0f199f19cd127090350a6d25901f62f6f46920e2ae1fd839d",
+  "frontier_note": "All4forward/suffixlayers contain only state[panels0,alg0]. No reachableALG5. Min0 mustacceptALG0; hardcodedterminalALG5 incorrectlyreportsinfeasible.",
+  "expected_chosen_rows": [
+    {
+      "group_id": "g1",
+      "slot": "exact",
+      "candidate_ref": {
+        "catalog_id": "exact",
+        "position": 0
+      }
+    },
+    {
+      "group_id": "g1",
+      "slot": "equivalent",
+      "candidate_ref": {
+        "catalog_id": "equivalent",
+        "position": 0
+      }
+    },
+    {
+      "group_id": "g1",
+      "slot": "critical",
+      "candidate_ref": {
+        "catalog_id": "critical",
+        "position": 1
+      }
+    },
+    {
+      "group_id": "g1",
+      "slot": "base_control",
+      "candidate_ref": {
+        "catalog_id": "base_control",
+        "position": 0
+      }
+    }
+  ],
+  "pool_label_is_uninterpreted_synthetic": true,
+  "equivalent": "Abstract serialization-only bytevariant, algebraicFalse; stringsT/E are abstract resources, NOT certified physics finals.",
+  "new_physics_groups": false,
+  "production_rows": false,
+  "product_implementation": false,
+  "native_calls": false
+}

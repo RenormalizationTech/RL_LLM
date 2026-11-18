@@ -1,0 +1,59 @@
+{
+  "example_id": "c2df6296aa36ba7b654c53d4ec0fec3377ff2c64a92bbda556859d2ac93aaf50",
+  "family": "normal_order",
+  "problem": {
+    "commutator": "[a,adag]=1",
+    "eta": "1/S",
+    "family": "single-mode-degree4-hp1-v1",
+    "input_terms": [
+      {
+        "coefficient": {
+          "denominator": 3,
+          "numerator": -4
+        },
+        "word": [
+          "a"
+        ]
+      },
+      {
+        "coefficient": {
+          "denominator": 3,
+          "numerator": -5
+        },
+        "word": [
+          "adag",
+          "adag",
+          "a",
+          "a"
+        ]
+      }
+    ],
+    "problem_id": "c2df6296aa36ba7b654c53d4ec0fec3377ff2c64a92bbda556859d2ac93aaf50",
+    "schema_version": 1,
+    "task": "normal_order"
+  },
+  "reference": {
+    "method": "bounded-rewrite-hp1-v1",
+    "problem_digest": "9f23f22fae3ee38a1a734fb06a13f8b220f8594b05d7402ed9cc7e6625ec2051",
+    "terms": [
+      {
+        "coefficient": {
+          "denominator": 3,
+          "numerator": -4
+        },
+        "eta_power": 0,
+        "p": 0,
+        "q": 1
+      },
+      {
+        "coefficient": {
+          "denominator": 3,
+          "numerator": -5
+        },
+        "eta_power": 0,
+        "p": 2,
+        "q": 2
+      }
+    ]
+  }
+}

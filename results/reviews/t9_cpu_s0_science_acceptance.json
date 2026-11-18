@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "decision": "accept_T9_CPU_S0_stdlib_opaque_contracts_and_storage_only",
+  "blockers": [],
+  "fix_review_request_sha256": "35c4db6dfe5644fa3b52edf485901abf24f4f7603f970da8fdf2c1cea7539adc",
+  "source_sha256": {
+    "tools/__init__.py": "487d5ec596b3fcd9e7f8fcca0342660b962f480570b72486b96964bd2ab90f90",
+    "tools/t9_cpu_recovery/__init__.py": "317fcb56a0aaa788cb6a4ae3a28bc97679fb653583f0328155193cf07461edca",
+    "tools/t9_cpu_recovery/contracts.py": "d5de3feffcb97a5d1d67923f9863e0cea84cbcfd61b6f6275934983142e68296",
+    "tools/t9_cpu_recovery/artifacts.py": "2fa39af2a1c5c3dd373b608877a9cf3a5877321832cc2ee7962a0c791960a159",
+    "tools/stage_adapter_release.py": "c6abd465510a3d22fb6ceb0eeb001ddea3eb3b0af62308fc65fd22496fdc5971"
+  },
+  "test_sha256": {
+    "tests/test_t9_cpu_recovery_contracts.py": "6c79033091776e00c91942112de90237aef6e4d6d8d433d64e3ddf5e8503f544",
+    "tests/test_t9_cpu_recovery_artifacts.py": "1afce8ad83340d603161329079e4fd44de9a9dfe343a36d754283ab80955a013"
+  },
+  "candidate_pins_checked": 6,
+  "accepted_core_modules_unchanged": 58,
+  "resolved_findings": [
+    {
+      "id": "T9-S0-P1",
+      "status": "resolved",
+      "basis": "Manifest is deeply snapshotted before validation; payload dictionary privately copied and all values exact immutable bytes before validation/writer wait; read/reference boundaries privately snapshot primitive references. Full staged file-set/manifest/leaf verification occurs before final rename. Original deterministic lockwait reproduction now accepts original validated bytes and correct original retry."
+    }
+  ],
+  "independent_original_probe": {
+    "path": "artifacts/t9-cpu-recovery/science-review/s0_payload_mutation_probe.py",
+    "sha256": "95b260e38f3fce29904bb116df46c69bbbd3b7a4193c49beb17af9ae75172103",
+    "command": "PYTHONPATH=. .venv/bin/python artifacts/t9-cpu-recovery/science-review/s0_payload_mutation_probe.py",
+    "exit_code": 0,
+    "result": {
+      "publish": "accepted",
+      "published_final_exists": true,
+      "correct_original_retry": "accepted"
+    }
+  },
+  "independent_tests": {
+    "command": ".venv/bin/python -m pytest -q -p no:cacheprovider tests/test_t9_cpu_recovery_contracts.py tests/test_t9_cpu_recovery_artifacts.py",
+    "result": "39 passed in 2.75s",
+    "exit_code": 0
+  },
+  "reviewed_scope": [
+    "Closed strict control-manifest field/hash/version/count/bounds, explicit fixed filename maps and domain-separated nonrecursive object IDs; leaf payload bytes remain opaque.",
+    "Graph traversal checks transitive run/update/parent/policy/config/step/producer/reward-byteSHA/cursor-byteSHA relationships. Localblob load is deliberately not transitive identity authority; validate_graph/inspect_chain add those checks.",
+    "Fresh owned local store, cooperating writerflock, immutable contentaddressed objects, exact staged verification before rename, file/directoryfsync, explicitgenesis committedchain and no newest-directory selection. Reused logicalupdate identity and conflicting children rejected.",
+    "Readonly load/chain inspection creates no artifacts or metadata repair. Fault tests use dummy bytes only; partial uncommitted evidence retained. Scope excludes hostile external directory races/network filesystem/distributed durability."
+  ],
+  "not_established": [
+    "No actual config/RNG/cursor/tensor payload schema or tensor deserialization semantics. No Torch/model execution, policy generation, gradients, optimizer/scheduler or checkpoint continuation.",
+    "No real G4snapshot/vector proof verification or reward resolution, private truth authority, production data or judge integration. Hash equality authenticates only claimed bytes here.",
+    "No transactional training/recovery/T9aGPU or exactly-once physicalstep/provider claim; later source and execution gates remain required."
+  ],
+  "history": {
+    "negative_review": "results/reviews/t9_cpu_s0_science_pre_review.json",
+    "negative_review_sha256": "1634fede3fbe2ae7d2a9796dd94c695ac8cf1ba5a7a9c25c1b267bcaaead7be6",
+    "original4source_test_files_preserved_and_verified": true,
+    "history_root": "artifacts/t9-cpu-recovery/s0-pre-review-source"
+  },
+  "input_pins": {
+    "results/reviews/t9_cpu_s0_implementation_approval.json": "194806f0f2b24dc0fe0d312c02e0267076fb1e2e524b8eafc24a55bce729b677",
+    "results/reviews/t9a_cpu_compatibility_recovery_design_v2.json": "fdc2849e608ffff7db9d415535cf51743c238cd5c1fafc2e9fea2d2f963154f2",
+    "results/reviews/t9_cpu_generation_token_authority_addendum.json": "0fd9179d13b2bee3a4d4b0ea0c29b7881aa2e791053db6a3086a512264aafa4d"
+  },
+  "activity": {
+    "product_source_edits": false,
+    "models_Torch_GPU_HTTP": false,
+    "production_rows": false,
+    "new_physics_groups": 0,
+    "broad_tests": false
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "activity": {
+    "GPU": false,
+    "config_class_imports": false,
+    "grant_created": false,
+    "native_or_core_imports": false,
+    "native_run": false,
+    "original_files_edited": false,
+    "production_rows": false,
+    "source_edited": false
+  },
+  "additional_old_baseline_non_snapshot_files_verified": 128,
+  "blockers": [],
+  "created_utc": "2026-11-18T09:58:34.748086+00:00",
+  "decision": "clear_exact_C1_serializer_source_v5",
+  "diagnostic_protocol": {
+    "actual_profile_protocol": "t9cpu-c1-observed-profile-v2",
+    "path": "artifacts/t9-cpu-recovery/c1-worker-implementation/observation-serializer-protocol-v2.json",
+    "sha256": "f4a54ba08cba10ea0e2d21bfab2b0542053a23f6eec2c37b1a072425b969a585"
+  },
+  "evidence_sha256": {
+    "artifacts/t9-cpu-recovery/c1-worker-implementation/science-serializer-frozen-v5-pins.json": "0fa8f759c86633189c6f8f96bd305838d230b6e09f72181de83a1f6b4869999c",
+    "artifacts/t9-cpu-recovery/c1-worker-implementation/science-serializer-preliminary-v5/literal-actual.json": "97f71e42408f942a13980281b1a1778a13abaccd5a6ce88196bb6fc09c38d5af",
+    "artifacts/t9-cpu-recovery/c1-worker-implementation/science-serializer-preliminary-v5/literal-expected.json": "97f71e42408f942a13980281b1a1778a13abaccd5a6ce88196bb6fc09c38d5af",
+    "artifacts/t9-cpu-recovery/c1-worker-implementation/science-serializer-preliminary-v5/probe.py": "7ba3276538207a5fe42a549f63ed5ceff3cdd6658b0d9995d35a84795bdb526c",
+    "artifacts/t9-cpu-recovery/c1-worker-implementation/science-serializer-preliminary-v5/results.json": "3d1d7137bb3f9cf9c7737874e32f029185d72b8073e4b6d06963676af7321d1d",
+    "artifacts/t9-cpu-recovery/c1-worker-implementation/science-serializer-preliminary-v5/reviewed-worker.py": "b334d41e99ae26994b3d22ebe6c481bd2f555e7ec984777d17bd24d4e53c500e",
+    "results/reviews/audit_c1_serializer_frozen_v5_science.py": "96b39ea38fd62b7a042d4ab6b503ea7105e1090ea88aee1366a3bf3b88615a9d"
+  },
+  "execution_authorized": false,
+  "independent_literal_evidence": {
+    "actual_equals_independent_expected_bytes": true,
+    "literal_expected_raw_sha256": "97f71e42408f942a13980281b1a1778a13abaccd5a6ce88196bb6fc09c38d5af",
+    "negative_cases": 18,
+    "positive": {
+      "complete_literal_packet_bytes": true,
+      "exact_typed_label_inverse": true,
+      "input_output_isolation": true
+    },
+    "rerun_after_freeze": false,
+    "same_source_sha256_as_frozen_h5": "b334d41e99ae26994b3d22ebe6c481bd2f555e7ec984777d17bd24d4e53c500e"
+  },
+  "reported_checks": {
+    "Ruff": "passed_as_pinned_evidence",
+    "no_broad_rerun": true,
+    "stdlib_tests": 41
+  },
+  "reviewed_handoff": {
+    "path": "artifacts/t9-cpu-recovery/c1-worker-implementation/handoff-v5.json",
+    "sha256": "8674738099ffb915ec354fc0a7760b18f91af6bddb294e4e72bbb72d76a825d2"
+  },
+  "reviewed_input_sha256": {
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/accelerate/data_loader.py": "8debfb20c6ae58eff3a466cfd67244a12cc8b8d3de00316a6c1d54b0310ee6ca",
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/accelerate/utils/random.py": "5effd9266f5e682d90eeb819cbd3a93ae9cab938a780c8834021f4d2a84d5711",
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/peft/peft_model.py": "b847795c28bc4b00b3224c0dcea90edbee40ee60384cd104fdafd7056afcb13e",
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/torch/optim/adam.py": "b099132d262d6cb16eefa48ab4bae789a0655cafb8571e421ef4fe3d2ff7c34c",
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/torch/optim/adamw.py": "3112d8799ef9ab608b855a5708087d5576971463923c41d4a6a227006871f551",
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/torch/optim/lr_scheduler.py": "f0ab0a6ec222e2b9352628c7f68b743d9092a8c007d07eb90e46a0f2322be3ed",
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/torch/utils/data/dataloader.py": "fb570c93b335431b466af1c67b7346bedeea5e9845912f093f576cc69422f4e2",
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/transformers/configuration_utils.py": "08a3889c1b8a73d340a37c93f72346ee0e385e339b7a72a03b5c026d4943baf7",
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/transformers/generation/configuration_utils.py": "d83f2281f939402be1633a29f3c760e29f5d2f284258d8ed99693b873744074b",
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/transformers/generation/logits_process.py": "6481506629ff6f021157e893fc64c4e7b5b06a72072771809d679387cb54a4b1",
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/transformers/generation/utils.py": "55fd5c50aa785e226afa03e4507b8d27c0328714c0bd048bc60af9e8813a1173",
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/transformers/models/qwen3/configuration_qwen3.py": "27863e9718fdbc899f2d0e567621e4d3d36d8dc500c1d54b49dba4242d08d2bd",
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/transformers/models/qwen3/modeling_qwen3.py": "4b95c371fd26d40c69083dab36ac1eafd8cf82b415a0bb827275097c5ad2305b",
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/transformers/trainer.py": "c3eac8fa28bda6330fd4dee131e7fe7d9bdc0fa35d9de944fce52cb97b379bab",
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/transformers/trainer_callback.py": "6247d4e6afb62bb1b645c99d6832e76a364e7525e268234a4ac989028b7c84df",
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/transformers/trainer_utils.py": "20e32d05ef22f366ab9ce91c6dbec2290b2e46f8da749d52eeebaf6a4349bd8e",
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/transformers/training_args.py": "444c4c5617b89e05ae4a31de3c4f7fc1f6311496a9bf7ef357aa69be3aa2afff",
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/trl/trainer/grpo_config.py": "e71900f3a0590cceb1ad67f07e9845fc3b517eae85f3d16300a32a4b652a00bb",
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/trl/trainer/grpo_trainer.py": "bb6905182acf2ec426f1dc9ffc37e5210d58ee47d2764f7cf12dbb90a4a28954",
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/trl/trainer/utils.py": "7096881df3fd78411be857e79b82f7c0eb8f3b5d9b0771de06275bacc9af98e3",
+    "artifacts/judge-fixtures/s1/implementation/handoff.json": "a5e40985c7c684a4802a7e2a3d5675076b5adfdf78050b26bcb0cb205cf741d3",
+    "artifacts/t6b/software-wheel-reviewed/COMPLETE.json": "306de75ae482b369fba01759a9214f7c42831f399a112c335a5872d79403929b",
+    "artifacts/t6b/software-wheel-reviewed/content_manifest.json": "04a08d2050c04cf787df51a0a2d437efe2ae92a4de0c99489d07a412deb0f69b",
+    "artifacts/t6b/software-wheel-reviewed/execution.json": "b7fb504921383f052caecc63fa42853de1571c0b00a0e1b81134df9505eafb36",
+    "artifacts/t6b/software-wheel-reviewed/public_train.jsonl": "366616d7e173d831a815af56839879a998bac277d2b2d32c3628ffec35481f81",
+    "artifacts/t9-cpu-recovery/c1-worker-implementation/handoff-v2.json": "7a90fa5b1e3e56e122f40a6a6e6f1c0fd92fcf624eb7c4cba104009eb3015e28",
+    "artifacts/t9-cpu-recovery/c1-worker-implementation/handoff-v3.json": "9fce08947c97afcf75f7639bc35a8059301dcad57ce7d2721d0dd1f6c279fada",
+    "artifacts/t9-cpu-recovery/c1-worker-implementation/handoff-v4.json": "742b2c62a7abb23f083622dc8b880c03750d9b37eb5b22fb2e2dc2d677a1f743",
+    "artifacts/t9-cpu-recovery/c1-worker-implementation/observation-serializer-protocol-v2.json": "f4a54ba08cba10ea0e2d21bfab2b0542053a23f6eec2c37b1a072425b969a585",
+    "artifacts/t9-cpu-recovery/c1-worker-implementation/source-finding-min-length.json": "ae71ffa412c97241143b726c6e9889e111763e25a40319c82743afad3fdb93ae",
+    "artifacts/t9-cpu-recovery/c1-worker-implementation/source-publication-protocol-v2.json": "8f09405a92747de4868c6612ef872112b7976dc302e2d8d7efb8578abf5f11c3",
+    "artifacts/t9-cpu-recovery/c1-worker-implementation/source-publication-required-evidence-v1.json": "3cba93336408c8dd962a57d175c094e33c1fa75a420d4dec44cf0bc29219bdf5",
+    "artifacts/t9-cpu-recovery/offline-requirements.txt": "bfd5313c79b5e037297b464834a6ec182224ab6e38e42bfe0296950d9997a222",
+    "results/reviews/judge_fixture_s2b_software_bindings.json": "216e03b89a17b7279bc0d7f4e614c6fe746266de6a6500affd998f5263199ddf",
+    "results/reviews/p1_reference_fixtures.json": "de0b47935cad380a04c792d70956ee1194b8189a074bf5e6479f5ba3ff2c0ef4",
+    "results/reviews/probe_t9_cpu_native_layouts_v3.py": "c037b4d56f1a10a173ca043a2c5b78e57cdf355575108aaf0dcb14ee9e0ead34",
+    "results/reviews/run_t9_cpu_native_layouts_v3.py": "92866b5c365d99f568756e1669fdd658a6ddd858862d0afa60993b8ba7b604a2",
+    "results/reviews/t6_stage_b_preexecution.json": "47aaeb60750bc2982e927553eca023abb247ed26dcda8e1fa202487e48a3bd18",
+    "results/reviews/t8a2_g4_acceptance.json": "b205fe6701ec1303e644a731e9cb1c972fd78083b6f18a353e1d4c2a27b4327a",
+    "results/reviews/t9_cpu_c0_acceptance.json": "8a1599f5467eb67b671cd6cc7c4635f564460c7d15c981894a65564cafecdad4",
+    "results/reviews/t9_cpu_c0_native_layout_design.json": "d70daf913bd84fc34c1bae3112a4d2e860b1074e0932496a9048af0f94ea0881",
+    "results/reviews/t9_cpu_c1_constructor_revision_approval_v1.json": "1a1ff70f823b7e0c1da982ab2410b53e72f4a16db0b5d47aeb485f273cced4de",
+    "results/reviews/t9_cpu_c1_design_closure_science_review.json": "891e73f57221aaf26d2efb5fddee6f96adfb414caa3e56b2b08564ea399e0877",
+    "results/reviews/t9_cpu_c1_full_source_science_review.json": "4d2e9ff53cf5c50e495ee84fd2f4456516ca5bf098663aa85a02fd62d96094b4",
+    "results/reviews/t9_cpu_c1_implementation_amendment_v4.json": "234aeef182fd7931fb94083a33aab005fa330ba6b02b884cec12fd6045600941",
+    "results/reviews/t9_cpu_c1_implementation_amendment_v5.json": "0143a0cbc9670de6793909349c316e1af5f09d5c2b7e4240d9018fa4c05fdd3a",
+    "results/reviews/t9_cpu_c1_implementation_approval.json": "11ca3d16c459b907c4e4c8aa759a4768c727f64bcb3e9be8a006ff9ad422a232",
+    "results/reviews/t9_cpu_c1_min_length_science_review.json": "6756f2ed66609cb51ae31bcbf5360fc7e121d36206e408b42cd567a06ccd32b2",
+    "results/reviews/t9_cpu_c1_original_failure_pm.json": "32088f2eb845957cdac20bad571f018e08698c916c245ac6211712206fb44ea4",
+    "results/reviews/t9_cpu_c1_original_failure_science_review.json": "e8589cfe898a8e5eba54b12b91075fe758b7a42e437d83ae5dcddaa41a07ae7f",
+    "results/reviews/t9_cpu_c1_outer_audit_source_science_review.json": "ad52f5c87e99f61aff43c33be936737efee9634e44c62ad88da8c3ddd10162ec",
+    "results/reviews/t9_cpu_c1_partial_v2_acceptance.json": "3d9febae3d47f1c0c45f119e5a8b13707077601c7ee771b14e3155ea5bcebdeb",
+    "results/reviews/t9_cpu_c1_pm_source_pre_review.json": "6da211ebc09db39a713e8e7829f39a97f4afe4e2678838229485c36054ac351d",
+    "results/reviews/t9_cpu_c1_pm_source_pre_review_v2.json": "eea05440b4677d8cc9f246af7f2d213aa16b4f61ccdf28e8982a965b72cbd6a0",
+    "results/reviews/t9_cpu_c1_pm_tokenizer_precision.json": "14843105596fe5404911a0ac007d0ec1e722c4bb77d7cc77299439c25fc1c4d0",
+    "results/reviews/t9_cpu_c1_serializer_revision_approval_v1.json": "78deb1da5b56633b3617938744fa2073d0696d5a31805b30c9f767c7a5ec7cba",
+    "results/reviews/t9_cpu_c1_token_reference.json": "ae969a1bb8f24c56269f4de2512ce83bb2b601d00c2a14e8d1044933c263b951",
+    "results/reviews/t9_cpu_c1_trainer_design_science_review.json": "8653c42559d2e51e68bab7d524db16c726e0bb9860348bd3e7223d5c5d676f60",
+    "results/reviews/t9_cpu_c1_trainer_design_v3.json": "fa331faf6f8404c95b5925d61e176caf41b45255eb20abf93362ec4d7dc9d3a9",
+    "results/reviews/t9_cpu_c1_trainer_design_v4.json": "5c115ed8d7bd22e59199836afcc4c401a528138a688fe5a7751dc2dcc69a5ded",
+    "results/reviews/t9_cpu_c1_v2_failure_pm.json": "7661edae5e23ed403d596cf1c77a85162da9b58cbc6a72fa4c78fcb5d660608a",
+    "results/reviews/t9_cpu_c1_v2_failure_science_review.json": "98ac60256d6840985f75d603191ca20f3ea49a5e5506be8c2a36b6e22c62b7de",
+    "results/reviews/t9_cpu_design_environment_addendum.json": "ae9df5d32772666348efcccf60f277a6ba8a918a6430c1e2ae25079d114e7185",
+    "results/reviews/t9_cpu_environment_preparation.json": "f00ed0f37162ab6e51fb7a74143dca783b217bf258842a5955b53be07de43f72",
+    "results/reviews/t9_cpu_generation_token_authority_addendum.json": "0fd9179d13b2bee3a4d4b0ea0c29b7881aa2e791053db6a3086a512264aafa4d",
+    "results/reviews/t9_cpu_s0_acceptance.json": "2af4a2b0ecdd63ce5c28ba950ebe139862ac0f6ec85ea52f54a17f840cbfd188",
+    "results/reviews/t9_cpu_s1a_acceptance.json": "8a727c80b9216972b23ba540988fa87ce06988403ddfc6f08b22d963a934d5b2",
+    "results/reviews/t9_cpu_s1b_acceptance.json": "362a380cb7e950dbe435c36a0274d032e8799cc5e7ee38382dad3e53fe1d78c0",
+    "results/reviews/t9_cpu_s1c_acceptance.json": "9e128151e0b3bb24c71526936d0a460c1c68439fb3920125e77363cdda2d8479",
+    "results/reviews/t9_cpu_s1d_acceptance.json": "00ec53aa09410dfe36f945703b510f57102d3de5fc2ec37087502ae76f404c45",
+    "results/reviews/t9_cpu_s1d_worker_source_review.json": "0edc2c37a5f7c0f3241a93847c3978df0f073b97f7fc4584ca3feba346201923",
+    "results/reviews/t9a_cpu_compatibility_recovery_design_v2.json": "fdc2849e608ffff7db9d415535cf51743c238cd5c1fafc2e9fea2d2f963154f2",
+    "src/cmt_rl/public_tasks.py": "be7563d02807deda7f0f6a6fdfe4319b94a4126c9e710a8ae8cde408598344bc",
+    "src/cmt_rl/reward_ledger.py": "8fec20ae0514f49a449af22737874cfdecb892fa945a27442b160b3685388b6a",
+    "src/cmt_rl/reward_ledger_contracts.py": "8c248f16bbc4914fefcc0085593b360bcdf30ebf4b9b3ff32bc46e2fba8c4e2c",
+    "src/cmt_rl/reward_ledger_store.py": "03613af7b947dcb9a0217ade7d32e5bf1e548641115cd5a556c709cd06a8dfe9",
+    "src/cmt_verifier/perturbation.py": "48d6d108afa414568a66801cf17b3b3995124a439d7dcfa7948ecf01f17e9f2d",
+    "tests/test_t9_cpu_checkpoint_bytes.py": "694bab48d8d8fb62b9a1403de84b8b58f9f9e14b5f146c6b127464da0048e3d2",
+    "tests/test_t9_cpu_config_bytes.py": "7637cbe7f84b233eace2ba54ab6347511487a8d76977503dc077cce00d09ab90",
+    "tests/test_t9_cpu_leaf_contracts.py": "280351a79a22531cb37970cd8ec4a936bc477157160f58645be9558c1c7dd128",
+    "tests/test_t9_cpu_safetensors_bytes.py": "bc940444f11ba4ee6fc49f1d8b722e02d37465780e62b45f5aff78dcbb78e0c8",
+    "tests/test_t9_cpu_state_bytes.py": "b7d8526f49da5a6d0680f3d7c1485a86a4f11967ec501a151a5c7c629af2f176",
+    "tools/__init__.py": "487d5ec596b3fcd9e7f8fcca0342660b962f480570b72486b96964bd2ab90f90",
+    "tools/t9_cpu_recovery/__init__.py": "317fcb56a0aaa788cb6a4ae3a28bc97679fb653583f0328155193cf07461edca",
+    "tools/t9_cpu_recovery/artifacts.py": "2fa39af2a1c5c3dd373b608877a9cf3a5877321832cc2ee7962a0c791960a159",
+    "tools/t9_cpu_recovery/checkpoint_bytes.py": "dc6b7fcee4ee9d065aca2b1c02418886eef7331838446219e39627176e595080",
+    "tools/t9_cpu_recovery/config_bytes.py": "69288112f1670b70a143cbdbf2ec429cc33905f35cc2e79a9f725f1708cfd1ca",
+    "tools/t9_cpu_recovery/contracts.py": "d5de3feffcb97a5d1d67923f9863e0cea84cbcfd61b6f6275934983142e68296",
+    "tools/t9_cpu_recovery/leaf_contracts.py": "e459c2b7d2077d13272ffa329ee2100ad0d486030c78af937b4a8d96a0f76ff7",
+    "tools/t9_cpu_recovery/safetensors_bytes.py": "34e3d70b9087f41c605e27f61dc62a36065ce5c6961f063e2a865c10d0913247",
+    "tools/t9_cpu_recovery/state_bytes.py": "740ecaf8d84a2a0984a37975d675419cd602229b36c60cdd2c6426c6a48a33d8"
+  },
+  "schema_version": 1,
+  "scope_conditions": [
+    "Exact source serializer clearance only. Both previous native diagnostics remain failed and no successful Trainer.train or sampled rollout/recovery qualification exists.",
+    "No native/config-class imports, rerun, new gate or launch occurred in this review. A separately reviewed/pinned fresh wrapper/proposal/grant remains required for any future original diagnostic.",
+    "Actual complete native config serialization must still succeed on the prospective run; literal fixture coverage does not prove every unobserved constructor-derived field is supported.",
+    "No native option/seed/cap rescue, original overwrite, private/reference fallback, B2/native training authorization or GPU use.",
+    "Static observed profile and local completion files remain diagnostic/provisional; actual outer exit/time/identity/ref qualification is still mandatory."
+  ],
+  "source_assessment": [
+    "Only known model.id2label default exact int0/1 LABEL_0/LABEL_1 map receives lossless tagged ordered integer entries. Exact inverse label2id is checked; bool/float/mixed/string keys, wrong labels and malformed encoded entries reject. Native base.config is never mutated.",
+    "Generic metadata dictionaries retain exact string-key restriction. Other integer maps fail with bounded stable root/field/list-index/key-kind paths; unknown objects are not stringified, repr/deepcopy callbacks are not used. Lists/tuples/sets/floats/enums retain declared normalized semantics under explicit depth/node/container/string/byte-estimate bounds.",
+    "Single actual_config_observation_bytes factory owns the complete diagnostic packet, versions its protocol and supplies exact canonical bytes once to writer.save. Config/policy identity binds those bytes; source/native argument expressions and generation full67/seed/cap/options/optimizer/G4 cadence remain unchanged.",
+    "Independent literal complete-packet bytes match expected projection/floathex/set/enum normalization; inverse returns exact int keys and copy isolation passes. Eighteen component/path/type/resource negatives reject. This is source-derived literal coverage, not a retained full native config dump.",
+    "Shared mock FrozenJudgeSpec/RewardPolicy streamFalse preflight remains intact. No extra model/config constructors, forward/generation/train, reseeding or sampling repair path is introduced.",
+    "Independent AST proof confirms native_work equality after only observation assignment/factory/save neutralization and exact retention of every dynamic constructor-component expression. Supervisor AST changes only v3 prospective grant path.",
+    "All4 source/4 snapshot/91 input/19 runtime/1 extra inspected runtime/99 evidence pins match. B1 four files,39 failed original output files,25 v2 preservation refs and4 h4 snapshots remain unchanged;128 historical baseline paths also rechecked."
+  ],
+  "source_sha256": {
+    "tests/test_t9_cpu_c1_metadata.py": "b688d184705db1240e3e502aac6c6e8daa90f71e694a491f99c485b4c96b9a4a",
+    "tests/test_t9_cpu_c1_supervision.py": "342f0cdab775e74d88f264d8915c7ed8b1612cce3d055a7c41c61843be1094a3",
+    "tools/t9_cpu_recovery/c1_trainer_probe.py": "b334d41e99ae26994b3d22ebe6c481bd2f555e7ec984777d17bd24d4e53c500e",
+    "tools/t9_cpu_recovery/run_c1_trainer_probe.py": "edd85ac2e1f03ba130d90097a139104e786cc3b704bedb2042dd326d4c786a77"
+  },
+  "verification": {
+    "behavioral_rerun": false,
+    "handoff_sha256": "8674738099ffb915ec354fc0a7760b18f91af6bddb294e4e72bbb72d76a825d2",
+    "native_AST_only_shared_diagnostic_factory_and_exact_byte_save": true,
+    "native_constructor_argument_expressions_exact": true,
+    "native_or_core_imports": false,
+    "pin_checks": {
+      "additional_inspected_runtime_source_sha256": {
+        "count": 1,
+        "mismatches": []
+      },
+      "evidence_sha256": {
+        "count": 99,
+        "mismatches": []
+      },
+      "input_sha256": {
+        "count": 91,
+        "mismatches": []
+      },
+      "runtime_source_sha256": {
+        "count": 19,
+        "mismatches": []
+      },
+      "source_sha256": {
+        "count": 4,
+        "mismatches": []
+      },
+      "source_snapshot_sha256": {
+        "count": 4,
+        "mismatches": []
+      }
+    },
+    "preliminary_negative_cases": 18,
+    "preservation": {
+      "B1_source_sha256": 4,
+      "immutable_h4_snapshot_sha256": 4,
+      "preserved_v2_sha256": 25,
+      "t9_cpu_c1_original_failure_science_review.json": 16,
+      "t9_cpu_c1_v2_failure_science_review.json": 23
+    },
+    "same_preliminary_source": true,
+    "status": "passed",
+    "supervisor_AST_only_v3_grant_literal": true
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "scope": "Independent bounded-class P3 reference audit, not product or model evaluation",
+  "fixtures": 7,
+  "reference_point_checks": 70,
+  "nontrivial_mutations_rejected": 10,
+  "points": [
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "cutoffs": [
+    13,
+    17
+  ],
+  "fixed_coefficient_basis_size": 30,
+  "proof_scope": "Word length <=4; output total degree <=4; rational coefficients; each eta coefficient and every shift checked separately; degree<=4 difference has five distinct exact zeros",
+  "fixture_sha256": "ec36167dcd45f0a35621b0a681c59bd222bf543a3c8de643c09282731de137a3"
+}

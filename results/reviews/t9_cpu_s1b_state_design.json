@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "protocol": "t9cpu-s1b-state-json-v1",
+  "status": "design_for_independent_review_only",
+  "scope": "Four supplied-byte state JSON kinds only, no files/native imports/RNG restoration/model/optimizer/trainer/G4 execution. Config/tasks/completions/bundles deferred.",
+  "new_source": [
+    "tools/t9_cpu_recovery/state_bytes.py"
+  ],
+  "new_tests": [
+    "tests/test_t9_cpu_state_bytes.py"
+  ],
+  "preserve": "All accepted core60modules/envs, S0 and S1a source/tests unchanged. No reexports/CLI.",
+  "input_sha256": {
+    "results/reviews/t9_cpu_leaf_validation_stage_design.json": "ea4ed67af74d19c4e5c8d5500ff604aced7736e14d2586b210a9bd7b59a89ffc",
+    "results/reviews/t9a_cpu_compatibility_recovery_design_v2.json": "fdc2849e608ffff7db9d415535cf51743c238cd5c1fafc2e9fea2d2f963154f2",
+    "results/reviews/t9_cpu_state_reference.json": "af658bfbdac894c7e0783c8672c7adc78c1799949de2149324860a12451cd245",
+    "results/reviews/prepare_t9_cpu_state_reference.py": "d27b2d76d665499b5eaf566d5b088684ae68973ae7ee689f681f2ae8c006f36e"
+  },
+  "API": "validate_state_bytes(raw:bytes, expected_file_ref:dict, kind: str, context:FrozenStateContext)->ValidatedStateLeaf",
+  "context": {
+    "exact_dataclass_fields": "protocol=t9cpu-state-context-v1; logical_step strict int0..3; expected_cursor bytes canonical closed cursor record; torch_rng_bytes/sampler_rng_bytes None or strict int1..16384.",
+    "validation": "Own and revalidate entire context before decoder; cursor canonical bytes <=4096, same stable logical step. Cursor externally supplied expected bytes is an expectation, not evidence of correct sampling/data progress. No source files/paths or numerical object.",
+    "digest": "sha256 ASCII t9cpu-state-context-v1 followed literalNUL plus canonical JSON explicit fields; expected_cursor stored as parsed closed primitive record in digest, length pins explicit nulls."
+  },
+  "hash_first": "Exact rawbytes1..1048576, own exact two-key FileRef then verify size/SHA before any JSON decoding; context validation may run first but must not decode untrusted raw. No mutable returned dict.",
+  "lexical": "Strict UTF8, no BOM, duplicate/escapedduplicates, float/nonfinite lexemes or extra record fields. Depth12 and integer lexeme20digits guards BEFORE json.loads. Arraylength fields checked before element scans. Canonical whole-file JSON required (exact canonical bytes), maximum256 total JSON object nodes excluding arrays; max string length256. RNG arrays each fixed/bounded below.",
+  "schema": "schema_version exact int2; kind t9cpu_{optimizer|scheduler|rng|cursor}_v2; exact recursive fields from parent v2 design, no missing/default/coercion. Single canonical finite hex float string roundtrip via float.fromhex(x).hex()==x; len<=64.",
+  "optimizer": "param_names exactly four sorted S1a ADAPTER names; step_count=context.logical_step. Exact group fields pinned v2. lr=.003 iteratively multiplied native .8 step times; initial_lr=.003/betas[.9,.999]/eps1e-8/weight_decay+0 all canonicalhex; amsgrad/foreach/fused/maximize/capturable/differentiable exactFalse, decoupled_weight_decay exactTrue.",
+  "scheduler": "StepLR exact frozenfields; step_size1/gamma.8/base_lrs[.003], last_epoch=step,_step_count=step+1,_is_initial/_get_lr_called_within_step False,_last_lr one matching iterative LR. No construction/load or runtime correctness claim.",
+  "rng": "python exact version3, mt_state listlen625 first624 uint32 finalindex0..624; gauss null orfinite canonicalhex. numpy exact MT19937/keyslist624uint32/position0..624/has_gauss exactint0|1/cached_gauss finitecanonicalhex. torch_cpu/sampler_torch_cpu exact devicecpu,state_u8 lists1..16384 strict uint8, lengths equal respective context pins when present. None pins explicitly compatibility unassessed. Even length matches do not imply native validity. Do not instantiate/restore RNG or require state arose from actual seed.",
+  "cursor": "Exact parent-v2 keys; all counters strict int0..100000, next_update_index/trainer_global_step/optimizer_steps/scheduler_steps==context.logical_step. Entire canonical record bytes exactly context.expected_cursor. No generic assertions data_cursor==step or trainer_private_step==step: those trajectories belong specific later harness mode.",
+  "output": "Frozen slots dataclass fields protocol,kind,raw,canonical_bytes,file_bytes,file_sha256,context_sha256,logical_step,rng_length_constraints_checked (true only rng and both supplied lengths),runtime_compatibility_unassessed=True,restore_authorized=False,training_authorized=False,G4_proof_verified=False. No authority from constructor/copy/status or serialization.",
+  "independence": "10 literal canonical preimplementation vectors from independent script, native/modeled state never built. Reference tests compare exact bytes and fixed step0/1/3 LR hex, not product encoder-derived expectations. Synthetic RNG4bytes intentionally not real Torch state. Scientific independent reference reconstruction before source gate.",
+  "tests": [
+    "Hash-first decoder trap and context/FileRef caller mutation",
+    "Every strict field type/extra/missing, boolean as int, unknown kind/context",
+    "Floating versus canonicalhex, NaN/Inf/noncanonicalhex; iterative LR distinguishing powrounding at step3",
+    "Python625/NumPy624 counts/uint32 bounds/finalindex; uint8 bounds/device/length pin and lengthunassessed status",
+    "Closedcursor stable step and full expectationbinding; forbidden inferred trajectory",
+    "Depth/intdigit/string/object/byte bounds before parse or unbounded scans; duplicates escapedkeys",
+    "Immutable outputs, no imports of Torch/NumPy/random/native, filesystem APIs trapped in pure validation"
+  ],
+  "execution": "Only stdlib synthetic tests after separately recorded source authorization; no model/runtime/native execution."
+}

@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "scenarios": 3,
+  "wire_packets": 6,
+  "files": 18,
+  "bytes": 72026,
+  "schema_compatible_with_v4": true,
+  "lineage": "Historical v3 syntax-only packets retain historical synthetic refs, not current actual input or live execution.",
+  "product_or_solver_calls": false
+}

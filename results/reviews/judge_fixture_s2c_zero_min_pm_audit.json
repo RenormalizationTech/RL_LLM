@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "source_sha256": "116ec4f919e6a64cb62ac553343508a72f1a3c2b89c38b5013601ee330b7b383",
+  "reference_sha256": "21ec62dd5809d29f75dca3b63092db389398cb8a847a15a3ba565d4fa18b18e3",
+  "solver_spec_sha256": "ac46f8a294fa05e4a9ad90ed36efa3b21724584d4177a942718457a709116a52",
+  "counts": {
+    "packets": 4,
+    "profiles": 4,
+    "frontier_layers": 4
+  },
+  "independent_method": "Own stdlib Cartesian assignment/frontier enumeration, no product/preparer imports",
+  "alias_and_saturation_checked": true,
+  "actual_role_or_new_physics": false,
+  "limits": "Only small frozen abstract P1 packet cases; future source boundary/adversarial family/full-solver checks still required."
+}

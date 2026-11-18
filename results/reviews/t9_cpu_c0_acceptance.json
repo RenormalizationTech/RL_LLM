@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "decision": "accepted C0 random-tiny CPU native layout interoperability only",
+  "science_sha256": "4f8009de42b5f0544cecc282e699838b9ca63d92336e968484988a1915d60574",
+  "PM_audit_sha256": "24cc24f24ef6448bd2200e7d68497fc713f697da32204290dbcfa4eae05e014c",
+  "execution_approval_sha256": "0a69183b62106310b6780a3b9776b5d0c5e466077b896b01d26b9f3971478347",
+  "supervision_sha256": "82da51a3a47093eb125cb33702f37b3014537c93b42bae4821d62586cf5788da",
+  "report_sha256": "0a6601e4434e7e8daf5541a45a4d5a57aa0b4ce931e13febfba056db3eec53e2",
+  "source_sha256": {
+    "results/reviews/probe_t9_cpu_native_layouts_v3.py": "c037b4d56f1a10a173ca043a2c5b78e57cdf355575108aaf0dcb14ee9e0ead34",
+    "results/reviews/run_t9_cpu_native_layouts_v3.py": "92866b5c365d99f568756e1669fdd658a6ddd858862d0afa60993b8ba7b604a2"
+  },
+  "one_original_attempt": true,
+  "native_tensor_files": 9,
+  "state_files": 16,
+  "total_files": 26,
+  "wall_seconds": 5.36156385904178,
+  "full_artifact_bytes": 292515,
+  "scope_limits": [
+    "Random tiny Qwen3/LoRA CPU-only native save/load and closed byte-schema interoperability with three ordinary CE/AdamW steps.",
+    "No recovery, checkpoint restoration, Trainer/GRPO/G4, original rollout, real model quality, policy training, GPU, native RNG restoration or transactional exactly-once claim.",
+    "CE losses are recorded finite observations, not independently recomputed from exported activations.",
+    "No native/model rerun or import was used for this review; only stdlib and previously accepted pure byte validators."
+  ],
+  "source_assertion_limits": "Pinned probe compares every frozen parameter bitwise after each CE step; tied base weights independently equal in retained base bytes. Intermediate frozen parameter snapshots are not separately exported, so all-step frozen status relies on source assertions and recorded completion.",
+  "blockers": [],
+  "full_T9_or_recovery_accepted": false,
+  "GPU_authorized": false,
+  "frozen": "Approved v3 probe/supervisor, exactoriginal output26files/log/invocation/supervision, executedsource/test evidence immutable; no reexecution"
+}

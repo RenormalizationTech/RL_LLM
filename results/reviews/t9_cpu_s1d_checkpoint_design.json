@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "protocol": "t9cpu-s1d-static-checkpoint-bytes-v1",
+  "status": "proposal_only_depends_on_S1c_final_acceptance",
+  "scope": "Static supplied-byte checkpoint8-leaf integration only. No store/filesystem/nativeimports/load/restore/model/G4proof/graph/training capability. Parentfullleafbundle executor deferred.",
+  "precedence": "Narrow static inspection API, not executable validate_leaf_bundle. It may inspect intentionally unresolved software manifests. Future executor must validate unchanged complete S0graph and actual G4sealedproof BEFORE native loading/restoration. Returning static evidence never asserts those checks happened.",
+  "new_sources": [
+    "tools/t9_cpu_recovery/checkpoint_bytes.py"
+  ],
+  "new_tests": [
+    "tests/test_t9_cpu_checkpoint_bytes.py"
+  ],
+  "inputs_sha256": {
+    "results/reviews/t9_cpu_s0_acceptance.json": "2af4a2b0ecdd63ce5c28ba950ebe139862ac0f6ec85ea52f54a17f840cbfd188",
+    "results/reviews/t9_cpu_s1a_acceptance.json": "8a727c80b9216972b23ba540988fa87ce06988403ddfc6f08b22d963a934d5b2",
+    "results/reviews/t9_cpu_s1b_acceptance.json": "362a380cb7e950dbe435c36a0274d032e8799cc5e7ee38382dad3e53fe1d78c0",
+    "results/reviews/t9_cpu_c0_acceptance.json": "8a1599f5467eb67b671cd6cc7c4635f564460c7d15c981894a65564cafecdad4",
+    "results/reviews/t9_cpu_checkpoint_reference.json": "63e21fb9aa6950818c5b2f9a89ef38bad88614b638c46c1f0354512cac236651",
+    "results/reviews/prepare_t9_cpu_checkpoint_reference.py": "c2edbf724647e07df31cf06dc739c6684374718215450815b4d1d1a369649a20",
+    "artifacts/t9-cpu-recovery/s1c-handoff-v1.json": "26b5c387c97d90607fe25a044cdfa14a23a89807d4c5e7615c02488ca033d6eb"
+  },
+  "API": "validate_checkpoint_bytes(manifest_raw:bytes,leaves:dict[str,bytes],context:FrozenCheckpointContext)->ValidatedCheckpointBytes",
+  "context": "Exact frozenslots: protocol=t9cpu-checkpoint-context-v1, expected_manifest_ref tuple(bytes:int1..1MiB,sha256,object_id), run_id exactASCIIidentifier1..128, logical_step int0..3, config_context exactownedS1c FrozenConfigContext, state_context exactownedS1b FrozenStateContext. Statecontextstep==logical_step and bothRNGlengthpins5056 (fixed C0CPUruntime only); configlabels are provenanceexpectations noattestation. Own allnested immutableinputs on every consumption, revalidatecopied/forged records.",
+  "input_snapshot": "Before decoder/callback: exact manifestbytes bounded1MiB, exactdictlen8/keys exactstr/values exactbytes, copydict once and validate 8filenames/individualsize(32MiBtensors/1MiBJSON)/total<=64MiB. Snapshotallleaves before context validation (which decodes trustedexpectedcursor). No caller mapping/context aliases returned.",
+  "algorithm": [
+    "Owncontext/ref and check manifestrawbytes/SHA/domainobjectID against expected3tuple BEFORE manifestparse. Use unchanged S0parse/validate_manifest(checkpoint) and canonical(value)==manifestraw; run_id/logical_step matchcontext. S0schema/DAGdomains/filenames unchanged.",
+    "Verify EVERY one of8rawleafsize/SHA against immutablemanifestfiles before any config/tensor/stateleafvalidator is called; lastbadleaf muststopbeforeanyfirstleafinterpretation. No partial successful result.",
+    "Validate config using accepted S1cexactprofile; validate3tensors via S1a namedbase/adapter/optimizerstep layouts; validate4JSONstates optimizer/scheduler/RNG/cursor via S1bfullcontext. Do not constructnativeobjects.",
+    "Frozenbase semanticidentity MUSTequal literal C0pristinebase38a022759a30f7f3ce76ebf42b833763e3ffe13ff5a771859f1fe54d3386f6ea; manifest frozen_base_tensor_sha256 and reference_tensor_sha256 both equalit. This specifictinyprofile uses adapters-disabled reference, no arbitraryreferencechoice or trustingincomingheaderfingerprint. Nativefuturemodel reconstruction still separatelytested.",
+    "Policy digest SHA256(ASCII t9cpu-policy-state-v1 +NUL+canonicalASCIIJSON exact{config_sha256:rawconfigFileSHA,base_tensor_sha256:baseS1asemanticSHA,adapter_tensor_sha256:adapterS1asemanticSHA}). Compare to manifest.policy_snapshot_sha256. No ownmanifest/producer/commit/G4futureID in policybody, no circularhash. Configsource/runtimeclaims bindbytes only; noasserttheiractualtruth.",
+    "Outputall8owned rawleafbytes/filehashes and manifestraw/ObjectRef scalars plus computedbase/adapter/policy identities onlyafter fullvalidation. Immutabletuples/frozenslots, no mutateddicts/partialarrays/readyflags."
+  ],
+  "output_flags": "runtime_compatibility_unassessed=True,graph_verification_unassessed=True,G4_proof_verified=False,restore_authorized=False,training_authorized=False; fixedinitFalseauthority. Never CompleteRewardVector/checkpoint nativeobject.",
+  "graph_limits": "Step0genesisS0structure valid. Step3golden has deliberatelyunresolved typedproducerrefs; staticvalidator mayacceptthese asstructuralevidence ONLY, mustflaggraphunassessed andfalseauthority. No addingfilesystem or accepting caller boolean asgraphproof. Executableconsumerscannotadoptthispackascommittedhead.",
+  "goldens": "2independent canonicalcheckpoint packets existingC0tinyCE steps0/3, config-reference0, all8filehashes/referenceObjectIDs/policybodydomain frozenbeforeproductsource. Not resumable trainingrecords/no newphysics. Candidateprofileusesdummy source/runtimeclaims; referencebytes enforceprofileonly.",
+  "tests": [
+    "Bothliteralpackets+crossleafhash/policy/formats fullimmutable outputs; allfrozenacceptedsourcesunchanged",
+    "Badmanifesthash/ref/domaincanonicalcontrol stopbeforeparse; wrongrun/step/producer shape rejectS0closedcontracts",
+    "Lastbadleafhash traps ALLconfig/tensor/state validators, snapshotcontext+mapping mutation, missing/extra/filetype/aggregatecaps",
+    "Rehashed lyingbase/reference/policy header rejection, basefp changes evenifallrawmerkleclaimsupdated, tensorstep/lr/cursor mismatch understepcontext",
+    "Static arbitraryfiniteadapterstate withcorrectpolicybytes canvalidate onlyasstaticschema; no actualoptimizertrajectoryproof or executionauthority inferred",
+    "Unresolvedtypedproducer remains graphunassessed; no FileRefs authorizeG4/nativecheckpoint restore",
+    "NoIO/native imports/fileopens; no source/runtimeattestationfromclaims; no untrustedpickle; preserve allnegativehistory"
+  ],
+  "gates": [
+    "S1csourceacceptance first; independent S1ddesign/golden/source scope review then separatePMimplementationapproval",
+    "No native/model execution in thisstage; fullruntime/bundle/rollout/tasks/tokenizer/trainer/crashcampaign futuregates"
+  ]
+}

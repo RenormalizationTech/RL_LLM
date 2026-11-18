@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-18T03:11:31.410965+00:00",
+  "decision": "authorize own CPU daemon, immutable preparation and native-render phase only",
+  "pins": {
+    "results/reviews/local_qwen_low768_source_v2_review.json": "b297e2e3334b62ddedc96c3f4aea78f8100e37cb8ec8445424c6532392707b37",
+    "results/reviews/local_qwen_low768_protocol.json": "d06ace537f82b41e1a0289ae67b9e92967b84a66c6621799794dc1f8d09b2a8b",
+    "results/reviews/probe_local_qwen_low768.py": "3b05ce00b85be94192f94d929b78fd14be287091287d9144e34d015de8f0c3b3",
+    "results/reviews/probe_local_judge_http900.py": "83efe18b9020a0a9f6875caf82b47d310614d9673ef4464fd0b4bd3f1da9ec74"
+  },
+  "scope": "Existing three excluded public software anchors; CPU4/noGPU/noCloud/projectstore/loopback11435. No production rows or new weights. Previous services must be absent and port free. Fresh3000s anchor begins before first render, no reset. Inference requires actual runtime science/PM gate.",
+  "inference_authorized": false
+}

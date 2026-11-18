@@ -1,0 +1,16 @@
+{
+  "decision": "approve_C1_h6_namespace_only_source_for_future_tracker4",
+  "future_gate": "Separate root exacttracker source review and finalh6/wrapper/capture grant required. No run authorized here.",
+  "input_sha256": {
+    "artifacts/t9-cpu-recovery/c1-worker-implementation/handoff-v5.json": "8674738099ffb915ec354fc0a7760b18f91af6bddb294e4e72bbb72d76a825d2",
+    "results/reviews/t9_cpu_b2_acceptance.json": "02f0f66bed95cf8b24e343c694d534b0efab3e8555ad5a5a0c3bed0d3784b3df",
+    "results/reviews/t9_cpu_c1_process_tracker_amendment_v4.json": "e020efb8d225efad680f93b8143648bc6d0b021ff411a3442bc54b0d7c0e1672",
+    "results/reviews/t9_cpu_c1_process_tracker_session_amendment_v4.json": "d9090f5ad0879410ea754c581368b43eeaa8cc4fabee70c143a5a4b8bf92c6cc",
+    "results/reviews/t9_cpu_c1_serializer_source_acceptance_v5.json": "cdeebc617158570986f00f8fdf9f9eb294af889393186e62e083dfb20086ed68"
+  },
+  "native_execution_authorized": false,
+  "preservation": "All h5 source snapshots/132original failurefiles/oldgrants/wrappers/captures/B1/B2/core/envs immutable. New handoff-v6/source snapshot/proposed inputs only.",
+  "schema_version": 1,
+  "scope": "Only worker OUTPUTv3->v4 and worker/supervisor execution-gate v3->v4 constants, plus matching isolated test expected paths/proposed metadata. Native work, model/options/seeds/caps/serializer/G4/computation unchanged.",
+  "verification": "Exact native-work AST and all other function AST unchanged; scoped namespace/missing-grant/installedfactory checks +Ruff. Reuse historical41 fullsuite as history, no fake fresh count."
+}

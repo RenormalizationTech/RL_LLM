@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "decision": "accept_broad_scientific_direction_with_corrections_and_later_concrete_gates_no_implementation_approval",
+  "design_sha256": "5ae0dbdc4604a6fa8f999656aaf666f4cd8b4d80928f96691a28c51b6f11b721",
+  "input_pins_verified": 12,
+  "unchanged_S1_baseline_modules": 58,
+  "blockers_to_full_broad_implementation": [
+    {
+      "id": "S2-D2",
+      "severity": "medium",
+      "location": "stage_boundaries[T8b] and PM_science_decisions_before_implementation",
+      "finding": "Qualified frozen judge is stated as prerequisite to the calibration/untouched acceptance that qualifies it, creating a circular gate.",
+      "correction": "Input is a frozen independently sourced, feasibility-screened candidate condition with runtime/rubric/settings/budget/source pins. Judge qualification is OUTPUT only after frozen untouched acceptance passes. Preserve T9a prerequisite and separate calibration launch gate.",
+      "PM_alignment": "Same issue recorded by PM; no new inference or judge qualification here."
+    },
+    {
+      "id": "S2-SCI-D3",
+      "severity": "medium",
+      "location": "catalog_v2.equivalent,partial_variants,panel_catalogs and selection ordering",
+      "finding": "Broad catalog is not yet fully reconstructible from literal independent specification: first3 equivalent descriptors do not identify whether one/which/all nonzero keys change; panel catalogs reference fixed subsets/variants without an exact position table; private candidate hash tuple/encoding and tie-break details are not fully enumerated. Independent audit cannot treat constructor enumeration as its expected catalog.",
+      "correction": "Before S2b/c source gate freeze a machine-readable descriptor table for every nomination position, exact coefficient-key/subset selection, factors, spelling/serialization bytes, absent-key construction reasons, hash domains/canonical tuple fields/tie-breaks and panel32cap handling. Independently reconstruct from that reviewed specification; audit every false rejection, duplicate and omitted nomination. Product scorer/catalog/allocator must not serve as auditor oracle.",
+      "stage_scope": "Future catalog/auditor implementation only. Does not block metadata-only S2a once its separate closed addendum is accepted; no request to implement these parts now."
+    }
+  ],
+  "clarifications": [
+    {
+      "id": "S2-D1",
+      "severity": "protocol_clarification",
+      "finding": "8192 candidate bound must mean storage-only nomination raw bytes; accepted final grammar remains4096.",
+      "correction": "Name both bounds explicitly, reject8192nomination above4096finalspan through unchanged accepted format service, preserve failed nomination without admitting it. All quotas/dedup/equivalence use admitted <=4096exact final bytes.",
+      "PM_alignment": "PM already identified; no accepted grammar change is allowed."
+    }
+  ],
+  "accepted_science": [
+    "Metadata planning only frozen100roleIDs/counts/hashdisjointness; no production row opens, truth/capability imports, or authority minted by plan. S2software acceptance is separate from S3role grant/materialization and T8b observations.",
+    "Role truth has honest new purpose/role/content/assignment/grant/actor/task/prompt/reference binding and separate process-local authority; no S1software relabel or status/certificate authority. Fresh bounded supplied-truth checks reuse independent accepted physics oracles.",
+    "Exact-first/component rules from frozen S1 may support constructor; independent auditor must not call product grading/catalog/allocation as expected result and must audit all nominations, not just selected cases. Any mismatch/unavailable blocks export.",
+    "True final-span bytes and full negative maps determine distinctness; exact/equivalent deliberately share truth semantics but differ in admitted bytes. Serialization-only differences cannot satisfy algebraic minima. No new groups/refill/outcome-dependent selection.",
+    "Control tiers fixed before matching; any eligible partial forbids critical fallback downgrade due to allocation collision. Distinct negative maps and exact quota matching prevent duplicated easy controls from inflating counts.",
+    "Opaque IDs use public task/final identity only and neutral sorting/paths; private labels/slots/catalog/thresholds remain outside judge input. Public loader must not access private files; acceptance public-side exports still stay custodial.",
+    "Same-user types/chmod are not real selector isolation; actual separate custody/account/ACL/mount policy remains S3 prerequisite. Disclosure/adaptation consumes all50acceptancegroups.",
+    "Stable semantic content separated from fresh certificate execution and mutable status. Fresh immutable pair publication private marker before public COMPLETE, independent all-attempt agreement and pins, readonly public loads, exact-role roots and fail-closed incomplete output."
+  ],
+  "allocation_review": {
+    "current_full_product_math_verified": {
+      "states_per_layer": 85536,
+      "layers": 51,
+      "state_slots": 4362336,
+      "max_transitions": 34898688
+    },
+    "family_decomposition": "Scientifically reasonable prospective optimization: independent P1(11*6=66), SW(6*6*6=216), normal(6) states if constraints/conflicts factor by family. Must freeze exact algorithm/tie-break/frontier/hash/bounds and independently compare with exhaustive small abstract reference before replacing solver. No actual pool feasibility or new data needed.",
+    "no_claim": "Blueprint50group anchor/negative distinctness/algebraic feasibility remains unproved before authorized role materialization; source/software success cannot imply these quotas are available."
+  },
+  "S2a_next_gate": "Review exact two-module/one-test metadata-only addendum independently. No oracle, role capability, catalog, solver, export, loader or observation implementation authorized by this broad review.",
+  "pins": {
+    "artifacts/judge-fixtures/s2/design.json": "5ae0dbdc4604a6fa8f999656aaf666f4cd8b4d80928f96691a28c51b6f11b721",
+    "results/reviews/judge_fixture_s2_pm_design_review.json": "28e6a12aff6149ceb8b8af99a5b4a97ac550d274522ab411c3313051c217cca6",
+    "results/reviews/judge_fixture_s2_pm_requirements.json": "2512a73fe662014112d5fe652b692f9fbced5f3b06001ef9784a891f8bfb691b",
+    "results/reviews/judge_fixture_s1_science_acceptance.json": "61b74fca5473fd624fcbe3b2e32d0d8e6a1cb13e55157959f7e529f475367d32",
+    "results/reviews/judge_calibration_blueprint.json": "f39cfdd45fcae5c3b481edee6e88a94e9417e18c1b5d769e78a03f16bc770315"
+  },
+  "activity": {
+    "design_only": true,
+    "behavioral_tests": false,
+    "production_rows": false,
+    "new_physics_groups": 0,
+    "models_HTTP_GPU": false,
+    "source_edits": false
+  }
+}

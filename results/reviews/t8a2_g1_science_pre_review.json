@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "status": "preliminary_source_review_concrete_findings",
+  "scope": "Active G1 source only; final acceptance waits handoff and installed wheel.",
+  "source_sha256": {
+    "src/cmt_rl/judge_binding.py": "f67c6a207eeb8a7ce247ed34a9a4997cdc3973c842ba687b0670bcbb3ba6bdef",
+    "src/cmt_rl/judge_contracts.py": "7efc607fd77d40d8928e5fce4bb72c4fa621b485bf0743f62512a75cc679ca14",
+    "src/cmt_rl/judge_request.py": "cc2fac3abfe591ea0e00b82d21982da831cc857b93bdba7fc838327b4f504d1f",
+    "src/cmt_rl/judge_rubric.py": "4cca44ad9b08b57c283d092ecc445a8ca500bfa5900f333e0b917ba11df64dea",
+    "src/cmt_rl/judge_scores.py": "1cc140cf807fb48d5d72a9bf4c752de54b516c544c5a93bc51e27854cda7ff72",
+    "src/cmt_rl/judge_transport.py": "4c6802e92189aa11c55d33cab72fb514e5e02c71169609839589cea2d08307b9"
+  },
+  "findings": [
+    {
+      "id": "G1-P1",
+      "severity": "high",
+      "blocking_for_G1_acceptance": true,
+      "location": {
+        "path": "src/cmt_rl/judge_transport.py",
+        "line": 158,
+        "sha256": "4c6802e92189aa11c55d33cab72fb514e5e02c71169609839589cea2d08307b9"
+      },
+      "related_location": {
+        "path": "src/cmt_rl/judge_contracts.py",
+        "line": 350,
+        "sha256": "7efc607fd77d40d8928e5fce4bb72c4fa621b485bf0743f62512a75cc679ca14"
+      },
+      "issue": "Response execution state is not checked before numerical score consumption. Coherent TransportOutcome responses marked not_executed or uncertain produce ready full reward.",
+      "reproduction": "from tests.g1_helpers import tasks, original, snapshot, spec, context\nfrom cmt_rl.judge_request import prepare_judge_request\nfrom cmt_rl.judge_transport import MockReply, ScriptedMockTransport, score_transport_outcome\nx = original(tasks()[0])  # accepted excluded software view only\np = prepare_judge_request(x, snapshot(x), spec())\nc = context(p.fingerprint)\nreply = MockReply(execution='not_executed')\nt = ScriptedMockTransport((reply,))\no = t.send(p, c)\ns = score_transport_outcome(p, c, o)\nprint(s.state, s.score_ticks)\n",
+      "also_reproduced_with": "MockReply(execution='uncertain')",
+      "observed": "ready 4 (trainer value1.0) for both contradictory/uncertain execution states",
+      "correction": "Define and enforce response/execution coherence: an accepted complete response must establish executed; not_executed/uncertain states cannot yield ready rewards. Reject contradictory records or return unavailable without ticks; preserve raw/uncertainty evidence. Add both mock and direct TransportOutcome/replay regressions. This does not require G2 storage or live transports."
+    },
+    {
+      "id": "G1-P2",
+      "severity": "medium",
+      "blocking_for_G1_acceptance": true,
+      "location": {
+        "path": "src/cmt_rl/judge_transport.py",
+        "line": 111,
+        "sha256": "4c6802e92189aa11c55d33cab72fb514e5e02c71169609839589cea2d08307b9"
+      },
+      "related_location": {
+        "path": "src/cmt_rl/judge_transport.py",
+        "line": 169,
+        "sha256": "4c6802e92189aa11c55d33cab72fb514e5e02c71169609839589cea2d08307b9"
+      },
+      "issue": "Mock and outcome contract allow independently supplied score_content to contradict captured raw_response. Separate self-consistent hashes do not bind extraction; consumption scores the replacement content.",
+      "reproduction": "from tests.g1_helpers import tasks, original, snapshot, spec, context\nfrom cmt_rl.judge_request import prepare_judge_request\nfrom cmt_rl.judge_transport import MockReply, ScriptedMockTransport, score_transport_outcome\nx = original(tasks()[0])  # accepted excluded software view only\np = prepare_judge_request(x, snapshot(x), spec())\nc = context(p.fingerprint)\nreply = MockReply(raw_response=b'{\"score\":0}', score_content=b'{\"score\":1}')\nt = ScriptedMockTransport((reply,))\no = t.send(p, c)\ns = score_transport_outcome(p, c, o)\nprint(s.state, s.score_ticks)\n",
+      "observed": "raw_response score0 retained, score_content score1 consumed, ready4 returned",
+      "correction": "Freeze a versioned raw-to-content extraction contract. Minimal G1 direct-score mock requires score_content equal raw_response (or derive content and remove the independent override). If envelope mocks are needed, use a declared bounded deterministic envelope extractor and revalidate extraction against captured raw bytes at consumption; do not add HTTP inference. Require mismatch regressions, including recomputed content hashes, and retain the raw envelope as provenance."
+    }
+  ],
+  "reproduction_evidence": {
+    "method": "Read-only source/dev Python, accepted excluded artifacts/t6b/software-wheel-reviewed via tests.g1_helpers, accepted bounded format worker, scripted protocol replies only.",
+    "cases": 3,
+    "observed": [
+      "not_executed -> ready4",
+      "uncertain -> ready4",
+      "raw score0 / supplied content score1 -> ready4"
+    ],
+    "source_note": "Worker files are active; findings identify reviewed hashes and line anchors, not a frozen handoff."
+  },
+  "activity": {
+    "model_or_GPU_calls": false,
+    "network_calls": false,
+    "physics_generator_runs": false,
+    "production_views_opened": false,
+    "new_physics_groups": 0,
+    "worker_files_edited": false
+  }
+}

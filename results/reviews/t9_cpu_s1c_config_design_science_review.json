@@ -1,0 +1,50 @@
+{
+  "blockers": [],
+  "decision": "clear_narrow_S1c_fixed_config_design_and_preimplementation_goldens",
+  "findings": {
+    "context": "Fixed immutable sorted tuple pairs, exact types, owned reconstruction on consumption, lowercase64hex names/hash limits and no IO give a bounded provenance expectation only. Context protocol is in its separate domain-separated digest; the exact two maps alone are added to config.",
+    "generation": "Full-vocabulary sampling intentionally permits PAD/UNK and lossy skip-special decoding. This profile is prospective only; saved effective token IDs/masks remain later replay authority. C0 supplies no tokenizer/generation/Trainer compatibility evidence.",
+    "profile": "Whole canonical4023B body independently reconstructed: nine top-level fields, C0-observed model defaults plus eager attention, fixed LoRA/AdamW/StepLR, v2 GRPO limits, exact generation addendum, ASCII alphabet101 vocabulary and three frozen seeds match. All floating literals are canonical float.hex strings; bool/int/null distinctions remain exact bytes.",
+    "vectors": "Both4229B configs and context hashes match. Only external runtimeclaim differs, changing config/context digests while preserving profile. Dummy claims are not actual source/runtime attestation."
+  },
+  "independent_reconstruction": {
+    "config_vectors": 2,
+    "context_vectors": 2,
+    "generator_or_product_imports": false,
+    "native_imports": false,
+    "profile_bytes": 4023,
+    "profile_sha256": "8b1109cdcea58dbdaf7dfc92f55e88ead9673b5b394a42eb07f6374d77409a46",
+    "profile_top_fields": [
+      "grpo",
+      "kind",
+      "lora",
+      "model",
+      "optimizer",
+      "scheduler",
+      "schema_version",
+      "seeds",
+      "tokenizer"
+    ],
+    "status": "passed"
+  },
+  "reviewed_sha256": {
+    "artifacts/t9-cpu-recovery/config-reference-v1/config-0.json": "19b47a83f436e68c3ad60ceff51f674e7bafa16306fd96a69138ec7613d3f698",
+    "artifacts/t9-cpu-recovery/config-reference-v1/config-1.json": "57517887a237c770a8671f287bff9daeeeffd564108b0f81654e3cb07d02f536",
+    "artifacts/t9-cpu-recovery/config-reference-v1/profile.canonical.json": "8b1109cdcea58dbdaf7dfc92f55e88ead9673b5b394a42eb07f6374d77409a46",
+    "results/reviews/audit_t9_cpu_config_reference_science.py": "0a6daf59a3fea0408e20226e740280a9a707916f30460fe1e0cdcaa5a6fd2023",
+    "results/reviews/prepare_t9_cpu_config_reference.py": "b4f1cf958082fc63732d91aa49a2ed8d5fafe82ed27cc23b5fbbe89bc0eb60f4",
+    "results/reviews/t9_cpu_config_reference.json": "e0729eb4715326696f3f5cc9e0b0261b460312f485567c6de7e64a3ccd59f847",
+    "results/reviews/t9_cpu_generation_token_authority_addendum.json": "0fd9179d13b2bee3a4d4b0ea0c29b7881aa2e791053db6a3086a512264aafa4d",
+    "results/reviews/t9_cpu_s1c_config_design.json": "22f5a65db1cb908df8f1919b36ebc83a8996bfb5e653d2049ca008e2178b7595",
+    "results/reviews/t9a_cpu_compatibility_recovery_design_v2.json": "fdc2849e608ffff7db9d415535cf51743c238cd5c1fafc2e9fea2d2f963154f2"
+  },
+  "schema_version": 1,
+  "scope": "Design/golden clearance only, not product implementation acceptance or any native/model/training/recovery authorization. No preparer rerun, product/native imports or production content access.",
+  "source_gate_conditions": [
+    "Only tools/t9_cpu_recovery/config_bytes.py and tests/test_t9_cpu_config_bytes.py; all accepted source/env/test baselines frozen.",
+    "Validate/own exact raw bytes and two-key FileRef, size and SHA before expanding template or consuming context. Do not json.loads untrusted raw bytes.",
+    "Embed exact profile bytes/hash above as immutable reviewed source constant. Freshly build only the two externally expected source/runtime maps; reject unknown/copied/mutable/subclass contexts on every public consumption.",
+    "Return immutable bytes/digests with all authority flags fixed false/unassessed; no file opens, path dereferencing, configuration execution, tokens, native imports or restoration.",
+    "Future executable harness must independently pin actual runtime/source and resolve native/tokenizer/GenerationConfig defaults under a separate source/execution gate. S1c cannot attest those from caller claims."
+  ]
+}

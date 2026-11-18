@@ -1,0 +1,122 @@
+{
+  "R1": "Cleared routine finite mode/K variants and pinned parser-mechanics-only reuse with new owned contexts; no old1024 edits.",
+  "R2": "Deferred exact controlled native source/API gate; not a blocker to byte stages.",
+  "R3": "Deferred fixed bounded crash/case list and execution scheduling; not a blocker to byte stages.",
+  "activity": {
+    "GPU": false,
+    "core_imports": false,
+    "execution_grant": false,
+    "native_imports": false,
+    "new_physics_or_data": false,
+    "production_rows": false,
+    "source_implementation": false
+  },
+  "blockers": [],
+  "created_utc": "2026-11-18T09:22:16.186948+00:00",
+  "decision": "clear_staged_B1_B2_design_direction_with_frozen_source_goldens_gates",
+  "history": {
+    "reviewer_prepublication_check": "One metadata pin assertion stopped before creating the planned v1 record; no source/probe/native execution and no negative evidence replaced.",
+    "v1_live_C1_pin_drift": "Observed while worker made separately authorized constructor revision; this is expected concurrent source work, not a product defect. v2 pins the original reviewed immutable C1 source snapshots instead."
+  },
+  "independent_literal_arithmetic": {
+    "centred": [
+      "9/16",
+      "-7/16",
+      "-7/16",
+      "5/16"
+    ],
+    "mean": "7/16",
+    "meaning": "Synthetic controlled mock response arithmetic only, not judge calibration or private-reference AIF reward.",
+    "normalizer": "sqrt(17)/8 + 1e-4",
+    "rewards": [
+      "1",
+      "0",
+      "0",
+      "3/4"
+    ],
+    "sample_variance": "17/64"
+  },
+  "pin_verification": {
+    "all_current_v2_pins_match": true,
+    "input_count": 21,
+    "runtime_count": 19
+  },
+  "predecessor": {
+    "path": "results/reviews/t9_cpu_c2_c3_extension_design_v1.json",
+    "sha256": "98d4b72f39701a5d96f80fbb241387b4534203e9e17a462376ea15f5e4cf93ee"
+  },
+  "reviewed_design": {
+    "path": "results/reviews/t9_cpu_c2_c3_extension_design_v2.json",
+    "sha256": "5470e39c04517567d02f3f5b958d8aed899888575e3412fca4e2e5ce15a4314d"
+  },
+  "schema_version": 1,
+  "staged_conditions": [
+    "B1 and B2 each need exact closed schema/key/type/resource/hash projections and independent literal goldens, then separately pinned source review before acceptance.",
+    "No source implementation or native execution grant is created by this science record. PM owns prospective implementation authorization.",
+    "All accepted1024 validators, tests, core/env and original failed C1 artifacts remain unchanged.",
+    "Corrected exact mock spec streamFalse contract-only preflight precedes any future native campaign; C1 original remains failed/unqualified."
+  ],
+  "upcoming_C1_v4": {
+    "clearance_decision": "clear_exact_C1_constructor_source_v4",
+    "result_path": "results/reviews/t9_cpu_c1_constructor_source_science_review_v4.json",
+    "status": "await exact frozen handoff; no clearance issued now"
+  },
+  "v2_delta": "Only protocol label/predecessor/revision note and two live C1 input paths replaced with exact archival source-final-v5 paths; all substantive design fields unchanged.",
+  "worker_ready_requirements": [
+    {
+      "gate": "B1",
+      "id": "PROFILE",
+      "requirement": "New explicit2048 profile/config/token/state/checkpoint context identities. Freeze four finite mode/K variants: C2scripted256 or C3sampled8, each K1/B4 or K2/B8, G4, P<=2048, maxpos4096. Source-independent literal configs/context/hash goldens before acceptance. Shared normative settings do not imply identical configSHA across distinct variants."
+    },
+    {
+      "gate": "B1/B2",
+      "id": "OLD_BOUNDARY",
+      "requirement": "Old S1a token P<=1024, S1c4023Bprofile1024, S1b nonempty sampler and S1d both5056 length requirements stay immutable. Reuse only pinned parser/scalar mechanics and unchanged neutral base/adapter/optimizer rules; never synthetic-role relabeling, old-context widening, model_copy bypass or fallback. New profile results reject cross-version context interchange."
+    },
+    {
+      "gate": "B2",
+      "id": "RNG_NONE",
+      "requirement": "Exactly fixed indexed schedule[0,0,0], shuffleFalse, rng_role none, seed_consumedFalse, generator_state null and explicit_generators empty. No Generator to fill an unused slot, no copied global state as a fake independent sampler stream. Null is explicit semantic absence, not missing/unknown. Seed20261202 remains declared unused only."
+    },
+    {
+      "gate": "B2/later native",
+      "id": "REAL_STREAMS",
+      "requirement": "Persist full actual Python/NumPy/globalTorch CPU states, including unchanged states; frozen runtime Torch length5056. No C2/C3 DataLoader/iterator or native shuffle: no loader stream is invented. Future genuine loader/explicit generator requires new exact role/id/consumer/alias/length contract. DataLoader generator=None can still consume GLOBAL Torch on iterator creation. Static valid bytes do not establish valid native restoration."
+    },
+    {
+      "gate": "B1",
+      "id": "TOKEN_EXPOSURE",
+      "requirement": "C3 preserves active generated PAD0/UNK2, inclusive firstEOS1, only postEOS padding0 inactive, and lossy authoritative original IDs/masks. NoEOS only at full8 cap; short noEOS is incomplete, not invalid-zero repair. No retokenization/regeneration/appendEOS. C2 explicit scripted valid finals/EOS are test-only/off-policy at cap256. Require P1024/1025/1618/2048 goldens and2049 rejection, exactI64/B/P/C masks and full offset/value/finite stats checks."
+    },
+    {
+      "gate": "B2/T1",
+      "id": "CURSOR",
+      "requirement": "Selection schedule identity and expected phase-specific cursor derive from externally verified config/graph, not self-reported cursor. Reserve original events in rollout leaves, commit selection advancement only with stable durable commit; logical counts once, physical attempts/replay counters separately. Controlled private/global step semantics explicit; do not inherit C1 _prepare_inputs shuffle/increment or fabricate buffer state."
+    },
+    {
+      "gate": "T1/T2 later R2",
+      "id": "RESTORE_ORDER",
+      "requirement": "Construct pristine base/LoRA/tokenizer/Trainer/accelerator and optimizer/scheduler before final RNG restore; preserve both native constructor seed resets. StepLR constructor precedes optimizer/scheduler state load. Load independent deep copies, exact sorted four parameter identity/order, verify pristinebase38a022...; restore saved parent parameters plus POST-rollout RNG/cursor last and immediately compare readback. No later reseed, iterator setup, warmup, shuffle or stochastic ID."
+    },
+    {
+      "gate": "T1/T2 later R2",
+      "id": "PENDING",
+      "requirement": "Persist pre-generation AND post-rollout-after-stats RNG boundaries and fullB originals before G4. Generation legitimately consumes globalTorch; no-grad stats RNG neutrality is observed, not assumed by reseeding. Pending/cache-only/store faults may advance DB/diagnostics but no fetch/advantage/training_step/_prepare_inputs/backward/zero_grad/clip/optimizer/scheduler or training-state changes. K2 seven-ready/one-Pending blocks all numericB8 rewards and updates."
+    },
+    {
+      "gate": "T2 later R2",
+      "id": "NATIVE_API",
+      "requirement": "Exact pinned training_step/compute_loss/accelerator preparation needs later source gate. current_gradient_accumulation_steps1, model/optimizer prepare exactly once, scheduler bound to underlying optimizer; admitted one-use prepared capability bypasses native generation/shuffle/buffer on replay. Retain native loss/reference/sample-std/clip/step/scheduler order and all constant groups. C1 success is still absent; source approval is not compatibility evidence."
+    },
+    {
+      "gate": "T2 later R3",
+      "id": "NEGATIVES",
+      "requirement": "Do not demand missing unused-sampler or unchanged scripted RNG cause divergence. Exercise missing actually-consumed global post-rollout RNG using C3 real sampling and next sampled IDs/full states. Optimizer ablations deep-copy each branch and guard saved checkpoints. Partial generation stops without regenerating. Uncommitted backward/step replay is repeated physical work; claim one durable logical update only."
+    },
+    {
+      "gate": "B1/B2/T1",
+      "id": "AUTHORITY_DAG",
+      "requirement": "Hash all eight packet raw leaves before any semantic decode; static results keep graph/native/restore/training false or unassessed. S0 publication remains opaque. Later semantic verifier binds exact context/config/source/base/reference/policy/originals/G4seal and all acyclic core->snapshot->prepared->intent->post->commit edges; no newest-dir promotion or bare tick/hash authority. Source/runtime claims remain externally pinned without literal self-hash cycles."
+    }
+  ]
+}

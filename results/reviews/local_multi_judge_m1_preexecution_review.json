@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "decision": "source_and_saved_render_gate_pass_inference_blocked_by_missing_recorded_daemon",
+  "unresolved_blockers": [
+    {
+      "severity": "high",
+      "type": "runtime_availability_identity",
+      "issue": "Recorded project-owned daemon PID3229711 is absent from /proc during independent preexecution attestation. Saved ownership proofs cannot attest a currently absent daemon/runner.",
+      "required_resolution": "PM must reconcile the disappearance and provide explicit current project-owned daemon/runner identity and CPU/no-draft/model attestation with a recovery path respecting frozen six control calls, no extra generated warmups/renders, original4200s budget and preserved evidence. Do not silently reuse a new process/port, alter old proofs or reset the campaign. If frozen limits cannot be preserved, stop and record campaign partial before planning a new version."
+    }
+  ],
+  "pins": {
+    "results/reviews/local_multi_judge_m1_protocol.json": "5619c778380313a363da47e0cca7486d57655ea6b834faefed19cf7aab7b46ad",
+    "results/reviews/probe_local_multi_judge.py": "669c71339d6cf057d1ef65a3144290e4a8a0b2784c2f9a66a8b3500db5b32f8d",
+    "results/reviews/probe_local_judge.py": "76bd1431fbae7f4c5935d54da1e920ed677aa960e7911b3a7db76ee3aba5cbbb",
+    "artifacts/local-judge/multi-m1-v1/execution-pins.json": "c47c4c7e48f84d8e737e074d89ca0ac4d7c853d20453dec47e5b97641d5fd0e1",
+    "artifacts/local-judge/multi-m1-v1/render-gate.json": "d809531afde02bb71b51b7227a8c8e11ebff86cf4910233ac0b2ec86cda534d6",
+    "artifacts/local-judge/multi-m1-v1/campaign-budget.json": "f218e0758a09436e7dd2ce05b4f1c08b3db695f5f148c3728a18479ccee43f1b",
+    "artifacts/local-judge/multi-m1-old-process-cleanup.json": "3f0c8d9c0914b88394ed9abc76133c6bfe797ee981160f5b87df0ac2e8bd7489",
+    "artifacts/local-judge/server-m1.pid": "0bc47079510f0a46fe36eac7221ebadcd90117c4f8643d2e59baa2f86236598c",
+    "artifacts/local-judge/ollama-source/server_routes.go": "fe40523b0a35b03c12bb8d530d3478e9d08a32e4723366ccaed0148ac8705e5a",
+    "artifacts/local-judge/ollama-source/llm_llama_server.go": "2ab9b14c525ef31bdd8ada548326330b3cba096c8ccda863a895bc836cf117f9"
+  },
+  "passed_checks": {
+    "source": "Request/privacy/order/Decimal/immutable helper/deadline/no-retry implementation reviewed. All six requests equal frozen public messages with expected member/options.",
+    "pins": "Protocol/helper/runner, all input/runtime file hashes matched; official Qwen25b843 manifest and Gemma6316 manifest matched; exact blob links/sizes checked. Full blob SHA verification was performed by prepare, not repeated by advisor.",
+    "both_model_render_gate": [
+      [
+        "gemma",
+        1,
+        1504,
+        [
+          387,
+          388
+        ]
+      ],
+      [
+        "gemma",
+        2,
+        1503,
+        [
+          386,
+          387
+        ]
+      ],
+      [
+        "gemma",
+        3,
+        1504,
+        [
+          387,
+          388
+        ]
+      ],
+      [
+        "qwen",
+        1,
+        1522,
+        [
+          380,
+          380
+        ]
+      ],
+      [
+        "qwen",
+        2,
+        1521,
+        [
+          379,
+          379
+        ]
+      ],
+      [
+        "qwen",
+        3,
+        1522,
+        [
+          380,
+          380
+        ]
+      ]
+    ],
+    "evidence_hashes_matched": 172,
+    "mode": "Gemma system <|think|> and Qwen assistant <think> native rendered markers establish requested mode, not internal reasoning.",
+    "context": "All six max(native counts)+512+128<=4096; six render and12 tokenize attempts only, zero generated debug answers.",
+    "saved_ownership": "Recorded model digests, size_vram0, owned daemon/child PID/ports and -ngl0/-t4/no-spec flags verified in saved evidence. Live attestation unavailable because recorded daemon is absent.",
+    "controls": "Pinned GenerateHandler empty prompt/keep_alive0 returns unload before generation; otherwise empty prompt returns load after scheduleRunner and before generation. First control evidence is HTTP200 unload, empty output, no generated tokens. Remaining five control operations use same verified route.",
+    "generation_semantics": "One n_predict512 total shared thinking+final allowance; EvalCount backend predicted_n; length termination unavailable.",
+    "no_inference_attempts": true,
+    "original_budget_remaining_seconds_at_review": 3975
+  },
+  "scope": "Six-case known-software feasibility only. No calibration/training/accuracy/generalization claim.",
+  "activity": {
+    "inference_or_network_calls": false,
+    "processes_started_stopped_or_modified": false,
+    "production_views_opened": false,
+    "new_physics_groups": 0,
+    "protocol_runner_or_existing_evidence_edited": false
+  }
+}

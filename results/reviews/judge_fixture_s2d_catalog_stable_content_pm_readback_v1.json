@@ -1,0 +1,255 @@
+{
+  "status": "passed",
+  "catalogs": 49,
+  "all_complete": true,
+  "prior_audit_sha256": "95e12a7c2bd13283a068baf056d272f4d284d4c8b77fe0b8f3d8b69bd5e446cb",
+  "manifest_sha256": "ca2420a34ec3cd5e5bdbdf275b5884b092f79a4b708d0cb63bae923fd34ad36e",
+  "cases": [
+    {
+      "case_id": "pm-nonzero_cubic",
+      "catalog": "exact",
+      "stable_content_matches_prior": true
+    },
+    {
+      "case_id": "pm-nonzero_cubic",
+      "catalog": "equivalent",
+      "stable_content_matches_prior": true
+    },
+    {
+      "case_id": "pm-nonzero_cubic",
+      "catalog": "critical",
+      "stable_content_matches_prior": true
+    },
+    {
+      "case_id": "pm-nonzero_cubic",
+      "catalog": "base_control",
+      "stable_content_matches_prior": true
+    },
+    {
+      "case_id": "pm-nonzero_cubic",
+      "catalog": "panel_p1_75",
+      "stable_content_matches_prior": true
+    },
+    {
+      "case_id": "pm-nonzero_cubic",
+      "catalog": "panel_sw_25",
+      "stable_content_matches_prior": true
+    },
+    {
+      "case_id": "pm-nonzero_cubic",
+      "catalog": "panel_sw_50",
+      "stable_content_matches_prior": true
+    },
+    {
+      "case_id": "pm-diagonal",
+      "catalog": "exact",
+      "stable_content_matches_prior": true
+    },
+    {
+      "case_id": "pm-diagonal",
+      "catalog": "equivalent",
+      "stable_content_matches_prior": true
+    },
+    {
+      "case_id": "pm-diagonal",
+      "catalog": "critical",
+      "stable_content_matches_prior": true
+    },
+    {
+      "case_id": "pm-diagonal",
+      "catalog": "base_control",
+      "stable_content_matches_prior": true
+    },
+    {
+      "case_id": "pm-diagonal",
+      "catalog": "panel_p1_75",
+      "stable_content_matches_prior": true
+    },
+    {
+      "case_id": "pm-diagonal",
+      "catalog": "panel_sw_25",
+      "stable_content_matches_prior": true
+    },
+    {
+      "case_id": "pm-diagonal",
+      "catalog": "panel_sw_50",
+      "stable_content_matches_prior": true
+    },
+    {
+      "case_id": "pm-degenerate_retained_general_vd",
+      "catalog": "exact",
+      "stable_content_matches_prior": true
+    },
+    {
+      "case_id": "pm-degenerate_retained_general_vd",
+      "catalog": "equivalent",
+      "stable_content_matches_prior": true
+    },
+    {
+      "case_id": "pm-degenerate_retained_general_vd",
+      "catalog": "critical",
+      "stable_content_matches_prior": true
+    },
+    {
+      "case_id": "pm-degenerate_retained_general_vd",
+      "catalog": "base_control",
+      "stable_content_matches_prior": true
+    },
+    {
+      "case_id": "pm-degenerate_retained_general_vd",
+      "catalog": "panel_p1_75",
+      "stable_content_matches_prior": true
+    },
+    {
+      "case_id": "pm-degenerate_retained_general_vd",
+      "catalog": "panel_sw_25",
+      "stable_content_matches_prior": true
+    },
+    {
+      "case_id": "pm-degenerate_retained_general_vd",
+      "catalog": "panel_sw_50",
+      "stable_content_matches_prior": true
+    },
+    {
+      "case_id": "pm-a2_adagger2",
+      "catalog": "exact",
+      "stable_content_matches_prior": true
+    },
+    {
+      "case_id": "pm-a2_adagger2",
+      "catalog": "equivalent",
+      "stable_content_matches_prior": true
+    },
+    {
+      "case_id": "pm-a2_adagger2",
+      "catalog": "critical",
+      "stable_content_matches_prior": true
+    },
+    {
+      "case_id": "pm-a2_adagger2",
+      "catalog": "base_control",
+      "stable_content_matches_prior": true
+    },
+    {
+      "case_id": "pm-a2_adagger2",
+      "catalog": "panel_p1_75",
+      "stable_content_matches_prior": true
+    },
+    {
+      "case_id": "pm-a2_adagger2",
+      "catalog": "panel_sw_25",
+      "stable_content_matches_prior": true
+    },
+    {
+      "case_id": "pm-a2_adagger2",
+      "catalog": "panel_sw_50",
+      "stable_content_matches_prior": true
+    },
+    {
+      "case_id": "pm-zero_cancellation",
+      "catalog": "exact",
+      "stable_content_matches_prior": true
+    },
+    {
+      "case_id": "pm-zero_cancellation",
+      "catalog": "equivalent",
+      "stable_content_matches_prior": true
+    },
+    {
+      "case_id": "pm-zero_cancellation",
+      "catalog": "critical",
+      "stable_content_matches_prior": true
+    },
+    {
+      "case_id": "pm-zero_cancellation",
+      "catalog": "base_control",
+      "stable_content_matches_prior": true
+    },
+    {
+      "case_id": "pm-zero_cancellation",
+      "catalog": "panel_p1_75",
+      "stable_content_matches_prior": true
+    },
+    {
+      "case_id": "pm-zero_cancellation",
+      "catalog": "panel_sw_25",
+      "stable_content_matches_prior": true
+    },
+    {
+      "case_id": "pm-zero_cancellation",
+      "catalog": "panel_sw_50",
+      "stable_content_matches_prior": true
+    },
+    {
+      "case_id": "pm-hp_plus",
+      "catalog": "exact",
+      "stable_content_matches_prior": true
+    },
+    {
+      "case_id": "pm-hp_plus",
+      "catalog": "equivalent",
+      "stable_content_matches_prior": true
+    },
+    {
+      "case_id": "pm-hp_plus",
+      "catalog": "critical",
+      "stable_content_matches_prior": true
+    },
+    {
+      "case_id": "pm-hp_plus",
+      "catalog": "base_control",
+      "stable_content_matches_prior": true
+    },
+    {
+      "case_id": "pm-hp_plus",
+      "catalog": "panel_p1_75",
+      "stable_content_matches_prior": true
+    },
+    {
+      "case_id": "pm-hp_plus",
+      "catalog": "panel_sw_25",
+      "stable_content_matches_prior": true
+    },
+    {
+      "case_id": "pm-hp_plus",
+      "catalog": "panel_sw_50",
+      "stable_content_matches_prior": true
+    },
+    {
+      "case_id": "pm-hp_minus",
+      "catalog": "exact",
+      "stable_content_matches_prior": true
+    },
+    {
+      "case_id": "pm-hp_minus",
+      "catalog": "equivalent",
+      "stable_content_matches_prior": true
+    },
+    {
+      "case_id": "pm-hp_minus",
+      "catalog": "critical",
+      "stable_content_matches_prior": true
+    },
+    {
+      "case_id": "pm-hp_minus",
+      "catalog": "base_control",
+      "stable_content_matches_prior": true
+    },
+    {
+      "case_id": "pm-hp_minus",
+      "catalog": "panel_p1_75",
+      "stable_content_matches_prior": true
+    },
+    {
+      "case_id": "pm-hp_minus",
+      "catalog": "panel_sw_25",
+      "stable_content_matches_prior": true
+    },
+    {
+      "case_id": "pm-hp_minus",
+      "catalog": "panel_sw_50",
+      "stable_content_matches_prior": true
+    }
+  ],
+  "product_calls": false
+}

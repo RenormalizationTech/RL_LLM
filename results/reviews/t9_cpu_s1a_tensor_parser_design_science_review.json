@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "decision": "clear_narrow_S1a_tensor_parser_design_subject_to_independent_golden_fixture_gate",
+  "blockers": [],
+  "addendum_sha256": "db3a9272731f85c67a3b8625297d5cfa659ef206056aaa733634033d734d74ab",
+  "parent_design_sha256": "ea4ed67af74d19c4e5c8d5500ff604aced7736e14d2586b210a9bd7b59a89ffc",
+  "primary_format_reference": {
+    "url": "https://github.com/safetensors/safetensors#format",
+    "reviewed_sections": "Format and Notes",
+    "supported": "Unsigned8byteLEheaderlength, UTF8object starting{ and trailingASCIIspace padding, end-exclusive payload-relative offsets, exact complete buffer coverage, scalarshape[],littleendianCorder.",
+    "intentional_restrictions": "F32/I64only, boundedrank/dim/count/header/file, absent-or-empty metadata, nonfinite rejection and no zero-dimension tensors except emptygenesisoptimizer map. These are profile restrictions; general safetensors permits zero-dimension tensors and NaN/Inf. No claim of complete safetensors implementation."
+  },
+  "accepted": [
+    "Exactly2newsource/2tests; no config/RNG/cursor/bundle decoder, model/tensor native packages, IO/importedcode or execution authority. S0 remains frozen.",
+    "Expectedlayout checked from private immutable snapshot; original file size/SHA verified before header/value interpretation; no header-derived expectedkeylist or huge shape-driven allocation.",
+    "Closed tuple-shaped expectation/layout schemas distinguish namedprospectiveTiny roles from explicit synthetic tests; q/v outputshape difference and optimizer scalarstep semantics remain from reviewed parent.",
+    "Complete disjoint gapless bytepartition with checked shape-bytes arithmetic; F32 finite scan includes maskedslots, I64rules exact. Scalar rank0 distinct from zero-dimension tensor.",
+    "Semanticdigest is explicitly a bit-preserving content identity, not an architecture or mathematical-equivalence certificate: sorted{name,dtype,shape,dataSHA} with fixed NULdomain; header/slicereordering preserves digest when each named tensor bytes unchanged. Raw file hash still required separately.",
+    "Equalpairs compare exact payloadbytes/dtype/shape, not shared offsets; tied model interoperability deferred. Outputs frozen only as evidence; restore/training/G4authority remains false."
+  ],
+  "implementation_reading_clarifications": [
+    "For value_rule=exact_step, exact_step must be a nonNone strictint0..3; for everyother rule it must beNone. Namedoptimizer non-genesis step must matchlogical_step1..3. Include copied-instance/None/bool regressions.",
+    "ValidatedTensorLeaf must keep every nested reference/descriptor immutable and bind exact validated expectation/layout in returned evidence or require full revalidation against supplied expectedlayout at every consumption. SemanticSHA deliberately omits rules/zero_ranges/equalpairs and therefore alone cannot prove those obligations. No semanticdigest-as-validation-capability shortcut.",
+    "Bit-identical payload hashing preserves distinct +0/-0 and floatbitpatterns; finite numericalequalpair checks here are deliberately stricter byte equality. Do not advertise digest as numericalvalue-normalized equivalence."
+  ],
+  "required_golden_gate": "Before code freeze independent manual structpacked literal headers/rawfilehashes/expectedlayout/valuechecks/semanticdigests; two wire-different reorderedheader/payload positivefiles must retain semanticSHA. Include scalar and emptygenesisoptimizer, F32/I64 and rulefail controls. Futuretests must consume independently frozen literals, not use productparser/encoder as expectedoracle.",
+  "scope": "Science design gate only; no implementation/execution approval. PM exact2module+2test gate follows golden review. Actualmodel/nativeload/RNG/optimizer/G4/training compatibility stays later; S2a source review priority.",
+  "pins": {
+    "results/reviews/t9_cpu_s1a_tensor_parser_addendum.json": "db3a9272731f85c67a3b8625297d5cfa659ef206056aaa733634033d734d74ab",
+    "results/reviews/t9_cpu_leaf_validation_stage_design.json": "ea4ed67af74d19c4e5c8d5500ff604aced7736e14d2586b210a9bd7b59a89ffc",
+    "results/reviews/t9_cpu_s0_acceptance.json": "2af4a2b0ecdd63ce5c28ba950ebe139862ac0f6ec85ea52f54a17f840cbfd188"
+  },
+  "activity": {
+    "source_edits": false,
+    "tests_or_model_execution": false,
+    "production_rows": false,
+    "network": "Primary format documentation read only; no downloads/install/inference.",
+    "GPU": false
+  }
+}

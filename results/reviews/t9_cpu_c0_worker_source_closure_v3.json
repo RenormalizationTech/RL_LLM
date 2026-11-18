@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-18T05:32:57.214273+00:00",
+  "decision": "CLEAR narrow V3 source; C0-W1/W2/W3 resolved; separate concrete execution approval still required",
+  "source_blockers": [],
+  "reviewed_source_sha256": {
+    "results/reviews/probe_t9_cpu_native_layouts_v3.py": "c037b4d56f1a10a173ca043a2c5b78e57cdf355575108aaf0dcb14ee9e0ead34",
+    "results/reviews/run_t9_cpu_native_layouts_v3.py": "92866b5c365d99f568756e1669fdd658a6ddd858862d0afa60993b8ba7b604a2"
+  },
+  "reviewed_source_snapshot": "artifacts/t9-cpu-recovery/c0-worker-source-v3",
+  "review_scope": "Focused v2->v3 source diff, exact pending candidate pins and existing harmless fault-test evidence. Reused prior unchanged pinned runtime/Qwen/layout/source audit; no broad runtime searches, new tests or native execution.",
+  "closed_findings": [
+    {
+      "id": "C0-W1",
+      "status": "closed",
+      "basis": "Fresh CLI invocation initializes OUTPUT_OWNED=False. Only successful exclusive mkdir sets True. record_failure short-circuits without touching preexisting output until ownership, so rejected preflight cannot append failure.json to older artifacts. Regression directly verifies sentinel/file-set unchanged; fresh owned failure still persists."
+    },
+    {
+      "id": "C0-W2",
+      "status": "closed",
+      "basis": "require_native_keys records bounded encoded immutable JSON string containing expected/observed keys BEFORE equality assertion. capture records optimizer groups/order/state count, scheduler and per-param moment keysets/type/device/shape before corresponding checks/normalization; tensor metadata also recorded before validation. Owned failure includes snapshots, success report includes them. Extra/missing group/scheduler/moment regressions preserve original observation after caller mutation."
+    },
+    {
+      "id": "C0-W3/C0-PM-P1",
+      "status": "closed_retained_from_v2",
+      "basis": "same_bits keeps CPU+dtypes+shapes and flattened contiguous uint8 comparisons for scalar-safe exact storage equality; all relevant frozen/changed/native-roundtrip comparisons use it. No native evaluation of helper performed."
+    }
+  ],
+  "new_diagnostic_bounds": {
+    "per_record_bytes": 4096,
+    "records_max": 64,
+    "raw_JSON_total_bytes": 32768,
+    "expected_layout_static_accounting": {
+      "records": 41,
+      "raw_JSON_total_bytes": 21462,
+      "largest_record_bytes": 1733,
+      "method": "Stdlib JSON encoding of expected metadata reconstructed from accepted literal14base/4adapter layouts and fixed step0..3 keysets; not observed native measurements or execution."
+    },
+    "overall": "Existing child16MiB minus64KiB reserve and supervisor32KiBlog/16KiBreport budget unchanged. Diagnostics remain within child-written evidence budget; no new output path/retry."
+  },
+  "regression_evidence": {
+    "source": "tests/test_t9_cpu_c0_source_failures.py",
+    "source_sha256": "6f2a5aeb4a6cf181b0a8b6fe647af83c2eb831d02c1504ed6a8068237407a4d4",
+    "log": "artifacts/t9-cpu-recovery/c0-failures-pytest-v1.txt",
+    "log_sha256": "1aa0e443d6a2862389f7bee3ed0eda88e529d0c587a357ebc29f39d56207d12e",
+    "recorded_result": "8passed in0.09s, read-only; not rerun by worker",
+    "original_supervisor_tests": "Existing4passed log/source reviewed previously; supervisor v3 sole diff is CHILD path. Deadline/log kill+reap and exclusive original reservation control flow unchanged."
+  },
+  "candidate_gate_review": {
+    "path": "artifacts/t9-cpu-recovery/c0-execution-candidate-v3.json",
+    "sha256": "3c7b9c67478c6c6f783cd08d2aa6650bdd4eb8307592431b0aacaac67e094827",
+    "input_pins_verified": 84,
+    "all_match": true,
+    "final_source_pair_matches": true,
+    "pending_is_not_approval": true,
+    "remaining_execution_record_requirements": [
+      {
+        "requirement": "Direct pin/read verification of accepted S1bscience document in final execution input list, as already requested in v2review/source approval. Pending candidate v3 still omits direct science-file entry; PM acceptance transitively pins it.",
+        "path": "results/reviews/t9_cpu_s1b_state_science_review.json",
+        "expected_sha256": "349461d3d601a63a700e426c1bfe1a30ce7c92defc67737d9886c49c636fae40",
+        "source_change_required": false
+      },
+      {
+        "requirement": "Final approved invocation must guarantee nonoptimized normal Python (__debug__ True; no inherited PYTHONOPTIMIZE), since reviewed guards use assert. Pin command/environment accordingly, or make an explicit source guard before approval.",
+        "source_change_required": "not required if approved launcher guarantees normal interpreter"
+      }
+    ],
+    "scope": "These are final execution-record/launcher prerequisites, not new source blockers or permission to execute pending candidate. Do not edit existing frozen candidate/test/negative records; final approval must name this exact V3 pair and accepted inputs."
+  },
+  "reused_prior_review": {
+    "path": "results/reviews/t9_cpu_c0_worker_source_review.json",
+    "sha256": "0f451752eac1ab7e2f5a48d8b3ac4d8ecbba762348acb2f0ab187956a1e104a5",
+    "unchanged": "5pinned runtime and2Qwen source hashes,55distribution metadata versions, native AdamW/StepLR keysets vs S1a/S1b, complete fixed architecture/seeds,3CEsteps,CPU/offline/thread/finite checks and claim boundaries."
+  },
+  "claim_limits": "Source clearance only for this one fixed random-tiny CPU native layout interop original, after final execution grant. No RL/Trainer/GRPO/recovery/RNG restore/model quality/GPU/production or native interoperability result yet.",
+  "activity": {
+    "source_edits": 0,
+    "tests_executed": 0,
+    "native_imports": 0,
+    "probe_supervisor_execution": 0,
+    "production_rows_GPU_models_network": 0
+  }
+}

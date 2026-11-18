@@ -1,0 +1,173 @@
+{
+  "auxiliary_evidence": {
+    "dependency_METADATA_files": 8,
+    "named_runtime_artifacts": false,
+    "purpose": "Observe exact Name/Version independently before recording RECORD; no dependency code imports, RECORD-content payload verification or runtime origin attestation."
+  },
+  "boundary_claims": {
+    "StageC_setup_counts": "323 format/13 Mock remain prospective and separately gated",
+    "binder_compiled": false,
+    "binder_executed": false,
+    "binder_imported": false,
+    "core_ready_proof_observed": false,
+    "fixture_enrollment_performed": false,
+    "full_campaign_count": "443 remains prospective; this metadata binder does not add proof phases or resume calls",
+    "loaded_runtime_attested": false,
+    "new_environment_used": false,
+    "new_resolver_imported": false,
+    "source_AST_imports": [
+      "__future__",
+      "argparse",
+      "email.parser",
+      "hashlib",
+      "json",
+      "os",
+      "pathlib",
+      "re",
+      "stat",
+      "sys",
+      "time"
+    ],
+    "source_only_AST_parse": true
+  },
+  "exact_named_artifacts": {
+    "core_sources": {
+      "count": 58,
+      "name_prefix": "core.source/",
+      "path_map": "Exact all_packaged_source_sha256 map from identity-pinned S1 handoff; retain src/ prefix."
+    },
+    "dependency_records": {
+      "count": 8,
+      "exact_versions": {
+        "annotated-types": "0.8.0",
+        "mpmath": "1.3.0",
+        "numpy": "2.5.5",
+        "pydantic": "2.14.3",
+        "pydantic-core": "2.50.4",
+        "sympy": "1.14.0",
+        "typing-extensions": "4.16.0",
+        "typing-inspection": "0.4.5"
+      },
+      "name_prefix": "dependency.record/"
+    },
+    "fixed": [
+      "python.executable",
+      "core.distribution",
+      "core.handoff",
+      "core.lock"
+    ],
+    "tool_sources": {
+      "count": 17,
+      "exact_paths": [
+        "tools/__init__.py",
+        "tools/stage_adapter_release.py",
+        "tools/t9_cpu_recovery/__init__.py",
+        "tools/t9_cpu_recovery/artifacts.py",
+        "tools/t9_cpu_recovery/checkpoint_bytes_2048.py",
+        "tools/t9_cpu_recovery/contracts.py",
+        "tools/t9_cpu_recovery/controller_contracts_2048.py",
+        "tools/t9_cpu_recovery/g4_readonly_proof_2048.py",
+        "tools/t9_cpu_recovery/leaf_contracts.py",
+        "tools/t9_cpu_recovery/profile_2048.py",
+        "tools/t9_cpu_recovery/safetensors_bytes.py",
+        "tools/t9_cpu_recovery/state_bytes.py",
+        "tools/t9_cpu_recovery/state_bytes_2048.py",
+        "tools/t9_cpu_recovery/token_bytes_2048.py",
+        "tools/t9_cpu_recovery/transaction_contracts_2048.py",
+        "tools/t9_cpu_recovery/transaction_inspect_2048.py",
+        "tools/t9_cpu_recovery/transaction_resolver_2048.py"
+      ],
+      "expected_hash_authority": "Old14 from frozen proposal; new3 from required external frozen-source request. Never infer expected hashes from files being observed.",
+      "name_prefix": "tool.source/"
+    },
+    "total": 87
+  },
+  "execution_requirements_still_open": [
+    "New3 candidate source hashes and independent source review/freeze",
+    "Separate approved fresh58 environment preparation and explicit metadata-capture approval pinning source, request, freeze/preparation evidence and limits",
+    "PM external actual exit0/whole-clock and exact settled inventory qualification; no hard real-time fsync/parent-death guarantee"
+  ],
+  "future_approval_schema": {
+    "binder_source_ref": "Externally reviewed actual source RawRef, compared against observed own bytes; observation is not self-issued authorization.",
+    "closed_fields": [
+      "schema_version",
+      "status",
+      "binder_source_ref",
+      "request_ref",
+      "frozen_source_ref",
+      "fresh_environment_preparation_ref",
+      "new3_frozen",
+      "fresh_core58_environment_approved",
+      "limits"
+    ],
+    "fresh_core58_environment_approved": true,
+    "fresh_environment_preparation_ref": "Closed {path,raw_ref}, externally owned opaque preparation evidence; neither guessed nor produced by binder",
+    "frozen_source_ref": "Closed {path,raw_ref}, externally owned opaque freeze evidence; neither guessed nor produced by binder",
+    "limits": "Exact literal LIMITS from reviewed source, no runtime override",
+    "new3_frozen": true,
+    "request_ref": "Exact external approved request RawRef",
+    "schema_version": 1,
+    "serialization": "Canonical as request; authorization must be issued separately by PM.",
+    "status": "authorized_T1b_StageB_runtime_metadata_capture_v1"
+  },
+  "future_request_schema": {
+    "closed_fields": [
+      "schema_version",
+      "protocol",
+      "environment_project_path",
+      "python_executable_path",
+      "python_executable_ref",
+      "tool_source_sha256",
+      "dependency_locations",
+      "output_project_path"
+    ],
+    "dependency_locations": "Sorted8 exact records(distribution,version,dist_info_basename)",
+    "environment_project_path": "fresh .venv-t9-t1b-core or versioned -vN only",
+    "output_project_path": "fresh artifacts/t9-cpu-recovery/t1b-stage-b-runtime-vN only",
+    "protocol": "t9cpu-t1b-stageb-runtime-request-v1",
+    "python_executable_ref": "positive exact RawRef(bytes,sha256), externally enrolled actual interpreter target",
+    "schema_version": 1,
+    "serialization": "Exact canonical UTF-8 sorted JSON, no floats/duplicates; no request instance or fake hash has been emitted.",
+    "tool_source_sha256": "Sorted exact17-key mapping to externally supplied reviewed hashes"
+  },
+  "normative_input_sha256": {
+    "results/reviews/t9_cpu_t1b_exact_packet_correction_v2.json": "cdaa3f0c09e6c7cf7a43199a0ff29189a691378c5b6ed5c379512f65fba9f575",
+    "results/reviews/t9_cpu_t1b_exact_packet_proposal_v1.json": "396484ac42482dbd576df934e741604d75f5afa3ca1b4611bcbc1906df5c0aaf",
+    "results/reviews/t9_cpu_t1b_source_implementation_approval_v1.json": "7ec8d9f2c36ce94d0626acf660263b629099e8473b8599c5829c27ae4f7ce23f"
+  },
+  "output_schema": {
+    "COMPLETE": "Manifest ref only; provisional without actual outer exit0 and whole-clock/settled inventory verification",
+    "manifest.json": "Exact payload refs, runtime digest, external request/approval refs, aggregate bytes; excludes own ref",
+    "metadata-observations.json": "Actual physical observations and pinned external provenance, separate auxiliary metadata; all proof/custody/restore/training authority false",
+    "raw/": "Flat SHA-addressed exact raw files; dedup only equal bytes, never substitute files",
+    "runtime-carrier-refs.json": "Sorted87 names and raw refs/raw-pool selectors; recipe to own exact bytes, not a Python resolver/carrier instance",
+    "runtime-wire.json": "Exact normative RuntimePinContext; corrected prefix plus single NUL domain, no physical paths/clock/PID in semantic digest"
+  },
+  "proposed_capture_limits": {
+    "auxiliary_metadata_bytes_each": 1048576,
+    "input_json_bytes": 1048576,
+    "named_artifacts": 87,
+    "named_raw_bytes": 67108864,
+    "one_raw_bytes": 67108864,
+    "output_bytes": 83886080,
+    "output_depth": 2,
+    "output_entries": 128,
+    "wall_ns": 60000000000
+  },
+  "remaining_fixture_binding": "Separate StageC accepted-core fixture enrollment must supply genuine random UUID/vector raw refs. Later pure-byte StageD binder resolves frozen semantic selectors without calling new resolver as oracle. This source emits neither fixture vectors nor full resolution golden packets.",
+  "schema_version": 1,
+  "scope": "Independent stdlib byte/metadata binder for exact RuntimeInputCarrier; no resolver/product/dependency imports, no SQL/workers/proof calls, no model or subprocess.",
+  "source": {
+    "bytes": 23417,
+    "path": "results/reviews/bind_t1b_stage_b_runtime_science_v1.py",
+    "sha256": "2fa7d4c05e3e27038b3535b370ced2db61f9aa5591f363ccba4bf6bfbcf9e8d0"
+  },
+  "static_review_notes": [
+    "Historical identity-pinned normative JSON/handoff permit original whitespace while request/approval/runtime packets require canonical bytes.",
+    "Concrete PosixPath accepted only as the exact platform Path type; no arbitrary path subclasses.",
+    "No import/compile/run of binder during this source preparation. AST parsing inspected text only.",
+    "Raw metadata hash ownership and repeated file identity checks precede publication; cooperative local audit boundary only, not hostile same-account attestation.",
+    "The existing accepted68 project core is preserved; future selected runtime explicitly remains accepted58."
+  ],
+  "status": "SOURCE_PROPOSAL_ONLY_NOT_EXECUTED_NOT_EXECUTION_CLEARANCE"
+}

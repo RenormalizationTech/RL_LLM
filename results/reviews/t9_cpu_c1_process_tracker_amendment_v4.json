@@ -1,0 +1,25 @@
+{
+  "cleanup": "Before any signal recheck PID/starttick/PG/SID. Never signal replacement or unverified group. Retain one directly verified overflow identity in failure-only cleanup reserve, without admitting it to normal32table.",
+  "decision": "approve_prospective_outer_tracker_v4_source_and_harmless_tests_only",
+  "failure_overflow_identity_reserve": 1,
+  "future_native": "Separate namespace-onlyC1h6source +finalwrapper/capture review/exactgrant required. V3 remainsfailed; no seed/cap rescue or originalretry.",
+  "input_sha256": {
+    "results/reviews/t9_cpu_c1_v3_failure_pm.json": "32113358059eabaf20fe85707079071a873399138a37b57586d2e1e45cf1c724",
+    "results/reviews/t9_cpu_c1_v3_postcleanup_pm.json": "f5f36723b54c9a793edfe737683a0d41f70a7d7c456cf2c184a82de2bfb3b152",
+    "results/reviews/t9_cpu_c1_v3_process_limit_science_review.json": "78ad9814a4b121880435e214da71f6e9f80cf96319b7ffc897769c4c8ec78b28"
+  },
+  "native_execution_authorized": false,
+  "normal_outstanding_identity_limit": 32,
+  "observations": "Bounded retired-observed count/peak/current table + failure overflow slot. Sampling is not complete child launch history. Version outer observation protocol. All limits180s/16MiB/logs and native model/seed/tokens/cadence unchanged.",
+  "required_tests": [
+    "Morethan32 sequential observed/reaped harmless descendants succeeds withnormalpeak<=32",
+    "Present zombie/reparented descendants retained",
+    "PIDstarttick/PG/SID mismatch failsclosed andreplacement notsignalled",
+    "Permission/parse errors neverretire",
+    "True outstanding overflow preservesnewverifiedidentity andcleansownedgroups/directparent",
+    "Existing success/nonzero/timeout/streamcap/outputreplace/existingprefix harmlessmechanisms retainbehavior"
+  ],
+  "retirement": "Only descendants freshly confirmed absent by proc_info in same captured PID namespace; never Z, missed traversal, permission/parse error or identity mismatch. Keep present reparented identities.",
+  "schema_version": 1,
+  "source": "results/reviews/audit_c1_native_original_pm_v4.py (root-owned; candidate futureh6review placeholders blocknativepreflight)"
+}

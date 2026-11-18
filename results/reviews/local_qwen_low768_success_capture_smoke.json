@@ -1,0 +1,7 @@
+{
+  "status": "passed",
+  "source_sha256": "3b05ce00b85be94192f94d929b78fd14be287091287d9144e34d015de8f0c3b3",
+  "complete_sampled_interval": true,
+  "api_completed": true,
+  "model_HTTP_or_placement_calls": 0
+}

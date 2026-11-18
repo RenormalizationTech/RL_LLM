@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "scope": "Static AST/callsite and human source-path audit only; no integration/native qualification",
+  "reviewed_snapshot": "artifacts/t9-cpu-recovery/c1-worker-implementation/source-final/tools/t9_cpu_recovery/c1_trainer_probe.py",
+  "sha256": "22eea98d239d548a438e10924a081cb4ae9f2d71255d20c9feff35dfe479156b",
+  "static_callsite_counts": {
+    "trainer.train": 1,
+    "native_generate": 1,
+    "torch.optim.AdamW": 1,
+    "torch.optim.lr_scheduler.StepLR": 1,
+    "Qwen3ForCausalLM": 1,
+    "get_peft_model": 1,
+    "torch.manual_seed": 1,
+    "np.random.seed": 1,
+    "random.seed": 1,
+    "optimizer.step": 0,
+    "scheduler.step": 0,
+    "trainer.training_step": 0,
+    "torch.multinomial": 0,
+    "torch.Generator": 0
+  },
+  "model_initialization_seed_sites": [
+    {
+      "call": "random.seed",
+      "literal_seed": 20261130,
+      "line": 820
+    },
+    {
+      "call": "np.random.seed",
+      "literal_seed": 20261130,
+      "line": 821
+    },
+    {
+      "call": "torch.manual_seed",
+      "literal_seed": 20261130,
+      "line": 822
+    }
+  ],
+  "from_pretrained_calls": 0,
+  "reviewed_paths": [
+    "actualTrainer.train delegates nativeoptimizer/scheduler, no manualtrainingstep/generation/optimizer substitution",
+    "One B4group per two nativeupdates; full originals savedbeforeG4, readyvector-only rewardcallback, no teacher/cachebudget",
+    "OriginalWordLevel1618prompt/no truncation, exactrectangularIDs/EOSmask/decodebinding, observednativeMinLengthprocessor delegatedonce",
+    "Nativeon_train_begin samplerhandles withoutextra loaderfetch; two frameworkseedcalls preserved; no fabricated generator",
+    "Disabled-adapter native reference, frozenbasebitwise guards, nativeclippedgrad/optimizer/scheduler observations",
+    "Observedpolicy/native-state manifests remain graphunassessed/nonrecoverable; no old1024profilequalification"
+  ],
+  "remaining_blockers": [
+    "C1-PM-S1 HOMEoverride",
+    "C1-PM-S2 typedconfigcanonical comparison",
+    "C1-SCI-S1 originalfinalizationdeadline/externalcompletionqualification"
+  ],
+  "native_or_GPU_imports_or_calls": false
+}

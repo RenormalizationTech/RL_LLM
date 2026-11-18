@@ -1,0 +1,646 @@
+{
+  "FIXED_LIMITS": {
+    "context_packet_bytes_max": 1048576,
+    "cooperative_wall_ns_max": 300000000000,
+    "format_validations_per_proof_phase_max": 96,
+    "private_plan_bytes_max": 16777216,
+    "proof_phases_per_resolver_max": 2,
+    "public_packet_bytes_max": 65536,
+    "required_updates_max": 3,
+    "slot_count_max": 8,
+    "slots_max": 24
+  },
+  "G4_header_and_primitives": {
+    "artifact_fields": [
+      "role",
+      "sha256",
+      "byte_count"
+    ],
+    "artifact_identity": "sha256/count exact raw leaf from complete core, all hashes before decoding; no semantic hash substitution.",
+    "artifact_order": [
+      {
+        "leaf": "stats.safetensors",
+        "role": "old_policy_stats"
+      },
+      {
+        "leaf": "rng-boundaries.json",
+        "role": "rng"
+      },
+      {
+        "leaf": "sampler-boundaries.json",
+        "role": "sampler"
+      }
+    ],
+    "field_mapping": {
+      "adapter_sha256": "B2 validated selected committed parent adapter neutral tensor semanticSHA",
+      "artifact_refs": "exact ordered old_policy_stats,rng,sampler list below",
+      "base_sha256": "B2 validated pristine base neutral tensor semanticSHA",
+      "conditioning_json": "exact controller conditioning bytes",
+      "execution": {
+        "asynchronous_generation": false,
+        "gradient_accumulation_steps": 1,
+        "num_iterations": 1,
+        "processes": 1,
+        "steps_per_generation": 1,
+        "vllm": false
+      },
+      "group_count": "accepted B1 K (1 or2)",
+      "group_size": 4,
+      "parent": {
+        "expected_next_step": "obligation update_index",
+        "lineage_id": "run_id",
+        "parent_checkpoint_sha256": "raw selected committed parent MANIFEST SHA, never object_id"
+      },
+      "policy_snapshot_sha256": "accepted t9cpu-policy-state-v1 domain over validated raw configSHA/base semanticSHA/adapter semanticSHA, unchanged T1a",
+      "provenance": "actual DataProvenance.from_task(actual fresh validated approved PublicTask)",
+      "reward_policy": "actual RewardPolicy.from_json(exact context canonical bytes), revalidated; exact mock-only frozenSpec, maxattempts1/no ambiguity duplicate/no retries/cache_namespace context unchanged",
+      "schema_version": 1,
+      "update_id": "validated run_id+.u+next-step; same allB tasks/manifest identity"
+    },
+    "format_request_fields": [
+      "schema_version",
+      "request_id",
+      "problem_id",
+      "group_id",
+      "sample_id",
+      "answer_contract"
+    ],
+    "format_request_rule": "Version1; identity fields identical primitive; actual fresh typed answer_contract from exact approved task, no reference/oracle. Accepted T1a already verifies all task/request raw slots; T1b additionally actual core parsing/model_bytes equality and external leakage claim.",
+    "group_rule": "All four members per runtime group exact physical body excluding problem_id AND exact prompt bytes AND exact typed answer-contract bytes; accepted actual build_snapshot checks conditioning. No inference from same answer.",
+    "header_exact_fields": [
+      "schema_version",
+      "update_id",
+      "run_metadata_json",
+      "base_sha256",
+      "adapter_sha256",
+      "policy_snapshot_sha256",
+      "parent",
+      "execution",
+      "group_size",
+      "group_count",
+      "conditioning_json",
+      "provenance",
+      "reward_policy",
+      "artifact_refs"
+    ],
+    "identity_without_batch_fields": {
+      "group_id": "update_id+.g+floor(slot_index/4)",
+      "policy_snapshot_sha256": "validated parent policy SHA",
+      "problem_id": "approved exact example ID",
+      "request_id": "update_id+.r+slot_index",
+      "sample_id": "update_id+.s+slot_index",
+      "schema_version": 1,
+      "slot_id": "update_id+.p+slot_index",
+      "slot_index": "0..B-1",
+      "update_id": "run_id+.u+index"
+    },
+    "limits": {
+      "max_slot_raw_bytes": 32769,
+      "max_slots": 8,
+      "max_snapshot_bytes": 1048576
+    },
+    "no_cycle": "Header embeds raw core ref and committed parent only. Core excludes header/snapshot/prepared/expectation. Accepted batch digest input excludes all derived batch/expected packets. Prepared contains complete snapshot/expectation after build; intent contains exact actual vector after seal; post/commit follow. Do not redefine any accepted digest.",
+    "primitive_exact_fields": [
+      "identity_without_batch",
+      "task",
+      "format_request",
+      "raw",
+      "truncated",
+      "dataset_leakage_group_id"
+    ],
+    "raw_rule": "Saved completion raw bytes and truncated flag exactly admitted by B1 tokens/completionmetadata for EVERY B ordered positional slot, including format-invalid/zero-raw/cap/truncated; no resampling/extraction replacement/inverse-retokenization.",
+    "reconstruction_sequence": [
+      "Fresh actual PublicTask and FormatRequest parsed from exact trusted/task bytes under source-pinned types. No private reference loaders.",
+      "Construct actual IdentityWithoutBatch/BatchPrimitive for allB before build_snapshot. No caller batch_sha256/expected packet placed in primitive.",
+      "Construct actual UpdateHeader only whitelist mappings above. run_metadata and conditioning encoded by actual accepted canonical serializer.",
+      "Call actual build_snapshot(header,tuple(allB primitives),limits) once per obligation; actual model_bytes(snapshot) exact equals immutable prepared g4-snapshot.json raw bytes.",
+      "Call actual SnapshotExpectation.from_snapshot(snapshot); actual model_bytes(expectation) exact equals immutable prepared g4-expectation.json. Check all backlinks/parent/config/core/ref identity against accepted T1a.",
+      "Only after both exact equalities use expectation in accepted readonly ledger API. Never infer proof from canonical equality."
+    ],
+    "run_metadata_exact_fields": {
+      "config_sha256": "validated raw config leaf SHA",
+      "generation_mode": "accepted B1 mode scripted|sampled",
+      "harness_protocol": "t9cpu-g4-reconstruction2048-v1",
+      "rollout_core_bytes": "raw core manifest bytes count",
+      "rollout_core_file_sha256": "validated raw core manifest SHA",
+      "rollout_core_object_id": "validated core S0 domain object ID",
+      "source_sha256": "unchanged T1a source claim digest with semantic accepted G4handoff pin8c605ee03af675da8f1e58ad3b08228ba597c96a8b214a13a09ecb6c938e7d48; NOT current S1 runtime handoff SHA",
+      "tokenizer_sha256": "unchanged B1 canonical tokenizer metadata SHA"
+    },
+    "source_model_sha256": {
+      "path": "src/cmt_rl/reward_ledger_contracts.py",
+      "sha256": "8c248f16bbc4914fefcc0085593b360bcdf30ebf4b9b3ff32bc46e2fba8c4e2c"
+    }
+  },
+  "created_utc": "2026-11-18T12:55:37.966495+00:00",
+  "digest_rule": "Each named domain actual bytes are ASCII prefix followed by ONE literal0x00, not two printable characters. Hash entire exact canonical record excluding no field (records contain no own digest). Refs use raw SHA/count, ObjectRefs add unchanged S0 domain object_id. View includes receipt digest; receipt excludes view/plan/digest; private plan includes consume receipt; no cycle. Custody/PID/deadline not hashed into semantic controller/runtime identities.",
+  "domains": {
+    "controller": "t9cpu-t1b-controller-context2048-v1\\0",
+    "private_plan": "t9cpu-t1b-private-byte-plan2048-v1\\0",
+    "receipt": "t9cpu-t1b-proof-receipt2048-v1\\0",
+    "runtime": "t9cpu-t1b-runtime-context2048-v1\\0",
+    "view": "t9cpu-t1b-resolution-view2048-v1\\0"
+  },
+  "enums": {
+    "DependencyName": [
+      "annotated-types",
+      "mpmath",
+      "numpy",
+      "pydantic",
+      "pydantic-core",
+      "sympy",
+      "typing-extensions",
+      "typing-inspection"
+    ],
+    "Reason": [
+      "NO_ACTIVE_ORIGINAL",
+      "NO_COMPLETE_CORE",
+      "CURRENT_PREPARATION_MISSING",
+      "CURRENT_LEDGER_MISSING",
+      "CURRENT_UPDATE_MISSING",
+      "ANCESTOR_PROOF_MISSING",
+      "READONLY_UNSEALED",
+      "PROOF_UNAVAILABLE",
+      "STEP_INTENT_MISSING",
+      "ALL_REQUIRED_PROOFS",
+      "GENESIS_ONLY",
+      "STATIC_INTEGRITY",
+      "CANONICAL_MISMATCH",
+      "PROOF_INTEGRITY",
+      "LEAKAGE_CLAIM_MISMATCH",
+      "SOURCE_RUNTIME_MISMATCH",
+      "CUSTODY_MISMATCH",
+      "INVENTORY_CHANGED",
+      "DEADLINE",
+      "RESOURCE_LIMIT",
+      "STORAGE_UNAVAILABLE",
+      "INTERNAL_FAILURE",
+      "CONSUMED"
+    ],
+    "Status": [
+      "STOP_INCOMPLETE_GENERATION",
+      "NEEDS_G4_PREPARATION",
+      "WAIT_PROOF",
+      "NEEDS_STEP_INTENT",
+      "RESTORE_COMMITTED",
+      "REPLAY_SAVED_ORIGINALS",
+      "TERMINAL",
+      "INTEGRITY_ERROR",
+      "STALE_RESOLUTION",
+      "UNAVAILABLE"
+    ]
+  },
+  "failure_precedence": [
+    "Malformed trusted context or handle misuse ->fixed-code redacted ContractError before authority/calls; never fabricated IDs.",
+    "Concrete custody/source/static/canonical/ledger/cache integrity failure ->INTEGRITY_ERROR and no handle/plan.",
+    "Inventory/tip changed since reservation ->STALE_RESOLUTION; cannot silently adopt new tip or leftover post.",
+    "Deadline/finite resource/runtime storage availability ->UNAVAILABLE at open/static/recheck or WAIT_PROOF during actual proof; no retry grant and no numeric reward0.",
+    "Genuinely missing/unsealed readonly API states map exact missing/WAIT reason above; typed outcome fields only, never string-match exception messages.",
+    "Internal unexpected exception ->redacted UNAVAILABLE/INTERNAL_FAILURE with no private data; preserve bounded source-side diagnostic via separately owned external review logger only, never raise original numeric/vector-bearing exception context."
+  ],
+  "input_pins": [
+    {
+      "path": "results/reviews/t9_cpu_t1_transaction_design_v2.json",
+      "sha256": "f75c1587757c230f5bfb51324fdfe6fbf3794d6bdf6527ae36d28864b54adbf5"
+    },
+    {
+      "path": "results/reviews/t9_cpu_t1b_PM_design_worklist_v1.json",
+      "sha256": "4fc4ac03a52e1238c2f4aaa8db6c40d30bbbe0b920ededd69eb82aa0fee26176"
+    },
+    {
+      "path": "results/reviews/t9_cpu_t1a_acceptance.json",
+      "sha256": "239a2624f87cfa156b81834df3fadf8e94d8cc3f583b5528bf5015b06de388c8"
+    },
+    {
+      "path": "results/reviews/t9_cpu_t1b_missing_original_pm_source_note_v1.json",
+      "sha256": "bb02626d5618efa1f87e8725bdfe677518820746733241f0adab58ec6e4162ef"
+    },
+    {
+      "path": "src/cmt_rl/reward_ledger.py",
+      "sha256": "8fec20ae0514f49a449af22737874cfdecb892fa945a27442b160b3685388b6a"
+    },
+    {
+      "path": "src/cmt_rl/reward_ledger_contracts.py",
+      "sha256": "8c248f16bbc4914fefcc0085593b360bcdf30ebf4b9b3ff32bc46e2fba8c4e2c"
+    },
+    {
+      "path": "src/cmt_rl/judge_backend.py",
+      "sha256": "5fee509953778a5fb335093b1b6dcaa4abc913a234b55ed42ef6bc95cc5af03c"
+    },
+    {
+      "path": "src/cmt_rl/judge_cache.py",
+      "sha256": "dc927ba2279c980dc9f051b60515d1b98c3a8f2cf9852c0df40f5a8d0a643639"
+    },
+    {
+      "path": "src/cmt_verifier/format_worker.py",
+      "sha256": "0f03405f4cf74182a57aeea24bcdc95262a6d67e8b25c150474fb279582ea467"
+    }
+  ],
+  "obligation_protocol": {
+    "api": "One actual RewardLedger.open(managed_ledger,CacheLocation,global_cache_only=True) per proof phase; close in finally. No raw SQL or writer/registration/cache attempt/transport. Both ledger/cache managed namespace outside immutable prefixes.",
+    "per_obligation": [
+      "Reconstruct snapshot and expectation exactly as above.",
+      "actual status(expectation): missing current ->NEEDS_G4_PREPARATION/CURRENT_UPDATE_MISSING; missing committed ancestor ->WAIT_PROOF/ANCESTOR_PROOF_MISSING.",
+      "Existing ->actual load_original; canonical model_bytes equality required. A load_original exception is NOT guessed absence.",
+      "Unsealed status ->WAIT_PROOF/READONLY_UNSEALED, no resume; no invented WAIT_UNCERTAIN because readonly API need not expose reason.",
+      "Sealed ->actual resume(expectation,transport=None). Only actual complete typed vector and exact header/slot/order/original identity passes; unavailable/Pending ->WAIT_PROOF, never0. Actual core integrity errors ->INTEGRITY_ERROR.",
+      "For each committed update exact model_bytes(vector) equals immutable StepIntent reward-vector leaf and all committed backlinks. Current with intent has same comparison; current without intent can validate vector but cannot grant replay."
+    ],
+    "priority": "Concrete static/schema/raw/domain/canonical/proof corruption remains INTEGRITY_ERROR even if other ordinary unavailable facts appear. Do not infer hidden corruption or uncertainty from operational stop. No partial ready vector escapes if any required proof missing.",
+    "same_core_suffixes": [
+      {
+        "base": "TB08_sealed_format_zeros",
+        "new_physical_problem": false,
+        "permit": false,
+        "required_proof": "actual seal still verified",
+        "status": "NEEDS_STEP_INTENT",
+        "suffix": "sealed_current_without_step_intent"
+      },
+      {
+        "base": "TB08_sealed_format_zeros",
+        "new_physical_problem": false,
+        "permit": true,
+        "required_proof": "all update1 ancestry, select committed checkpoint1 only",
+        "status": "RESTORE_COMMITTED",
+        "suffix": "stable1_no_active"
+      },
+      {
+        "base": "TB08_sealed_format_zeros",
+        "new_physical_problem": false,
+        "permit": true,
+        "required_proof": "all ancestor/current seals and durable intent; select committed parent, ignore post as authority",
+        "status": "REPLAY_SAVED_ORIGINALS",
+        "suffix": "uncommitted_post"
+      }
+    ],
+    "selection": "From trusted genesis derive unique complete committed chain0..s using accepted S0/T1a, reject competing/disconnected commits/conflicting originals. Mandatory indexes1..s oldest first plus exactly one current prepared uncommitted s+1 if present; s<=3 and total<=3. No caller focus/last-only choice. Derive T1a focus from validated finite manifest identities, rerun accepted inspector; do not assume focusNone handles partial intent.",
+    "structural_early_return": "Intent-only/partial original -> STOP_INCOMPLETE_GENERATION without permit. Complete core missing prepared -> NEEDS_G4_PREPARATION without permit. Missing proof from committed ancestors cannot be bypassed to restore. These non-action statuses do not claim ancestor proofs passed.",
+    "terminal": "Only verified stable3/no active current after all3 committed proofs ->TERMINAL, no permit or fourth rollout. Stable0/1/2 no active ->RESTORE_COMMITTED with committed tip, no invented current update."
+  },
+  "permit_freshness": {
+    "close": "Close/invalidate always; no live original SQLite connection retained outside managed resolver lifetime. Never original frozen-evidence DB connection.",
+    "consume": "At most one consume per resolver. Burn first, verify same original absolute monotonic deadline, runtime/custody/inventory/tip, rerun T1a binding/obligations, then fresh accepted G4 proof phase for ALL obligations. Compare all declared vectors again. Recheck inventory/custody/deadline before exposing private bytes. No same-inode readiness inference.",
+    "registry": "Exact issuer-held opaque object identity/PID plus per-resolver one-slot registry; no caller constructor/serialization/copy/pickle/__new__/model_copy trust. Atomic burn before revalidation/private-byte exposure. No callbacks or public proof receipt as authority.",
+    "repeat_resolve": "At most one real proof phase per resolver. Repeated resolve returns same historical view+same live unconsumed reservation object without new DB/worker calls; receipt remains observation-time only. Failure outcomes similarly cached; no implicit retry/lease reset.",
+    "trusted_concurrency_limit": "No transaction across filesystem/G2/G4 or defense against arbitrary same-account malicious writes. Accepted immutable sealed/cached evidence plus fresh core checks under trusted cooperating writers support byte-selection at observation time; future executor still independently checks its own publication/native gate."
+  },
+  "predecessors": [
+    {
+      "path": "results/reviews/t9_cpu_t1b_controller_design_checkpoint_v1.json",
+      "sha256": "3d702cfcd4fac1ad047838b3f3fadd5a42f8723487aaee71bc3c5831bd0ae368"
+    },
+    {
+      "path": "results/reviews/t9_cpu_t1b_exact_packet_checkpoint_v2.json",
+      "sha256": "75e52081b54cfa9889741030f004e864f0f21f97589eb6d759f3fc297d6a8062"
+    }
+  ],
+  "protocol": "t9cpu-t1b-exact-packet-proposal-v1",
+  "protocol_literals": {
+    "ControllerContext": "t9cpu-t1b-controller-context2048-v1",
+    "ExternalLeakageClaim": "t9cpu-t1b-external-leakage-claim2048-v1",
+    "PrivateBytePlan": "t9cpu-t1b-private-byte-plan2048-v1",
+    "ProofReceipt": "t9cpu-t1b-proof-receipt2048-v1",
+    "ResolutionFailure": "t9cpu-t1b-resolution-failure2048-v1",
+    "ResolutionView": "t9cpu-t1b-resolution-view2048-v1",
+    "RuntimePinContext": "t9cpu-t1b-runtime-context2048-v1"
+  },
+  "record_schemas": {
+    "ControllerContext": {
+      "exact_fields": {
+        "approved_public_input": "AcceptedT1aApprovedPublicInput",
+        "conditioning_hex": "ExactHex(canonical({system:\"\",renderer:\"unchanged-render-public\"}))",
+        "expected_genesis_ref": "ObjectRef",
+        "external_leakage_claim": "ExternalLeakageClaim",
+        "limits": "ExactObject(FIXED_LIMITS)",
+        "profile_context": "AcceptedB1ProfileContext",
+        "protocol": "t9cpu-t1b-controller-context2048-v1",
+        "reward_policy_hex": "LowerEvenHex[2,2097152]",
+        "run_id": "RunID",
+        "schema_version": "ExactInt(1)",
+        "selection_schedule": "ExactTuple(0,0,0)"
+      },
+      "invariants": [
+        "One approved existing software task only. Reconstruct accepted T1a context with one-element approved tuple and derived focus; never accept caller-supplied focus or StaticView as authority.",
+        "All bytes/tuples exact type and deeply owned/revalidated on consumption; profile_context uses accepted B1 profile_context_record unchanged. reward_policy_hex decodes to canonical accepted RewardPolicy bytes; no constructor defaults substituted.",
+        "Controller digest uses this entire wire record, excludes runtime/custody/digest fields which are absent. All subrefs count/hash verified before their decoding."
+      ]
+    },
+    "DependencyClaim": {
+      "exact_fields": {
+        "distribution": "DependencyName",
+        "record_ref": "RawRef",
+        "version": "ExactCoreLockVersion"
+      },
+      "invariants": [
+        "Immutable metadata claim verified against selected installed distribution metadata; RECORD hash alone does not attest every installed dependency payload. Do not claim stronger supply-chain attestation."
+      ]
+    },
+    "ExternalLeakageClaim": {
+      "exact_fields": {
+        "claim_source_ref": "RawRef",
+        "content_sha256": "ExactHash(04a08d2050c04cf787df51a0a2d437efe2ae92a4de0c99489d07a412deb0f69b)",
+        "dataset_leakage_group_id": "ExactHash(4f3e65ce0854f652a0e589f075d772c3893cfe087d4a983d5578d545800bcc54)",
+        "development_role": "null",
+        "example_id": "ExactString(05b5cff289fa92a419b25d3f879515df27b54957fd84e52794e619b13a8dbd21)",
+        "partition": "train",
+        "protocol": "t9cpu-t1b-external-leakage-claim2048-v1",
+        "purpose": "software_validation",
+        "schema_version": "ExactInt(1)"
+      },
+      "invariants": [
+        "claim_source_ref binds exact reviewed C1designv4 raw source, SHA5c115ed8d7bd22e59199836afcc4c401a528138a688fe5a7751dc2dcc69a5ded; raw bytes supplied through trusted source context and verified before use.",
+        "New controller explicitly enforces this external PM-reviewed software-group claim against every G4 primitive. PublicTask has no external leakage-group field: no registry/production-provenance inference and unchanged T1a remains opaque."
+      ]
+    },
+    "ObjectRef": {
+      "exact_fields": {
+        "bytes": "Int[1,67108864]",
+        "object_id": "Hash",
+        "sha256": "Hash"
+      },
+      "invariants": []
+    },
+    "Obligation": {
+      "exact_fields": {
+        "declared_vector_raw_ref": "RawRef|null",
+        "expectation_raw_ref": "RawRef",
+        "kind": "Enum(committed,current_prepared)",
+        "parent_checkpoint_ref": "ObjectRef",
+        "prepared_update_ref": "ObjectRef",
+        "rollout_core_ref": "ObjectRef",
+        "snapshot_raw_ref": "RawRef",
+        "step_intent_ref": "ObjectRef|null",
+        "update_id": "RunDerivedUpdateID",
+        "update_index": "Int[1,3]"
+      },
+      "invariants": [
+        "Every reference is actual validated raw/domain identity, not a receipt supplied as proof. UpdateID=run_id+\".u\"+str(index).",
+        "committed => step_intent_ref and declared_vector_raw_ref nonnull. Current before intent => both null. Snapshot/expectation refs are actual recomputed canonical bytes exactly equal prepared leaves.",
+        "No nested batch digest or expectation hash enters canonical batch digest input; accepted build_snapshot controls its existing whitelist."
+      ]
+    },
+    "OwnedLeaf": {
+      "exact_fields": {
+        "name": "FlatASCII[1,160]",
+        "raw_hex": "LowerEvenHex[2,33554432]",
+        "raw_ref": "RawRef"
+      },
+      "invariants": [
+        "raw_ref exactly hashes/counts bytes.fromhex(raw_hex); no separate decoder/native authority."
+      ]
+    },
+    "PrivateBytePlan": {
+      "exact_fields": {
+        "action": "Enum(RESTORE_COMMITTED,REPLAY_SAVED_ORIGINALS)",
+        "checkpoint_leaf_bytes": "SortedUniqueTuple<OwnedLeaf>[8]",
+        "controller_sha256": "Hash",
+        "inventory_sha256": "Hash",
+        "original_leaf_bytes": "SortedUniqueTuple<OwnedLeaf>[0,16]",
+        "parent_checkpoint_ref": "ObjectRef",
+        "prepared_update_ref": "ObjectRef|null",
+        "proof_receipt": "ProofReceipt",
+        "protocol": "t9cpu-t1b-private-byte-plan2048-v1",
+        "reward_vector_hex": "LowerEvenHex[2,2097152]|null",
+        "rollout_core_ref": "ObjectRef|null",
+        "runtime_sha256": "Hash",
+        "schema_version": "ExactInt(1)",
+        "step_intent_ref": "ObjectRef|null"
+      },
+      "invariants": [
+        "Exact leaf names for checkpoint8 and rollout core leaves inherited unchanged accepted S0/B1/B2 layouts; no caller paths or native objects. original_leaf_bytes covers ALL exact selected rollout-core leaves, no subset; upper16 is an envelope, exact names checked against manifest.",
+        "RESTORE_COMMITTED selects actual committed tip checkpoint; current core/prepared/intent/originals/vector all null or empty. No completed update replay. Genesis is a committed restore selection with no ancestor obligations.",
+        "REPLAY_SAVED_ORIGINALS selects committed PARENT checkpoint, exact complete current core/prepared/durable intent, full original leaf bytes and actual sealed vector matching durable intent. NEVER select uncommitted post weights/RNG.",
+        "proof_receipt.observation_phase=consume and all_required_verified true. Plan only returned after issuer registry burns handle, fresh static/custody/runtime recheck and all G4 consume proofs pass under same original absolute deadline.",
+        "Wire projection is test/audit syntax only; no public plan decoder/constructor mints authority. Serialized/forged packets never consumable. Capability identifies private issuer-held byte selection, not native restore/training authority."
+      ]
+    },
+    "ProofObservation": {
+      "exact_fields": {
+        "actual_vector_raw_ref": "RawRef|null",
+        "obligation": "Obligation",
+        "state": "Enum(missing,unsealed,sealed_verified,unavailable)"
+      },
+      "invariants": [
+        "actual_vector_raw_ref nonnull iff state=sealed_verified. This is a private audit correlation digest, not bare ticks or a capability.",
+        "Only actual accepted readonly status/load_original/resume result can set sealed_verified; mismatch produces integrity failure and cannot become a verified entry."
+      ]
+    },
+    "ProofReceipt": {
+      "exact_fields": {
+        "all_required_verified": "ExactBool(true)",
+        "controller_sha256": "Hash",
+        "inventory_sha256": "Hash",
+        "native_restore_authorized": "ExactBool(false)",
+        "obligations_total": "Int[0,3]",
+        "observation_phase": "Enum(resolve,consume)",
+        "observations": "OrderedTuple<ProofObservation>[0,3]",
+        "protocol": "t9cpu-t1b-proof-receipt2048-v1",
+        "runtime_sha256": "Hash",
+        "schema_version": "ExactInt(1)",
+        "training_authorized": "ExactBool(false)"
+      },
+      "invariants": [
+        "Mint only after canonical/static checks and ALL required actual sealed proofs pass, including every committed ancestor. observations length=obligations_total, all state sealed_verified, index unique increasing, never omit earlier update. Genesis-only permits vacuous zero-obligation receipt after static/custody checks.",
+        "Raw receipt/digest cannot rehydrate a private permit. Reuse of a cached resolve receipt is explicitly historical observation, never fresh consume proof.",
+        "Receipt digest includes whole record under its own domain; no digest-of-self in projection."
+      ]
+    },
+    "PythonClaim": {
+      "exact_fields": {
+        "executable_ref": "RawRef",
+        "implementation": "cpython",
+        "version": "ExactString(3.13.3)"
+      },
+      "invariants": []
+    },
+    "RawBinding": {
+      "exact_fields": {
+        "name": "FlatASCII[1,160]",
+        "raw_ref": "RawRef"
+      },
+      "invariants": []
+    },
+    "RawRef": {
+      "exact_fields": {
+        "bytes": "Int[1,67108864]",
+        "sha256": "Hash"
+      },
+      "invariants": []
+    },
+    "ResolutionFailure": {
+      "exact_fields": {
+        "controller_sha256": "Hash|null",
+        "protocol": "t9cpu-t1b-resolution-failure2048-v1",
+        "reason": "Reason",
+        "retryable": "ExactBool(false)",
+        "runtime_sha256": "Hash|null",
+        "schema_version": "ExactInt(1)",
+        "stage": "Enum(open,static,reconstruction,proof,recheck,consume)"
+      },
+      "invariants": [
+        "No caller exception message/args/cause/context, partial vector/ticks, model repr, paths, raw responses or free-text diagnostic. Source records use fixed enum only.",
+        "Malformed trusted contexts/invalid handles raise bounded fixed-code ControllerContractError/PermitContractError before packet creation; null context digests only if that context was not admitted. No fake hash/ID. Operational return is not an automatic retry grant."
+      ]
+    },
+    "ResolutionView": {
+      "exact_fields": {
+        "byte_plan_available": "Bool",
+        "controller_sha256": "Hash",
+        "current_core_ref": "ObjectRef|null",
+        "current_update_index": "Int[1,3]|null",
+        "failure": "ResolutionFailure|null",
+        "native_restore_authorized": "ExactBool(false)",
+        "prepared_ref": "ObjectRef|null",
+        "proof_receipt_sha256": "Hash|null",
+        "protocol": "t9cpu-t1b-resolution-view2048-v1",
+        "reason": "Reason",
+        "run_id": "RunID",
+        "runtime_sha256": "Hash",
+        "schema_version": "ExactInt(1)",
+        "status": "Status",
+        "step_intent_ref": "ObjectRef|null",
+        "tip_checkpoint_ref": "ObjectRef|null",
+        "tip_commit_ref": "ObjectRef|null",
+        "tip_logical_step": "Int[0,3]|null",
+        "training_authorized": "ExactBool(false)"
+      },
+      "invariants": [
+        "No numeric reward/vector, private raw bytes or nonce/capability fields. No arbitrary free text. Unknown refs null, never fabricated.",
+        "byte_plan_available true iff RESTORE_COMMITTED or REPLAY_SAVED_ORIGINALS with live unconsumed resolver handle; TERMINAL has no permit. This flag grants byte selection only and is observation-time state, not an execution grant.",
+        "Successful actionable/TERMINAL/NEEDS_STEP_INTENT states require all-obligation receipt; STOP/NEEDS_G4_PREPARATION/WAIT_PROOF have no usable permit or all-verified receipt.",
+        "INTEGRITY_ERROR/STALE_RESOLUTION/UNAVAILABLE => failure nonnull, selected current refs/proof_receipt null and byte_plan_available false. Preserve only independently admitted tip refs if not implicated; expiry clears all selected refs/receipt."
+      ]
+    },
+    "RuntimePinContext": {
+      "exact_fields": {
+        "core_distribution_ref": "RawRef",
+        "core_handoff_ref": "RawRef",
+        "core_lock_ref": "RawRef",
+        "core_source_pins": "SortedUniqueTuple<RelativeSourcePath,Hash>[58]",
+        "dependency_pins": "SortedUniqueTuple<DependencyClaim>[8]",
+        "protocol": "t9cpu-t1b-runtime-context2048-v1",
+        "python_claim": "PythonClaim",
+        "schema_version": "ExactInt(1)",
+        "tool_source_pins": "SortedUniqueTuple<RelativeSourcePath,Hash>[17]"
+      },
+      "invariants": [
+        "Core distribution exact accepted S1 wheelSHA ccd70acd2d9df9cb7a5873bac85affaf68e60d23907c648a557f92c15afb4fed. Handoff exact S1 implementation handoff; verify its all_packaged_source_sha256 keyset/values and archive raw hash.",
+        "Core source keyset exactly accepted58 S1 modules, no editable origins; verify actual imported module origins/content before proof. No trusted new2/new3 selfhash constants: required new3tool hashes supplied externally after source review.",
+        "tool_source_pins exact17 names from tool_pin_keyset below; old14 hashes pinned here, new3 concrete external reviewed hashes required later, absent values fail rather than fabricated placeholders.",
+        "Dependency keyset and versions fixed below. Runtime digest includes whole wire record only, not physical paths/inodes/PID/deadline. Runtime physical identity is separately enforced by later custody binder.",
+        "B1 profile source/runtime claims remain independent syntax-bearing claims bound in config; never replace them with new environment claims or imply B1 establishes native compatibility."
+      ]
+    }
+  },
+  "remaining_gates": [
+    "PM review these exact SG1/SG2 schema decisions, including whether TERMINAL deliberately has no byte-plan handle.",
+    "Independent bounded accepted-model serializer-only reference capture AFTER explicit separate approval, frozen header inputs and exact independent output comparison. No SQL/workers/model required; not performed.",
+    "SG3 exact physical custody context, file/inode/path identity transitions/absent-to-present handling and no-follow snapshot protocol. No source grant until this is frozen.",
+    "SG4 finite literal packet/failure/handle vectors, source-derived setup counts and software integration supervisor/call-budget gate; no new physical fixture cases."
+  ],
+  "resources": {
+    "deadline": "Same<=300s absolute monotonic from open includes cached resolves and consume, never reset. Cooperative checks before/after accepted calls and final exposure; late return yields no private plan. Accepted SQLite/core/format method may overrun before returning; no hard cancellation/realtime fsync promise.",
+    "fixture_resolution_count": "Existing16 main resolutioncases upper64 validations remains resolution-only. Three same-core suffixes each upper4 add12 if executed as extra resolve calls. Explicit consume phases counted separately; no blanket64wholefixtureclaim.",
+    "one_resolve_plus_one_consume": {
+      "format_validations_max": 192,
+      "ledger_open_max": 2,
+      "proof_phases_max": 2
+    },
+    "per_proof_phase": {
+      "build_snapshot_max": 3,
+      "concurrent_format_workers_max": 1,
+      "format_validations_max": 96,
+      "ledger_open_max": 1,
+      "load_original_max": 3,
+      "provider_claim_send_registration_write_calls": 0,
+      "required_updates_max": 3,
+      "resume_max": 3,
+      "slots_max": 24,
+      "status_max": 3
+    },
+    "setup": "480format validations/13Mock sends remain PROVISIONAL only, not frozen acceptance counts; derive direct+nested source call counts from final fixture setup before integration grant. No new physical problems.",
+    "worker_limits_unchanged": {
+      "CPU_seconds": 2,
+      "address_space_bytes": 536870912,
+      "wall_seconds": 3
+    }
+  },
+  "runtime_binding": {
+    "core58_source_map": "Exact all_packaged_source_sha256 map of pinned S1handoff, unchanged.",
+    "core_distribution": {
+      "path": "artifacts/judge-fixtures/s1/implementation/dist-v3/cmt_rl-0.1.0-py3-none-any.whl",
+      "sha256": "ccd70acd2d9df9cb7a5873bac85affaf68e60d23907c648a557f92c15afb4fed"
+    },
+    "core_handoff": {
+      "path": "artifacts/judge-fixtures/s1/implementation/handoff.json",
+      "sha256": "a5e40985c7c684a4802a7e2a3d5675076b5adfdf78050b26bcb0cb205cf741d3"
+    },
+    "core_lock": {
+      "path": "requirements/core.lock",
+      "sha256": "156f5715e891379a9ef4a73e2e0426e8c38a1e0481c60747d713799be3ed0b82"
+    },
+    "dependency_versions": {
+      "annotated-types": "0.8.0",
+      "mpmath": "1.3.0",
+      "numpy": "2.5.5",
+      "pydantic": "2.14.3",
+      "pydantic-core": "2.50.4",
+      "sympy": "1.14.0",
+      "typing-extensions": "4.16.0",
+      "typing-inspection": "0.4.5"
+    },
+    "fresh_environment": "Proposed new core-only .venv-t9-t1b-core; no installation now. Never mutate accepted envs; accepted subprocess may create pycache only in separately authorized new env. No HOME reassignment.",
+    "new_tool_pins": "External concrete reviewed hashes supplied only after source freeze, not guessed placeholders or source self-attestation.",
+    "old_tool_pins": {
+      "tools/__init__.py": "487d5ec596b3fcd9e7f8fcca0342660b962f480570b72486b96964bd2ab90f90",
+      "tools/stage_adapter_release.py": "c6abd465510a3d22fb6ceb0eeb001ddea3eb3b0af62308fc65fd22496fdc5971",
+      "tools/t9_cpu_recovery/__init__.py": "317fcb56a0aaa788cb6a4ae3a28bc97679fb653583f0328155193cf07461edca",
+      "tools/t9_cpu_recovery/artifacts.py": "2fa39af2a1c5c3dd373b608877a9cf3a5877321832cc2ee7962a0c791960a159",
+      "tools/t9_cpu_recovery/checkpoint_bytes_2048.py": "5e9fab93f366a48417f592f4388c7d7bd6e7c1d9e09f208525c22146cb2555f0",
+      "tools/t9_cpu_recovery/contracts.py": "d5de3feffcb97a5d1d67923f9863e0cea84cbcfd61b6f6275934983142e68296",
+      "tools/t9_cpu_recovery/leaf_contracts.py": "e459c2b7d2077d13272ffa329ee2100ad0d486030c78af937b4a8d96a0f76ff7",
+      "tools/t9_cpu_recovery/profile_2048.py": "f3b007a0be26155bad93d5eba160ed4524723148cc4091a01051ddb15d96f677",
+      "tools/t9_cpu_recovery/safetensors_bytes.py": "34e3d70b9087f41c605e27f61dc62a36065ce5c6961f063e2a865c10d0913247",
+      "tools/t9_cpu_recovery/state_bytes.py": "740ecaf8d84a2a0984a37975d675419cd602229b36c60cdd2c6426c6a48a33d8",
+      "tools/t9_cpu_recovery/state_bytes_2048.py": "2ac33ee3e6f79833ec12a74a7ce0613d7594010e5fb0542a00a0f7371729efce",
+      "tools/t9_cpu_recovery/token_bytes_2048.py": "46d7c6caf91569afa4a9111ac56d92e62500e86044ec44e7ff11853d68aa363e",
+      "tools/t9_cpu_recovery/transaction_contracts_2048.py": "53e90e6fe256b9a83164afa449d3558c8f0740f8ff068b8ac6cd9cabae68e22a",
+      "tools/t9_cpu_recovery/transaction_inspect_2048.py": "54016ad867375667a96f4b03e7d399ab2cb8d9470caca7da45da91dda3f10098"
+    },
+    "tool_pin_keyset": [
+      "tools/__init__.py",
+      "tools/stage_adapter_release.py",
+      "tools/t9_cpu_recovery/__init__.py",
+      "tools/t9_cpu_recovery/artifacts.py",
+      "tools/t9_cpu_recovery/checkpoint_bytes_2048.py",
+      "tools/t9_cpu_recovery/contracts.py",
+      "tools/t9_cpu_recovery/controller_contracts_2048.py",
+      "tools/t9_cpu_recovery/g4_readonly_proof_2048.py",
+      "tools/t9_cpu_recovery/leaf_contracts.py",
+      "tools/t9_cpu_recovery/profile_2048.py",
+      "tools/t9_cpu_recovery/safetensors_bytes.py",
+      "tools/t9_cpu_recovery/state_bytes.py",
+      "tools/t9_cpu_recovery/state_bytes_2048.py",
+      "tools/t9_cpu_recovery/token_bytes_2048.py",
+      "tools/t9_cpu_recovery/transaction_contracts_2048.py",
+      "tools/t9_cpu_recovery/transaction_inspect_2048.py",
+      "tools/t9_cpu_recovery/transaction_resolver_2048.py"
+    ]
+  },
+  "schema_version": 1,
+  "scope": "New bound readonly proof/custody/private one-use byte-selection wrapper around accepted T1a. Exact packets/G4 projection/obligations first. No T2 native executor/arithmetic/crash campaign; no existing source/env changes. No accepted core serializer/SQL/worker calls in design preparation.",
+  "status": "DESIGN_PROPOSAL_TB_SG1_SG2_only_NOT_SOURCE_OR_EXECUTION_GRANT",
+  "type_language": {
+    "AcceptedB1ProfileContext": "Exact accepted profile_context_record(owned_profile(...)) wire: protocol,mode,K,source_sha256,runtime_sha256; accepted sorted unique pin claims unchanged.",
+    "AcceptedT1aApprovedPublicInput": "Exact accepted owned_public(...).to_wire() record unchanged; one existing approved software task only.",
+    "FlatASCII[a,b]": "ASCII length bounds, no slash/backslash/NUL/dot/dotdot",
+    "Hash": "exact lowercase [a-f0-9]{64}",
+    "Int[a,b]": "exact Python int, finite inclusive bounds; no bool",
+    "JSON_input": "Contexts from trusted exact owned records, or bounded canonical syntax for tests; syntax is never proof/capability. No arbitrary callbacks/classes/paths as record content.",
+    "LowerEvenHex[a,b]": "exact lowercase even-length hexadecimal string length bounds; bytes count after decode also enforced",
+    "RunID": "accepted S0 identifier ASCII<=64, with derived update/slot IDs within accepted128 limit",
+    "SortedUniqueTuple": "Python immutable owned tuples; wire JSON arrays, explicitly listed sort key and duplicates reject, no silent dedup. Pins sort path/name; leaves sort filename; dependency claims sort distribution.",
+    "canonical": "UTF8 JSON ensure_ascii=False, allow_nan=False, sort_keys=True,separators=(comma,colon); no float literals, duplicate keys, noncanonical encoding, surrogate text or bigint beyond78digits; lexical depth<=16/container<=100000 before decode. Fixed schema bounds apply before retention.",
+    "closed": "Every field listed required; no extras, coercion, subclasses or model_copy/frozen bypass. Bool distinct from int. Revalidate owned nested values at each public consumption boundary."
+  }
+}

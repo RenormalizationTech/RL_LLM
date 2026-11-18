@@ -1,0 +1,177 @@
+{
+  "G4_whitelists": {
+    "UpdateHeader": [
+      "schema_version",
+      "update_id",
+      "run_metadata_json",
+      "base_sha256",
+      "adapter_sha256",
+      "policy_snapshot_sha256",
+      "parent",
+      "execution",
+      "group_size",
+      "group_count",
+      "conditioning_json",
+      "provenance",
+      "reward_policy",
+      "artifact_refs"
+    ],
+    "artifact_order": [
+      [
+        "old_policy_stats",
+        "stats.safetensors"
+      ],
+      [
+        "rng",
+        "rng-boundaries.json"
+      ],
+      [
+        "sampler",
+        "sampler-boundaries.json"
+      ]
+    ],
+    "execution": {
+      "asynchronous_generation": false,
+      "gradient_accumulation_steps": 1,
+      "num_iterations": 1,
+      "processes": 1,
+      "steps_per_generation": 1,
+      "vllm": false
+    },
+    "limits": {
+      "max_slot_raw_bytes": 32769,
+      "max_slots": 8,
+      "max_snapshot_bytes": 1048576
+    },
+    "obligations": "Every unique committed update oldest-first from trusted genesis, plus current prepared uncommitted update, <=3. Derive from validated graph, never caller focus. Compare rebuilt snapshot and expectation canonical bytes before actual public status/load_original/resume calls. Every declared ancestor vector must match actual accepted sealed vector.",
+    "parent": {
+      "expected_next_step": "current index1..3",
+      "lineage_id": "controller run_id",
+      "parent_checkpoint_sha256": "raw manifest SHA of validated committed parent, not domain object ID"
+    },
+    "proposed_harness_protocol": "t9cpu-g4-reconstruction2048-v1",
+    "run_metadata": [
+      "harness_protocol",
+      "generation_mode",
+      "rollout_core_object_id",
+      "rollout_core_file_sha256",
+      "rollout_core_bytes",
+      "config_sha256",
+      "tokenizer_sha256",
+      "source_sha256"
+    ]
+  },
+  "packet_rules_settled": {
+    "authority": "Public receipt/view never a capability; private plan not native execution grant. Exact types/domains/nullability/projections remain unfinished and must not be inferred from these field lists.",
+    "controller_fields": [
+      "protocol",
+      "run_id",
+      "expected_genesis_ref",
+      "profile_context",
+      "approved_public_inputs",
+      "selection_schedule",
+      "external_leakage_claim",
+      "reward_policy_json_utf8",
+      "conditioning_json_utf8",
+      "limits"
+    ],
+    "encoding": "Closed schemas, exact primitive types (bool is not int), immutable owned bytes/tuples, canonical UTF8 sorted compact JSON, no floats; nullable fields explicit. All digests exclude their own digest field; raw bytes use lowercase hex in design wire projections, actual G4 serialization exclusively accepted model_bytes.",
+    "failure_fields": [
+      "protocol",
+      "stage",
+      "reason",
+      "retryable",
+      "controller_sha256",
+      "runtime_sha256"
+    ],
+    "private_plan_fields": [
+      "protocol",
+      "controller_sha256",
+      "runtime_sha256",
+      "inventory_sha256",
+      "action",
+      "parent_checkpoint_ref",
+      "rollout_core_ref",
+      "prepared_update_ref",
+      "step_intent_ref",
+      "checkpoint_leaf_bytes",
+      "original_leaf_bytes",
+      "reward_vector_bytes",
+      "proof_receipt"
+    ],
+    "public_view_fields": [
+      "protocol",
+      "controller_sha256",
+      "runtime_sha256",
+      "status",
+      "reason",
+      "tip_logical_step",
+      "current_update_index",
+      "obligations_total",
+      "obligations_verified",
+      "byte_plan_available",
+      "native_restore_authorized",
+      "training_authorized"
+    ],
+    "receipt_fields": [
+      "protocol",
+      "controller_sha256",
+      "runtime_sha256",
+      "inventory_sha256",
+      "obligations",
+      "observation_phase",
+      "all_required_verified",
+      "native_restore_authorized",
+      "training_authorized"
+    ],
+    "runtime_fields": [
+      "protocol",
+      "python_claim",
+      "core_distribution_ref",
+      "core_handoff_ref",
+      "core_lock_ref",
+      "core_source_pins",
+      "tool_source_pins",
+      "dependency_pins"
+    ]
+  },
+  "predecessor": {
+    "path": "results/reviews/t9_cpu_t1b_controller_design_checkpoint_v1.json",
+    "sha256": "3d702cfcd4fac1ad047838b3f3fadd5a42f8723487aaee71bc3c5831bd0ae368"
+  },
+  "priority_interruption": "S2d source audit requested before complete TB-SG1/SG2 proposal; no source or integration calls performed.",
+  "protocol": "t9cpu-t1b-exact-packet-checkpoint-v2",
+  "remaining_before_exact_proposal": [
+    "Exact nested field types, domains, packet projections and all state/nullability invariants",
+    "Exact obligation wire schema and all G4 source-to-field mappings",
+    "Runtime dependency keysets/versions and private consumption error envelope",
+    "SG3 custody identity transition details and SG4 finite serializer/vector capture plan; no capture authorized yet"
+  ],
+  "schema_version": 1,
+  "settled_closures": {
+    "freshness": "Returning an existing unconsumed handle may avoid new proof calls only as reservation reuse. All required canonical snapshots, actual accepted G4 readonly sealed proofs and declared vector comparisons MUST be revalidated at consume, after fresh store/context/custody checks, before any private byte-plan exposure. Same inode is not sufficient. Public views/receipts describe observation-time facts only. Handle is burned before consume validation; failed/stale/late consumption exposes no plan. No proof-preserving claim across arbitrary hostile same-account DB mutation.",
+    "leakage": "New trusted external leakage-group assertion compared against every slot; unchanged T1a remains opaque and does not establish registry provenance.",
+    "source_counts": "Per proof phase (resolve OR consume): at most3 obligations,24 slots,96 format subprocess validations. One resolve+one consume can use192 validations, not96. Main resolution fixture sum64 remains resolution-only; consume and suffix budgets must be stated separately. Setup480 formats/13 Mock sends remain PROVISIONAL pending source-derived setup count proof.",
+    "suffixes": [
+      {
+        "base": "TB08_sealed_format_zeros",
+        "expected": "NEEDS_STEP_INTENT",
+        "permit": false,
+        "suffix": "no_step_intent"
+      },
+      {
+        "base": "TB08_sealed_format_zeros",
+        "expected": "RESTORE_COMMITTED",
+        "permit": "only after all ancestor proofs and fresh consume checks",
+        "suffix": "verified_stable1_no_active"
+      },
+      {
+        "base": "TB08_sealed_format_zeros",
+        "expected": "REPLAY_SAVED_ORIGINALS",
+        "rule": "Use committed parent; never adopt uncommitted post checkpoint",
+        "suffix": "uncommitted_post"
+      }
+    ]
+  },
+  "status": "partial_design_checkpoint_not_source_grant"
+}

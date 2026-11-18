@@ -1,0 +1,63 @@
+{
+  "activity": {
+    "design_diff_and_pin_checks_only": true,
+    "model_or_training_calls": false,
+    "native_or_tokenizer_imports": false,
+    "new_product_source": false,
+    "new_production_or_private_row_access": false,
+    "prior_reviews_and_v2_reference_unchanged": true
+  },
+  "blockers": [],
+  "decision": "clear_C1_v3_design_after_C1_D1_and_tokenizer_precision_closure",
+  "explicit_scope_reaffirmed": [
+    "C1-only2048prompt cap and actualobserved-state G4parent usage stay clear under original review; no S1a/c/d1024-profile qualification, S0 committedcheckpoint/HEAD, restoration or replay authority.",
+    "Native fullB4 originals frozen before G4; CompleteRewardVector before nativebackward/optimizer. Honest allformat0/no judge/cache and constantzero advantages with beta0.04KL observations, not fabricated varied-reward evidence.",
+    "Same oneoriginal actualCPU Trainer.train(max_steps2), wall180s/aggregate16MiB, oneprocess/thread, offline/noGPU/no production/private role access, no retries or seed/option rescue.",
+    "Isolated/sanitized launch, genuine installed58core origins/sourcepins, observer-only delegation, actual67field runtimegeneration checks and source-supervision tests remain mandatory in concrete source review."
+  ],
+  "pin_checks": {
+    "G4_barrier_and_no_judge_scope_unchanged": true,
+    "GRPO57_constructor_kwargs_unchanged": true,
+    "generation67_fields_unchanged": true,
+    "public_task_and_prompt_unchanged": true,
+    "resource_budget_and_native_acceptance_criteria_unchanged": true,
+    "v2_sha256_unchanged": "9df97821119a20c7564409ac15b472ad85e015565952ddabc129796c7e3fbc93",
+    "v3_input_pins_match": 31,
+    "v3_pinned_runtime_sources_match": 18
+  },
+  "remaining_gates": [
+    "Separate PM implementation approval for exact newfiles/imports/API/source guards.",
+    "Concrete pinned probe/supervisor source and harmless tests review; source-level closure not implied by this designrecord.",
+    "Separate original native execution approval; no source/model/native execution is authorized by scientific designclearance."
+  ],
+  "resolved": [
+    {
+      "evidence": "v3 explicitly preserves both nativeconstructor reset sites, finaldevice-specific20261201 on process0; no harnessreseed/model_init rebuild. RepeatSampler shuffleFalse, no generator/rngNone, configuredseedunused_for_shuffle; data_seed20261202declaredonly. ActualDataLoader/wrapper generator observed separately, with no fabricatedunused5056-byte samplerstate or S1bqualification.",
+      "id": "C1-D1",
+      "observer_boundary": "Existing on_train_begin nativecallback handles only; boundedknown chain inspection without extra get_train_dataloader/iter/next, sampler construction, samplefetch or RNG draws. Source must retain actualcaller-supplied nativehandles and stop if expected observationchain unavailable, never manufacture replacementstate.",
+      "status": "resolved_at_design_level"
+    },
+    {
+      "evidence": "Explicit PreTrainedTokenizerFast construction model_input_names exact[input_ids,attention_mask], recordedC1-only config, keyset/IDs/mask guards beforegenerate. Pattern exactly sixcodepoints91,92,115,92,83,93 => [\\s\\S]; alphabetIDs and fixed1618prompt unchanged. CPUfloating guards distinguish integralIDs/masks/RNG.",
+      "id": "C1-PM-D1",
+      "status": "resolved_at_design_level"
+    },
+    {
+      "evidence": "14fixedvectors7positive/7negative and saved1618promptIDs retain originalv2designSHA truthfully. v3changes initialization provenance/tokenizeroutputkey precision, not alphabet/tokenIDs/cap/PublicTask/EOS/decode semantics. Reuse accepted independenttoken review; no reference regeneration or native retest needed. ExtraEOS/nonPADtail, EOF/short-noEOS, bool/floatIDs and realPAD/UNK-active cases remain source-test requirements.",
+      "id": "C1-token-reference",
+      "status": "reviewed_literal_vectors_remain_valid_for_unchanged_token_contract"
+    }
+  ],
+  "reviewed_design_sha256": "fa331faf6f8404c95b5925d61e176caf41b45255eb20abf93362ec4d7dc9d3a9",
+  "reviewed_sha256": {
+    "artifacts/t9-cpu-recovery/c1-token-reference-v1/prompt-ids.canonical.json": "f6250c5582be70caafbd47eff4842118ddc835057be035cce8070c8d3b1b759c",
+    "results/reviews/prepare_t9_cpu_c1_token_reference.py": "fd393667f8364a6c6e70b2d77ed182428f88826f6a4633efab11e9b73345fa3e",
+    "results/reviews/t9_cpu_c1_pm_tokenizer_precision.json": "14843105596fe5404911a0ac007d0ec1e722c4bb77d7cc77299439c25fc1c4d0",
+    "results/reviews/t9_cpu_c1_token_reference.json": "ae969a1bb8f24c56269f4de2512ce83bb2b601d00c2a14e8d1044933c263b951",
+    "results/reviews/t9_cpu_c1_tokenizer_token_science_review.json": "6c6d07b41808751df6425f7baf5cb97ceac01b2cb2e8884a7f4c2334a3903d02",
+    "results/reviews/t9_cpu_c1_trainer_design_science_review.json": "8653c42559d2e51e68bab7d524db16c726e0bb9860348bd3e7223d5c5d676f60",
+    "results/reviews/t9_cpu_c1_trainer_design_v2.json": "9df97821119a20c7564409ac15b472ad85e015565952ddabc129796c7e3fbc93",
+    "results/reviews/t9_cpu_c1_trainer_design_v3.json": "fa331faf6f8404c95b5925d61e176caf41b45255eb20abf93362ec4d7dc9d3a9"
+  },
+  "schema_version": 1
+}

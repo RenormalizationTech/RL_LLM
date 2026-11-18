@@ -1,0 +1,408 @@
+{
+  "T1b_checkpoint": {
+    "path": "results/reviews/t9_cpu_t1b_exact_packet_checkpoint_v2.json",
+    "sha256": "75e52081b54cfa9889741030f004e864f0f21f97589eb6d759f3fc297d6a8062",
+    "status": "partial exact-packet draft; no source grant; no serializer capture"
+  },
+  "created_utc": "2026-11-18T12:49:20.075104+00:00",
+  "findings": [
+    {
+      "correction": "Apply exact packet kind/ref/type/length/domain identity checks to safely bounded inspected/retained prefix before choosing operational overcap routing. Do not hash unbounded bytes or iterate beyond bounded admission. Preserve diagnostic raw evidence and incomplete capture status; overflow without a concrete detected integrity violation remains allocation_unavailable. Add combined wrong-ref+overcount and bounded wrong-ref+aggregate-overflow regressions.",
+      "id": "S2D-SCI-P1",
+      "issue": "Over-count/aggregate-overflow branch skips bounded packet identity validation, allowing concrete malformed-ref evidence to be classified operationally.",
+      "location": "src/cmt_rl/fixture_adapter.py:924",
+      "reproduction": "A typed allocation_unavailable SolveResult bound to the correct input with one bounded summary raw and PacketRef.sha256=0*64 returns input_integrity_error. Repeat the exact same wrong-ref packet six times: returns allocation_unavailable/incomplete_delivery, despite explicit same bounded wrong reference in inspected prefix. Checker is never called in either case.",
+      "severity": "high",
+      "source_sha256": "e69278559fae901317b2344241cc872501b0c0de898541ec80fa81719e632625"
+    },
+    {
+      "correction": "Stage checker metadata locally and publish observation.checker only after all identity/shape/ref admission checks pass. Preserve checker_call_started=true, checker=null and outcome checker_state=null on malformed return; retain bounded invalid-return evidence separately with no fabricated counters/wall. A valid returned input_integrity_error checker result remains admissible metadata and still rejects proof. Add wrong-input/wrong-EarlyFailure/wrong-ref observation-null regressions.",
+      "id": "S2D-SCI-P2",
+      "issue": "Checker observation is installed before checker input/ref/shape admission completes.",
+      "location": "src/cmt_rl/fixture_adapter.py:1014",
+      "reproduction": "A typed CheckResult(allocation_unavailable,input_sha256=f*64,packet_refs=()) following a bounded captured solver delivery produces input_integrity_error, but SolveObservation.checker is nonnull, verified_input_sha256=f*64 and AdapterOutcome.checker_state=allocation_unavailable. v4 says nonnull observations describe validated returned results; invalid semantic returns must not appear admitted.",
+      "severity": "medium",
+      "source_sha256": "e69278559fae901317b2344241cc872501b0c0de898541ec80fa81719e632625"
+    }
+  ],
+  "independent_reproduction": {
+    "limitations": "Private registry state intentionally injected with stubbed authority/identity containers to isolate result routing; not a genuine prepared authority and not evidence that serialized packets mint handles. All seven recheck positions counted, no actual authority calls. Both solver/checker entrypoints replaced by mocks.",
+    "output": "artifacts/judge-fixtures/s2d/science-source-audit-v1/probes.json",
+    "output_sha256": "a09a2eceb842fbcb68ce1554dd0e38e81b8b8689e6782fa5763cc5d5ebb5eac0",
+    "script": "results/reviews/audit_s2d_source_science_v1.py",
+    "sha256": "27f014a4aa38319aa9bc3ab2c72047a123759462c112058bf3c30e0537294ff6"
+  },
+  "nonclaims": [
+    "No actual semantic solve/check performed or authorized by this review.",
+    "No final packaging/handoff acceptance; worker handoff pending.",
+    "Previously reviewed actual mathematical goldens remain separate evidence; mocked routing is not mathematical proof."
+  ],
+  "pin_verification": {
+    "all68_source_installed_match": true,
+    "baseline66_unchanged": true,
+    "detail": {
+      "src/cmt_rl/__init__.py": {
+        "expected": "9a2aeb23ad8eb39ca02f18e4459cc653ddf830106682d099497a7a272190c0f0",
+        "installed": "9a2aeb23ad8eb39ca02f18e4459cc653ddf830106682d099497a7a272190c0f0",
+        "source": "9a2aeb23ad8eb39ca02f18e4459cc653ddf830106682d099497a7a272190c0f0"
+      },
+      "src/cmt_rl/_private_truth_worker_entry.py": {
+        "expected": "ed10aae4433df0ea71a5cdb99488824d984c71be3d78afba7830be7f52b6038b",
+        "installed": "ed10aae4433df0ea71a5cdb99488824d984c71be3d78afba7830be7f52b6038b",
+        "source": "ed10aae4433df0ea71a5cdb99488824d984c71be3d78afba7830be7f52b6038b"
+      },
+      "src/cmt_rl/config.py": {
+        "expected": "20267c5f0e6d8e605f3a2910d8f205aa834e8576c9bfb7dbb7df5a47525451d9",
+        "installed": "20267c5f0e6d8e605f3a2910d8f205aa834e8576c9bfb7dbb7df5a47525451d9",
+        "source": "20267c5f0e6d8e605f3a2910d8f205aa834e8576c9bfb7dbb7df5a47525451d9"
+      },
+      "src/cmt_rl/dataset_build.py": {
+        "expected": "94f9698c1d4367211e12abb49dcfda239bfad07259ef20f2a26f533af3d22cb0",
+        "installed": "94f9698c1d4367211e12abb49dcfda239bfad07259ef20f2a26f533af3d22cb0",
+        "source": "94f9698c1d4367211e12abb49dcfda239bfad07259ef20f2a26f533af3d22cb0"
+      },
+      "src/cmt_rl/dataset_exclusions.py": {
+        "expected": "0273fc52ad19eee8bc84619339312e813c017e1cb5bf011068fcdb98390dbd71",
+        "installed": "0273fc52ad19eee8bc84619339312e813c017e1cb5bf011068fcdb98390dbd71",
+        "source": "0273fc52ad19eee8bc84619339312e813c017e1cb5bf011068fcdb98390dbd71"
+      },
+      "src/cmt_rl/dataset_identity.py": {
+        "expected": "90ea6abd11d2fbf92268e278bf82c930c245e02e8d669bd32e0f2738ea466228",
+        "installed": "90ea6abd11d2fbf92268e278bf82c930c245e02e8d669bd32e0f2738ea466228",
+        "source": "90ea6abd11d2fbf92268e278bf82c930c245e02e8d669bd32e0f2738ea466228"
+      },
+      "src/cmt_rl/dataset_io.py": {
+        "expected": "a435775605c82448e4989425f9b6779a02ffb34f61bab9cb568d5deaf28c8f2d",
+        "installed": "a435775605c82448e4989425f9b6779a02ffb34f61bab9cb568d5deaf28c8f2d",
+        "source": "a435775605c82448e4989425f9b6779a02ffb34f61bab9cb568d5deaf28c8f2d"
+      },
+      "src/cmt_rl/dataset_keys.py": {
+        "expected": "f4914abc2e70281b4011b9f8bb60262669e542b3d2918c1e202c497af093ce51",
+        "installed": "f4914abc2e70281b4011b9f8bb60262669e542b3d2918c1e202c497af093ce51",
+        "source": "f4914abc2e70281b4011b9f8bb60262669e542b3d2918c1e202c497af093ce51"
+      },
+      "src/cmt_rl/dataset_pool.py": {
+        "expected": "e85668f665815db7884a979f5b361ac38d8d42f428a368ee4a1b2e59e327101c",
+        "installed": "e85668f665815db7884a979f5b361ac38d8d42f428a368ee4a1b2e59e327101c",
+        "source": "e85668f665815db7884a979f5b361ac38d8d42f428a368ee4a1b2e59e327101c"
+      },
+      "src/cmt_rl/dataset_protocol.py": {
+        "expected": "753db4159d496407190b62181fce0b0ab2d572f12896290a0c85723a2bcf96b1",
+        "installed": "753db4159d496407190b62181fce0b0ab2d572f12896290a0c85723a2bcf96b1",
+        "source": "753db4159d496407190b62181fce0b0ab2d572f12896290a0c85723a2bcf96b1"
+      },
+      "src/cmt_rl/dataset_sealed.py": {
+        "expected": "e1003bcb2fd239bcf8f8f72da93cf9acca0540fa383660448672e5fff538afdc",
+        "installed": "e1003bcb2fd239bcf8f8f72da93cf9acca0540fa383660448672e5fff538afdc",
+        "source": "e1003bcb2fd239bcf8f8f72da93cf9acca0540fa383660448672e5fff538afdc"
+      },
+      "src/cmt_rl/dataset_sealed_freeze.py": {
+        "expected": "2834c0fa25ef41f43b6cf32df5bd6218e9306c8695911eef876b556e1a544df6",
+        "installed": "2834c0fa25ef41f43b6cf32df5bd6218e9306c8695911eef876b556e1a544df6",
+        "source": "2834c0fa25ef41f43b6cf32df5bd6218e9306c8695911eef876b556e1a544df6"
+      },
+      "src/cmt_rl/dataset_sealed_protocol.py": {
+        "expected": "a32af65164118abc83c1c55465efaedd49e51b67f95d15c48ea943f2f3d79517",
+        "installed": "a32af65164118abc83c1c55465efaedd49e51b67f95d15c48ea943f2f3d79517",
+        "source": "a32af65164118abc83c1c55465efaedd49e51b67f95d15c48ea943f2f3d79517"
+      },
+      "src/cmt_rl/dataset_stage_a.py": {
+        "expected": "5f28e5c8cf7b8c2c4c6585a27354d3d2171519078ae796172cc71812568eab60",
+        "installed": "5f28e5c8cf7b8c2c4c6585a27354d3d2171519078ae796172cc71812568eab60",
+        "source": "5f28e5c8cf7b8c2c4c6585a27354d3d2171519078ae796172cc71812568eab60"
+      },
+      "src/cmt_rl/dataset_stage_b.py": {
+        "expected": "6fb1791a99f66fe18e856c7c1cd343187e5e746edf765bd9635b5ff7e5e8d154",
+        "installed": "6fb1791a99f66fe18e856c7c1cd343187e5e746edf765bd9635b5ff7e5e8d154",
+        "source": "6fb1791a99f66fe18e856c7c1cd343187e5e746edf765bd9635b5ff7e5e8d154"
+      },
+      "src/cmt_rl/fixture_adapter.py": {
+        "expected": "e69278559fae901317b2344241cc872501b0c0de898541ec80fa81719e632625",
+        "installed": "e69278559fae901317b2344241cc872501b0c0de898541ec80fa81719e632625",
+        "source": "e69278559fae901317b2344241cc872501b0c0de898541ec80fa81719e632625"
+      },
+      "src/cmt_rl/fixture_adapter_contracts.py": {
+        "expected": "54068e0b050c96a4d24e79c962a882d54643de1da097175d0a784ed1280aee33",
+        "installed": "54068e0b050c96a4d24e79c962a882d54643de1da097175d0a784ed1280aee33",
+        "source": "54068e0b050c96a4d24e79c962a882d54643de1da097175d0a784ed1280aee33"
+      },
+      "src/cmt_rl/fixture_catalog.py": {
+        "expected": "38a5fae984664ee2c8c67463015683b97bbcd5db064e7377552daed9871bd7f2",
+        "installed": "38a5fae984664ee2c8c67463015683b97bbcd5db064e7377552daed9871bd7f2",
+        "source": "38a5fae984664ee2c8c67463015683b97bbcd5db064e7377552daed9871bd7f2"
+      },
+      "src/cmt_rl/fixture_catalog_construct.py": {
+        "expected": "74baa810abff267101a15b0568ca7784b78f0e8fdc88006e039a9b147de3a299",
+        "installed": "74baa810abff267101a15b0568ca7784b78f0e8fdc88006e039a9b147de3a299",
+        "source": "74baa810abff267101a15b0568ca7784b78f0e8fdc88006e039a9b147de3a299"
+      },
+      "src/cmt_rl/fixture_catalog_contracts.py": {
+        "expected": "4718c4546903389932b38f0cb1324efedba0387a46de382a85c53ac1d982714b",
+        "installed": "4718c4546903389932b38f0cb1324efedba0387a46de382a85c53ac1d982714b",
+        "source": "4718c4546903389932b38f0cb1324efedba0387a46de382a85c53ac1d982714b"
+      },
+      "src/cmt_rl/fixture_catalog_spec.py": {
+        "expected": "f99db2a8056d4ab2ce09375db5f920fc65c9a9b14f2864c2f46f00b7954f6008",
+        "installed": "f99db2a8056d4ab2ce09375db5f920fc65c9a9b14f2864c2f46f00b7954f6008",
+        "source": "f99db2a8056d4ab2ce09375db5f920fc65c9a9b14f2864c2f46f00b7954f6008"
+      },
+      "src/cmt_rl/fixture_plan.py": {
+        "expected": "b92821e5850abf957985de63664f5b2352eb0e1aab6287bf836257f1b96bbac0",
+        "installed": "b92821e5850abf957985de63664f5b2352eb0e1aab6287bf836257f1b96bbac0",
+        "source": "b92821e5850abf957985de63664f5b2352eb0e1aab6287bf836257f1b96bbac0"
+      },
+      "src/cmt_rl/fixture_plan_contracts.py": {
+        "expected": "70ce46c5bf2d2c96ab1ddd5dc7778b4ab9f768fce349b884713d3212e714bb71",
+        "installed": "70ce46c5bf2d2c96ab1ddd5dc7778b4ab9f768fce349b884713d3212e714bb71",
+        "source": "70ce46c5bf2d2c96ab1ddd5dc7778b4ab9f768fce349b884713d3212e714bb71"
+      },
+      "src/cmt_rl/fixture_solver.py": {
+        "expected": "21ccb9d103d76abd1c02fdd0172cb32cd9d52bdb975c223f3c4387a995d338a5",
+        "installed": "21ccb9d103d76abd1c02fdd0172cb32cd9d52bdb975c223f3c4387a995d338a5",
+        "source": "21ccb9d103d76abd1c02fdd0172cb32cd9d52bdb975c223f3c4387a995d338a5"
+      },
+      "src/cmt_rl/fixture_solver_contracts.py": {
+        "expected": "0b347049700ef5ad761bd764fe064061bc5b36a600c127217b4aeabf5a7baa36",
+        "installed": "0b347049700ef5ad761bd764fe064061bc5b36a600c127217b4aeabf5a7baa36",
+        "source": "0b347049700ef5ad761bd764fe064061bc5b36a600c127217b4aeabf5a7baa36"
+      },
+      "src/cmt_rl/judge_backend.py": {
+        "expected": "5fee509953778a5fb335093b1b6dcaa4abc913a234b55ed42ef6bc95cc5af03c",
+        "installed": "5fee509953778a5fb335093b1b6dcaa4abc913a234b55ed42ef6bc95cc5af03c",
+        "source": "5fee509953778a5fb335093b1b6dcaa4abc913a234b55ed42ef6bc95cc5af03c"
+      },
+      "src/cmt_rl/judge_binding.py": {
+        "expected": "f67c6a207eeb8a7ce247ed34a9a4997cdc3973c842ba687b0670bcbb3ba6bdef",
+        "installed": "f67c6a207eeb8a7ce247ed34a9a4997cdc3973c842ba687b0670bcbb3ba6bdef",
+        "source": "f67c6a207eeb8a7ce247ed34a9a4997cdc3973c842ba687b0670bcbb3ba6bdef"
+      },
+      "src/cmt_rl/judge_cache.py": {
+        "expected": "dc927ba2279c980dc9f051b60515d1b98c3a8f2cf9852c0df40f5a8d0a643639",
+        "installed": "dc927ba2279c980dc9f051b60515d1b98c3a8f2cf9852c0df40f5a8d0a643639",
+        "source": "dc927ba2279c980dc9f051b60515d1b98c3a8f2cf9852c0df40f5a8d0a643639"
+      },
+      "src/cmt_rl/judge_cache_contracts.py": {
+        "expected": "87ca46286b9f1639150423fb6d015983007a03766150a8df341e9d44721ea3b9",
+        "installed": "87ca46286b9f1639150423fb6d015983007a03766150a8df341e9d44721ea3b9",
+        "source": "87ca46286b9f1639150423fb6d015983007a03766150a8df341e9d44721ea3b9"
+      },
+      "src/cmt_rl/judge_contracts.py": {
+        "expected": "52a8459c483787a17ceddfab3fad9496da4a8c9f6a0dc49da059006d184ba58b",
+        "installed": "52a8459c483787a17ceddfab3fad9496da4a8c9f6a0dc49da059006d184ba58b",
+        "source": "52a8459c483787a17ceddfab3fad9496da4a8c9f6a0dc49da059006d184ba58b"
+      },
+      "src/cmt_rl/judge_observation_contracts.py": {
+        "expected": "03e0ef5e75472bfaad9894c47172ca4e84473774409674361a266dc999a14c3b",
+        "installed": "03e0ef5e75472bfaad9894c47172ca4e84473774409674361a266dc999a14c3b",
+        "source": "03e0ef5e75472bfaad9894c47172ca4e84473774409674361a266dc999a14c3b"
+      },
+      "src/cmt_rl/judge_observation_store.py": {
+        "expected": "69ae8f4afe76410b16f9633a519dca7a266c68b873dfdaf9c888d3c9c1382431",
+        "installed": "69ae8f4afe76410b16f9633a519dca7a266c68b873dfdaf9c888d3c9c1382431",
+        "source": "69ae8f4afe76410b16f9633a519dca7a266c68b873dfdaf9c888d3c9c1382431"
+      },
+      "src/cmt_rl/judge_observations.py": {
+        "expected": "efb913e1a813e9c1812297c85ad3e69581177c3f9e751b217e2ea0725ab03476",
+        "installed": "efb913e1a813e9c1812297c85ad3e69581177c3f9e751b217e2ea0725ab03476",
+        "source": "efb913e1a813e9c1812297c85ad3e69581177c3f9e751b217e2ea0725ab03476"
+      },
+      "src/cmt_rl/judge_request.py": {
+        "expected": "cc2fac3abfe591ea0e00b82d21982da831cc857b93bdba7fc838327b4f504d1f",
+        "installed": "cc2fac3abfe591ea0e00b82d21982da831cc857b93bdba7fc838327b4f504d1f",
+        "source": "cc2fac3abfe591ea0e00b82d21982da831cc857b93bdba7fc838327b4f504d1f"
+      },
+      "src/cmt_rl/judge_rubric.py": {
+        "expected": "4cca44ad9b08b57c283d092ecc445a8ca500bfa5900f333e0b917ba11df64dea",
+        "installed": "4cca44ad9b08b57c283d092ecc445a8ca500bfa5900f333e0b917ba11df64dea",
+        "source": "4cca44ad9b08b57c283d092ecc445a8ca500bfa5900f333e0b917ba11df64dea"
+      },
+      "src/cmt_rl/judge_scores.py": {
+        "expected": "1cc140cf807fb48d5d72a9bf4c752de54b516c544c5a93bc51e27854cda7ff72",
+        "installed": "1cc140cf807fb48d5d72a9bf4c752de54b516c544c5a93bc51e27854cda7ff72",
+        "source": "1cc140cf807fb48d5d72a9bf4c752de54b516c544c5a93bc51e27854cda7ff72"
+      },
+      "src/cmt_rl/judge_store.py": {
+        "expected": "d8777d9666606faea914889fbfd0634cf5f0e2762b038dc5834938e93041b7e8",
+        "installed": "d8777d9666606faea914889fbfd0634cf5f0e2762b038dc5834938e93041b7e8",
+        "source": "d8777d9666606faea914889fbfd0634cf5f0e2762b038dc5834938e93041b7e8"
+      },
+      "src/cmt_rl/judge_transport.py": {
+        "expected": "6aa156401c2cf27f53736503d6dcd72c67c50e38088f8c31a079d27c8fbfad9f",
+        "installed": "6aa156401c2cf27f53736503d6dcd72c67c50e38088f8c31a079d27c8fbfad9f",
+        "source": "6aa156401c2cf27f53736503d6dcd72c67c50e38088f8c31a079d27c8fbfad9f"
+      },
+      "src/cmt_rl/operator_development.py": {
+        "expected": "cc8d58510719e251b7e56da6597581cf3f10a94dd33d502c47baa05f7eb67140",
+        "installed": "cc8d58510719e251b7e56da6597581cf3f10a94dd33d502c47baa05f7eb67140",
+        "source": "cc8d58510719e251b7e56da6597581cf3f10a94dd33d502c47baa05f7eb67140"
+      },
+      "src/cmt_rl/p1_development.py": {
+        "expected": "9176ce775936e730a0ef253c031b7b651812f160dfb4cb296d2aafc67b4f0f29",
+        "installed": "9176ce775936e730a0ef253c031b7b651812f160dfb4cb296d2aafc67b4f0f29",
+        "source": "9176ce775936e730a0ef253c031b7b651812f160dfb4cb296d2aafc67b4f0f29"
+      },
+      "src/cmt_rl/private_fixture_transforms.py": {
+        "expected": "be6d2ec519651db277e93889eeff8850f55a4225bd8e4cb4f14ba48108570469",
+        "installed": "be6d2ec519651db277e93889eeff8850f55a4225bd8e4cb4f14ba48108570469",
+        "source": "be6d2ec519651db277e93889eeff8850f55a4225bd8e4cb4f14ba48108570469"
+      },
+      "src/cmt_rl/private_rubric.py": {
+        "expected": "6bf8324235e60715d0848fd33e4c9bbab49b7b16f02f7b8c56f8468f36e3e4e3",
+        "installed": "6bf8324235e60715d0848fd33e4c9bbab49b7b16f02f7b8c56f8468f36e3e4e3",
+        "source": "6bf8324235e60715d0848fd33e4c9bbab49b7b16f02f7b8c56f8468f36e3e4e3"
+      },
+      "src/cmt_rl/private_rubric_contracts.py": {
+        "expected": "6844b2f49460c71bb1865c6965e5f5830d978efb3a0a0ccb225609be3dfdaabc",
+        "installed": "6844b2f49460c71bb1865c6965e5f5830d978efb3a0a0ccb225609be3dfdaabc",
+        "source": "6844b2f49460c71bb1865c6965e5f5830d978efb3a0a0ccb225609be3dfdaabc"
+      },
+      "src/cmt_rl/private_truth_worker.py": {
+        "expected": "98381d4e03cb1879c9d91f93f22a0636ea0681ec8370f4788061661f49698376",
+        "installed": "98381d4e03cb1879c9d91f93f22a0636ea0681ec8370f4788061661f49698376",
+        "source": "98381d4e03cb1879c9d91f93f22a0636ea0681ec8370f4788061661f49698376"
+      },
+      "src/cmt_rl/public_tasks.py": {
+        "expected": "be7563d02807deda7f0f6a6fdfe4319b94a4126c9e710a8ae8cde408598344bc",
+        "installed": "be7563d02807deda7f0f6a6fdfe4319b94a4126c9e710a8ae8cde408598344bc",
+        "source": "be7563d02807deda7f0f6a6fdfe4319b94a4126c9e710a8ae8cde408598344bc"
+      },
+      "src/cmt_rl/reward_ledger.py": {
+        "expected": "8fec20ae0514f49a449af22737874cfdecb892fa945a27442b160b3685388b6a",
+        "installed": "8fec20ae0514f49a449af22737874cfdecb892fa945a27442b160b3685388b6a",
+        "source": "8fec20ae0514f49a449af22737874cfdecb892fa945a27442b160b3685388b6a"
+      },
+      "src/cmt_rl/reward_ledger_contracts.py": {
+        "expected": "8c248f16bbc4914fefcc0085593b360bcdf30ebf4b9b3ff32bc46e2fba8c4e2c",
+        "installed": "8c248f16bbc4914fefcc0085593b360bcdf30ebf4b9b3ff32bc46e2fba8c4e2c",
+        "source": "8c248f16bbc4914fefcc0085593b360bcdf30ebf4b9b3ff32bc46e2fba8c4e2c"
+      },
+      "src/cmt_rl/reward_ledger_store.py": {
+        "expected": "03613af7b947dcb9a0217ade7d32e5bf1e548641115cd5a556c709cd06a8dfe9",
+        "installed": "03613af7b947dcb9a0217ade7d32e5bf1e548641115cd5a556c709cd06a8dfe9",
+        "source": "03613af7b947dcb9a0217ade7d32e5bf1e548641115cd5a556c709cd06a8dfe9"
+      },
+      "src/cmt_rl/rewards.py": {
+        "expected": "133370293f9d82d29bb5907955ad62d128a4107230192603ba077fa6aaf3640e",
+        "installed": "133370293f9d82d29bb5907955ad62d128a4107230192603ba077fa6aaf3640e",
+        "source": "133370293f9d82d29bb5907955ad62d128a4107230192603ba077fa6aaf3640e"
+      },
+      "src/cmt_rl/sw_development.py": {
+        "expected": "ff3494fe09009047691bf7652d2f1f55fbec2aa8d9c53874e289800162fa97e0",
+        "installed": "ff3494fe09009047691bf7652d2f1f55fbec2aa8d9c53874e289800162fa97e0",
+        "source": "ff3494fe09009047691bf7652d2f1f55fbec2aa8d9c53874e289800162fa97e0"
+      },
+      "src/cmt_verifier/__init__.py": {
+        "expected": "a9fc162a30bc4eb5b16935902cb957a724fed9753e3db02fb9a563ea315cff10",
+        "installed": "a9fc162a30bc4eb5b16935902cb957a724fed9753e3db02fb9a563ea315cff10",
+        "source": "a9fc162a30bc4eb5b16935902cb957a724fed9753e3db02fb9a563ea315cff10"
+      },
+      "src/cmt_verifier/_format_worker_entry.py": {
+        "expected": "b48d96394727c99115f66c14054deab471b781f0bc82bb3c553e5b4ea22b1e21",
+        "installed": "b48d96394727c99115f66c14054deab471b781f0bc82bb3c553e5b4ea22b1e21",
+        "source": "b48d96394727c99115f66c14054deab471b781f0bc82bb3c553e5b4ea22b1e21"
+      },
+      "src/cmt_verifier/_worker_entry.py": {
+        "expected": "c541a19f0c905ef9a86ee7e5b3ac96a2f1dd2d051ee797ca883b80b1b80613d1",
+        "installed": "c541a19f0c905ef9a86ee7e5b3ac96a2f1dd2d051ee797ca883b80b1b80613d1",
+        "source": "c541a19f0c905ef9a86ee7e5b3ac96a2f1dd2d051ee797ca883b80b1b80613d1"
+      },
+      "src/cmt_verifier/contracts.py": {
+        "expected": "fb731bc1013395593160407f5d605705bdd9ccc85e1ac6dbdce302fd37a03fa6",
+        "installed": "fb731bc1013395593160407f5d605705bdd9ccc85e1ac6dbdce302fd37a03fa6",
+        "source": "fb731bc1013395593160407f5d605705bdd9ccc85e1ac6dbdce302fd37a03fa6"
+      },
+      "src/cmt_verifier/format_contracts.py": {
+        "expected": "2fdf42b2d2642bea711af0dbefffc39b8abca73bd5fb1a1310e03b730ad8e778",
+        "installed": "2fdf42b2d2642bea711af0dbefffc39b8abca73bd5fb1a1310e03b730ad8e778",
+        "source": "2fdf42b2d2642bea711af0dbefffc39b8abca73bd5fb1a1310e03b730ad8e778"
+      },
+      "src/cmt_verifier/format_parse.py": {
+        "expected": "005cc80c60aa90d4a22c32d0c23fde068a5abd5931fbd42c8d4bb9a93edfb354",
+        "installed": "005cc80c60aa90d4a22c32d0c23fde068a5abd5931fbd42c8d4bb9a93edfb354",
+        "source": "005cc80c60aa90d4a22c32d0c23fde068a5abd5931fbd42c8d4bb9a93edfb354"
+      },
+      "src/cmt_verifier/format_worker.py": {
+        "expected": "0f03405f4cf74182a57aeea24bcdc95262a6d67e8b25c150474fb279582ea467",
+        "installed": "0f03405f4cf74182a57aeea24bcdc95262a6d67e8b25c150474fb279582ea467",
+        "source": "0f03405f4cf74182a57aeea24bcdc95262a6d67e8b25c150474fb279582ea467"
+      },
+      "src/cmt_verifier/operator_contracts.py": {
+        "expected": "a387287c89855346462f3f20a4e8729e90a6760e881da5d10ed21be4d94dbf29",
+        "installed": "a387287c89855346462f3f20a4e8729e90a6760e881da5d10ed21be4d94dbf29",
+        "source": "a387287c89855346462f3f20a4e8729e90a6760e881da5d10ed21be4d94dbf29"
+      },
+      "src/cmt_verifier/operator_oracle.py": {
+        "expected": "8ec0d7fc9f8d1d60062ff65d7317771070ba4de079fcbd64485b8a9c34a3135c",
+        "installed": "8ec0d7fc9f8d1d60062ff65d7317771070ba4de079fcbd64485b8a9c34a3135c",
+        "source": "8ec0d7fc9f8d1d60062ff65d7317771070ba4de079fcbd64485b8a9c34a3135c"
+      },
+      "src/cmt_verifier/operators.py": {
+        "expected": "1c584526fcb4a502a17d82c4eb7a7866454e3b06cb125e37fd5ca9eec3f2abdb",
+        "installed": "1c584526fcb4a502a17d82c4eb7a7866454e3b06cb125e37fd5ca9eec3f2abdb",
+        "source": "1c584526fcb4a502a17d82c4eb7a7866454e3b06cb125e37fd5ca9eec3f2abdb"
+      },
+      "src/cmt_verifier/p1_contracts.py": {
+        "expected": "d7b0b80043adafa3aec00590cd8e90353d29f4b557a58ac6762b28d3e75dc326",
+        "installed": "d7b0b80043adafa3aec00590cd8e90353d29f4b557a58ac6762b28d3e75dc326",
+        "source": "d7b0b80043adafa3aec00590cd8e90353d29f4b557a58ac6762b28d3e75dc326"
+      },
+      "src/cmt_verifier/p1_oracle.py": {
+        "expected": "7b3702bcfecff417c73de455fcffd158027f8fbf1e5c76bb26dc190204418943",
+        "installed": "7b3702bcfecff417c73de455fcffd158027f8fbf1e5c76bb26dc190204418943",
+        "source": "7b3702bcfecff417c73de455fcffd158027f8fbf1e5c76bb26dc190204418943"
+      },
+      "src/cmt_verifier/perturbation.py": {
+        "expected": "48d6d108afa414568a66801cf17b3b3995124a439d7dcfa7948ecf01f17e9f2d",
+        "installed": "48d6d108afa414568a66801cf17b3b3995124a439d7dcfa7948ecf01f17e9f2d",
+        "source": "48d6d108afa414568a66801cf17b3b3995124a439d7dcfa7948ecf01f17e9f2d"
+      },
+      "src/cmt_verifier/rational.py": {
+        "expected": "3f0ab7e3666a191d185e0853b050de6e3fc3a475fe92a84ab551cc08f74e3dc0",
+        "installed": "3f0ab7e3666a191d185e0853b050de6e3fc3a475fe92a84ab551cc08f74e3dc0",
+        "source": "3f0ab7e3666a191d185e0853b050de6e3fc3a475fe92a84ab551cc08f74e3dc0"
+      },
+      "src/cmt_verifier/schrieffer_wolff.py": {
+        "expected": "f5a63dca05072b3e39bc5f5956f63de25c6f1a85c9a2c2f35710b180e0fb7840",
+        "installed": "f5a63dca05072b3e39bc5f5956f63de25c6f1a85c9a2c2f35710b180e0fb7840",
+        "source": "f5a63dca05072b3e39bc5f5956f63de25c6f1a85c9a2c2f35710b180e0fb7840"
+      },
+      "src/cmt_verifier/sw_contracts.py": {
+        "expected": "7454690c7d54d611ad2c8e232ad3670d704775d0bcea230a05c5749ee9e8d5d4",
+        "installed": "7454690c7d54d611ad2c8e232ad3670d704775d0bcea230a05c5749ee9e8d5d4",
+        "source": "7454690c7d54d611ad2c8e232ad3670d704775d0bcea230a05c5749ee9e8d5d4"
+      },
+      "src/cmt_verifier/sw_oracle.py": {
+        "expected": "cc8670a5bde21d41065a0d682dc3e04faa4b6baaf7214858e4017aa1178ead72",
+        "installed": "cc8670a5bde21d41065a0d682dc3e04faa4b6baaf7214858e4017aa1178ead72",
+        "source": "cc8670a5bde21d41065a0d682dc3e04faa4b6baaf7214858e4017aa1178ead72"
+      },
+      "src/cmt_verifier/worker.py": {
+        "expected": "1ce5242d750ed29d773bc76d8380e3a348cbcd68815d235ffc9aa0b8c2fa7f12",
+        "installed": "1ce5242d750ed29d773bc76d8380e3a348cbcd68815d235ffc9aa0b8c2fa7f12",
+        "source": "1ce5242d750ed29d773bc76d8380e3a348cbcd68815d235ffc9aa0b8c2fa7f12"
+      }
+    }
+  },
+  "positive_source_checks": [
+    "All 68 source and installed module hashes match snapshot; four current source/test hashes match frozen snapshot.",
+    "Every closed packet fieldset matches v4 normative record exact_fields.",
+    "Preparation owns exact carriers before iteration, preserves original seven live authority bindings, validates all49 catalogs before projection, and includes HP in joint while excluding it from five primary solver groups.",
+    "Public projection uses accepted opaque_problem/render_public/answer_contract_for; no fabricated PublicTask. Copied predicate sorting, direct map pair projection and actual input domain mapping match reviewed contract.",
+    "Private handle uses exact type/PID registry and atomic burn before seven original authority rechecks; exposed evidence is copied/revalidated.",
+    "Delivered bounded raw evidence is retained before normal proof identity rejection; post-selection failure clears selection; source only calls solver/checker through single one-shot route."
+  ],
+  "protocol": "fixture-s2d-science-source-review-v1",
+  "reviewed_source_sha256": {
+    "src/cmt_rl/fixture_adapter.py": "e69278559fae901317b2344241cc872501b0c0de898541ec80fa81719e632625",
+    "src/cmt_rl/fixture_adapter_contracts.py": "54068e0b050c96a4d24e79c962a882d54643de1da097175d0a784ed1280aee33",
+    "tests/test_fixture_adapter.py": "4224fbfd1ee84316ea38eea7167920ac99d0c9e9953be14336a98343c389a412",
+    "tests/test_fixture_adapter_contracts.py": "228ec65a8540aa10c164227ac876b0b0a9099abf258b840d2a21d381f80b910d"
+  },
+  "schema_version": 1,
+  "scope": "Independent source and bounded routing mocks only. No actual solver/checker/certification/catalog/format workers, production data, native models or SQL. No worker files edited. Final handoff/wheel acceptance deferred.",
+  "source_snapshot": {
+    "path": "artifacts/judge-fixtures/s2d/implementation-v1/source-review-v1.json",
+    "sha256": "bdf368728096cd0a50263ffcd43107a1d21cab78d9f80b53398cd6c47f546fbe"
+  },
+  "status": "blockers_found_source_only_not_final_wheel_acceptance"
+}

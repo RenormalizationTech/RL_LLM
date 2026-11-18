@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "decision": "authorize exactly three original ordered CPU low-mode observations",
+  "science_review_sha256": "906175256cdbd3bbf668e232205186c7b9dba1f198ae0d3041a000f1e20a96c4",
+  "pins": {
+    "results/reviews/local_qwen_low768_protocol.json": "d06ace537f82b41e1a0289ae67b9e92967b84a66c6621799794dc1f8d09b2a8b",
+    "results/reviews/probe_local_qwen_low768.py": "3b05ce00b85be94192f94d929b78fd14be287091287d9144e34d015de8f0c3b3",
+    "results/reviews/probe_local_judge_http900.py": "83efe18b9020a0a9f6875caf82b47d310614d9673ef4464fd0b4bd3f1da9ec74",
+    "results/reviews/local_qwen_low768_source_v2_review.json": "b297e2e3334b62ddedc96c3f4aea78f8100e37cb8ec8445424c6532392707b37",
+    "artifacts/local-judge/qwen-low-768-v1/execution-pins.json": "6be428cf70235ea69b5dcdb7adbb07348e70c6f7115713e28643845d0d7d88e2",
+    "artifacts/local-judge/qwen-low-768-v1/render-gate.json": "dfacf875cf84187dae0ad79d4ee7e4bf00c14f2e614dbd62a05d9e8c91d29f48",
+    "artifacts/local-judge/qwen-low-768-v1/campaign-budget.json": "383ba56bc6b7a3063e2ec636dab281e9d8632fc93b709d54cc70d7649151a29e"
+  },
+  "created_utc": "2026-11-18T03:15:14.517377+00:00",
+  "remaining_seconds": 2813.0360932368785,
+  "reset": false,
+  "conditions": [
+    "PM must verify exact current review/source/protocol/execution pins before exactly3original ordered submissions. Only planned control2load/control3unload remain.",
+    "Capture every sampled backend interval/prefix and metadata through finally on HTTP/placement/overflow failures; complete interval is not complete execution. Preserve errors/raw/partial usage; incomplete/resource/identity failure halts further submissions.",
+    "Aggregate>1536 integrity gate halts outside scoretry; >768within1536 unavailable/no score. Only normalstop, complete strictDecimal final JSON may be admitted; no thinking salvage or private reference fallback.",
+    "No automatic unload/retry while execution uncertain; reconcile only owned processes. No shared11434/GPU/production/calibration-role access.",
+    "Feasibility only on3knownsoftwarevariants; no judge qualification/generalization/training claim. After this review prioritize independent S1 source review when ready."
+  ],
+  "scope": "Existing excluded public-only P1 software finals, CPU4/noGPU/noCloud. No training/calibration/qualification. Preserve every completed/failed original and unknown usage; zero retry/replacement."
+}

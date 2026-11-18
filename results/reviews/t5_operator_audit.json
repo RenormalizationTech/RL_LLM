@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "scope": "Independent bounded P3 development checks, not model evaluation",
+  "fixtures_passed": [
+    "aa_dagger",
+    "a2_adagger2",
+    "number_squared",
+    "commutator_a2_adagger2",
+    "zero_cancellation",
+    "hp_plus",
+    "hp_minus"
+  ],
+  "mutations_rejected": 10,
+  "end_to_end_service_checks": 24,
+  "checks_per_grade": 30,
+  "action_checks_per_oracle": 180,
+  "wide_legal_coefficient_action_bits": 266,
+  "conservative_maximum_framed_response": 2143,
+  "source_hashes": {
+    "src/cmt_verifier/operator_contracts.py": "a387287c89855346462f3f20a4e8729e90a6760e881da5d10ed21be4d94dbf29",
+    "src/cmt_verifier/operators.py": "1c584526fcb4a502a17d82c4eb7a7866454e3b06cb125e37fd5ca9eec3f2abdb",
+    "src/cmt_verifier/operator_oracle.py": "8ec0d7fc9f8d1d60062ff65d7317771070ba4de079fcbd64485b8a9c34a3135c",
+    "src/cmt_verifier/contracts.py": "fb731bc1013395593160407f5d605705bdd9ccc85e1ac6dbdce302fd37a03fa6",
+    "src/cmt_verifier/rational.py": "3f0ab7e3666a191d185e0853b050de6e3fc3a475fe92a84ab551cc08f74e3dc0",
+    "src/cmt_verifier/worker.py": "1ce5242d750ed29d773bc76d8380e3a348cbcd68815d235ffc9aa0b8c2fa7f12"
+  }
+}

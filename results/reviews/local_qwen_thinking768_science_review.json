@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "decision": "completed_protocol_adherent_feasibility_failed_no_qualified_judge",
+  "blockers_to_evidence_acceptance": [],
+  "feasibility": "failed",
+  "training_judge_qualified": false,
+  "observations": [
+    {
+      "case": 1,
+      "status": "scored",
+      "strict_Decimal_score": "1",
+      "private_expected": "1",
+      "match": true,
+      "finish": "stop",
+      "output_tokens": 382,
+      "thinking_bytes": 939,
+      "content_bytes": 12,
+      "wall_seconds": 328.2092825998552,
+      "raw_sha256": "b7eae17fbd290826651f2494930132b37e0af3571eae358f27945b7cb8297856"
+    },
+    {
+      "case": 2,
+      "status": "scored",
+      "strict_Decimal_score": "0",
+      "private_expected": "0",
+      "match": true,
+      "finish": "stop",
+      "output_tokens": 507,
+      "thinking_bytes": 1326,
+      "content_bytes": 12,
+      "wall_seconds": 453.22311592195183,
+      "raw_sha256": "1e5c0eaee9556005e429974d5961d16c350af5c426a02a46c7641cc02ef8a00d"
+    },
+    {
+      "case": 3,
+      "status": "unavailable",
+      "strict_Decimal_score": null,
+      "private_expected": "0.75",
+      "match": null,
+      "finish": "length",
+      "output_tokens": 768,
+      "thinking_bytes": 1614,
+      "content_bytes": 0,
+      "wall_seconds": 491.89532597595826,
+      "raw_sha256": "40f0445ad2ce6703fc774b1325a6d298a502f641b6825396e392724e91626fc5"
+    }
+  ],
+  "availability": {
+    "scheduled": 3,
+    "usable": 2,
+    "unavailable": 1,
+    "valid_anchor_matches": 2,
+    "valid_anchor_mismatches": 0,
+    "full_three_case_feasibility_pass": false
+  },
+  "calls": {
+    "inference": 3,
+    "render": 3,
+    "tokenize": 6,
+    "controls": 3,
+    "metadata": 24
+  },
+  "mean_wall_seconds": 424.44257483258843,
+  "campaign": {
+    "cap_seconds": 3000,
+    "elapsed_at_PM_audit_seconds": 1654.7605222440325,
+    "closed_elapsed_seconds": 1658.513578,
+    "original_anchor": {
+      "boot_id": "46602901-3f28-4d73-904d-ae1f2a7a664f",
+      "deadline_monotonic": 3041869.01890111,
+      "start_monotonic": 3038869.018900449,
+      "start_utc": "2026-11-18T01:29:26.392508+00:00"
+    },
+    "no_reset_retry_or_replacement": true
+  },
+  "verified": {
+    "hash_entries": 172,
+    "strict_Decimal_inner_JSON_for_two_scores": true,
+    "third_empty_final_length768_no_salvage": true,
+    "same_public_requests_as_M1_except_output_cap": true,
+    "CPU_ngl0_t4_no_draft_exact_model_before_after": true,
+    "control3_models_empty_and_own_shutdown_record": true,
+    "current_live_process_check": "Not needed after recorded owned-daemon closure; actual namespace/environment independently verified by pinned runtime review before inference."
+  },
+  "scientific_interpretation": [
+    "The768 cap did not fix completion availability: the partial-credit case still exhausted output budget with no final answer. It has no assigned numerical score and is not a demonstrated wrong final.",
+    "Two matching usable judgments out of three related known-software variants cannot establish calibrated accuracy or model-family generalization. No judge qualifies for training.",
+    "Raw third thinking contains a duplicated subtraction of the off-diagonal determinant term during its algebraic expansion. This is a diagnostic observation about an unfinished trace, not a final-answer label or a basis for score salvage.",
+    "Compared with M1thinking512, exact and sign cases again produced usable matching finals; the same partial case remained unavailable at768. No-thinking produced1/1/1 and failed scoring. All earlier failures and paused uncertainty remain preserved."
+  ],
+  "next_work": "No further inference authorized. Prioritize offline G4/S1. Optional next public-theory condition must be separately versioned and reviewed; no blind output-cap escalation or acceptance-data use.",
+  "pins": {
+    "results/reviews/local_qwen_thinking768_protocol.json": "eca5e8a065e718d07ecfabcd90e0a91dfc1b55d6a4a9c0f2db25a81495b45b88",
+    "results/reviews/probe_local_qwen_thinking768.py": "f3c56435c62fa2f2549288ef4dbc43f0d8f7ddc329f214e4eaa7d546d716b403",
+    "results/reviews/probe_local_judge_http900.py": "83efe18b9020a0a9f6875caf82b47d310614d9673ef4464fd0b4bd3f1da9ec74",
+    "results/reviews/local_qwen_thinking768_results.json": "b5e4981934de746c1f68cc1f9ea248525d9db2ae9092f0f5fcecbea9a3f9aaca",
+    "results/reviews/local_qwen_thinking768_runtime_review.json": "c834ab9980173830ffbee5fccbc96ae2c52514e5cb0200566e7a71f42937c763",
+    "artifacts/local-judge/qwen-thinking-768-v1/execution-pins.json": "a6c2e4e1f2f2b2b3bf9d5823760bb05e52abc7a7bedf91ec770be12ad62d0a10",
+    "artifacts/local-judge/qwen-thinking-768-v1/render-gate.json": "24e661d707233830cb60d315911a1643935a3bb6ecd19fa347bf4735375355e4",
+    "artifacts/local-judge/qwen-thinking-768-v1/observations.json": "f035b9b7ac83b33e71c23d914d24bc4ee68a778c623be14869c0a7fd9fec78e1",
+    "artifacts/local-judge/qwen-thinking-768-v1/service-closed.json": "9d9330251a643d24644a31fff3b991a6625118090a8e330ae26e25f7d0be7fc1"
+  },
+  "activity": {
+    "model_HTTP_calls": 0,
+    "GPU": false,
+    "production_views": false,
+    "source_edits": false,
+    "new_physics_groups": 0
+  }
+}

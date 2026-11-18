@@ -1,0 +1,18 @@
+{
+  "evidence_sha256": {
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/transformers/configuration_utils.py": "08a3889c1b8a73d340a37c93f72346ee0e385e339b7a72a03b5c026d4943baf7",
+    "results/reviews/t9_cpu_c1_v2_failure_pm.json": "7661edae5e23ed403d596cf1c77a85162da9b58cbc6a72fa4c78fcb5d660608a"
+  },
+  "future_paths": {
+    "gate": "results/reviews/t9_cpu_c1_execution_approval_v3.json",
+    "native": "artifacts/t9-cpu-recovery/c1-native-trainer-v3",
+    "outer": "artifacts/t9-cpu-recovery/c1-native-original-pm-v3",
+    "root_capture": "artifacts/t9-cpu-recovery/c1-native-root-capture-v3"
+  },
+  "native_execution_authorized": false,
+  "proposed_fix": "Specialized copied model-configuration diagnostic projection: require exact default integer-key id2label map with exact key/value types; represent original integers losslessly via explicit typed entry list. Never stringify arbitrary keys or mutate base.config.",
+  "schema_version": 1,
+  "scope": "Diagnostic serialization only; preserve every native model/seed/generation/optimizer/gradient/cadence option and generic normalize string-key restriction.",
+  "status": "source_revision_proposal_pending_scientific_diagnosis",
+  "validation": "Stdlib literal default-map golden, bool/mixed/string-key/unknown mapping rejection, input copy isolation and unchanged generic map rejection. Add path-bounded unsupported metadata diagnostics and validate all actual config components before full serialization."
+}

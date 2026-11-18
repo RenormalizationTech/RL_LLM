@@ -1,0 +1,163 @@
+{
+  "scope": "CPU-only randomly initialized tiny Qwen3 and LoRA compatibility probe",
+  "acceptance": "preliminary only; not T7 model feasibility or T9 trainer recovery acceptance",
+  "network_calls": 0,
+  "project_data_used": false,
+  "gpu_used": false,
+  "versions": {
+    "torch": "2.9.1+cpu",
+    "transformers": "4.57.6",
+    "peft": "0.18.1",
+    "accelerate": "1.12.0",
+    "trl": "0.24.0",
+    "datasets": "5.0.1"
+  },
+  "cases": [
+    {
+      "mode": "varied",
+      "reward_calls": 1,
+      "global_step": 1,
+      "changed_parameters": [
+        "base_model.model.model.layers.0.self_attn.q_proj.lora_B.default.weight",
+        "base_model.model.model.layers.0.self_attn.v_proj.lora_B.default.weight"
+      ],
+      "trainable_parameters": [
+        "base_model.model.model.layers.0.self_attn.q_proj.lora_A.default.weight",
+        "base_model.model.model.layers.0.self_attn.q_proj.lora_B.default.weight",
+        "base_model.model.model.layers.0.self_attn.v_proj.lora_A.default.weight",
+        "base_model.model.model.layers.0.self_attn.v_proj.lora_B.default.weight"
+      ],
+      "failure": null,
+      "loss_gradient_check": {
+        "actual_loss": 0.0,
+        "independent_loss": 0.0,
+        "maximum_adapter_gradient_error": 1.30385160446167e-08,
+        "independent_kl_mean": 0.0
+      },
+      "advantages": [
+        -0.7070068120956421,
+        0.7070068120956421,
+        -0.7070068120956421,
+        0.7070068120956421
+      ],
+      "expected_advantages": [
+        -0.7070067953266834,
+        0.7070067953266834,
+        -0.7070067953266834,
+        0.7070067953266834
+      ],
+      "finite_reference_logps": true,
+      "reference_matches_frozen_base_after_update": true
+    },
+    {
+      "mode": "varied_kl",
+      "reward_calls": 1,
+      "global_step": 1,
+      "changed_parameters": [
+        "base_model.model.model.layers.0.self_attn.q_proj.lora_A.default.weight",
+        "base_model.model.model.layers.0.self_attn.q_proj.lora_B.default.weight",
+        "base_model.model.model.layers.0.self_attn.v_proj.lora_A.default.weight",
+        "base_model.model.model.layers.0.self_attn.v_proj.lora_B.default.weight"
+      ],
+      "trainable_parameters": [
+        "base_model.model.model.layers.0.self_attn.q_proj.lora_A.default.weight",
+        "base_model.model.model.layers.0.self_attn.q_proj.lora_B.default.weight",
+        "base_model.model.model.layers.0.self_attn.v_proj.lora_A.default.weight",
+        "base_model.model.model.layers.0.self_attn.v_proj.lora_B.default.weight"
+      ],
+      "failure": null,
+      "loss_gradient_check": {
+        "actual_loss": 9.444355964660645e-05,
+        "independent_loss": 9.444355964660645e-05,
+        "maximum_adapter_gradient_error": 1.955777406692505e-08,
+        "independent_kl_mean": 0.002361476421356201
+      },
+      "advantages": [
+        -0.7070068120956421,
+        0.7070068120956421,
+        -0.7070068120956421,
+        0.7070068120956421
+      ],
+      "expected_advantages": [
+        -0.7070067953266834,
+        0.7070067953266834,
+        -0.7070067953266834,
+        0.7070067953266834
+      ],
+      "finite_reference_logps": true,
+      "reference_matches_frozen_base_after_update": true
+    },
+    {
+      "mode": "constant",
+      "reward_calls": 1,
+      "global_step": 1,
+      "changed_parameters": [],
+      "trainable_parameters": [
+        "base_model.model.model.layers.0.self_attn.q_proj.lora_A.default.weight",
+        "base_model.model.model.layers.0.self_attn.q_proj.lora_B.default.weight",
+        "base_model.model.model.layers.0.self_attn.v_proj.lora_A.default.weight",
+        "base_model.model.model.layers.0.self_attn.v_proj.lora_B.default.weight"
+      ],
+      "failure": null,
+      "loss_gradient_check": {
+        "actual_loss": 0.0,
+        "independent_loss": 0.0,
+        "maximum_adapter_gradient_error": 1.0082890078422224e-09,
+        "independent_kl_mean": 0.0
+      },
+      "advantages": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "expected_advantages": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "finite_reference_logps": true,
+      "reference_matches_frozen_base_after_update": true
+    },
+    {
+      "mode": "unavailable",
+      "reward_calls": 1,
+      "global_step": 0,
+      "changed_parameters": [],
+      "trainable_parameters": [
+        "base_model.model.model.layers.0.self_attn.q_proj.lora_A.default.weight",
+        "base_model.model.model.layers.0.self_attn.q_proj.lora_B.default.weight",
+        "base_model.model.model.layers.0.self_attn.v_proj.lora_A.default.weight",
+        "base_model.model.model.layers.0.self_attn.v_proj.lora_B.default.weight"
+      ],
+      "failure": "RewardUnavailable"
+    }
+  ],
+  "limitations": [
+    "No durable pending-batch journal or checkpoint publication tested",
+    "No GPU/bfloat16/memory or cached 4B model feasibility tested",
+    "Only toy token-level GRPO loss/gradients tested; no clipping, variable-length or post-optimizer recovery coverage"
+  ],
+  "probe_source_sha256": "f071954e648ba8c6f444e9ee1baea83b246bfa63a4ac1603dd16e87a5648abda",
+  "schema_version": 1,
+  "status": "preliminary_cpu_compatibility_passed",
+  "commands": [
+    "python3.13 -m venv .venv-train-probe",
+    ".venv-train-probe/bin/python -m pip --require-hashes -r results/reviews/cpu_probe_wheels.txt",
+    ".venv-train-probe/bin/python -m pip check",
+    ".venv-train-probe/bin/python results/reviews/probe_cpu_train_stack.py --output artifacts/t7/cpu-probe-fresh"
+  ],
+  "files": {
+    "results/reviews/probe_cpu_train_stack.py": "f071954e648ba8c6f444e9ee1baea83b246bfa63a4ac1603dd16e87a5648abda",
+    "results/reviews/cpu_probe_wheels.txt": "b176adcecccf5d69ea13d5d372aa7fc3d31d41225cc01191d26acfebb7c56237",
+    "artifacts/t7/train-stack-resolution.json": "362feb3c35c5e8017daac76e03220e4d5cab7252b5779c63534fb437a884196e",
+    "artifacts/t7/cpu-probe-final/report.json": "0e24ecbbe4cb785dcc44fb74e80352b11e689a49ffeb7eb319fbe465e8594446"
+  },
+  "first_probe_correction": "The generic toy tokenizer emitted token_type_ids, which Qwen3 does not use. Restricting its model_input_names to input_ids/attention_mask fixed the probe. No library patch was needed.",
+  "sources": [
+    "https://huggingface.co/docs/trl/v0.24.0/en/grpo_trainer",
+    "https://github.com/huggingface/trl/blob/v0.24.0/pyproject.toml",
+    "https://download.pytorch.org/whl/cpu/torch/"
+  ]
+}

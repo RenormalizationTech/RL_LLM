@@ -1,0 +1,129 @@
+{
+  "activity": {
+    "T1a_sources_changed": false,
+    "certifiers_constructors_solvers_workers_executed": false,
+    "native_SQL_GPU_HTTP": false,
+    "only_execution": "stdlib source/JSON/AST metadata reads and byte/hash/type consistency checks; review artifacts only",
+    "product_code_changed": false,
+    "product_core_imports": false,
+    "production_or_new_physics_groups": false
+  },
+  "cleared_engineering_points": [
+    "Normative adapter spec digest recomputed exactly and matches v3; accepted66 current packaged source hashes match all declared baseline pins. V2 raw/spec history and handoff-v2 remain immutable historical inputs; handoff-v2 intentionally still points to v2 and is not a v3 acceptance.",
+    "Complete raw PM capture verified:58 files,7 existing manual cases,49 complete catalogs,1183 positions,234 graded and118 critical rows. All recorded raw hashes/counts and complete states match; maximum raw catalog71436B, observed JSON depth7 and integer digit3 fit proposed limits. This is metadata/source validation only, not a product constructor/oracle/solver run.",
+    "Full finite169-position primary groups,49 validation slots,5 primary groups with2P1/1SW/2normal and HP retained solely as linked demonstration inventories align with frozen S2b/S2c scopes. No role relabeling/production access or aliases added.",
+    "Stable Group/Joint/Plan inputs inherit full S2b semantic pool commitments; fresh certificate refs/complete raw execution evidence remain separate. Hash DAG has no own execution/input/proof recursion. Unknown fields and duplicate keys are forbidden rather than silently scrubbed.",
+    "Physical opaque-ID derivation, exact rendered prompt/answer contract and reject-alias rule align with accepted helpers without fabricating a dataset PublicTask. Negative diversity uses full maps, positive diversity admitted bytes; no tier/quota fallback.",
+    "Atomic burn before authority recheck, PID/identity registry, no reset after failure and at most one solve/check are implementable with private issuer locking/weak lifecycle. They establish one-shot per handle only, not global exactly-once or hostile Python isolation.",
+    "PreparationFailure versus populated execution Outcome separates missing raw capture/authority/partial catalog-validation history from prepared valid IDs; attempted flag avoids fabricated successful validation. Evidence caps and safe prefix retention are consistent with no partial usable graph."
+  ],
+  "created_utc": "2026-11-18T11:57:53.301188+00:00",
+  "decision": "engineering_changes_requested_before_source_gate; actual-reference gate remains held",
+  "evidence": {
+    "raw_metadata": {
+      "path": "artifacts/judge-fixtures/s2d/worker-engineering-review-v1/raw-catalog-metadata.json",
+      "sha256": "1baa8e6127e0339c6c4e69a6c4d6df3692b4c40ddf3abf7d23a908ccbbab705d"
+    },
+    "review_harness_history": "Initial raw-read assertion incorrectly assumed S1 critical tuples were already lexicographically sorted and stopped. Focused source read found evaluation-order emission; corrected stdlib metadata pass retained all14 affected positions. This was a review-harness assumption, not a captured catalog defect."
+  },
+  "findings": [
+    {
+      "acceptance": "Literal mock-result fixtures for empty operational early failure, empty typed input-integrity failure, empty claimed feasible/infeasible result, nonempty unavailable summary, checker operational_stop and checker proof rejection. Assert exact calls/started flags/nullability/recorded counts and no selection. No actual solver call needed for design/reference work.",
+      "correction": "Add exact state-table rows for typed early failure (operational versus input_integrity_error) with zero packets. Recommended: validate/capture EarlyFailure and its actual counters/wall, set solver_call_started=true, solver nonnull, delivered_proofs=[], observed_delivery_count=0, proof_capture_complete=true (entire returned tuple captured), checker_call_started=false/checker=null/checker_state=null. Explicitly exempt this path from proof-check invocation; propagate validated operational failure as allocation_unavailable, actual typed integrity failure as input_integrity_error. A claimed feasible/infeasible result with no complete required proof remains integrity, never accepted infeasibility. Define priority of genuine malformed proof rejection over unavailable metadata when both are observed.",
+      "evidence": "Frozen solve_abstract can return SolveResult(allocation_unavailable, input_sha256=None, packets=(), failure=EarlyFailure, execution=actual). S2c check_abstract rejects an empty proof/ref tuple in _own_proofs (requires1..5), returning input_integrity_error. V3 says a known typed zero-length delivery has count0 and requires a checker for complete bounded deliveries, while also saying any solver unavailable stays unavailable and verified checker rejection is integrity. Both rules can apply; an ordinary resource stop must not become false corruption.",
+      "id": "S2D-ENG-1",
+      "severity": "high",
+      "source_gate_blocker": true,
+      "source_references": [
+        "src/cmt_rl/fixture_solver.py:896",
+        "src/cmt_rl/fixture_solver.py:1066",
+        "src/cmt_rl/fixture_solver.py:1147",
+        "src/cmt_rl/fixture_solver_contracts.py:567"
+      ],
+      "spec_locations": [
+        "normative_spec.solver_and_failure.once",
+        "normative_spec.solver_and_failure.unavailable",
+        "normative_spec.solver_and_failure.integrity",
+        "normative_spec.call_result_state_table"
+      ],
+      "title": "Typed early solver failure with zero proof packets has no unambiguous checker/disposition rule"
+    },
+    {
+      "acceptance": "Before implementation freeze exact constructor/function contracts; missing/extra/changed baseline pin, bool/hash/path impostor, two contradictory expected maps, caller mutation, stale expected execution hash and forged source record must fail before new grade/solve/check. Do not overwrite conflicting pin values during merge.",
+      "correction": "Freeze exact prepare/consume signatures and a required immutable external pin context (or equivalent explicit issuer constructor). Proposed prepare_software_graph(cases, *, expected_s2b_spec_sha256, expected_s2c_spec_sha256, expected_adapter_spec_sha256, expected_source_sha256, rubric)->PreparedSoftwareGraph|PreparationFailure; expected_source_sha256 is a sorted strict immutable68-pair tuple from the separately reviewed source gate, with exact66 baseline values plus2 external new-module hashes. Validate/copy before authority/catalog work and pin it into ExecutionBinding/handle; no I/O or source-selfhash constant. Root installed/source audit establishes actual code equality; the in-memory map is a declared trusted context, not self-attestation. Also close returned failure name PreparationFailure and AdapterContractError semantics explicitly rather than inherited undefined AdapterFailure.",
+      "evidence": "V3 requires SourcePinMap to contain externally reviewed68 hashes, while current carrier schema provides only7 software cases and the inherited prepare signature takes spec hashes plus rubric. Neither declares a trusted source-pin/context argument or issuer configuration. Accepted66 hashes are present in normative_spec; the two new module hashes cannot be embedded self-hashes. Product must not guess values by filesystem scanning or silently use caller-supplied untrusted record contents as a source gate.",
+      "id": "S2D-ENG-2",
+      "severity": "medium",
+      "source_gate_blocker": true,
+      "spec_locations": [
+        "normative_spec.type_language.SourcePinMap",
+        "normative_spec.records.ExecutionBinding",
+        "normative_spec.carrier_types",
+        "predecessor design API_and_source_proposal.signatures"
+      ],
+      "title": "External68-source execution pin requirement lacks an exact input API/custody parameter"
+    }
+  ],
+  "immutable_review_snapshot_sha256": {
+    "artifacts/judge-fixtures/s2d/worker-engineering-review-v1/judge_fixture_s2d_exact_packet_addendum_v3.json": "c111830a9a2fc1e24d2690fba126e84f121d3f3dc0a9b579f48051096d4b6284",
+    "artifacts/judge-fixtures/s2d/worker-engineering-review-v1/judge_fixture_s2d_packet_designer_handoff_v2.json": "c2599f63bf76e0d880eeee42bccd2d9bd033b35374600ebb5bc9cfeb6281e22d"
+  },
+  "implementation_clarifications": [
+    {
+      "correction": "The candidate_table wording can be implemented consistently as assert uniqueness then tuple(sorted(annotation.critical_predicates)). State this operation explicitly: do not directly copy or reject valid historical S1 evaluation order. Keep original annotation/semantic pool bytes unchanged and compare predicate SET/class while mapping the canonical candidate tuple; selected rows use that same sorted tuple. Reference author must cover all14 real unsorted rows. No accepted S1/S2b edits.",
+      "evidence": {
+        "critical_rows": 118,
+        "duplicate_predicate_rows": 0,
+        "example": {
+          "case_id": "pm-degenerate_retained_general_vd",
+          "catalog": "critical",
+          "position": 4
+        },
+        "graded_rows": 234,
+        "rows_not_lexicographically_sorted": 14
+      },
+      "id": "S2D-ENG-C1",
+      "severity": "medium",
+      "source_gate_blocker": false,
+      "title": "Make actual S1 critical-order normalization explicit in the independent reference"
+    },
+    {
+      "correction": "Replace candidate_map text Number.n/d with direct copying of existing CompleteMap entries (coordinate,(n,d)) into nested JSON arrays; Number.n/d belongs to descriptor arguments. Truth VerifiedTruth.coefficients uses Fraction values and can use existing pairs(), preserving full3/12/15/30 domains. Map SolveResult.input_sha256/CheckResult.input_sha256 to observation verified_input_sha256, packet.ref.sha256 to domain_sha256 and plain SHA(raw) separately. Before any accepted selection, compare CheckResult.packet_refs exactly to the captured complete domain-ref tuple; record counters/wall only from returned ExecutionEvidence. Successful validate_pool returns the supplied original pool, so checked execution SHA normally equals supplied execution SHA; do not invent a new certificate/returned pool.",
+      "id": "S2D-ENG-C2",
+      "severity": "low",
+      "source_gate_blocker": false,
+      "title": "Use admitted map Pair representation and explicit result-field mapping"
+    }
+  ],
+  "input_sha256": {
+    "artifacts/judge-fixtures/s2d/reference-catalog-originals-v1/manifest.json": "ca2420a34ec3cd5e5bdbdf275b5884b092f79a4b708d0cb63bae923fd34ad36e",
+    "results/reviews/judge_fixture_s2d_exact_packet_addendum_v2.json": "099442c63d1fa2c828d010416f76ed4522feca986bef08a9694eeabe76d14388",
+    "results/reviews/judge_fixture_s2d_exact_packet_addendum_v3.json": "c111830a9a2fc1e24d2690fba126e84f121d3f3dc0a9b579f48051096d4b6284",
+    "results/reviews/judge_fixture_s2d_packet_designer_handoff_v2.json": "c2599f63bf76e0d880eeee42bccd2d9bd033b35374600ebb5bc9cfeb6281e22d",
+    "results/reviews/judge_fixture_s2d_software_adapter_design_v1.json": "c3cfb1a322be937ad32b793f00ff1670227097d6074114a367a8fb273cca48ca",
+    "src/cmt_rl/dataset_keys.py": "f4914abc2e70281b4011b9f8bb60262669e542b3d2918c1e202c497af093ce51",
+    "src/cmt_rl/dataset_pool.py": "e85668f665815db7884a979f5b361ac38d8d42f428a368ee4a1b2e59e327101c",
+    "src/cmt_rl/fixture_catalog.py": "38a5fae984664ee2c8c67463015683b97bbcd5db064e7377552daed9871bd7f2",
+    "src/cmt_rl/fixture_catalog_construct.py": "74baa810abff267101a15b0568ca7784b78f0e8fdc88006e039a9b147de3a299",
+    "src/cmt_rl/fixture_catalog_contracts.py": "4718c4546903389932b38f0cb1324efedba0387a46de382a85c53ac1d982714b",
+    "src/cmt_rl/fixture_solver.py": "21ccb9d103d76abd1c02fdd0172cb32cd9d52bdb975c223f3c4387a995d338a5",
+    "src/cmt_rl/fixture_solver_contracts.py": "0b347049700ef5ad761bd764fe064061bc5b36a600c127217b4aeabf5a7baa36",
+    "src/cmt_rl/private_rubric.py": "6bf8324235e60715d0848fd33e4c9bbab49b7b16f02f7b8c56f8468f36e3e4e3",
+    "src/cmt_rl/private_rubric_contracts.py": "6844b2f49460c71bb1865c6965e5f5830d978efb3a0a0ccb225609be3dfdaabc",
+    "src/cmt_rl/private_truth_worker.py": "98381d4e03cb1879c9d91f93f22a0636ea0681ec8370f4788061661f49698376",
+    "src/cmt_rl/public_tasks.py": "be7563d02807deda7f0f6a6fdfe4319b94a4126c9e710a8ae8cde408598344bc"
+  },
+  "next": "Coordinate corrections by new versioned design artifact; keep source gate held until exact packet and actual-reference review. T1a source remains frozen pending SCI.",
+  "required_remaining_reference_gate": {
+    "PM_original_manifest_sha256": "ca2420a34ec3cd5e5bdbdf275b5884b092f79a4b708d0cb63bae923fd34ad36e",
+    "required": "After revised exact packets are frozen, independent actual7 full GroupCommitments, JointPoolCommitment, AdapterPlan and canonical5-primary S2c input/raw domain hash, projected from frozen PM49 catalogs. Include all1183 positions, full maps/predicate-order normalization/bytes/rejections/tier/HP and mutation fixtures. Existing syntax toy packets or serialized certificates cannot mint authority. No constructors/solver needed for that byte reference.",
+    "status": "OPEN; this review does not authorize implementation"
+  },
+  "reviewed_proposal": {
+    "adapter_spec_sha256": "79656d6f8573c21bf62d03fea8f47bd276ba69b7ea854d5f55d4a89e34d426e2",
+    "path": "results/reviews/judge_fixture_s2d_exact_packet_addendum_v3.json",
+    "sha256": "c111830a9a2fc1e24d2690fba126e84f121d3f3dc0a9b579f48051096d4b6284"
+  },
+  "schema_version": 1,
+  "v3_D3_assessment": "Explicit started flags plus nullable typed solver/checker records correctly close post-burn authority zero-call and raised-before-result representation. All5 table cases are expressible without invented timings/counters. Additional typed-EarlyFailure/no-proof branch remains finding ENG-1."
+}

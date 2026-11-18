@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "generator_version": "sw-python-mt19937-v1",
+  "seed": 20261118,
+  "count": 32,
+  "dimensions": [3, 4],
+  "max_attempts": 64,
+  "h0_bound": 8,
+  "v_bound": 3,
+  "max_denominator": 4,
+  "minimum_gap": {"numerator": 1, "denominator": 2}
+}

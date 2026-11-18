@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "requirement": "Validate score values exactly before conversion to trainer floats",
+  "reason": "Default json float parsing can round non-anchor numeric literals onto an allowed anchor, including underflow to zero.",
+  "implementation": "Parse JSON numeric tokens as Decimal (or retain numeric lexemes); reject duplicates/nonfinite, extra keys and bool/string types; compare exact values to Decimal anchors0,.25,.5,.75,1; convert only accepted anchor to float.",
+  "reject_examples": [
+    "{\"score\":0.750000000000000000001}",
+    "{\"score\":1e-9999}",
+    "{\"score\":1.000000000000000000001}",
+    "{\"score\":1e9999}",
+    "{\"score\":true}",
+    "{\"score\":\"0.75\"}",
+    "{\"score\":NaN}",
+    "{\"score\":0,\"score\":1}"
+  ],
+  "accept_examples": [
+    "{\"score\":0}",
+    "{\"score\":0.25}",
+    "{\"score\":5e-1}",
+    "{\"score\":0.7500}",
+    "{\"score\":1.0}"
+  ],
+  "scope": "T8a2 strict transport-response validation; no live inference or project data required"
+}

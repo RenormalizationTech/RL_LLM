@@ -1,0 +1,23 @@
+{
+  "Ruff": "passed",
+  "decision": "accept_B2_static2048_state_checkpoint_bytes",
+  "evidence_sha256": {
+    "artifacts/t9-cpu-recovery/b2-implementation/handoff.json": "1783478a27b5f40d93fa2646b5e268b4910840a6e5773a02a8dfd6222463ab48",
+    "results/reviews/t9_cpu_b2_independent_state_reference_v1.json": "53a29a1099372df22450b2c0645160402b5b6d34fa643f5b0b3de5c34bb8c6be",
+    "results/reviews/t9_cpu_b2_reference_pm_audit.json": "aff2c6e6cef2c431b1de32ef24b6ce2fd8c18395234b2563097f6bac221ff4f9",
+    "results/reviews/t9_cpu_b2_source_science_review.json": "9c44b914d33574765a6c3eb193d2ce155c6f55612c0c777c0223fe8d17bfd200"
+  },
+  "focused_tests": 190,
+  "independent_negative_cases": 13,
+  "independent_state_contexts": 28,
+  "native_execution_authorized": false,
+  "schema_version": 1,
+  "scope": "Static owned2048 state/checkpoint byte binding, stable/reserved phases, all8actualhashfirst; no native/runtime/graph/G4/restore/training authority. B1/old1024/core/envs and all132 priorfailedfiles frozen.",
+  "source_sha256": {
+    "tests/test_t9_cpu_checkpoint_bytes_2048.py": "1efeb1ca915f7210a565161b0639c9ca8752b9e93385259549144c0bde12a105",
+    "tests/test_t9_cpu_state_bytes_2048.py": "caec8c3028153462b5e64a6139d8ceb01b4b316990c4e6641c79070de093afd3",
+    "tools/t9_cpu_recovery/checkpoint_bytes_2048.py": "5e9fab93f366a48417f592f4388c7d7bd6e7c1d9e09f208525c22146cb2555f0",
+    "tools/t9_cpu_recovery/state_bytes_2048.py": "2ac33ee3e6f79833ec12a74a7ce0613d7594010e5fb0542a00a0f7371729efce"
+  },
+  "stable_checkpoint_packets": 16
+}

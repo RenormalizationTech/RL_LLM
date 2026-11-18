@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "decision": "initial_S1_source_review_two_artifact_integrity_blockers_tests_in_progress",
+  "findings": [
+    {
+      "id": "S1-P1",
+      "severity": "medium",
+      "source": "src/cmt_rl/private_rubric_contracts.py",
+      "source_sha256": "fc7019841d7896a66e2a29ffd5b49d735c305d87222183742bca5876d6bcddef",
+      "lines": [
+        110,
+        121
+      ],
+      "finding": "ComponentTrace permits arbitrary coordinate domains/order and counts unrelated to masks. Reproduced coordinates=((99,99,99),),mandatory=same validating; legal3-coordinate P1-shaped masks with1essential/all exact validate declared counts7/6. Set coverage alone does not satisfy frozen complete-domain/count metadata contract.",
+      "correction": "Add explicit strict closed coordinate-domain/family/task discriminator or equivalent family-bound validation at annotation boundary. Require exact canonical coordinate tuple for P1=3,SW=12,normal=15,HP=30; reject missing/out-of-range/duplicate/unsorted metadata and bool/noninteger keys. Canonicalize by validation/rejection, not silently reinterpret metadata. Require every mask/exact tuple sorted/unique/subset and partition disjoint/exhaustive. Recompute independent essential count and exact count from mask\u2229exact; SW counts only i<=j, other domains count all. Enforce family-specific mandatory/order constraints where determined by domain. Physics-dependent masks still must be derived/audited from verified truth, not authenticated by schema alone.",
+      "required_regressions": "Illegal99domain, missing/unsortedcoords/masks, forged model_copy counts/domain, SW symmetric-pair independence and full15/30zero obligations; roundtrip valid generated traces."
+    },
+    {
+      "id": "S1-P2",
+      "severity": "medium",
+      "source": "src/cmt_rl/private_fixture_transforms.py",
+      "source_sha256": "0e4f9bce9191b6ac199eefda8232b8a9edecc6e1dfdc425743161232e8da10cc",
+      "lines": [
+        30,
+        41
+      ],
+      "finding": "Persisted transform artifacts accept contradictory selection/eligibility/hash metadata: TransformAttempt(candidate=b'{}',candidate_sha256='wrong',eligible=True,rejection='format_rejected') validates; empty TransformInventory(state=selected,selected_index=31,problem_sha256=wrong,truth_sha256=wrong) validates. Constructor emits coherent artifacts currently, but validated/reloaded public artifact types do not enforce design invariants.",
+      "correction": "Use strict Hash fields; require candidate_sha256==hash(exact candidate bytes)==annotation.candidate_sha256. Validate eligible iff no rejection plus coherent graded/target conditions; closed rejection reasons. Inventory requires contiguous unique attempt indices0..N-1,N<=32,max_attempts32, valid selected_index referring to eligible attempt and deterministic first eligible; infeasible iff no eligible/selected. Bind every attempt annotation problem/truth identity to inventory, expected anchor to slot kind; critical selection requires critical predicate, equivalent selection requires bytes distinct from truth hash. Validate duplicates/selection after revalidation. This does not turn serialized artifacts into truth authority.",
+      "required_regressions": "Empty selected/out-of-range/ineligible selection, changed candidate hash/annotation digest, mismatched problem/truth, eligible+rejected, noncontiguous/duplicate indices, copied-instance forgery; honest infeasible inventory and full failed-attempt preservation."
+    }
+  ],
+  "requested_RubricSpec_bypass": {
+    "result": "NOT_REPRODUCED_NO_FINDING",
+    "basis": "RubricSpec inherits accepted StrictRecord revalidate_instances=always. Pure copied version=foreign/max_transform_attempts999 and bool schema_version reject; forged TruthIdentity purpose also rejects. Retain that inherited policy across new models; do not claim default-never behavior here."
+  },
+  "worker_authority_and_bounds_source_review": [
+    "VerifiedTruth construction forbidden publicly; weak identity registry binds PID plus exact problem/proposed/identity/certificate/map/source bytes. Copies/deserialization/status records alone do not enter authority registry.",
+    "Fresh clean-I worker with2CPU/3wall/512MiB, no-GPU/thread1 environment, source/request/nonce/method/identity binds and bounded concurrent read/write, kill/reap paths present. Actual certificate/authority acceptance remains for final installed-wheel tests.",
+    "During active review worker corrected payload bound to4088, framing total4092. Pure fault-frame payload4089/framed4093 now rejected; no unresolved frame finding. Initial scratch probe expected old guard and was aligned to current source, not a failed oracle/physics case.",
+    "P1 simple-root/target/residual, SW12cell+5BCH/gauge predicates and operator180checks/headroom/cutoff route remain independent accepted oracle calls. Parent parses exact map only after actual accepted response.",
+    "Rubric code uses complete3/12/15/30 maps, exact-first, opposite nonzero sign/zero/spurious/mandatory/asymmetry/finite-alternative checks, integer partial threshold and nonzero same-sign secondary-only.75; no additional mathematical scoring blocker identified in initial inspection.",
+    "Transform catalog explicitly caps32, deterministic key ordering, private full-map labels recomputed per attempt and honest infeasible selection. No accepted runtime module imports new private modules."
+  ],
+  "reproduction": {
+    "script": "/tmp/rl_llm_s1_contract_probe.py",
+    "script_sha256": "a776db165473fd5031f016c6a5c46711173bffca00b6019fb397fc35ee26e01e",
+    "command": "PYTHONPATH=src:. .venv/bin/python /tmp/rl_llm_s1_contract_probe.py",
+    "scope": "Pure synthetic coefficient/metadata contract fixtures plus one bounded synthetic fault-frame subprocess. No actual oracle computation or truth authority minted, no Hamiltonian/operator group or production row generated."
+  },
+  "scope": "Active source pre-review only; unfinished tests not findings; final frozen handoff, independent installed PM audit and software acceptance remain pending.",
+  "source_pins": {
+    "src/cmt_rl/private_rubric_contracts.py": "fc7019841d7896a66e2a29ffd5b49d735c305d87222183742bca5876d6bcddef",
+    "src/cmt_rl/private_truth_worker.py": "2e5e8d9efa92deba3b7ffbefd803d39fcf68c4f19483600b89bd9dfb9d17f3c9",
+    "src/cmt_rl/_private_truth_worker_entry.py": "ed10aae4433df0ea71a5cdb99488824d984c71be3d78afba7830be7f52b6038b",
+    "src/cmt_rl/private_rubric.py": "6bf8324235e60715d0848fd33e4c9bbab49b7b16f02f7b8c56f8468f36e3e4e3",
+    "src/cmt_rl/private_fixture_transforms.py": "0e4f9bce9191b6ac199eefda8232b8a9edecc6e1dfdc425743161232e8da10cc"
+  },
+  "baseline": {
+    "accepted_G4_modules": 53,
+    "all_unchanged": true
+  },
+  "activity": {
+    "product_edits": false,
+    "broad_tests": false,
+    "production_rows": false,
+    "new_physics_groups": 0,
+    "models_HTTP_GPU": false
+  }
+}

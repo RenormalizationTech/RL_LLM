@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "decision": "accepted T9 CPU S1c fixed configuration bytes only",
+  "source_and_test_sha256": {
+    "tools/t9_cpu_recovery/config_bytes.py": "69288112f1670b70a143cbdbf2ec429cc33905f35cc2e79a9f725f1708cfd1ca",
+    "tests/test_t9_cpu_config_bytes.py": "7637cbe7f84b233eace2ba54ab6347511487a8d76977503dc077cce00d09ab90"
+  },
+  "science_sha256": "de22bae61342f0ba17fe6240e941054d7565adaa7b0fd2ef5d743da5b43cc90e",
+  "handoff_sha256": "26b5c387c97d90607fe25a044cdfa14a23a89807d4c5e7615c02488ca033d6eb",
+  "focused_tests": 24,
+  "mutated_scalar_cases": 250,
+  "independent_science_cases": 19,
+  "scope_limits": [
+    "Only fixed prospective CPU configuration bytes and externally supplied immutable expected provenance.",
+    "No tokenizer, native config construction, model execution, source/runtime attestation, restoration, training, G4 proof or checkpoint-bundle qualification.",
+    "No full suite, native imports, runtime/model reruns or production content access during review."
+  ],
+  "blockers": [],
+  "frozen": "config_bytes.py/test and s1c-source-v1 unchanged; futurework separate modules/tests",
+  "native_restore_or_training_accepted": false,
+  "GPU_authorized": false
+}

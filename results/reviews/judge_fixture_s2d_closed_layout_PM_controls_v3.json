@@ -1,0 +1,32 @@
+{
+  "status": "passed_2_normal_3_empty_directory_controls",
+  "controls": [
+    {
+      "control": "normal",
+      "accepted": true,
+      "entries": 18
+    },
+    {
+      "control": "empty_blobs",
+      "accepted": true,
+      "entries": 17
+    },
+    {
+      "control": "240_extra_empty_dirs",
+      "rejected": true,
+      "reason": "closed_output_root_entries"
+    },
+    {
+      "control": "extra_blob_dir",
+      "rejected": true,
+      "reason": "closed_blob_directory_entries"
+    },
+    {
+      "control": "extra_audit_dir",
+      "rejected": true,
+      "reason": "closed_audit_root_entries"
+    }
+  ],
+  "actual_launches": 0,
+  "product_imports": 0
+}

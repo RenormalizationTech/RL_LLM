@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "task": "T3",
+  "status": "accepted",
+  "accepted_at_utc": "2026-11-17T20:08:41.924573+00:00",
+  "worker_evidence": {
+    "additional_missing_conjugation_negative": true,
+    "analytic_fixtures": 8,
+    "blockers": [],
+    "checks": [
+      "Ruff",
+      "format",
+      "strict mypy",
+      "pip check",
+      "wheel build and core-only reload"
+    ],
+    "coefficient_mutations_rejected": 24,
+    "config_loader_fix": {
+      "api": "DevelopmentConfig.from_json/load; CLI uses load",
+      "duplicate_and_escaped_duplicate_keys_rejected": true,
+      "focused_generation_config_tests_passed": 22,
+      "log": "config-regression.txt",
+      "malformed_cli_config_creates_no_output_directory": true,
+      "nonfinite_constants_rejected": true,
+      "pilot_hashes_unchanged": true,
+      "strict_json_array_to_tuple_preserved": true
+    },
+    "limitations": [
+      "development sampling only; no sealed datasets/splits",
+      "finite-window numerical checks are diagnostic",
+      "no symbolic-parameter, eigenvector, or additional-family support",
+      "arbitrary trusted rational inputs may exceed T2 reference spelling limits"
+    ],
+    "metamorphic_checks": [
+      "basis permutation",
+      "H0 energy shift",
+      "V sign"
+    ],
+    "numeric_anchor_count": 6,
+    "numeric_evidence": "numeric-anchors.json",
+    "physics_mutations_rejected": 6,
+    "pilot": {
+      "attempts": 107,
+      "config": {
+        "count": 96,
+        "dimensions": [
+          2,
+          3,
+          4
+        ],
+        "generator_version": "p1-python-mt19937-v1",
+        "h0_bound": 8,
+        "max_attempts": 64,
+        "max_denominator": 4,
+        "minimum_gap": {
+          "denominator": 2,
+          "numerator": 1
+        },
+        "schema_version": 1,
+        "seed": 20261117,
+        "v_component_bound": 3
+      },
+      "count": 96,
+      "dimensions": {
+        "2": 35,
+        "3": 24,
+        "4": 37
+      },
+      "independent_oracle_passed": 96,
+      "purpose": "development-only; no sealed splits",
+      "rejections": {
+        "target_gap": 11
+      },
+      "schema_version": 1,
+      "sha256": {
+        "private.jsonl": "ebdbd6118b963b3c73f164debcaf2b70f7f58fecd0408d88d3013b179523d84e",
+        "public.jsonl": "e1daaf22849776def1e6d24d32b4d0eca44f90a3fce063d1d6955a23fc964cae"
+      }
+    },
+    "pilot_byte_identical_regeneration": true,
+    "pilot_t2_service_passed": 96,
+    "problem_id": "seed/index plus 128-bit fingerprint of full per-instance domain/RNG key",
+    "pytest_passed": 241,
+    "recorded_at_utc": "2026-11-17T20:07:03.256101+00:00",
+    "scope": "P1 nondegenerate finite-matrix energies through order two only",
+    "source_sha256": {
+      "configs/p1_development.json": "a892600d3192b86b4c7b3e72024c3be8831295a57a796498cc332d069e038f79",
+      "src/cmt_rl/p1_development.py": "c4a72a3231278ef97c42b42018d3e6e8aa43fafe2f19e46ffba111c9a6266cf4",
+      "src/cmt_verifier/p1_contracts.py": "d7b0b80043adafa3aec00590cd8e90353d29f4b557a58ac6762b28d3e75dc326",
+      "src/cmt_verifier/p1_oracle.py": "7b3702bcfecff417c73de455fcffd158027f8fbf1e5c76bb26dc190204418943",
+      "src/cmt_verifier/perturbation.py": "48d6d108afa414568a66801cf17b3b3995124a439d7dcfa7948ecf01f17e9f2d",
+      "tests/conftest.py": "2448e0306bbb8a4b20e60b3707240c94bdb561989016319453d75711fed8cc7e",
+      "tests/test_p1.py": "aa88055f208b0d03d64cdf409e74c7a47bb8fa8fab88b4aa811fb554c43c6061",
+      "tests/test_p1_generation.py": "eac998ea4a2b53cab2db4608d272b3af3a520d12c9ca503a6d3daa5960db8b0f",
+      "tests/test_p1_numeric.py": "353dc265abc8c1a155ee7c8a961b2b1ec39df2ed6ec71d7cafc959ee5deca960"
+    },
+    "targeted_p1_tests": 94,
+    "task": "T3",
+    "wheel_sha256": "5479530b56058fc17a58eae882dead5d8318f23eb35afe610e6ba0d0595d75cb",
+    "wrong_branch_residual_pass_target_fail": true
+  },
+  "advisor_review": "Accepted after strict CLI config guard; numerical and source/hash evidence reviewed",
+  "pm_independent_evidence": {
+    "physics_audit": "results/reviews/t3_physics_audit.json",
+    "exact_fixture_count": 8,
+    "coefficient_mutations_rejected": 24,
+    "physics_mutations_rejected": 6,
+    "service_checks": 14,
+    "generator_id_domain_sensitivity": true,
+    "generator_count_attempt_cap_invariance": true,
+    "duplicate_escaped_and_nonfinite_config_rejection": true
+  },
+  "limitations": [
+    "Development pilot only; sealed data splits not generated",
+    "No SW/bosonic/model training acceptance",
+    "Numerical finite-window diagnostics are not asymptotic proofs"
+  ]
+}

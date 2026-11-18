@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "decision": "accept_G3_only",
+  "blockers": [],
+  "scope": "Offline generic fresh-observation scheduling and separate durable observation ledger on software fixtures/mocks only. Final scientific source/evidence acceptance, not full T8, real judge calibration, G4, Trainer or production data acceptance.",
+  "handoff_sha256": "84b463279b9ba07892992877e2672efae3e953a48de2e654aba22fb7b524ebad",
+  "wheel_sha256": "38e45673066c069150e090027c70e57119961de6498a2343453457b90e1347be",
+  "verification": {
+    "handoff_input_source_test_evidence_entries_verified": 117,
+    "source_snapshot_wheel_installed_modules_verified": 49,
+    "wheel_entries_verified": 56,
+    "typing_markers_verified": 2,
+    "accepted_baseline_file_hashes_verified_unchanged": 80,
+    "prior_G2_source_modules_unchanged": 46,
+    "reviewed_fix_source_matches_frozen_source": true,
+    "worker_recorded_test_cases": 437,
+    "worker_recorded_new_G3_cases": 75,
+    "isolated_installed_wheel_checks": 157,
+    "PM_independent_installed_cases": 8,
+    "PM_actual_audit_status": "passed",
+    "tests_rerun_by_this_final_review": false
+  },
+  "accepted_scientific_properties": [
+    "Fresh identical visible requests retain distinct planned observation IDs, one charged send each, and immutable valid/unavailable outcomes; historical reuse is not a fresh measurement. No G2 training-cache coalescing/fallback.",
+    "Immutable schedule/plan key/input/policy; atomic joint budget/claim/fence/deadline/intent and sequential order; no lease expiry/restart replacement.",
+    "Pre-attempt clock/integrity stops bind exact existing plan without fake attempts/charges; uncertainty stops bind same-plan attempt and remain latched across restart.",
+    "Exact all-status original bindings, immutable response/evidence envelopes and independently replayed G1 score admission; zero is valid and unavailable has no numerical score.",
+    "Known length completion remains unavailable without halting remaining originals or salvaging embedded score; unknown/incomplete/foreign execution still stops. G3-P1 and G3-D1 resolved.",
+    "Fresh G1 validation/scoring and transport remain outside SQLite writer transactions. Raw/evidence bounds, strict deadlines, immutable terminals, late evidence without overwrite and conservative unknown recovery retained.",
+    "Cache-only zero application writes/transport/registration/claims/recovery; absent main DB not created. Pinned clarification permits SQLite-managed WAL/SHM bookkeeping for existing DB; no unsafe immutable=1 bypass."
+  ],
+  "negative_history": "Original design/source negative reviews, pre-fix source snapshots and failed intermediate logs remain pinned and unchanged.",
+  "limits": [
+    "Generic synchronous mock-only adapter; no hard cancellation guarantee for a future noncooperating real transport.",
+    "No persistent-stop clearing/reconciliation authority, retries, replacement attempts or exactly-once real execution claim.",
+    "Fresh submissions alone do not prove statistical independence or judge quality.",
+    "No model/judge qualification, live HTTP codec, calibration role eligibility, private annotations, G4 complete-vector barrier, optimizer/Trainer/recovery or full T9 acceptance.",
+    "Local-filesystem WAL/FULL limits; crash before evidence commit may lose raw memory bytes while durable intent remains uncertain."
+  ],
+  "pins": {
+    "artifacts/t8a2/g3/handoff.json": "84b463279b9ba07892992877e2672efae3e953a48de2e654aba22fb7b524ebad",
+    "artifacts/t8a2/g3/dist/cmt_rl-0.1.0-py3-none-any.whl": "38e45673066c069150e090027c70e57119961de6498a2343453457b90e1347be",
+    "results/reviews/t8a2_g3_pm_audit.json": "47aa77166d264995b3aa5759400f7ed2ee8d91907b3ce806ac3ff03a15d019c0",
+    "results/reviews/audit_t8a2_g3.py": "f812c848ad61b8c8681b97ae8c73352d1f8e0028e1dc7b7d7f7c1cdea46217ce",
+    "results/reviews/t8a2_g3_pm_pin_audit.json": "d1c714e90ecddb52cc4fe68097a0ed49a0d1469331f802f42b93cf9f58112e93",
+    "results/reviews/t8a2_g3_pm_installed_pin_audit.json": "37c5ab9d550a961cae6e4565472b3b1f96bf5b8a4607b38a598707be180c6d0b",
+    "results/reviews/t8a2_g3_science_fix_review.json": "f01f3416edc2ba3aaaa1c74e7de48a31d1f8496028fdb0ca8daa360199bcd4b1",
+    "results/reviews/t8a2_g3_cache_only_storage_clarification.json": "f8a8ff46ead1879d7bd0842168027a3670620ec8afa7ca7f1273211e56eda42d",
+    "artifacts/t8a2/g3/pytest-final.txt": "d1c14697ef44fecc89bb29daf7fa108e2d9ce10368b3ed2816a7f3f3fcba9eea",
+    "artifacts/t8a2/g3/wheel-smoke.json": "e8cca327868015d75941c5cb23df881a5af0c99f1283792762ab2cfc9218c718",
+    "artifacts/t8a2/g3/frozen-baseline-verification.json": "e0cd74bd81b2f2413dffc89de452b6181c637c53c28f40f55b005b113495ded0"
+  },
+  "activity": {
+    "source_edits": false,
+    "new_tests_or_model_calls": false,
+    "production_views": false,
+    "new_physics_groups": 0,
+    "HTTP_GPU": false,
+    "only_readonly_hash_and_record_review": true
+  }
+}

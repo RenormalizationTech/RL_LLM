@@ -1,0 +1,86 @@
+{
+  "case_index": 3,
+  "example_id": "579e5131841269a8720ef876f5e05315991d81439c18c65337656592b8bad71b",
+  "family": "normal_order",
+  "input_sha256": "3ee11048d933890af6967e81160d82c3ab694c8583f190117b37d34d0bb23223",
+  "pid": 86,
+  "exit_code": 0,
+  "wall_timeout": false,
+  "parent_measured_fresh_process_wall_seconds": 0.266736360732466,
+  "parent_measured_fresh_process_cpu_seconds": 0.2432610000000004,
+  "stdout_bytes": 2304,
+  "stdout_sha256": "a594172f677d22412946376a3f9defbd770d3de695fb96a9ffa98a7de2f17f61",
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_file": "results/reviews/private_truth_resource_preflight_evidence_v2/case-3.stdout",
+  "stderr_file": "results/reviews/private_truth_resource_preflight_evidence_v2/case-3.stderr",
+  "result": {
+    "accepted": true,
+    "method": "unnormalized-ladder-degree4-v1",
+    "certificate_json": "{\"method\":\"unnormalized-ladder-degree4-v1\",\"occupations\":[4,5,6,7,8],\"shifts\":[-4,-3,-2,-1,0,1,2,3,4],\"cutoffs\":[13,17],\"max_polynomial_degree\":4,\"amplitude_checks\":[true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true],\"headroom_checked\":true,\"cutoff_stable\":true,\"max_action_bits\":7}",
+    "certificate_bytes": 1132,
+    "certificate_sha256": "3149b73c7884be9c1c15581850ed4dee879137d8279dc53dd0d23a9b0fc0fbe6",
+    "four_byte_framed_certificate_bytes": 1136,
+    "checks": {
+      "amplitude_checks": 180,
+      "all_amplitudes_match": true,
+      "headroom_checked": true,
+      "cutoff_stable": true,
+      "occupations": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "shifts": [
+        -4,
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cutoffs": [
+        13,
+        17
+      ],
+      "max_polynomial_degree": 4,
+      "max_action_bits": 7
+    },
+    "import_compute_wall_seconds": 0.20010809926316142,
+    "import_compute_cpu_seconds": 0.199984089,
+    "self_cpu_total_seconds": 0.21881799999999998,
+    "max_rss_kib": 29696,
+    "oracle_path": "/home/angkunwu/Documents/RL_LLM/.venv-t8a2-g3-core/lib/python3.13/site-packages/cmt_verifier/operator_oracle.py",
+    "oracle_sha256": "8ec0d7fc9f8d1d60062ff65d7317771070ba4de079fcbd64485b8a9c34a3135c",
+    "pid": 86,
+    "python": "3.13.3 (main, May 23 2026, 16:52:01) [GCC 9.4.0]",
+    "limits": {
+      "cpu": [
+        2,
+        2
+      ],
+      "address": [
+        536870912,
+        536870912
+      ]
+    },
+    "environment": {
+      "CUDA_VISIBLE_DEVICES": "-1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "cuda_or_training_imports": [],
+    "numpy_imported": false
+  },
+  "full_certificate_within4092": true,
+  "four_byte_framed_within4092": true,
+  "certificate_matches_preexisting_stored_oracle": true,
+  "status": "passed"
+}

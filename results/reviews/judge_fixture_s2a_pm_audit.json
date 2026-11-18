@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "checks": [
+    "literal full100ID normalized body/50583bytes/hash and exact reload under file traps",
+    "actual installed source declarations included in independently recomputed plan identity",
+    "forged authority/source/snapshot, relaxed float parse, escaped duplicate and noncanonical bytes rejected"
+  ],
+  "installed_source_sha256": {
+    "fixture_plan_contracts.py": "70ce46c5bf2d2c96ab1ddd5dc7778b4ab9f768fce349b884713d3212e714bb71",
+    "fixture_plan.py": "b92821e5850abf957985de63664f5b2352eb0e1aab6287bf836257f1b96bbac0"
+  },
+  "plan_sha256": "acf14fac39ef4616f37ceb5b1b952f6a5e4bec70caf7ff18b02c608b0db00d69",
+  "actual_source_claim_plan_sha256": "739fe4a52e35e0e10a73b64dccefa4ee6dc116ab00208e599607b4a75b31959a",
+  "reference_sha256": "2a44925bb70f3ee0f0cd07cc9c36c068550a4a83743292150685e5685f5ba374",
+  "audit_source_sha256": "4ee49854cc5a66c259893e91ffe88fc71a36d59b56eb2fb6fac2255bf92e6db3",
+  "scope": "In-memory metadata only; no row/oracle/model/GPU; no access or numerical feasibility authority"
+}

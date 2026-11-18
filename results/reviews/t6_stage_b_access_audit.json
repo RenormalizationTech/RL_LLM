@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "scope": "T6 stage-B software-only access audit; no ML generation or evaluation",
+  "content_sha256": "04a08d2050c04cf787df51a0a2d437efe2ae92a4de0c99489d07a412deb0f69b",
+  "software_rows": 56,
+  "selected_model_selection_rows": 6,
+  "public_files_opened": [
+    "COMPLETE.json",
+    "content_manifest.json",
+    "execution.json",
+    "public_ml_model_selection.jsonl"
+  ],
+  "reference_files_opened": [
+    "COMPLETE.json",
+    "content_manifest.json",
+    "execution.json",
+    "private_ml_model_selection.jsonl",
+    "public_ml_model_selection.jsonl"
+  ],
+  "checks_passed": [
+    "public_selected_view_only_no_private_or_reference_derivation",
+    "reference_loader_selected_pair_only_without_full_oracle_audit",
+    "software_artifact_rejected_by_default_ML_and_T7_paths",
+    "ambiguous_or_foreign_role_rejected",
+    "unselected_test_reference_does_not_enter_selected_loaders",
+    "public_path_independent_of_selected_reference_content",
+    "incomplete_publication_rejected"
+  ],
+  "new_physics_groups_created": false,
+  "source_hashes": {
+    "/home/angkunwu/Documents/RL_LLM/results/reviews/audit_t6_stage_b_access.py": "84715f438ee5edbdb33f57bb4760627bf610b9ec1c38666f1ac41d327b213bcf",
+    "/home/angkunwu/Documents/RL_LLM/.venv-core/lib/python3.13/site-packages/cmt_rl/dataset_sealed.py": "e1003bcb2fd239bcf8f8f72da93cf9acca0540fa383660448672e5fff538afdc"
+  }
+}

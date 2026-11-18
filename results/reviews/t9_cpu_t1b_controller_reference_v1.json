@@ -1,0 +1,122 @@
+{
+  "actual_product_calls": 0,
+  "files": {
+    "manifest.json": {
+      "bytes": 7071,
+      "sha256": "b5ecce5247a7d452df69c3a6eca7bd8b3bc023eb78fe0b700a82dbbfcf1f31e7"
+    },
+    "raw/259bdd482b7c42f12a6f48a9b9d103183d0eedab4a6c4d1608fc9d300106c920.bin": {
+      "bytes": 2825,
+      "sha256": "259bdd482b7c42f12a6f48a9b9d103183d0eedab4a6c4d1608fc9d300106c920"
+    },
+    "raw/42abb707c3b60dd5568cddd05a8699f7810ceb51e97d8a6b3bc19e4e731f56b8.bin": {
+      "bytes": 1618,
+      "sha256": "42abb707c3b60dd5568cddd05a8699f7810ceb51e97d8a6b3bc19e4e731f56b8"
+    },
+    "raw/47499b9781ef2aa40d8c8c37550693ff3faaa924cabe88e198c1c3f6a65c0ea8.bin": {
+      "bytes": 124,
+      "sha256": "47499b9781ef2aa40d8c8c37550693ff3faaa924cabe88e198c1c3f6a65c0ea8"
+    },
+    "raw/5c115ed8d7bd22e59199836afcc4c401a528138a688fe5a7751dc2dcc69a5ded.bin": {
+      "bytes": 49558,
+      "sha256": "5c115ed8d7bd22e59199836afcc4c401a528138a688fe5a7751dc2dcc69a5ded"
+    },
+    "sampled-K1/controller-carrier-ref.json": {
+      "bytes": 1118,
+      "sha256": "b6d3c12b49ae4eb5289bfd5d621839a1f0b23691b0b8e2d1595448593b744e05"
+    },
+    "sampled-K1/controller-wire.json": {
+      "bytes": 13654,
+      "sha256": "a352abdd288cdc1c70baf7b725c087e239d3a6f002ea322650bd4642b9184555"
+    },
+    "sampled-K2/controller-carrier-ref.json": {
+      "bytes": 1118,
+      "sha256": "e881107cae75ea92bb4ecae71ee805d78f6fc4031288b2bb615d5aa452294423"
+    },
+    "sampled-K2/controller-wire.json": {
+      "bytes": 13654,
+      "sha256": "31687e240dc919740010c750265c0ab2ea4e949ef429590fa50fbda8c2a6b577"
+    },
+    "scripted-K1/controller-carrier-ref.json": {
+      "bytes": 1119,
+      "sha256": "93f29f44a2a20f630abf24808e0d10e5f41c962ace002feaefa2ecc557660b51"
+    },
+    "scripted-K1/controller-wire.json": {
+      "bytes": 13655,
+      "sha256": "c81dd800f09ea2bd944fb7e31c983d3bef5853775deef6445070cd591909bf03"
+    },
+    "scripted-K2/controller-carrier-ref.json": {
+      "bytes": 1119,
+      "sha256": "1bb4b23bb1a09d3b1f2492b96bbdaf83337deb5ddafc732c9c7bbf5911ac483d"
+    },
+    "scripted-K2/controller-wire.json": {
+      "bytes": 13655,
+      "sha256": "070a034a95fc618905c87f6e22d460c2744b118fcc0ba504a312e05150a912e6"
+    }
+  },
+  "manifest_sha256": "b5ecce5247a7d452df69c3a6eca7bd8b3bc023eb78fe0b700a82dbbfcf1f31e7",
+  "profiles": [
+    {
+      "carrier_descriptor_ref": {
+        "bytes": 1118,
+        "path": "sampled-K1/controller-carrier-ref.json",
+        "sha256": "b6d3c12b49ae4eb5289bfd5d621839a1f0b23691b0b8e2d1595448593b744e05"
+      },
+      "controller_raw_ref": {
+        "bytes": 13654,
+        "path": "sampled-K1/controller-wire.json",
+        "sha256": "a352abdd288cdc1c70baf7b725c087e239d3a6f002ea322650bd4642b9184555"
+      },
+      "controller_sha256": "ac4eee1bae519d1753c143ab39f0fc802da754d4ddf3dcfd399bbdd7e5ef640e",
+      "profile": "sampled-K1",
+      "runtime_sha256_binding": "NOT_BOUND_before_new3sourcefreeze_no_valid_runtime_packet_or_full_receipt_golden"
+    },
+    {
+      "carrier_descriptor_ref": {
+        "bytes": 1118,
+        "path": "sampled-K2/controller-carrier-ref.json",
+        "sha256": "e881107cae75ea92bb4ecae71ee805d78f6fc4031288b2bb615d5aa452294423"
+      },
+      "controller_raw_ref": {
+        "bytes": 13654,
+        "path": "sampled-K2/controller-wire.json",
+        "sha256": "31687e240dc919740010c750265c0ab2ea4e949ef429590fa50fbda8c2a6b577"
+      },
+      "controller_sha256": "390b3635c9f3e1ff0a9ecaf1ead2971466ec9530fe90e228e5904f2e01851835",
+      "profile": "sampled-K2",
+      "runtime_sha256_binding": "NOT_BOUND_before_new3sourcefreeze_no_valid_runtime_packet_or_full_receipt_golden"
+    },
+    {
+      "carrier_descriptor_ref": {
+        "bytes": 1119,
+        "path": "scripted-K1/controller-carrier-ref.json",
+        "sha256": "93f29f44a2a20f630abf24808e0d10e5f41c962ace002feaefa2ecc557660b51"
+      },
+      "controller_raw_ref": {
+        "bytes": 13655,
+        "path": "scripted-K1/controller-wire.json",
+        "sha256": "c81dd800f09ea2bd944fb7e31c983d3bef5853775deef6445070cd591909bf03"
+      },
+      "controller_sha256": "ed1c914bba9a0dfd382f5ccdc01c56306e8ead130b9c1848ebfdd978dee9b899",
+      "profile": "scripted-K1",
+      "runtime_sha256_binding": "NOT_BOUND_before_new3sourcefreeze_no_valid_runtime_packet_or_full_receipt_golden"
+    },
+    {
+      "carrier_descriptor_ref": {
+        "bytes": 1119,
+        "path": "scripted-K2/controller-carrier-ref.json",
+        "sha256": "1bb4b23bb1a09d3b1f2492b96bbdaf83337deb5ddafc732c9c7bbf5911ac483d"
+      },
+      "controller_raw_ref": {
+        "bytes": 13655,
+        "path": "scripted-K2/controller-wire.json",
+        "sha256": "070a034a95fc618905c87f6e22d460c2744b118fcc0ba504a312e05150a912e6"
+      },
+      "controller_sha256": "7a6c6fbdbbea7a6651ef5fbeb2d5fcb38690b5645ee37fc474aa60729a6acbdd",
+      "profile": "scripted-K2",
+      "runtime_sha256_binding": "NOT_BOUND_before_new3sourcefreeze_no_valid_runtime_packet_or_full_receipt_golden"
+    }
+  ],
+  "root": "artifacts/t9-cpu-recovery/t1b-controller-reference-v1",
+  "schema_version": 1
+}

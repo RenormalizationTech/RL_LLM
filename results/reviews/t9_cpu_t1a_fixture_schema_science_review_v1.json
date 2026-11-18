@@ -1,0 +1,51 @@
+{
+  "activity": {
+    "accepted_source_edits": false,
+    "native_core_SQL_worker_calls": false,
+    "new_physics_or_production_rows": false,
+    "product_code_imports": false
+  },
+  "blockers": [
+    {
+      "concrete_correction": "Version a normative addendum with exact domain UTF8+single NUL bytes and exact JSON objects/arrays for context and inventory projection, exact protocol literals, immutable in-memory-to-wire byte/ref encoding, runtime-only limit whitelist, deterministic sort/duplicate rules, visited-object semantics, and full selected_tip/selected_commit/focus_core/focus_prepared/focus_intent refs per existing 24 cases. Then independent author can materialize literal expected bindings without aliases or product outputs. This is precision closure, not a new case list.",
+      "id": "T1A-SG1-D1",
+      "issue": "Hash packets remain prose rather than exact canonical wire schemas. No literal StaticBindings protocol is specified; approved-public-input raw-ref field names/encoding, profile projection envelope, inventory tuple-vs-object representation, ordering/ties/duplicate policy, visited-object membership and null binding-selection rules are not fully frozen. Multiple serializers can follow the prose and produce different context/inventory/binding hashes.",
+      "locations": [
+        "hash_projections.context",
+        "hash_projections.inventory",
+        "result_schema.StaticBindings2048_fields",
+        "result_schema.bindings_rules"
+      ],
+      "severity": "high/source-gate"
+    },
+    {
+      "concrete_correction": "Freeze generation_intent as null or an exact owned packet (for example raw intent bytes plus separately owned pre-generation RNG raw bytes), with exact field names/types and hash projection. Verify RNG raw bytes against declared ref before its semantic decode; compare to parent stable RNG as specified. Keep those bytes distinct from optional partial-rollout artifacts so P01/P02 retain their intended stages. State missing/corrupt intent-RNG classification and positive-byte bounds without adding fixture cases.",
+      "id": "T1A-SG1-D2",
+      "issue": "generation_intent is not a closed supplied-bytes packet: the API has a single generation_intent field while prose also requires separate pre_generation_rng_ref bytes, with no exact placement/shape/nullable rule. Treating those RNG bytes as partial_artifacts would make the supposedly intent-only P01 appear partial. Their inclusion in input hashing and per-reference bounds is also not explicit.",
+      "locations": [
+        "APIs.InspectionInventory2048",
+        "inventory_schema.generation_intent",
+        "finite_independent_fixture_plan.P01_intent_only",
+        "finite_independent_fixture_plan.P02_partial_rollout"
+      ],
+      "severity": "high/source-gate"
+    }
+  ],
+  "case_views_checked": 24,
+  "decision": "hold_T1a_SG1_raw_fixture_and_source_gate_for_exact_packet_closure",
+  "input_pins_verified": 13,
+  "next_step": "Worker/PM supplies a versioned exact packet addendum; independently freeze raw/context/full-view+binding reference bundle, then implementation may be gated. No product/source authorization issued.",
+  "proposal": {
+    "path": "results/reviews/t9_cpu_t1a_fixture_schema_proposal_v1.json",
+    "sha256": "c571bee3581236729c9c41e16f57d96c2e0467d0f879fbd7a39410a003a05f1b"
+  },
+  "raw_fixture_status": "Not materialized yet: exact dependent hash/binding packets must close first. Known input corpora and prescribed 24 cases remain unchanged.",
+  "reviewed_utc": "2026-11-18T11:13:16.976783+00:00",
+  "schema_version": 1,
+  "scope_clearance": {
+    "cycles": "Attempted finite content-hash cycle honestly fails raw node identity first; no fake hash-consistent cycle required.",
+    "full_expected_views": "All 24 fieldsets and false-authority flags are explicit and consistent. B4/B8 mask token totals independently checked.",
+    "opaque_G4": "Sound. Bounded raw FileRefs/backlinks only; no G4 JSON parsing, packet/score/seal validation, actual proof, permits or restore/training. Fake but internally hash-consistent G4 bytes remain NEEDS_PROOF_T1B.",
+    "test_expansion": "No added case IDs needed."
+  }
+}

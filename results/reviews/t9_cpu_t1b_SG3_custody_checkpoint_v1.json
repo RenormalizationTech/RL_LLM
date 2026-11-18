@@ -1,0 +1,255 @@
+{
+  "SG4_source_count_checkpoint": {
+    "candidate_base_setup_formula": "Two independently sealed3update/B4zero fixture bases =>2*3*4*4=96; one8slot freshjudged base=>8*15=120; one4slot freshjudged base=>4*15=60; one4slot mixedunknown base=>15. Candidate total291validator invocations and8+4+1=13Mock sends; NO execution performed. Final finite setup script must implement exactly these paths and no extra resume/inspection before this becomes a final grant cap.",
+    "count_unit": "Count validate_original_format invocations separately from actual subprocess launches; worker launches<=invocations, cheap oversize checks/fault stubs may reduce launches. Each actual accepted worker keeps CPU2s/wall3s/AS512MiB, sequential1.",
+    "readonly_sealed_cache_per_slot": 4,
+    "readonly_sealed_zero_per_slot": 1,
+    "still_open": "Freeze finite16main+3samecore suffix table, exact fixture basename/copy/corruption/fault recipes, positive setup paths/count ledger and runtime-dependent binding stage. The original480setup bound remains historical PROVISIONAL, not suddenly a measured count. 291 is a new source-derived candidate ceiling pending source count review, not actual observed execution.",
+    "unknown_slot_then_abort": {
+      "B4_total": 15,
+      "Mock_sends": 1,
+      "each_invalid_remaining_slot_before_final_phase_skip": 3,
+      "first_unknown_judged_slot": 6
+    },
+    "writable_fresh_judged_per_slot": {
+      "counts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        4,
+        4
+      ],
+      "source_chain": [
+        "G4._drive inspect_original",
+        "resolve_judge inspect_original",
+        "JudgeCache.resolve _prepare ->prepare_judge_request",
+        "JudgeCache._dispatch ->validate_prepared_request",
+        "ScriptedMockTransport.send ->validate_prepared_request",
+        "JudgeCache._capture ->score_transport_outcome",
+        "resolve_judge post-success prepare_judge_request",
+        "G4._associate ->revalidate_ready",
+        "G4._validated_ready ->revalidate_ready"
+      ],
+      "total": 15
+    },
+    "writable_fresh_zero_per_slot": {
+      "counts": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "source_chain": [
+        "G4._drive inspect_original",
+        "invalid_zero inspect_original",
+        "G4._associate revalidate_ready",
+        "G4._validated_ready beforeseal"
+      ],
+      "total": 4
+    }
+  },
+  "absence_transition_table": [
+    {
+      "action": "No create. Accepted readonly open/status may report genuine missing. Current missing ->NEEDS_G4_PREPARATION; ancestor missing ->WAIT_PROOF. Cache absence never numeric0 for judged slots.",
+      "at_same_resolver_phase": "still absent",
+      "initial": "ledger/cache absent"
+    },
+    {
+      "action": "STALE_RESOLUTION/no permit. No silent adoption/reopen or new proof retry. New explicit external custody enrollment/new resolver required after separate writer bridge; no G2 budget/runID reset.",
+      "at_same_resolver_phase": "present",
+      "initial": "ledger/cache absent"
+    },
+    {
+      "action": "INTEGRITY_ERROR/CUSTODY_MISMATCH; no re-create or replacement adoption.",
+      "at_same_resolver_phase": "different dev/inode, symlink or unexpected hardlink",
+      "initial": "present main"
+    },
+    {
+      "action": "INTEGRITY_ERROR/CUSTODY_MISMATCH, do not reinterpret as an originally missing ledger.",
+      "at_same_resolver_phase": "missing",
+      "initial": "present main"
+    },
+    {
+      "action": "Normal cooperating SQLite writes may change content. Same inode does NOT attest ready facts. Always fresh actual accepted proofs for every CONSUME and compare all ancestor vectors. No main-file raw hash used as substitute for transactional proof.",
+      "at_same_resolver_phase": "same dev/inode, content/size/mtime changed",
+      "initial": "present main"
+    },
+    {
+      "action": "Permitted only inside managed root, with present-file nofollow/regular/nlink/alias checks. No silent provenance promotion from sidecar contents; no immutable inventory equality asserted across sidecar IO.",
+      "at_same_resolver_phase": "legitimate SQLite creates/removes/replaces auxiliary file",
+      "initial": "optional sidecar absent/present"
+    },
+    {
+      "action": "Store/attempt observation changes ->STALE_RESOLUTION, not implicit focus adoption or regeneration. Genuine permission/read availability failure ->UNAVAILABLE/STORAGE_UNAVAILABLE, not invented inode mismatch.",
+      "at_same_resolver_phase": "new active intent/core publication",
+      "initial": "attempt root/files absent"
+    }
+  ],
+  "actual_calls": {
+    "SQL": 0,
+    "core_proofs": 0,
+    "models": 0,
+    "native": 0,
+    "providers": 0,
+    "workers": 0
+  },
+  "attempt_location_rules": {
+    "closed_roles": "At most1 generation_intent,1 pre_generation_rng,6 partial entries. partial_name exact one of completions.json,tasks.json,tokens.safetensors,stats.safetensors,rng-boundaries.json,sampler-boundaries.json. Non-partial entries have partial_name=null. Basenames unique; no additional files except listed roles are adopted. Directory listing bounded and unexpected artifacts fail closed unless exact source-reviewed ignore rule.",
+    "missing_bytes": "Missing pre-generation RNG for an existing intent remains null/missing and follows accepted T1a LEAF_IDENTITY before decoding; never partial success. Partial without complete published core remains STOP according to accepted T1a; no permit to regenerate.",
+    "purpose": "Enrollment explicitly maps existing generation-intent/pre-RNG/partial files to T1a carriers; no native writer filesystem layout is invented by resolver.",
+    "remaining_precision": "Freeze exact basename mapping for each finite fixture in SG4 carrier literals. SG3 schema accepts only externally enumerated exact role map, not callbacks/globs/lazy content. Current design does not enroll an actual filesystem path."
+  },
+  "concrete_remaining_gaps": [
+    "SG3/SG4 independent controller raw carrier literals for4profiles and custody schema/typed missing-transition negative vectors (syntax-only where live IDs cannot yet be supplied).",
+    "Exact finite per-case setup/resolve/consume counts with fault hook taxonomy, and declared total across shared private fixture copies; no repeated physical cases or implicit budget retries.",
+    "External live runtime/custody enrollment and stageB real new3tool hash binding only after candidate source freeze; no fabricated runtime pins.",
+    "Source review/grant then separately bounded actual readonly proof/DB/format-worker integration. None currently authorized by this artifact."
+  ],
+  "created_utc": "2026-11-18T13:42:50.128232+00:00",
+  "input_pins": [
+    {
+      "path": "tools/t9_cpu_recovery/artifacts.py",
+      "sha256": "2fa39af2a1c5c3dd373b608877a9cf3a5877321832cc2ee7962a0c791960a159"
+    },
+    {
+      "path": "src/cmt_rl/reward_ledger.py",
+      "sha256": "8fec20ae0514f49a449af22737874cfdecb892fa945a27442b160b3685388b6a"
+    },
+    {
+      "path": "src/cmt_rl/judge_backend.py",
+      "sha256": "5fee509953778a5fb335093b1b6dcaa4abc913a234b55ed42ef6bc95cc5af03c"
+    },
+    {
+      "path": "src/cmt_rl/judge_cache.py",
+      "sha256": "dc927ba2279c980dc9f051b60515d1b98c3a8f2cf9852c0df40f5a8d0a643639"
+    },
+    {
+      "path": "src/cmt_rl/judge_transport.py",
+      "sha256": "6aa156401c2cf27f53736503d6dcd72c67c50e38088f8c31a079d27c8fbfad9f"
+    },
+    {
+      "path": "src/cmt_rl/judge_binding.py",
+      "sha256": "f67c6a207eeb8a7ce247ed34a9a4997cdc3973c842ba687b0670bcbb3ba6bdef"
+    },
+    {
+      "path": "src/cmt_rl/judge_request.py",
+      "sha256": "cc2fac3abfe591ea0e00b82d21982da831cc857b93bdba7fc838327b4f504d1f"
+    },
+    {
+      "path": "results/reviews/t9_cpu_t1b_g4_stage_a_reference_v1.json",
+      "sha256": "85deefb2ced9ae57ea88fba3a14274a5d4d2fc80d59162dffa79b4728906ae9f"
+    }
+  ],
+  "ownership_rules": [
+    "All Python carriers exact frozen dataclass type, owned immutable tuples and byte values; reconstruct/revalidate at API consumption including bypass-mutated frozen objects. Dictionary/wire projections alone cannot mint authority. Owned raw carriers remain as exact PM-reviewed correctionv2.",
+    "Each path expectation presence=absent =>identity=null, parent/ancestor identities present. Presence=present =>actual endpoint identity supplied externally and checked; NEVER invent inode/dev for a missing path. Regular input files require nlink1; directory link_count observed but not equal1.",
+    "Custody physical paths/PID/deadline are NOT inserted into semantic controller/runtime hashes or G4 header; private resolver binds full owned physical context separately. Public wire/hash of a custody record is audit only, not a reusable capability.",
+    "Live identities are external fixture enrollment values to be captured only under future approved setup/source gate. No all-zero/repeated-digit fake runtime hashes or synthetic inode numbers are supplied as genuine live references. Precode literals for controller remain independent of new3tool runtime hashes."
+  ],
+  "path_and_alias_protocol": [
+    "Reject lexical ancestor/descendant overlap in either direction between managed_root and EVERY protected root (store_root, attempt root if present or planned path, immutable checkpoint/rollout/attempt/reference/evidence prefixes). Shared filesystem ancestors such as workspace are not themselves protected roots; protected roots are exact finite declared artifact prefixes. Managed ledger/cache main basenames differ and lie directly beneath managed_root.",
+    "Traverse directory components with directory FDs, O_DIRECTORY|O_NOFOLLOW and lstat/fstat identity comparison, retaining owned root/parent handles. No resolve-first or is_dir-only symlink acceptance. Relative file opens anchored to checked parent FD with O_RDONLY|O_NOFOLLOW; regular input nlink1. No creation flags, private repair, quarantine, staging cleanup or publisher calls.",
+    "Compare existing main DB and sidecar device/inode against all immutable file stamps and against one another; reject hardlink nlink!=1 or any equal device/inode identity across ledger/cache/immutable/runtime artifacts. Directory endpoint/ancestor aliases and replaced parents fail closed. Path strings alone or copied bytes do not establish custody.",
+    "SQLite APIs accept filesystem paths, not already owned FDs. Recheck all managed parent/main/sidecar guards immediately before actual RewardLedger.open and after closing handles. This narrows accidental aliasing; it does NOT prevent same-account malicious TOCTOU swaps or mount namespace changes between checks. No sandbox guarantee or promise side effects could never escape managed paths under hostile same-user rewriting.",
+    "No SQLite connection to any immutable original/evidence prefix, even mode=ro. Allowed -wal/-shm/-journal auxiliary creation belongs ONLY in managed active namespace and is separately observed. Parent directory/main file identity remains pinned; sidecars have explicit managed-ephemeral presence, not immutable inode expectations. Every present sidecar must be regular/nlink1/nofollow and not alias protected files. Do not delete sidecars as review cleanup."
+  ],
+  "predecessors": [
+    {
+      "path": "results/reviews/t9_cpu_t1b_exact_packet_proposal_v1.json",
+      "sha256": "396484ac42482dbd576df934e741604d75f5afa3ca1b4611bcbc1906df5c0aaf"
+    },
+    {
+      "path": "results/reviews/t9_cpu_t1b_exact_packet_correction_v2.json",
+      "sha256": "cdaa3f0c09e6c7cf7a43199a0ff29189a691378c5b6ed5c379512f65fba9f575"
+    },
+    {
+      "path": "results/reviews/t9_cpu_t1b_g4_stage_a_serializer_science_closure_v1.json",
+      "sha256": "5ce8f3bd7ea0832d3c07b4d56d54e11058e772cfeaf8871c897a2240672899e0"
+    }
+  ],
+  "protocol": "t9cpu-t1b-SG3-custody-progress-v1",
+  "record_schemas": {
+    "AncestorIdentity": {
+      "absolute_path": "normalized absolute POSIX string<=4096UTF8, noNUL/dot/dotdot/empty components",
+      "identity": "FileIdentity(directory)"
+    },
+    "AttemptLeafLocation": {
+      "basename": "flatASCII1..160; reject whole . or .., slash/backslash/NUL",
+      "partial_name": "one accepted core leafname|null",
+      "role": "generation_intent|pre_generation_rng|partial"
+    },
+    "AttemptLocation": {
+      "leaves": "sorted unique immutable tuple<AttemptLeafLocation>[0,8]",
+      "root": "PathExpectation(directory or absent)"
+    },
+    "CustodyContext": {
+      "attempt": "AttemptLocation",
+      "controller_sha256": "exact admitted controller Hash",
+      "databases": "exact ordered tuple(ManagedDatabaseLocation(ledger),ManagedDatabaseLocation(cache))",
+      "managed_root": "PathExpectation(present directory)",
+      "protected_roots": "sorted unique tuple<PathExpectation(present directory)>[1,32]",
+      "protocol": "t9cpu-t1b-physical-custody2048-v1",
+      "runtime_executable": "PathExpectation(present regular physical target)",
+      "runtime_root": "PathExpectation(present directory)",
+      "runtime_sha256": "exact admitted runtime Hash",
+      "schema_version": 1,
+      "store_root": "PathExpectation(present directory)",
+      "store_writer_lock": "PathExpectation(present regular)"
+    },
+    "FileIdentity": {
+      "device": "exact int>=0",
+      "file_type": "regular|directory",
+      "inode": "exact int>0",
+      "link_count": "exact int>=1"
+    },
+    "ImmutableFileStamp": {
+      "identity": "FileIdentity(regular,nlink1)",
+      "raw_ref": "actual positive RawRef",
+      "relative_name": "exact whitelisted kind/objectid/manifest-or-leaf or named attempt file"
+    },
+    "ManagedDatabaseLocation": {
+      "allowed_sidecars": "exact tuple(mainbasename+-wal, mainbasename+-shm, mainbasename+-journal)",
+      "main": "PathExpectation",
+      "role": "ledger|cache",
+      "sidecar_policy": "exact literal sqlite_managed_ephemeral"
+    },
+    "PathExpectation": {
+      "absolute_path": "normalized absolute POSIX string<=4096UTF8",
+      "ancestor_chain": "root-to-parent exact immutable tuple<AncestorIdentity>[1,64]",
+      "identity": "FileIdentity|null",
+      "parent_identity": "FileIdentity(directory)",
+      "presence": "present|absent"
+    },
+    "StoreObservation": {
+      "attempt_stamps": "sorted unique tuple<ImmutableFileStamp>[0,8]",
+      "committed_logical_step": "exact int0..3",
+      "committed_tip_ref": "ObjectRef",
+      "custody_root_identities": "exact separately owned context identities",
+      "immutable_file_stamps": "sorted unique tuple<ImmutableFileStamp>[0,1024]",
+      "inventory_sha256": "accepted T1a inventory domain digest after actual snapshot validation",
+      "protocol": "t9cpu-t1b-store-observation2048-v1",
+      "schema_version": 1
+    }
+  },
+  "runtime_observation_limit": [
+    "Owned copies of source/wheel/executable/dependency metadata verify declared raw identities only. They are NOT evidence which runtime binary/modules actually execute. At future active runtime binding independently compare actual selected interpreter executable target, sys.prefix/implementation/version/module origins and installed exact58+17source bytes against external reviewed context, before/after proof phase.",
+    "Use fresh separately approved core-only environment; no Torch/Trainer/model imports and no accepted env mutation. Explicit standard venv interpreter symlink resolution is a separately enrolled runtime artifact, not permission to follow arbitrary store/managed symlinks. Never repurpose HOME.",
+    "Actual imported code provenance is a cooperating pinned environment claim, not cryptographic attestation against hostile same-account Python introspection, altered bytecode caches, dynamic monkeypatching, mount swaps or interpreter replacement. No caller callbacks/bare ticks/claimed receipt become authority. Positive integration cases must run unpatched; unavailable-only unit fault hooks cannot establish positive readiness."
+  ],
+  "schema_version": 1,
+  "scope": "Readonly filesystem snapshot/custody wrapper, accepted pure T1a and actual accepted G4 readonly proof integration/private byte selection only. No native executor/arithmetic/crash campaign, DB/worker/proof invocation, mkdir/install/source edits or live custody enrollment performed here.",
+  "status": "DESIGN_CHECKPOINT_NO_SOURCE_OR_EXECUTION_GRANT",
+  "writer_lock_and_snapshot": [
+    "Open existing store .writer.lock O_RDONLY|O_NOFOLLOW, nlink1, exact pinned existing content t9cpu-v2\\n and enrolled inode. Never O_CREAT and never replace/repair. Acquire flock LOCK_SH|LOCK_NB under same original absolute300s deadline; cooperative backoff bounded10ms, max30001 attempts across resolver lifetime. Busy deadline ->UNAVAILABLE/no proof.",
+    "Under shared lock verify STORE.json closed accepted S0 record, fixed kind directories/.staging identities, and bounded five-kind published directory inventory. .staging is never traversed/adopted/cleaned; existing directory identity required, content not publication authority.",
+    "Copy all published manifest raw bytes through owned FDs; verify raw/domain identity for ALL folders against exact objectID names before ANY manifest decoding. Decode closed accepted S0 manifests only afterward to enumerate exact leaves, copy/check all leaves against rawRefs, enforce64nodes/depth32/16MiB T1a logical envelope. Then create owned T1a inventory and derive unique committed tip/current focus; never newest mtime/last folder inference.",
+    "All8 checkpoint raw hashes precede any B2 leaf semantics; accepted T1a remains final pure static inspector over owned bytes. Include complete inventory and separate attempt carrier so earlier commits/conflicts/orphan post cannot disappear from focus-selected validation.",
+    "Release shared flock and all transient per-file handles BEFORE any core model import/SQLite/formatworker/proof operation. No SQL call, worker or provider under filesystem lock or SQLite write transaction.",
+    "After resolve-proof phase, take a second bounded shared snapshot before issuance. Any new published object/attempt mutation/tip change is STALE_RESOLUTION. Replacement/mutation of previously observed immutable object identities/content is INTEGRITY_ERROR/CUSTODY_MISMATCH. Do not silently adopt even byte-identical replacement under new inode.",
+    "At CONSUME burn handle first; same absolute deadline, fresh runtime/custody/static observation; ALL actual readonly G4 ancestral/current proofs again OUTSIDE lock; final shared snapshot/custody/deadline check before returning private owned bytes. If proof/context/tip/lock/unavailability changes, failure burns reservation and exposes no byte plan."
+  ]
+}

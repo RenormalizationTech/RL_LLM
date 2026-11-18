@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-18T08:47:00.111688+00:00",
+  "decision": "accept_tools_only_solver_operational_source",
+  "source_sha256": {
+    "tools/judge_fixture_solver/__init__.py": "4d013a03866bc5d4c7a30ad761032763702b4b38b7ee3f26cecd216b21e0c80b",
+    "tools/judge_fixture_solver/run_abstract.py": "6920dcbccc1ae019b3cf8b9759cd277833515b0315e13d4cb3a25312fadb5f63",
+    "tools/judge_fixture_solver/child_abstract.py": "d576c30ebf96ae75bb711717029c75e40f036acd268a698825268ebb1c5b3dc6",
+    "tests/test_fixture_solver_supervision.py": "240146a8d9d4d013bcb417e3159019e4ae7670b3e3f720df60f6930a19465fb7"
+  },
+  "evidence_sha256": {
+    "artifacts/judge-fixtures/s2c/operational-source-v3/handoff.json": "3b9e953de7efd52c0887ac93141b542aa131007504aed42c08b786e826ee9833",
+    "results/reviews/operational_runner_science_closure_v3.json": "7039efc16ae6edb1d2c57ab9206bb519bd13b38c1b86652821eefee2c9ae130b",
+    "results/reviews/judge_fixture_s2c_operational_runner_implementation_approval_v5.json": "c58c166f3e01a463be0656734b8b56758884d37481dff73295740501b5ed9c58"
+  },
+  "tests": 21,
+  "scope": "Exact3tools/1test source only; accepted66core immutable. No operationalcases or model/GPU yet. Sourceincludesmandatoryexternalparentexit/wall/status/fileinventoryqualification; standalonebodiesnotauthoritative.",
+  "operational_case_launch_authorized": false,
+  "remaining": "Separategrant pins3inputs/9proofs andindependentexternalaudit; actualOS-limitedfeasibility untested."
+}

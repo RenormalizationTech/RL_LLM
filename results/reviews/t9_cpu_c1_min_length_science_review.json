@@ -1,0 +1,61 @@
+{
+  "activity": {
+    "actual_calls_or_source_edits": false,
+    "budget_seed_prompt_option_changes": false,
+    "native_or_model_imports": false,
+    "production_rows": false,
+    "static_JSON_diff_hash_and_primary_source_reads_only": true,
+    "tokenizer_or_generation": false
+  },
+  "blockers": [],
+  "decision": "clear_prospective_C1_D2_inert_native_minimum_length_observer_amendment",
+  "mandatory_source_and_runtime_guards": [
+    "Keep nativeconstructor min_length0/min_new_tokens0 and all67options exact. Permit ONLY native preparedmin_length=actualfullpromptwidth+0 in addition to prior allowedmax_length/disable_compile/internaltoken tensors. Record constructor and preparedclone separately; no None substitution or suppression/removal of nativeprocessor.",
+    "Require exactlyone actual native MinLengthLogitsProcessor with min_length1618 and originalCPUint64EOStensor[1], with expectedinputwidth>=1618 on EVERY actualnativeinvocation in both rollouts. No otherprocessor/warper and unchangedMaxLength/Eosstoppingcriteria.",
+    "Observe nativeprocessor/list delegation once per existinginvocation; own pre-call scorebytes without mutating inputs, delegate once unchanged, then verify outputCPUfloat32 dtype/shape and exactflattened uint8 bytes. Do not use valueequality that mishandlesNaNs/signedzeros; this check doesnot waive other finite-loss/logp/probability requirements.",
+    "No secondprocessor evaluation/referenceforward, extra RNG draw, extra generate call, changedoption, retry or fallback to obtain matchingevidence. Scope/remove observationhooks in finally; keep actual nativeobjects/list unchanged.",
+    "Include reviewed generation/logits_process.py SHA64815066... in concrete source/execution pins and importedorigin checks, in addition to existing generation utils/config/runtime pins. Sourcefinding already binds it.",
+    "Unexpected effectivefields/list/width/score changes stop originalattempt with boundednegativeevidence. Existing sourceandseparate originalexecution gates remain; static branch proof is not nativecompatibility evidence."
+  ],
+  "pin_and_diff_checks": {
+    "all67_generation_constructor_fields_unchanged": true,
+    "fixed_training57_kwargs_seeds_public1618prompt_2048cap_tokenizer_G4_and180s16MiB_budget_unchanged": true,
+    "pinned_runtime_source_files": 18,
+    "predecessor_v3_unchanged": true,
+    "v4_input_pins": 32,
+    "worker_finding_primary_source_pins_match": true
+  },
+  "reviewed_design_sha256": "5c115ed8d7bd22e59199836afcc4c401a528138a688fe5a7751dc2dcc69a5ded",
+  "reviewed_sha256": {
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/transformers/generation/logits_process.py": "6481506629ff6f021157e893fc64c4e7b5b06a72072771809d679387cb54a4b1",
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/transformers/generation/utils.py": "55fd5c50aa785e226afa03e4507b8d27c0328714c0bd048bc60af9e8813a1173",
+    "artifacts/t9-cpu-recovery/c1-worker-implementation/source-finding-min-length.json": "ae71ffa412c97241143b726c6e9889e111763e25a40319c82743afad3fdb93ae",
+    "results/reviews/t9_cpu_c1_design_closure_science_review.json": "891e73f57221aaf26d2efb5fddee6f96adfb414caa3e56b2b08564ea399e0877",
+    "results/reviews/t9_cpu_c1_trainer_design_v3.json": "fa331faf6f8404c95b5925d61e176caf41b45255eb20abf93362ec4d7dc9d3a9",
+    "results/reviews/t9_cpu_c1_trainer_design_v4.json": "5c115ed8d7bd22e59199836afcc4c401a528138a688fe5a7751dc2dcc69a5ded"
+  },
+  "schema_version": 1,
+  "scientific_scope": "Observer guard correction only, declared before any nativeattempt. Full-vocabulary conditional sampling distribution is unchanged by this provably inertprocessor; no general assertion all nativeprocessors are harmless. No modelquality/GRPO/recovery/training acceptance.",
+  "source_proof": [
+    {
+      "fact": "min_new_tokens is notNone for literal0, so _prepare_generated_length sets min_length=input_ids_length+0=1618; max_length becomes1618+8=1626.",
+      "line": 1685,
+      "path": ".venv-t9-cpu-recovery/lib/python3.13/site-packages/transformers/generation/utils.py"
+    },
+    {
+      "fact": "min_length>0 and EOS tensor present add nativeMinLengthLogitsProcessor; separate MinNewTokens processor requires min_new_tokens>0 and therefore is absent.",
+      "line": 1170,
+      "path": ".venv-t9-cpu-recovery/lib/python3.13/site-packages/transformers/generation/utils.py"
+    },
+    {
+      "fact": "Native processor clones scores and changes EOS only if input_ids.shape[-1]<self.min_length. With actualwidth>=1618 and min_length1618, it returns only unchangedclone, no RNG draw.",
+      "line": 150,
+      "path": ".venv-t9-cpu-recovery/lib/python3.13/site-packages/transformers/generation/logits_process.py"
+    },
+    {
+      "fact": "Native sampling passes full currentinput_ids to logits_processor, then appends sampledtoken at2840. Startingwidth1618 never decreases; every up-to8sampling invocation remains>=1618.",
+      "line": 2805,
+      "path": ".venv-t9-cpu-recovery/lib/python3.13/site-packages/transformers/generation/utils.py"
+    }
+  ]
+}

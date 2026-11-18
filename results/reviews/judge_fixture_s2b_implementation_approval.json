@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "decision": "approve narrow S2b existing-manual-software catalog implementation and focused CPU tests",
+  "science_sha256": "35908568f221c15d5166c08f7bbb593aec758e1092a4b973a61d9dbcedc905e6",
+  "spec_sha256": "d1733c145eefb5ff64ca96c17b4f81afbe8dffc70cc8603251f596c7c3c388cd",
+  "binding_raw_sha256": "216e03b89a17b7279bc0d7f4e614c6fe746266de6a6500affd998f5263199ddf",
+  "golden_raw_sha256": "03552e24d6c4cf41dfe4f49234b60cf0361a2097e1a4162557bc642513b39cba",
+  "new_sources": [
+    "src/cmt_rl/fixture_catalog_spec.py",
+    "src/cmt_rl/fixture_catalog_contracts.py",
+    "src/cmt_rl/fixture_catalog_construct.py",
+    "src/cmt_rl/fixture_catalog.py"
+  ],
+  "new_tests": [
+    "tests/test_fixture_catalog_spec.py",
+    "tests/test_fixture_catalog_construct.py",
+    "tests/test_fixture_catalog.py"
+  ],
+  "conditions": [
+    "Freeze exactnewsource/testfile scope and allowedimports/API in separatePMapproval: software-onlycatalogschemas+constructor/validator, no roletruth/loader/certifier/newworker/dataset/solver/export/publiccase/request/model/runtime reward code. All60baseline modules/tests/envs stayimmutable.",
+    "Pin exact7entrybindinglist and3corpus/input/spec/golden/sourcehashes; reject calleraliases/changedcaseIDs/purposes/problem/proposedbytes. Catalog mustverifyunchanged freshprocess-localS1authority fromharness and maynotmint/relabel it. Hashes/serializedcertificates are not authority.",
+    "Make reference->runtime mapping explicit: reference selected maps toresolved_keys and keep maps tokeep_keys in descriptor/hashselection order; reference changed maps to changed_keys in literalfull_keys order of allactualvalue differences, including mirroredSWcells. Preserve that order in poolhash; do not accidentallyinterpret generic descriptor-order prose as a different ordering. Existinggoldenvectors already freeze this choice; no vector re-generation needed.",
+    "Compactfailed reference rows omit raw/map/annotation expectations; futureclosedruntime rows must still populate everyrequiredfield with state-coherent null/false/reason values. Never weakenclosedruntime schemas to match omitted expectationkeys.",
+    "Productruntime mustnotimport/read independentPMcandidateconstructor or audit_component_rubric as its own oracle. Use unchanged acceptedS1grade_private for actualsoftwaregrading, suppliedauthority, and separateindependentgoldens as tests only; independentauditor remains separatelyowned.",
+    "Actualparser/byteoffsetbinding/S1receipt/fulltrace/predicate-state validation remains required during source/installedacceptance. Add separatelybounded negativecandidate tests forgrammar/scalar/AST/bits/terms/rawstorage/unavailable/abort/false rejection/tier/copy cases; these7smallgoldens do not cover those boundaries.",
+    "Implement exactsemantic-versus-execution projection from reviewedv2; changingfreshcertificate evidence must preservesemanticpoolSHA. Do not use referenceJSON as runtime results, auto-refill failurepositions or perform crosscatalogselection/quotafeasibility in S2b."
+  ],
+  "APIs": "build_software_catalog(problem, supplied unchanged S1 VerifiedTruth, approvedSoftwareBinding,catalog_id,expected_spec_pin) -> complete immutable CatalogPool or explicit unavailable; validate_pool independently reconstructs all descriptors/attempts/semantics/tier, never selected entry",
+  "module_boundaries": {
+    "fixture_catalog_spec.py": "Embed exact reviewed normative canonical bytes and frozen7binding bytes/constants. Pure no runtime file I/O; closed accessors own immutable bytes/tuples/strict models, no publiclymutable global dict authority. Product must never import preparer/auditor code.",
+    "fixture_catalog_contracts.py": "Strict closed versioned descriptor/result/semanticprojection/execution/unavailable models; exact mapping/tuple/order/type/state guards on copied/deserialized nested records. New APIs only, no reexports of accepted modules.",
+    "fixture_catalog_construct.py": "Pure deterministic Fraction map/pool selection and nomination serialization from supplied approved problem/truth, exact169position spec and bounds; no private authority minting/new truth computation. No grade/oracle imports here.",
+    "fixture_catalog.py": "Requires unchanged S1process-local authority, exact allowlisted binding/problem/proposed/hash/spec/RubricSpec. Calls unchanged grade_private; full fixed inventory/rejections/tier and stable-semantic vs execution projections. No allocation/source rows/runtimejudge imports."
+  },
+  "array_order_freeze": "golden selected->resolved_keys; keep->keep_keys in descriptor/hash-selection order; changed->changed_keys in literal full_keys order including mirroredSWcells. Poolhash preserves these exactorders. All required runtime rowfields populated even when reference omits unavailable expectations.",
+  "noncontrol_tier_flags": "For exact/equivalent/critical/panel catalogs: active_tier_eligible==locally_eligible, tier summary none/all lists empty. Base_control chooses highest locally eligible tier partial then noncritical_zero then critical_fallback; retains all local flags and marks active eligibility only that tier.",
+  "authority_and_abort": "Supplied VerifiedTruth must be checked using unchanged S1 require_authority for exact problem/proposed/identity/purpose; no relabel/mint/reloaded proof authority. Wrong/foreign authority fails closed with integrity error or explicit unavailable; never complete/all-ineligible pool. Any actual S1unavailable/internal abort preserves processed records and marks all remaining reserved rows not_evaluated_due_to_abort. Freshcertification of same inputs preserves semanticpoolSHA; full receipt/certificate derivatives only separate executionevidence.",
+  "packaging": "Build new64module snapshot/wheel after source tests; fresh .venv-judge-fixture-s2b-core only once prior audits no longer need changing anything. Reuse exact core lock/hashpinnedwheels from existing fixture stack. Freeze all60accepted source/test/env/wheel snapshots.",
+  "limits": "No productiontruth/rolegrant/loader/certifier/newworker/newgroups/solver/export/publiccases/requests/runtime rewards/models/GPU/calibration/network publication. Existing7manualcases only plus metadata negativevectors granting no authority; no grammar bounds relaxation/auto refills/candidate selection.",
+  "evidence": "Preserve failures/source history, meaningful focused tests and narrow installed checks; avoid full historical suite reruns. Root and science audit before acceptance.",
+  "production_rows_authorized": false,
+  "GPU_authorized": false
+}

@@ -1,0 +1,1875 @@
+{
+  "schema_version": 1,
+  "scope": "Preimplementation100IDmetadata only; no problem/reference rows",
+  "spec_sha256": "b525f19342754ea77f558a6c5570a7b836870641159ff4bb8d7c7ad3fba7aa16",
+  "preparation_source_sha256": "21ae977e6bf75a131c00b4d844b858384e1f54b5a4ccc50de81d86646d654b02",
+  "expected_plan": {
+    "body": {
+      "schema_version": 1,
+      "protocol": "fixture-metadata-plan-v1",
+      "purpose": "role_fixture_metadata_plan_v1",
+      "visibility": "private_planning_metadata",
+      "assessment_state": "numerical_feasibility_unassessed",
+      "production_access_authorized": false,
+      "calibration_authorized": false,
+      "public_case_ids_state": "not_minted",
+      "review_pins": {
+        "inventory_file_sha256": "5c308714dc7b78016df325e1db287988d10ce0538e9225396c44ca9d3efd43c7",
+        "inventory_semantic_sha256": "90b1e8afe4e8acb8517fe46f2b3f10625c56d8af299aaf858f0ad494ade7912e",
+        "dataset_content_sha256": "bd58dc2e2a271e0c793062cd0f585700eeed3032a3b7f7b24ec6ebe4f89cd7ab",
+        "s1_acceptance_sha256": "69d058b16d492f727d0f6a0cfb98efa9800902b614540d90d823d8eafcb12cb0",
+        "s1_handoff_sha256": "a5e40985c7c684a4802a7e2a3d5675076b5adfdf78050b26bcb0cb205cf741d3",
+        "blueprint_sha256": "f39cfdd45fcae5c3b481edee6e88a94e9417e18c1b5d769e78a03f16bc770315",
+        "s2_design_sha256": "5ae0dbdc4604a6fa8f999656aaf666f4cd8b4d80928f96691a28c51b6f11b721",
+        "s2_pm_review_sha256": "28e6a12aff6149ceb8b8af99a5b4a97ac550d274522ab411c3313051c217cca6",
+        "s2_pm_requirements_sha256": "2512a73fe662014112d5fe652b692f9fbced5f3b06001ef9784a891f8bfb691b",
+        "s2a_spec_sha256": "b525f19342754ea77f558a6c5570a7b836870641159ff4bb8d7c7ad3fba7aa16"
+      },
+      "planner_sources": {
+        "version": "fixture-metadata-planner-source-v1",
+        "attestation": "caller_provided_provenance_not_authorization",
+        "fixture_plan_contracts_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "fixture_plan_sha256": "2222222222222222222222222222222222222222222222222222222222222222"
+      },
+      "inventory_assignments_sha256": "4aefe35af8ad0f23809c4546d225eb36e50f23307ba832655c9d9874e1804ee4",
+      "ordering_policy": "inventory-example-id-ascending-v1",
+      "repeat_policy": "sha256-role-family-group-v1",
+      "roles": {
+        "judge_rubric_tuning": {
+          "role": "judge_rubric_tuning",
+          "groups": [
+            {
+              "partition": "ml_development",
+              "development_role": "judge_rubric_tuning",
+              "example_id": "1265f3dab63a6bb7d849f7e4f95bf9ca17750fe7086778c7d744f8eb8b4ec82a",
+              "leakage_group_id": "039e23851dec309ee499d67cc33df3510e43185fcdf96b2725415274ca7ed97e",
+              "family": "p1",
+              "predicate": "p1_d3_interior",
+              "assignment_sha256": "9e85c608592de42195f73acb529da467c803423dcced371a48570bd0457889dc",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_p1_75"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_rubric_tuning",
+              "example_id": "19e2c055f8393630f73d1d062b770f58b42902c617f4596e61d32c73ceaf72ab",
+              "leakage_group_id": "616fb46f3c2a4e7e99c86dcc5d693532b5d4da83c78f16328f9a01069cc131c1",
+              "family": "sw",
+              "predicate": "sw_ordinary",
+              "assignment_sha256": "ea49899f71f4cccc019f450d1509cbf12ed1eb2461b659ac709cf8e5c15563a7",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_sw_25",
+                "panel_sw_50"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_rubric_tuning",
+              "example_id": "2812e21aecbb468c4ac20ae67c1c31dac43251ee7fa58c5c96cdf93c6b736bdf",
+              "leakage_group_id": "aa2cd43bc7c5a903f58a4d133c3d3b7cf4c5d41df764e1d7fa9aa13ca193510c",
+              "family": "p1",
+              "predicate": "p1_d3_interior",
+              "assignment_sha256": "2199bbc28299079f56f83683f3a29e4901e7b22e1385ea3449806c2e349b0cfc",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_p1_75"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_rubric_tuning",
+              "example_id": "3616dea949b62f0f61d53d83cc97ac144d7920ce60c28781787fe722f08ccbc6",
+              "leakage_group_id": "2217291453fa659f740429b483d2da8ed7087d8f70123d81118fcaa03a0a94a3",
+              "family": "normal_order",
+              "predicate": "normal_ordinary",
+              "assignment_sha256": "2076e43604c3c81b59b3365da28404624de993561b85a0f1da3f925b623d0f63",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control"
+              ],
+              "repeat_base": true
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_rubric_tuning",
+              "example_id": "3676412a0e109874027e37dfca015032572e7f4e88fa793bd93626c29258beed",
+              "leakage_group_id": "d0ac6d3f891518ae69813a889105fddbc0a845febac9fdaaa6d87e23459dad84",
+              "family": "p1",
+              "predicate": "p1_d2",
+              "assignment_sha256": "433db0aa67bb41bd532b0f363228935b88f2019709512f2e19c4b9c6492fc9c2",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_p1_75"
+              ],
+              "repeat_base": true
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_rubric_tuning",
+              "example_id": "38a762321e936ef68e7f3e43e8500b4dfdf53dd3dd2d545bbb6e9b1135291fca",
+              "leakage_group_id": "c9d517ed1f15a800ed73c90949c238227aa18b789849c3a58afe3b9b70fe04fe",
+              "family": "sw",
+              "predicate": "sw_ordinary",
+              "assignment_sha256": "b093e37b7ef56dd8bb5ca9f6b0dccf9c0314783dbf9c4e2770d04683bfb7f390",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_sw_25",
+                "panel_sw_50"
+              ],
+              "repeat_base": true
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_rubric_tuning",
+              "example_id": "3a7ac2a1042fe45617d5508458258997d9c1758c32e502931d2b14cbb1ba2fad",
+              "leakage_group_id": "3d2b4695317c6a13ff4e6f394d2165e0651953e8c5fbb7d5dd3eba2a8d9eb292",
+              "family": "normal_order",
+              "predicate": "normal_ordinary",
+              "assignment_sha256": "8bc15230f6c0efad2ed5ae5fbbc18c940afd68e4c6529294c6f18eed392a2bdf",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_rubric_tuning",
+              "example_id": "3b3327e3ab664fad5ba77db6dfd7566e4ab9a251201439910f71b4c384392c64",
+              "leakage_group_id": "ed4b9215596eec439b09358a9e780e0f0b0ea5f902f4726d89c036ea31f4dc95",
+              "family": "p1",
+              "predicate": "p1_d3_interior",
+              "assignment_sha256": "45c15d0caac32f31266efbe807fd5cac06feb96ddb15f034a0e721a9312c6466",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_p1_75"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_rubric_tuning",
+              "example_id": "3eca9b77e1f7ef6db9ff65fecfb158169dbe7d03805e7c06d3a23a51ee88ae02",
+              "leakage_group_id": "00d1d7aa172ff6b6564172ae305d0b1f549aa125b73abe3f60a67b2807a3c45a",
+              "family": "sw",
+              "predicate": "sw_ordinary",
+              "assignment_sha256": "9fb4c6f471088d405fb9f39e18e67d685b019f23398c8e8fe83a20e19af12875",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_sw_25",
+                "panel_sw_50"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_rubric_tuning",
+              "example_id": "4183373a2dc6b8bffdfd04dfa510e1337f0f87d1312471b96ecc864541e03076",
+              "leakage_group_id": "660b461c5b3e35c018da803551ed0f213277d0a69631ea8d3d4a3c574209f51d",
+              "family": "normal_order",
+              "predicate": "normal_ordinary",
+              "assignment_sha256": "21ec0ab846099df323185038af274b94a270508e003a125aafca83a899af551d",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_rubric_tuning",
+              "example_id": "42426321b972801f353b05eccbdd4e336536c914ff42eafc743e1e07b09c6f56",
+              "leakage_group_id": "606234184bf27c52c6b1a8b779d7086056d71222240c7a89e516bc0bd6bdc816",
+              "family": "p1",
+              "predicate": "p1_d2",
+              "assignment_sha256": "ad6737db49d2f3555229a83a025bdedf37ada61261e739fe97c24dbb4aea45eb",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_p1_75"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_rubric_tuning",
+              "example_id": "42aed6c4d3d76f88448ddd673e5fd3437f375731161c00fdc0611f955df42b1a",
+              "leakage_group_id": "0493ee417c45ad9ccc9c849d53348919df43759fe149986b689e139fb1bd6574",
+              "family": "sw",
+              "predicate": "sw_ordinary",
+              "assignment_sha256": "ab403b6f9dd227d97b0fc20e77985789a616a923eb03d093d183cc7730aa61f3",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_sw_25",
+                "panel_sw_50"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_rubric_tuning",
+              "example_id": "45f02243869776fea7d077c418de50d791211665e2400f0533192aec0c96d597",
+              "leakage_group_id": "d7722c5cfe90b553b339a0f6b6ebc9b845539d6f78c4b6e25b83928a640a7ed0",
+              "family": "p1",
+              "predicate": "p1_d3_interior",
+              "assignment_sha256": "f95f8c58793838199768da5494eee898591ba5793c33c964f961024969c94a41",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_p1_75"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_rubric_tuning",
+              "example_id": "4661e828011bbc9402c6fb674ea8d45cd02f3625fedfd05edaca372da03524cc",
+              "leakage_group_id": "3c40de6447de77e23969eda2024b3766b06a86f1e41985c9e42b24a83e161f26",
+              "family": "normal_order",
+              "predicate": "normal_ordinary",
+              "assignment_sha256": "b19e890c50e25d4fa70d19e7d8da8378e239fc658d16c55752bf7a46b8283de2",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_rubric_tuning",
+              "example_id": "48ca43bc33c9f3c6e5ba65d76f2cdd4fd25302f3034a1949f64965e56c987d96",
+              "leakage_group_id": "8155b8a8ef83f290694916cbe177c8607d8cff722563547319157960b174a0de",
+              "family": "sw",
+              "predicate": "sw_ordinary",
+              "assignment_sha256": "177538bba1c56c498597925ea2b9ddd8bb8d9394479d73140113dda480749413",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_sw_25",
+                "panel_sw_50"
+              ],
+              "repeat_base": true
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_rubric_tuning",
+              "example_id": "4993e391f69d523b676d95cd1eee150704035c5b294f921beb396e68d63f245f",
+              "leakage_group_id": "083554f380a8eb43b24bcf81ed73803669cb2e4f762532b2793f8e519c456df1",
+              "family": "sw",
+              "predicate": "sw_ordinary",
+              "assignment_sha256": "534363a1fc079f75451957213b830fa4d518c877c8caf44f266abe109d7ecace",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_sw_25",
+                "panel_sw_50"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_rubric_tuning",
+              "example_id": "5e79b526b62e2ce4ea92ce01aed63c11a81e618285e5339ad02ad06c23c38754",
+              "leakage_group_id": "0c837268a9c06812713ba1e50433569174cd45f1f9f2fe9bfad6aa61f0c14f3f",
+              "family": "sw",
+              "predicate": "sw_ordinary",
+              "assignment_sha256": "96778d435724f0d4b0c32010c6007e83f87e92fd9287963785f752931bacbb64",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_sw_25",
+                "panel_sw_50"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_rubric_tuning",
+              "example_id": "6993c03427f69b533872586774f1e78a4fc75e4e7a6a846d8a3ebb339e130a61",
+              "leakage_group_id": "4c1d1d72f7287f20a1d5bac95e3192ff29d58596662560583b095c6f0a5d4de3",
+              "family": "sw",
+              "predicate": "sw_ordinary",
+              "assignment_sha256": "967be8c57459f552eb3aafe2e59b060bb8b35822156cf25683e033c569465211",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_sw_25",
+                "panel_sw_50"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_rubric_tuning",
+              "example_id": "74c7852892f8e42bcae67791755704f4eae42d5338409bdb6a7beba175919546",
+              "leakage_group_id": "a592007a70dc4cdde7d9bde8132655744f1d057c026d62d44a10096998070646",
+              "family": "p1",
+              "predicate": "p1_d3_extreme",
+              "assignment_sha256": "8f6b29ab617cdeeea5ce29332212685b90834273dcc1a6eec5bb639d15f0b468",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_p1_75"
+              ],
+              "repeat_base": true
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_rubric_tuning",
+              "example_id": "767bff3c938bdca1d523572a98c926acdad9c275b99e84e26eb0ca6b384ed38f",
+              "leakage_group_id": "47adda15534d39e725f148e69ae6ddef1346c9900cc21ac1ab23c38ba6e3c6c3",
+              "family": "sw",
+              "predicate": "sw_ordinary",
+              "assignment_sha256": "a1668c04c39d916fccfb327a6e6164703827722e406cd842ef985c8d6472fa4f",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_sw_25",
+                "panel_sw_50"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_rubric_tuning",
+              "example_id": "7979cf599320acc4ec9418b7e0a8352fb90447ce6f7a74beb4f5827fc8809433",
+              "leakage_group_id": "7fe5717beab6d6474d3ebd27b8a86588dc5125d76fb122f6403c6f65e788d69d",
+              "family": "p1",
+              "predicate": "p1_d4_extreme",
+              "assignment_sha256": "1a3c59f635ccf3c226c8d99fee0b430bf3453f48a837f0c36bb427c553e1ee6f",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_p1_75"
+              ],
+              "repeat_base": true
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_rubric_tuning",
+              "example_id": "7a617b237d2d796499fa50cd09d16c54ed37003234685a574656068390274b4d",
+              "leakage_group_id": "41d0a0181d882978f6397c1f3394634e4aa26764823ddf6082e7cdf84cbb41a1",
+              "family": "p1",
+              "predicate": "p1_d4_extreme",
+              "assignment_sha256": "484078fd50804ad7e9b7bb12e0080bb7d3db829991b325896399351142733753",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_p1_75"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_rubric_tuning",
+              "example_id": "84c49f62ba56addf99723a8c14268f2829b01fa9d4b447e01ef7250b3b0680ed",
+              "leakage_group_id": "05e793211afbe32e7dd18a6ca4273ba376084d078178177dab5e34089456bb4b",
+              "family": "sw",
+              "predicate": "sw_ordinary",
+              "assignment_sha256": "fd0f676ea3a5ade4451a8e52c67d12ec576e488ef1d0fe36d40d4f8177752874",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_sw_25",
+                "panel_sw_50"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_rubric_tuning",
+              "example_id": "84e79eec71342f092951a91b64c6b749549ed077d94acb187ca367f779e64044",
+              "leakage_group_id": "7349b27a64455936205d7c13df4a3210a3a559872a53850b5ac8e263ba6691d3",
+              "family": "p1",
+              "predicate": "p1_d3_interior",
+              "assignment_sha256": "4f1f61efcbd24dfd8caea1bb93a76b997fbe667a04de6fb03a07fe66c43afe98",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_p1_75"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_rubric_tuning",
+              "example_id": "8a54ec0458474fd554af3e61a07b4d2efe0dbdff9c58d504ce517d6af425fe0e",
+              "leakage_group_id": "826c6b4666f8c2a7cd7966835fb9884121543f16cb2e0d72cbd907891f17e17a",
+              "family": "sw",
+              "predicate": "sw_ordinary",
+              "assignment_sha256": "bed1dc4f7763eb971a5813b449878cd25d0a32892b52203fbd4f5529be291679",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_sw_25",
+                "panel_sw_50"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_rubric_tuning",
+              "example_id": "8b0d60643c03636799bffe9857b5b590214cf8bbf2187e28a771aeba3d9a0046",
+              "leakage_group_id": "cad73a42cf63712cf32b0b7246ad09a3e1d201d638ec9e8a702f63738d466332",
+              "family": "sw",
+              "predicate": "sw_ordinary",
+              "assignment_sha256": "e657e7667cb983abc879b1b2be776fcb5e868feb04f8063354e23f426e6f6d69",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_sw_25",
+                "panel_sw_50"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_rubric_tuning",
+              "example_id": "8bc3926e15324defe233a758e3a2b1abf05852083ae32f5cb59cb94f697079b2",
+              "leakage_group_id": "deaf756027799d389b061a7664277b80a916742ad0eb78a71c617c327799bce8",
+              "family": "normal_order",
+              "predicate": "normal_ordinary",
+              "assignment_sha256": "d3047e134007c950af4c944416d75f0165e8197fb4ee00c819d97d0abdbf903a",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control"
+              ],
+              "repeat_base": true
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_rubric_tuning",
+              "example_id": "8ce1c85fdd21070114d6505f17ac14963afddaf4fa5201fd4a26e5570e29ca65",
+              "leakage_group_id": "a29cae1735e001791da332a5afde2e77195bf63e8c33e987602ae53efe3d6707",
+              "family": "normal_order",
+              "predicate": "normal_ordinary",
+              "assignment_sha256": "6d1c42135ea3c90b5c7320705f43c7f3b9c2e4296f612189fb93ea14aae0dbc1",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_rubric_tuning",
+              "example_id": "9576558ba78760d35fa4345056a7ad914395ddd99649831b042a5380f3cacdb1",
+              "leakage_group_id": "c963003803c942fd7f69d98c93c09d89d47c6589385d96851fde12bef16321ed",
+              "family": "sw",
+              "predicate": "sw_ordinary",
+              "assignment_sha256": "cb52f2d66ad5e3df567edbd410d8c896430622ea577a1c821f6eb719be74e70e",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_sw_25",
+                "panel_sw_50"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_rubric_tuning",
+              "example_id": "9d354538d9faae36a8dbaafbb68f7f5dacf2acffbae1d72fb6804ea389a20b9f",
+              "leakage_group_id": "7608d466121a54785f31db9658ee9ff3ef960ff69297b39fe71af13d7309ec53",
+              "family": "p1",
+              "predicate": "p1_d2",
+              "assignment_sha256": "28579653194556182913b9200e7ba1651d80ddf42ef5f6987fe94f2af56facc3",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_p1_75"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_rubric_tuning",
+              "example_id": "9ec220e8cc958c5b35c9fa993e31b30ea4247cb621e58405e25a61ad5a891fb9",
+              "leakage_group_id": "d7897056b3ce4d66635205f49847e7d71bdd46cf64b2f131af1355ba67394dcb",
+              "family": "normal_order",
+              "predicate": "normal_ordinary",
+              "assignment_sha256": "f635a8df74f1784b44f873ff7c9ff16c6d107f5cd48be0bbda4f5da3ac07645e",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_rubric_tuning",
+              "example_id": "a1cc9e017acb006735fceb45d36b5d7af7415ebb5f169e9d7980a4498ea3de1b",
+              "leakage_group_id": "f4c2b3402dc195bea0e7dd9cd01c020eecbc25026fa8ff41fcc9515aa40bb4eb",
+              "family": "normal_order",
+              "predicate": "normal_ordinary",
+              "assignment_sha256": "8363cabf0cdb02dbd4389666ca401e9b1bf9c03242c6db91152d9fc8e3b0a779",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_rubric_tuning",
+              "example_id": "a304cd77472ed813c1b1601217911f06b1fd0863e88b2acfa27b2ef4ed64b6fd",
+              "leakage_group_id": "c438458f9bd14f8f576a77c2fd39e31fe6f179c9a306a09746586142970ddb3d",
+              "family": "sw",
+              "predicate": "sw_ordinary",
+              "assignment_sha256": "2f58c15e13df8923122f77675759d85195930066d418cfa9cb1bf87668ded8d4",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_sw_25",
+                "panel_sw_50"
+              ],
+              "repeat_base": true
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_rubric_tuning",
+              "example_id": "ad3b0cd7cc373e60ff5814f870fed00a6b806222d78cc29fc441c173c9bf1144",
+              "leakage_group_id": "5601cf2fa7078601fbe16f8c09e4b39a6bb600f8f0208851be62eedd9d40d332",
+              "family": "p1",
+              "predicate": "p1_d2",
+              "assignment_sha256": "d76d831ec26fe7c7c23f128237489b0e6647bdf91d73b1c87f1acd30bc1dfeef",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_p1_75"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_rubric_tuning",
+              "example_id": "afacff0751855a3a2260f4abda3f7c099e43194f9cdcdaa39e930098e8e60c6e",
+              "leakage_group_id": "ada1bfda21e7b8c885b7e42d0fc65569ce2caa529d8d9049fefc338df0dc5bd3",
+              "family": "p1",
+              "predicate": "p1_d4_extreme",
+              "assignment_sha256": "6157201df3b2830e5194c084981fa6e4717a1b921cf06478ade2c604d8d7f92c",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_p1_75"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_rubric_tuning",
+              "example_id": "b4eb1c363a06e44956cba2ece8d4bc493eb431dd57f40f057de640392c5fc98a",
+              "leakage_group_id": "72ef04e313abc4973c1a3be06ae1bcafd2d76e87573d0e1b936454699dff1222",
+              "family": "p1",
+              "predicate": "p1_d2",
+              "assignment_sha256": "ee682069c48c04ee868c3859b32e2bf181eb26b126ccca029d830064ec4d878a",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_p1_75"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_rubric_tuning",
+              "example_id": "b682d1ad29d3c7e486d690df3d844ac066607c6f43e97fca753c476589f8509d",
+              "leakage_group_id": "63b8ae13a53df08a69a103e1de42a921bfd674b30ced539296b919765ae0d9ae",
+              "family": "sw",
+              "predicate": "sw_ordinary",
+              "assignment_sha256": "91443dddee896417b1ea1fce78bd6fe99731d03c4279ece0b030daa2e992189c",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_sw_25",
+                "panel_sw_50"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_rubric_tuning",
+              "example_id": "b7c01f9e3acf081c3cb3e13bfcfaefcda3fd43a702fe14380f1f88962a488568",
+              "leakage_group_id": "cc80f9ff1c844cc2732385e2f4ff14c934761af64dcc976b139fa2786e902eab",
+              "family": "p1",
+              "predicate": "p1_d3_interior",
+              "assignment_sha256": "109ba373941ea1eb15a03c83eff9998500336222a8815bcad4bcb5588a3b5b7e",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_p1_75"
+              ],
+              "repeat_base": true
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_rubric_tuning",
+              "example_id": "c071cb4081120000953f72ab119cb4dc62be451babf9a6d9060b698129adffd8",
+              "leakage_group_id": "17c3cb135f9f1b6de071c04bc4288fe5ed28b98ef7008efa8645a6059b936ada",
+              "family": "p1",
+              "predicate": "p1_d3_extreme",
+              "assignment_sha256": "27a16a109ec91a18f906a3ef6ffde99f2446bd22045bfdd6ee42f7cf0669abfa",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_p1_75"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_rubric_tuning",
+              "example_id": "cbe1754eb255d414c21402731e6582f4a552042d91ea5e430144df8e80b919bd",
+              "leakage_group_id": "9e2a787e49aa418e83cf02047026578038233d4a7f6e05e26961f5fc7b154718",
+              "family": "p1",
+              "predicate": "p1_d2",
+              "assignment_sha256": "72f4e73a3d066ea71331e23d12298df27f676f1c5c70efd4043e0888a3e12e98",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_p1_75"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_rubric_tuning",
+              "example_id": "ce9edb1da4fbce3a1df9d9ef2d63f4a0b4a86b869ccf45f3a64a7eca06765593",
+              "leakage_group_id": "9bb62dab37eb99891286916d417691b7ec51f96f77927cccfcc90cf63fd398b0",
+              "family": "sw",
+              "predicate": "sw_ordinary",
+              "assignment_sha256": "57908cc6fa2fa275aef67d42b225088235fa0cd7bcd44c2b5defea2ca4e821e2",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_sw_25",
+                "panel_sw_50"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_rubric_tuning",
+              "example_id": "d0a9f4639ac8099d5b50a4a535c2ff93bc6cd921858e9cf1bb241a6933d1aef8",
+              "leakage_group_id": "81828e6d92f767076c662dcf5e3ff837ed371fe6c429c212f1f5a5a440429479",
+              "family": "p1",
+              "predicate": "p1_d2",
+              "assignment_sha256": "140decbe56bac7c6b090fce2a91e8806c66b33c02802ee4805e9d6875e09bde3",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_p1_75"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_rubric_tuning",
+              "example_id": "d4086ec70598d23c5c89b529b48a33a01276dabc95674dffeca93b0d1eede9c1",
+              "leakage_group_id": "debf780533b77a58b66a973fe325ccc8e46fc3ad9e315770332ffea65783d873",
+              "family": "sw",
+              "predicate": "sw_ordinary",
+              "assignment_sha256": "153dbe358f99779ec44218d2bb6c18056ef6f7b8eb9dfaecaece5c13766044ca",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_sw_25",
+                "panel_sw_50"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_rubric_tuning",
+              "example_id": "dcf950daf0f0e9de23b955b7f1b38336ac3357f539e0828158895d96435f4837",
+              "leakage_group_id": "a74eba03f726adee9e5b8387488ed34a005724a0908fe25b405538d0e34a5a55",
+              "family": "p1",
+              "predicate": "p1_d3_extreme",
+              "assignment_sha256": "6e92ee665d693b0eb526b94a0bffb79441c0e205bb90305380e203a80e62921c",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_p1_75"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_rubric_tuning",
+              "example_id": "e70be2f5f49432c38a6d5f9d88795e67ae4754702105f758c2c34447099923e4",
+              "leakage_group_id": "eba940ac17095ca5fef66f721b5afba20c50fd6daa7622ce7bfacf156fe16b4d",
+              "family": "sw",
+              "predicate": "sw_ordinary",
+              "assignment_sha256": "22122b20d93e70c667bd366b96dcd9c0ac0896415fb644b64f2203174ab1837f",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_sw_25",
+                "panel_sw_50"
+              ],
+              "repeat_base": true
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_rubric_tuning",
+              "example_id": "f0540d663d1cccc2089d1435737901ce381f6605e2083e9cd7604f680dfbb43e",
+              "leakage_group_id": "17eaef1e126de170a00bc521b19ca021870f56ca173f0bca250ce3bd590dac55",
+              "family": "normal_order",
+              "predicate": "normal_ordinary",
+              "assignment_sha256": "0af8e478a153a29383924ad7e98dbc0556e8b34964e15aede8d5e5ae8af6ac3f",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_rubric_tuning",
+              "example_id": "f5cc2c4cf61d03e0de757ae3af6231e6943880a99f3cc26603d668b4291192cf",
+              "leakage_group_id": "1b1dab5b7e0481f8a0bb788f6b2180135bd7384264f9f67f9a822e1108e9517f",
+              "family": "p1",
+              "predicate": "p1_d4_extreme",
+              "assignment_sha256": "c0c884723fc10347f8c4e65ee692f968ee6ef1c11dd2acabf863f4dc3ba7e2cc",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_p1_75"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_rubric_tuning",
+              "example_id": "fbf79a9e7de960a6c57c58eef7494a2430465e5e75f40b9d12bfc93749739658",
+              "leakage_group_id": "18f3396d9de98d8d4b6df3ff6a1f9a437d0fd5871d487e291a76d9fe4bde37f2",
+              "family": "sw",
+              "predicate": "sw_ordinary",
+              "assignment_sha256": "0973701a69026c2b260b1c9eda5ac8b7c0b568cfa34566b7878ad6dbbdf81b6e",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_sw_25",
+                "panel_sw_50"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_rubric_tuning",
+              "example_id": "fc788035ca4b4e82732a5b2318584f216253e7054aa02a0acf16923b856a4347",
+              "leakage_group_id": "914d8959b577544491af3304925e3d7f86f346bfed0e253ea22edfe2d235e3de",
+              "family": "normal_order",
+              "predicate": "normal_ordinary",
+              "assignment_sha256": "08d16ada0e9e58a8a132611f8e1eaff3f7c2c635638a0acab922aacf4b599ac7",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_rubric_tuning",
+              "example_id": "fd295fb933d3aa07b8c936096e1f03c078801c4df5fe95ab04055963298bfcad",
+              "leakage_group_id": "b2790658fef0961686444e14b91bd39fecc591f679cf9b7ff2c6352e30304877",
+              "family": "sw",
+              "predicate": "sw_ordinary",
+              "assignment_sha256": "5ae3e553ec479c48bc5c67f44d2708b7996baa869e78d4606f6b6f4aa95e1bc2",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_sw_25",
+                "panel_sw_50"
+              ],
+              "repeat_base": false
+            }
+          ],
+          "assignments_sha256": "8f5e1cf8fa266969f6262039f7fc778bfa708125a1e56cce9d61a579af71f26c",
+          "requirements": {
+            "source_groups": 50,
+            "source_family_counts": {
+              "p1": 20,
+              "sw": 20,
+              "normal_order": 10
+            },
+            "base_slots_per_group": 4,
+            "base_cases": 200,
+            "panel_cases": 20,
+            "unique_cases": 220,
+            "panel_group_quotas": {
+              "p1_ticks3_groups": 10,
+              "sw_ticks1_groups": 5,
+              "sw_ticks2_groups": 5
+            },
+            "minimum_algebraic_equivalents": {
+              "p1": 5,
+              "sw": 5,
+              "normal_order": 5
+            },
+            "repeat_group_counts": {
+              "p1": 4,
+              "sw": 4,
+              "normal_order": 2
+            },
+            "repeat_cases": 40,
+            "scheduled_observations": 260,
+            "candidate_catalogs": 260,
+            "max_full_candidate_evaluations": 8320,
+            "max_candidates_per_catalog": 32,
+            "raw_nomination_storage_bytes": 8192,
+            "admitted_final_json_bytes": 4096
+          }
+        },
+        "judge_acceptance": {
+          "role": "judge_acceptance",
+          "groups": [
+            {
+              "partition": "ml_development",
+              "development_role": "judge_acceptance",
+              "example_id": "0262b946a6a43f3cc3db7de31a64a97610de757903cb6ee55c3733a6ea1d69a2",
+              "leakage_group_id": "d4e980a0806b1c1ece7b2a5db6128f2cbbd3384e9e38259b0b15e4917de9611e",
+              "family": "p1",
+              "predicate": "p1_d3_interior",
+              "assignment_sha256": "c57c9c78f73acf969ceff51559fc298d90e20e9c5e9ea62c35d4411018d02c01",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_p1_75"
+              ],
+              "repeat_base": true
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_acceptance",
+              "example_id": "0eba2246b5b4b29678e005ae43cecbbaaf0cd9aa9e68b7d9a1aee3fdd5f207a1",
+              "leakage_group_id": "498223e36f67f542427ce66e2227092cbc9ef0cf719e34f504bf072e0616f7e9",
+              "family": "sw",
+              "predicate": "sw_ordinary",
+              "assignment_sha256": "4c76c2eec7becd7aefbaa8fdb2176f491dd597796d86ba1eb67f4aea3436c9d5",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_sw_25",
+                "panel_sw_50"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_acceptance",
+              "example_id": "0fa42871297478f40b15825f9d48f3dd42995865159bd4a8fc9d9a2a1a663071",
+              "leakage_group_id": "63267e2c8967cdcf539c5c46bab16998b915036590230b6e6a351c6a562500b0",
+              "family": "sw",
+              "predicate": "sw_ordinary",
+              "assignment_sha256": "99296e4d22b0ecd50059c369dd91b727482cb73e84c62878d4b501d72a483ceb",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_sw_25",
+                "panel_sw_50"
+              ],
+              "repeat_base": true
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_acceptance",
+              "example_id": "1cfed11638834b3085eb7a01d69747c7889a39d3533c0767be7b006e96dd4412",
+              "leakage_group_id": "c6475f723554f231032438f649f361dae994bb3056c8d2da3afd69f166c6a839",
+              "family": "p1",
+              "predicate": "p1_d3_extreme",
+              "assignment_sha256": "fbac8abac879ab8fea8395f682ec91f7984e5b93381a0c10c4cdbd98a8fa4b2b",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_p1_75"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_acceptance",
+              "example_id": "1d032aec129dae0cc22b0f3cd98363e7a18f45391f2826da43e076696f52adc4",
+              "leakage_group_id": "30ff75e269e722c723b350b01a6aed522082a8f00f27644b75f1eb549cc1507b",
+              "family": "sw",
+              "predicate": "sw_ordinary",
+              "assignment_sha256": "f3b830faff495301e2fa8d3ff048639063edef851d4dee519e89c62b17ce90f0",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_sw_25",
+                "panel_sw_50"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_acceptance",
+              "example_id": "1d941b8b7fdd85d79010a03e40d67d00a6ef96406ea8c29c8c8e399f4b3503cf",
+              "leakage_group_id": "46805f6a1a0c46118319de8afbde18bd798c686a6d7ebb985c6ae83ee018e44a",
+              "family": "sw",
+              "predicate": "sw_ordinary",
+              "assignment_sha256": "92c7ea936ffd992d308f8ad2c06894376f3ef428bd0ee3f69977b51820353075",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_sw_25",
+                "panel_sw_50"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_acceptance",
+              "example_id": "1edbdfd4ccffa80b15bd9e43dc4c723e130fac8970e9c1985a9c59f59b20e4d1",
+              "leakage_group_id": "3024887989c62345b84e1d910948bffbbeff47e384f344963d1aca9f8a895112",
+              "family": "sw",
+              "predicate": "sw_ordinary",
+              "assignment_sha256": "8cf753eef38a0e706e86ace7f6b69b5e7eca1456779ff1c9d6099af6dee22185",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_sw_25",
+                "panel_sw_50"
+              ],
+              "repeat_base": true
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_acceptance",
+              "example_id": "249085f7ea8cfc84e1a91b249ee7c98a26f219161fe4e008486f1a86e012aff2",
+              "leakage_group_id": "9cb6b6b3d61dc55b84ee8bee7874b2c472c738da7dbc0aaaa65176de25ac8cc5",
+              "family": "normal_order",
+              "predicate": "normal_ordinary",
+              "assignment_sha256": "d4f374da52fb8bfbb26a2ec560531506d2266e0c54ceb050e2b5c493ed4b26e3",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_acceptance",
+              "example_id": "2d2830bd17e5555f62db2e4bb1c68d690508193ea1e25cf1054d4d96b51c0597",
+              "leakage_group_id": "27e55565b897fd359f7ad043b0ac4400421101156077e04c29941c98a2249663",
+              "family": "sw",
+              "predicate": "sw_ordinary",
+              "assignment_sha256": "f139f45cb38ae81026641453c2edb4be08d3a467325d4e5d176d5a8af0ed50e4",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_sw_25",
+                "panel_sw_50"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_acceptance",
+              "example_id": "3a9b006e804467d50f874a3d27f1db567c0d33ec299c0f0f44e97bcb49c7fefe",
+              "leakage_group_id": "16779ffe6b6fe45935bd399af46606670c93e35554457d59d1169735cb952100",
+              "family": "p1",
+              "predicate": "p1_d4_extreme",
+              "assignment_sha256": "c3238dd4be92ca2a810748eb7638f732467006b93d20e069086d170dfd37dd17",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_p1_75"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_acceptance",
+              "example_id": "410559b4bdf061c18b7005d94d37d4a07a6037247c0b2f6e4160ea34939acce7",
+              "leakage_group_id": "bd2bba085b6fc96958910d9dbb74ff5fb0283f7b578e3df7b498e6142a464b6b",
+              "family": "sw",
+              "predicate": "sw_ordinary",
+              "assignment_sha256": "6d36f4888142f84bb2d698907a12d34f2978ee7131544ddadc406ddcd8a59755",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_sw_25",
+                "panel_sw_50"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_acceptance",
+              "example_id": "4de9499e4379320f6eb2a6c6ba05c1762fc11bf7ef27811b49848eeb81e9e76e",
+              "leakage_group_id": "d590e9ecd5636485fb2829560574a246b5d4e825f06c278d621b83a203473e28",
+              "family": "sw",
+              "predicate": "sw_ordinary",
+              "assignment_sha256": "ea0572774e99363eba25d0e3bdf06fd07ad943160e1e77dfc7a4b24f1106dccb",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_sw_25",
+                "panel_sw_50"
+              ],
+              "repeat_base": true
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_acceptance",
+              "example_id": "512d94443457e955dc8193660b024bca2abd5cb1330168e3377ac3e4f7236245",
+              "leakage_group_id": "da809a1121f2e89c746fdf6d413f9d34c289c3655b0665ffaa622429195495c5",
+              "family": "sw",
+              "predicate": "sw_ordinary",
+              "assignment_sha256": "1fb917f843e8aca82156ebff08d5e4effd677a5a6554fb2bdaefdb38d41becbf",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_sw_25",
+                "panel_sw_50"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_acceptance",
+              "example_id": "53132c49d63ab1d3d3f22d56d2714534cd51619a2bbb7ba53224c198603662cb",
+              "leakage_group_id": "b3ddb05e834bf8a4b891bde210ed1bafb14122971f5b5beb0fcb8358ba53d53a",
+              "family": "sw",
+              "predicate": "sw_ordinary",
+              "assignment_sha256": "7dd7afcf9f4519d24992f37991bd8f5e1c29168fc95473506a1567d51f298fd1",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_sw_25",
+                "panel_sw_50"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_acceptance",
+              "example_id": "54d0bc64f5f47816e3f732d77c81e50f0677d0d0eafb13f004262752396cdcc9",
+              "leakage_group_id": "2944dd7be761f83f22a0ae7ae65ac9cfc37b1d0c9e4db388dc8aafeb8844c59a",
+              "family": "sw",
+              "predicate": "sw_ordinary",
+              "assignment_sha256": "7480fa846c2006677b52e1e4a5b4e1f7cbd3c34a440d08ceba986dca1ef617d9",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_sw_25",
+                "panel_sw_50"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_acceptance",
+              "example_id": "54d38ac49eec123554fe56133aecd2e51f4d5ee608453781a6e66e0de05944d1",
+              "leakage_group_id": "90016f52f6c31b560f46448cddc55e165847e672fa2de4c7b9f9120ca676eb77",
+              "family": "sw",
+              "predicate": "sw_ordinary",
+              "assignment_sha256": "9dceb3edab218aa97cd169b08286189065c81aa44ddc65771d868272536844ca",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_sw_25",
+                "panel_sw_50"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_acceptance",
+              "example_id": "66321ec7833ec6ae5841989fc1e0bc4049ff5bf0096ecc58674f1625455af78a",
+              "leakage_group_id": "477eb1880b387cd06930d17b6eb24dd4bb1c74dfc3c4a89af13deba541e79a32",
+              "family": "sw",
+              "predicate": "sw_ordinary",
+              "assignment_sha256": "6bb7807c1979521f2130b7262d6ed2a2603bdf58e8a6b22ae93bbe3fa43b21d8",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_sw_25",
+                "panel_sw_50"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_acceptance",
+              "example_id": "67fd68aed7f141e6311c97addd36313649c09cdc76184b9b46a71b580ab53bad",
+              "leakage_group_id": "5de1971ca53ab19b3dd1dcff95b9e596a02dcdcb0f63b750001232913f7292b5",
+              "family": "p1",
+              "predicate": "p1_d4_extreme",
+              "assignment_sha256": "6824dc9e6c3ffc989f58024e8b81cd6e87550f6a3b50545a9b488e76b0b9c127",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_p1_75"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_acceptance",
+              "example_id": "6cf477570a47597664b0d4732cd0da414cf88fa8de97ff8236452f0259a7e421",
+              "leakage_group_id": "574cdf6588689acf3c0b8651d1069e403daca49304f51892e1dc19a13be03800",
+              "family": "sw",
+              "predicate": "sw_ordinary",
+              "assignment_sha256": "172337c5770a6f1c3c31d0cb42ccdca6aebfc34f85ac8aa1bf3752047238d8f6",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_sw_25",
+                "panel_sw_50"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_acceptance",
+              "example_id": "72c0d7895824fcc255256fe186a040dbc7e2ff285b20d113e329d211aca815ee",
+              "leakage_group_id": "6ff5d2ccc2e0fe095be0a34f0bef4ec0c36987bd1a73c500b2d0d7a807283e84",
+              "family": "p1",
+              "predicate": "p1_d3_interior",
+              "assignment_sha256": "6fc92e2875698fdb6ce10ed18010fb178f7ff2ec1264091510b476caf75830da",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_p1_75"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_acceptance",
+              "example_id": "769393da1f7360e547d14d01ff19958589b52d906288186c5f54d47c3b98fdda",
+              "leakage_group_id": "e98ee9b70c3ba6744da1bbfdaf70ae49fc49f7eb29b8d1fca1e5110a00a13fd9",
+              "family": "p1",
+              "predicate": "p1_d4_extreme",
+              "assignment_sha256": "4b16fc458402ba6486cac196a8a33fdcd977fb3b7602b67358d1d854fff65a1f",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_p1_75"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_acceptance",
+              "example_id": "794980425ba1d1a5e8fdb77667e96ec5d79e3de8640295f45094ef00470db246",
+              "leakage_group_id": "18051262338c3a2bbd9ed93dc6dfd1d2f4186b00da2ddc169b5916400c6c7830",
+              "family": "p1",
+              "predicate": "p1_d3_extreme",
+              "assignment_sha256": "0e67f9c6cc8fec441ccf3f79c04da2147f0284b4784916dad25f5e624f2731a9",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_p1_75"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_acceptance",
+              "example_id": "825d97c5600ff9beb24b2aa090da994e62361b73bb5ba75b9ba170f6705c3543",
+              "leakage_group_id": "6023fda4bfc52299ea8f8ea08b5004d9016c806dffe5100517dd390da0965dde",
+              "family": "p1",
+              "predicate": "p1_d3_interior",
+              "assignment_sha256": "544585f1dffec2ed23e38c6b3dd671dd9b247d232381af177d88893d954423cb",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_p1_75"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_acceptance",
+              "example_id": "90b288f5f84c39a04b4a8fe2dd303bb922eb309255b4b16c7bec82264296db2a",
+              "leakage_group_id": "52e71665f16691fac59a0530e6ed15bb3c5f86a11f82441c06afc5cbc57fe0ab",
+              "family": "p1",
+              "predicate": "p1_d2",
+              "assignment_sha256": "412a7d082d2e49de0a1523784736e46724567585b51c4571625f4feb01b8dfd2",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_p1_75"
+              ],
+              "repeat_base": true
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_acceptance",
+              "example_id": "927371a4e5f8a50db6ad928306f0671a7358c58619476b6fe3760c39f5a78ab7",
+              "leakage_group_id": "2859b98fd4be616b88bef7751edab3299a3af44ae68375d0267f40864d3f4149",
+              "family": "normal_order",
+              "predicate": "normal_ordinary",
+              "assignment_sha256": "9df6844a7de3fe09fc95e48dc6d91d43d14f0d72e3f0518b45f9f755e2a35b5e",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_acceptance",
+              "example_id": "95c4f5d5a2be7af5db294afb74ba2859be60fa77bfab313bc6f7f6f536ac78e4",
+              "leakage_group_id": "bb5c754d6d54a63f5c4d33ce12c515013b9931816e534258e95789fd1942afbf",
+              "family": "normal_order",
+              "predicate": "normal_ordinary",
+              "assignment_sha256": "736fdd7cd2c93458e22244e028e01f2dec83e87e1451f40d5f59f0e272c244a6",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_acceptance",
+              "example_id": "9700a2168691d4a71986902d6cc3fd7636730cd39e5e9998628a46910393b4c2",
+              "leakage_group_id": "b2a9d8788c913f37b40e198b6e7a59a3ae435d0aeb4fd1b0f5be01b8d55f04e4",
+              "family": "sw",
+              "predicate": "sw_ordinary",
+              "assignment_sha256": "ceb5183eab3014d4b2d42c22adb5590e5127fd9a9ebd15bac20f0bd8bbb920a5",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_sw_25",
+                "panel_sw_50"
+              ],
+              "repeat_base": true
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_acceptance",
+              "example_id": "a22873d29cee4ce10f6a75405ffb9d364539146462838a8b0feba2b8dbf05600",
+              "leakage_group_id": "ff4b7ae8c3d453486c28e34ca15f1ba73637760c0e8e8429542835f4904feb4d",
+              "family": "normal_order",
+              "predicate": "normal_ordinary",
+              "assignment_sha256": "25caf789a3cc93bd22190ab490b080cf8e877d19679154c9507875b54e6a3032",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control"
+              ],
+              "repeat_base": true
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_acceptance",
+              "example_id": "a574694bbde4c2e2551844f58d601b9d7fde1fa90056a613c4e43064b85d85ab",
+              "leakage_group_id": "dd612ec5269f18291486a8d9f27e0c9824f0a6b3c770956bce22f63c55c9ac3d",
+              "family": "p1",
+              "predicate": "p1_d2",
+              "assignment_sha256": "cb3ac24e90a555d17b8452318b1c8d14370c1058f11d18c6c037522e255397e8",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_p1_75"
+              ],
+              "repeat_base": true
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_acceptance",
+              "example_id": "afdf5f0dab9d708018e770979f531334c853154022dab3c2f9786afcc60b2d35",
+              "leakage_group_id": "77437868318e2d8b2072691a267c5acee41eac9356448a0f7d403bf78c6c5a07",
+              "family": "p1",
+              "predicate": "p1_d3_interior",
+              "assignment_sha256": "137d0c706eabeafb2bc013c12a0d73397ae4df2514435f20f5cb81bdd7baa88a",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_p1_75"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_acceptance",
+              "example_id": "b5b7a195a1fad16478eb604f7e2899fc130d2695772d33d50460a826c6a1d220",
+              "leakage_group_id": "33ebd4e2360c07481b43c2a0d0481ebae20fcd193459567e1888a6c9bdbd7e8a",
+              "family": "normal_order",
+              "predicate": "normal_ordinary",
+              "assignment_sha256": "5d5e9d0a94b15b9feaf1361b60596cdf95a0526c290afda0acf57ce74a727030",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_acceptance",
+              "example_id": "b66a1ca7e38d9236681ef2c8ce021da43e94fb36529e84c62d059504b6d50d4c",
+              "leakage_group_id": "4c907b1890e755aa86a8f181699708e44d76cafcd45be78ea9768802f87e345c",
+              "family": "p1",
+              "predicate": "p1_d4_extreme",
+              "assignment_sha256": "3ac13557a3c6985256aed8df81bbba4a220f68868d39d26115c8cd3af943ed46",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_p1_75"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_acceptance",
+              "example_id": "b7710558d906f5c3b5b3a2620447e75fb6b51729a0a46d953752b4e191e35eb5",
+              "leakage_group_id": "4672d900ba54bac2c2d3d48690442f5cf36de1d90c2095590806882fab3c910d",
+              "family": "sw",
+              "predicate": "sw_ordinary",
+              "assignment_sha256": "28946ad5a46c78172e31c26c8456b35bdd65f405d55f52ec2ac24430415f5ec5",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_sw_25",
+                "panel_sw_50"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_acceptance",
+              "example_id": "c436f6a20a8d9af8cc04e282081ec1e0ed2ee55d4471b5a6ec5e5cfc4c746512",
+              "leakage_group_id": "34e15551b52514603451d91cf4bf7923211d9ff72aed62a7bacc816d2777243a",
+              "family": "p1",
+              "predicate": "p1_d2",
+              "assignment_sha256": "8b287e16ddd0e89324fafcdfff0f22eec8a23f16375cd6f6fc639d39c2450a4f",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_p1_75"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_acceptance",
+              "example_id": "c5669a74b837e6aa00a9ff7d3d979219cdba0a1d1c1ff6e18185f118fa7c323e",
+              "leakage_group_id": "871223f019a4c63565e6d5aca008e9ef9c24ede4235e3a6cf95daaba3a33d193",
+              "family": "normal_order",
+              "predicate": "normal_ordinary",
+              "assignment_sha256": "9ae76bf758043345c71f3ba33d2fb36c4c5404fbc7a371edc38d327b1d4c2bcd",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_acceptance",
+              "example_id": "c71e65a3b0b9331ce187c0847ca2da55ff770ce8e1ca35f748c6e31483c3ac01",
+              "leakage_group_id": "34c62470e233627d94c328f3c89536d428fff3c1d9003caeb7aed9f56472649a",
+              "family": "p1",
+              "predicate": "p1_d2",
+              "assignment_sha256": "a691cb10c3c8919206622af9088dbe2231a7d05bb1a65008d5b1481846834120",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_p1_75"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_acceptance",
+              "example_id": "c7b5709744c525d30cf1d6281fc1b132cb8d7a3c5558fdca7a212a07401023fc",
+              "leakage_group_id": "e42a0dcc7b14530be2b4a24ada2d29541ef7307d07868f713572caba93a5877f",
+              "family": "p1",
+              "predicate": "p1_d2",
+              "assignment_sha256": "a5bba117eae8815b0ec090156f3483a6c84cb6fd7c5d47cb70ed5a4cfc278624",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_p1_75"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_acceptance",
+              "example_id": "c98e3e17ceb9779d469c628a2796080ea0afc07cdd17cdbb3d552781706fe48a",
+              "leakage_group_id": "fba64a216821dee19694c8b0993821640f864bfb553caf5659fb89c499ec5034",
+              "family": "p1",
+              "predicate": "p1_d4_extreme",
+              "assignment_sha256": "d38ebada4cea9d829a434730b78352fb86612b53db8cda913277d6dc7a033125",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_p1_75"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_acceptance",
+              "example_id": "cf2533ea32955196397a630c98532e797371669067fa4dace89b7b1f2d0f7bc6",
+              "leakage_group_id": "f794e9ee14418ba954b91dcf3d0b703226ce095fa447f78cbff38409a0fb7556",
+              "family": "p1",
+              "predicate": "p1_d3_interior",
+              "assignment_sha256": "cf79010ce716a7ffde3af331f9859b27d22f72668e5bb07e52f6494672eb1851",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_p1_75"
+              ],
+              "repeat_base": true
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_acceptance",
+              "example_id": "cf8929815553109224a11e8cc99352817d4f4152af6ad07e3c0cb20d2b80189a",
+              "leakage_group_id": "fab892a6e2e3c0ff46c3d61081d9f6d82993c3a80b2a88b3e571be9c958780c2",
+              "family": "sw",
+              "predicate": "sw_ordinary",
+              "assignment_sha256": "4aad3ea4f34c32e4272b5c2d15d81fafa63ca4942efb34b71786f114defac088",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_sw_25",
+                "panel_sw_50"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_acceptance",
+              "example_id": "d55d2f24c6d483b431cb64954133526b54e8cabbb54bdac6702db40516cad756",
+              "leakage_group_id": "dc3e7a546b812c9684e3385d84ccdcd49665a9ec5a43b08e81e03f34584ab31b",
+              "family": "p1",
+              "predicate": "p1_d4_extreme",
+              "assignment_sha256": "7984643ea716018f49366c3c4698c2cb393665f7cdc866a14d369c8296862335",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_p1_75"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_acceptance",
+              "example_id": "d5b77e2b02f927d527260a25e16d589ad5a899d6d2d259d6bd2f9ac91b4d7452",
+              "leakage_group_id": "21f292c863ba9ef0bcb31e180bd48bb7d11f50f60ead72ba56526215319ee9df",
+              "family": "sw",
+              "predicate": "sw_ordinary",
+              "assignment_sha256": "9d1c7ab1a7db1023fabbecee4c787b9bd8636258c91d761154985817f3060b7d",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_sw_25",
+                "panel_sw_50"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_acceptance",
+              "example_id": "dbb31f73b6ba9d60a0a1f1647e2b9e503732eee2925e8e1593663935c1805a72",
+              "leakage_group_id": "1a56e8172f81db214a5ead9c46a54386789bac288bad90989d3a125e95d56573",
+              "family": "normal_order",
+              "predicate": "normal_ordinary",
+              "assignment_sha256": "d252aae948fc735cc0bd5fe40faba1c3ac211448f054f565124fa90c4c68171d",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_acceptance",
+              "example_id": "de06c17fa5b206cc0dc2417ef9fd85d0de833342b124c9fd1a054b7b744b2daf",
+              "leakage_group_id": "0f4dcdee135e2d1d255a597caf51fa9dbaba121742bdf31b881f106727a6bd80",
+              "family": "sw",
+              "predicate": "sw_ordinary",
+              "assignment_sha256": "b088eec9333482d7cde786c6a66497b0c465d0c5afe11a396ebb00055173090b",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_sw_25",
+                "panel_sw_50"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_acceptance",
+              "example_id": "e85de13fd5e632ff5708d5a2e6cd6927c0d1abdf6ae0500a179d18b97908ebd8",
+              "leakage_group_id": "d910ae600d454b83a651bbcb5a3d304f4d736816f85a2f81e2d5eb331c270f7f",
+              "family": "sw",
+              "predicate": "sw_ordinary",
+              "assignment_sha256": "676e7490b280f4378e307f57b78e5247189756147bbd4a79302e8ce95854d695",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_sw_25",
+                "panel_sw_50"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_acceptance",
+              "example_id": "ec6993568bce855c32f2ac7be494543edf3364e15a40b9d11ce61ef05b5f519e",
+              "leakage_group_id": "159db3be6da4fe074e003b1e17c2ac6a451027ea79bb6ba4b71c891167771e2b",
+              "family": "normal_order",
+              "predicate": "normal_ordinary",
+              "assignment_sha256": "1c1d128f0c6418caace6198387712ec7f851f33d3ecc3c83f109cc46bee5f561",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_acceptance",
+              "example_id": "f3cfc8b448fb4fc0f6e0b49a3ff75b921ab8a96eee25e87996edb08a4d3006e0",
+              "leakage_group_id": "b6d43062c7c92167a5e1542d83f6a945ed7c1dc036774cb1c62b48162abc9816",
+              "family": "p1",
+              "predicate": "p1_d2",
+              "assignment_sha256": "148776abd02a889d819de09b3f3703b2b599a253584a527005091a255c3c6a9f",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_p1_75"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_acceptance",
+              "example_id": "f532ebd7112a5aa63eb1d76bfeae62ab8f4db2fdd0e0df682372ee65fecefafb",
+              "leakage_group_id": "f7f124838b4b2bb8e63fd46edd4463b7a1cac9765fdbf1e43476801f87f39ef0",
+              "family": "normal_order",
+              "predicate": "normal_ordinary",
+              "assignment_sha256": "d1b8fa73377654757c3e4a10a4f537de01690a0cfb2d1761b30a8fb557761913",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control"
+              ],
+              "repeat_base": false
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_acceptance",
+              "example_id": "f856198d4e7a37212d8a99db8f7b295e69d4faddd0d62db6714f19529958b521",
+              "leakage_group_id": "c0521e9c2f248bbf04cac7a68c1f13bd48b999d2ecb4a72d3285da7b56b9ee46",
+              "family": "normal_order",
+              "predicate": "normal_ordinary",
+              "assignment_sha256": "de251cf340f0cdb81677556ea71d7410cce9057efc7b4a3192cc399c51da5c32",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control"
+              ],
+              "repeat_base": true
+            },
+            {
+              "partition": "ml_development",
+              "development_role": "judge_acceptance",
+              "example_id": "fa4509f39f2294b0843b9acff6aabcea6715b8b63337ec310865cfd3e64a58f0",
+              "leakage_group_id": "5541145ad0a7fec904bb2e6a4d12b0be24087873c96b412d866e364e43dfb1ba",
+              "family": "p1",
+              "predicate": "p1_d3_extreme",
+              "assignment_sha256": "6861bb280fcb04cf6f4ad53a85694fdca6261c4b945e5cf26efe18658669f64e",
+              "requested_catalogs": [
+                "exact",
+                "equivalent",
+                "critical",
+                "base_control",
+                "panel_p1_75"
+              ],
+              "repeat_base": false
+            }
+          ],
+          "assignments_sha256": "1f85cd709119d8b65dfe299060577086b93ee1cc57751366ab5d001cddddb259",
+          "requirements": {
+            "source_groups": 50,
+            "source_family_counts": {
+              "p1": 20,
+              "sw": 20,
+              "normal_order": 10
+            },
+            "base_slots_per_group": 4,
+            "base_cases": 200,
+            "panel_cases": 20,
+            "unique_cases": 220,
+            "panel_group_quotas": {
+              "p1_ticks3_groups": 10,
+              "sw_ticks1_groups": 5,
+              "sw_ticks2_groups": 5
+            },
+            "minimum_algebraic_equivalents": {
+              "p1": 5,
+              "sw": 5,
+              "normal_order": 5
+            },
+            "repeat_group_counts": {
+              "p1": 4,
+              "sw": 4,
+              "normal_order": 2
+            },
+            "repeat_cases": 40,
+            "scheduled_observations": 260,
+            "candidate_catalogs": 260,
+            "max_full_candidate_evaluations": 8320,
+            "max_candidates_per_catalog": 32,
+            "raw_nomination_storage_bytes": 8192,
+            "admitted_final_json_bytes": 4096
+          }
+        }
+      }
+    },
+    "plan_sha256": "acf14fac39ef4616f37ceb5b1b952f6a5e4bec70caf7ff18b02c608b0db00d69"
+  },
+  "canonical_body_bytes": 50493,
+  "canonical_body_sha256": "99b97d1b0763c3076e3eec537bd016972699233ede4808a3aaeb0c5c80016cef",
+  "canonical_full_plan_bytes": 50583,
+  "canonical_full_plan_sha256": "ef476a2c50164810bdeb126966388fce8d6aeb0812b3c9f57580cfd0e053e238",
+  "repeat_group_ids": {
+    "judge_rubric_tuning": [
+      "2217291453fa659f740429b483d2da8ed7087d8f70123d81118fcaa03a0a94a3",
+      "7fe5717beab6d6474d3ebd27b8a86588dc5125d76fb122f6403c6f65e788d69d",
+      "8155b8a8ef83f290694916cbe177c8607d8cff722563547319157960b174a0de",
+      "a592007a70dc4cdde7d9bde8132655744f1d057c026d62d44a10096998070646",
+      "c438458f9bd14f8f576a77c2fd39e31fe6f179c9a306a09746586142970ddb3d",
+      "c9d517ed1f15a800ed73c90949c238227aa18b789849c3a58afe3b9b70fe04fe",
+      "cc80f9ff1c844cc2732385e2f4ff14c934761af64dcc976b139fa2786e902eab",
+      "d0ac6d3f891518ae69813a889105fddbc0a845febac9fdaaa6d87e23459dad84",
+      "deaf756027799d389b061a7664277b80a916742ad0eb78a71c617c327799bce8",
+      "eba940ac17095ca5fef66f721b5afba20c50fd6daa7622ce7bfacf156fe16b4d"
+    ],
+    "judge_acceptance": [
+      "3024887989c62345b84e1d910948bffbbeff47e384f344963d1aca9f8a895112",
+      "52e71665f16691fac59a0530e6ed15bb3c5f86a11f82441c06afc5cbc57fe0ab",
+      "63267e2c8967cdcf539c5c46bab16998b915036590230b6e6a351c6a562500b0",
+      "b2a9d8788c913f37b40e198b6e7a59a3ae435d0aeb4fd1b0f5be01b8d55f04e4",
+      "c0521e9c2f248bbf04cac7a68c1f13bd48b999d2ecb4a72d3285da7b56b9ee46",
+      "d4e980a0806b1c1ece7b2a5db6128f2cbbd3384e9e38259b0b15e4917de9611e",
+      "d590e9ecd5636485fb2829560574a246b5d4e825f06c278d621b83a203473e28",
+      "dd612ec5269f18291486a8d9f27e0c9824f0a6b3c770956bce22f63c55c9ac3d",
+      "f794e9ee14418ba954b91dcf3d0b703226ce095fa447f78cbff38409a0fb7556",
+      "ff4b7ae8c3d453486c28e34ca15f1ba73637760c0e8e8429542835f4904feb4d"
+    ]
+  },
+  "production_rows": false,
+  "new_physics_groups": 0,
+  "provenance_note": "Two dummy source hashes are literal test claims, never actual source attestation/access authority"
+}

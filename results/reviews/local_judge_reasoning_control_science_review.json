@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "decision": "reasoning_control_interpretation_supported_one_budget_claim_requires_correction_before_future_trial",
+  "research_sha256": "45614114d2c1de61fa1d07ed88da5c0944eb7f3b63ea1cc1eb147198edc63b44",
+  "findings": [
+    {
+      "id": "RC-1",
+      "severity": "high_for_future_resource_protocol",
+      "location": "Saved server_routes.go:2748-2802,2922-2944; llm_llama_server.go:1558-1577",
+      "finding": "Go-rendered thinking plus structured outputs can perform a first unconstrained completion, cancel at thinking/content transition, append its thinking, and restart with schema constraints. Both Completion calls receive the same opts pointer with unchanged NumPredict; returned EvalCount sums first and second generation. NumPredict768 is a per-backend-completion limit, not by itself a hard768 total API-request generation cap. Existing post-response EvalCount<=768 is an admission check, not prevention of excess generation.",
+      "correction": "Future low-profile protocol/source/resource gate must distinguish one original API observation from up to two internal backend generations and explicitly budget them. Either review an actual remaining-total enforcement mechanism, or prespecify a conservative two-completion compute/context bound (up to2*768 generated tokens, plus bounded restart/template overhead) while retaining the <=768 final-admission rule and recording all actual summed usage, including rejected overruns. Do not silently call an overrun an uncharged retry or assume two internal completions are two fresh observations. No runtime/source patch or inference is authorized by this review.",
+      "historical_effect": "Correct prior source interpretation/guarantee prospectively and in append-only review evidence. Pinned historical protocols/raw remain untouched; actual returned totals for completedQwen768 were382/507/768 and satisfy their recorded admission caps. This finding does not invent missing scores or invalidate recorded final JSON. Original external3-call/zero-client-retry accounting remains true; it is not a count of internal backend completions."
+    }
+  ],
+  "supported_interpretations": [
+    {
+      "claim": "Pinned model config selects renderer=qwen3.8/parser=qwen3.5 and therefore Go/Ollama-rendered request path.",
+      "basis": "Official config blob; usesOllamaRenderedChat and chatModeForModel in saved server_routes.go.",
+      "qualification": "This saved source/config route does not newly establish cryptographic source-to-binary build correspondence."
+    },
+    {
+      "claim": "Startup --no-jinja --chat-template chatml is an explicit placeholder on the Go-rendered completion path, not evidence of generic-fallback request prompts.",
+      "basis": "appendJinjaArgs source comment and actual preserved rendered prompts.",
+      "qualification": "Native/debug render evidence means exact actual request rendering here; it should not be described as direct application of GGUF/HF Jinja."
+    },
+    {
+      "claim": "Explicit bool true resolves to ThinkValue.String medium; Qwen3.8 medium adds no effort banner and preserves thinking.",
+      "basis": "api_types.go Bool/String plus qwen38ReasoningInstructions. Saved prior prompts end with open think block and no effort banner.",
+      "qualification": "Omitted/default thinking is not universally equivalent: renderer nil defaults xhigh, while current chat handler sets nil totrue for thinking-capable model. Do not import HF Jinja xhigh default into explicit true experiments."
+    },
+    {
+      "claim": "String low is supported, Bool(low)=true; renderer prepends exact public brevity instruction to leading system content while retaining open thinking block.",
+      "low_banner_exact": "Reasoning effort is set to low. Keep your thinking brief and focused, moving directly to the conclusion without unnecessary elaboration.",
+      "basis": "qwen38ReasoningInstructions and Render in version-tag source.",
+      "qualification": "Future actual linked-runtime render/tokenize/source gates remain mandatory; no prediction that this will improve rubric accuracy or latency."
+    }
+  ],
+  "prior_claims": "Prior failures/paused uncertainty remain preserved. No-thinking1/1/1 is actual rubric failure; medium thinking512/768 partial-case unavailability remains an absent final, not a scored wrong answer. Treat no-jinja as documented routing, not a diagnosed runtime defect.",
+  "prospective_profile": "A separately reviewed ONE-factor think true->low condition versus completed768 medium-equivalent profile is scientifically coherent; unchanged messages/rubric/schema/model/other options. Do not combine public theory addendum, cap/sampling changes, alternate models or acceptance rows. Offline G4/S1 first; RC-1 budget correction required before future execution clearance.",
+  "alternatives": "Alternative MoE/catalog metadata is triage only. No independent primary-source revalidation of remote model cards/catalogs was performed here and no stronger-judge, measured-latency or download recommendation is established.",
+  "checks": {
+    "local_research_pins_verified": 10,
+    "saved_primary_source_fetch_entries_verified": 3,
+    "historical_Qwen768_actual_metrics": [
+      {
+        "case": 1,
+        "returned_eval_count": 382,
+        "finish": "stop"
+      },
+      {
+        "case": 2,
+        "returned_eval_count": 507,
+        "finish": "stop"
+      },
+      {
+        "case": 3,
+        "returned_eval_count": 768,
+        "finish": "length"
+      }
+    ]
+  },
+  "pins": {
+    "results/reviews/local_judge_reasoning_control_research.json": "45614114d2c1de61fa1d07ed88da5c0944eb7f3b63ea1cc1eb147198edc63b44",
+    "artifacts/local-judge/ollama-source/model_renderers_qwen35.go": "a37c9ccf217c01e2558dce439198e9446e163e7f7a18e48e4848f6a6e2e35b23",
+    "artifacts/local-judge/ollama-source/api_types.go": "2f38141506af42d3ece12a89517ace40077e6327b034128ef7d0ee054ab83d3e",
+    "artifacts/local-judge/ollama-source/server_routes.go": "fe40523b0a35b03c12bb8d530d3478e9d08a32e4723366ccaed0148ac8705e5a",
+    "artifacts/local-judge/ollama-source/llm_llama_server.go": "2ab9b14c525ef31bdd8ada548326330b3cba096c8ccda863a895bc836cf117f9",
+    "artifacts/local-judge/qwen38-embedded-chat-template.jinja": "c3cf9e34abf4f9e36c2d72165aa9c132d3e2a725b6c2586aaa3a8af9d7a81041",
+    "artifacts/local-judge/qwen38-embedded-template-audit.json": "1431c7e28ed0cf50d1f486bbdd6e48bec9cf6213c39f7918b46ad308d19ab6b8",
+    "artifacts/local-judge/qwen38-official-hf-chat-template.jinja": "af16f654968d47d09a6c604e00370b12dbc21f76456f59c9e98b82e84d9f6375",
+    "artifacts/local-judge/qwen38-reasoning-source-fetch.json": "6203c2e6fd84877732f986bac569baa8212182befbd9c9c6fc69eb72c54dbf16",
+    "artifacts/local-judge/official-metadata/sha256-492b2922d38e553cabc2d319345644ed482874fbf5e5c9e4495cbf8e17b0cf5f": "492b2922d38e553cabc2d319345644ed482874fbf5e5c9e4495cbf8e17b0cf5f",
+    "artifacts/local-judge/qwen-thinking-768-v1/rendered-qwen-1.txt": "937ae95501ed545db02c543fd6d5003fdd858d12eb21ff05b2420ce329efd17f",
+    "results/reviews/local_qwen_thinking768_science_review.json": "9a7d2695ae5d18df752bfebc29fa43bbc20bde73a4c1179865b180c1890c9f27",
+    "artifacts/local-judge/server-qwen-thinking768.log": "1047e49d6b6962d60266462ff8d5021e2f563e2e2dc3a4f131e2a3fe543b1ee3"
+  },
+  "activity": {
+    "models_HTTP_inference_downloads": false,
+    "production_rows": false,
+    "source_edits": false,
+    "only_saved_primary_sources_and_existing_evidence_read": true
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "T1b_note": {
+    "path": "results/reviews/t9_cpu_t1b_missing_original_pm_source_note_v1.json",
+    "read_only_conclusion": "Public status(expectation) can classify genuine absence before load_original; existing/custody mismatch stays integrity failure. No rawSQL/string catch needed. No T1b integration grant implied.",
+    "sha256": "bb02626d5618efa1f87e8725bdfe677518820746733241f0adab58ec6e4162ef"
+  },
+  "activity": {
+    "oracle_certification_solver_worker_SQL_native_GPU_provider_calls": false,
+    "product_core_imports": false,
+    "production_or_new_physics": false,
+    "self_issued_acceptance_or_source_grant": false
+  },
+  "changes_to_v1_design": [
+    "Closed protocol/domain/nested map/ref/selection/observation schemas; raw certificate bytes removed from hashed execution records and retained solely in bounded separate evidence bundle.",
+    "Added complete raw SuppliedInventory commitment distinct from validation facts; fixed49 ValidationSnapshot with attempted flag distinguishes never reached, raised-before-valid-result, unavailable and checked.",
+    "Separate PreparationFailure handles absence of valid joint/plan/input with explicit stage-nullability table; no zero hashes or pretend IDs.",
+    "One-shot atomic burn before authority recheck, with reentrant/concurrent/repeated/foreign handle rejection before extra solve/check.",
+    "Proof delivery completeness/count explicitly reports overflow/partial delivery; no claimed complete capture from retained prefix."
+  ],
+  "history": "artifacts/judge-fixtures/s2d/design-history preserves initial syntax-only proposer correction and draft1 before added attempted/delivery completeness details. No accepted source/environment changed.",
+  "proposal": {
+    "normative_adapter_spec_sha256": "5d7ec9d313646c4fc5c4b043620c4454f09a5ccba8bbf4fd733d82ee8004af10",
+    "path": "results/reviews/judge_fixture_s2d_exact_packet_addendum_v2.json",
+    "sha256": "099442c63d1fa2c828d010416f76ed4522feca986bef08a9694eeabe76d14388"
+  },
+  "recorded_utc": "2026-11-18T11:48:54.214798+00:00",
+  "remaining_actual_reference_gate": {
+    "capture_PM_record": {
+      "path": "results/reviews/judge_fixture_s2d_catalog_capture_pm_v1.json",
+      "sha256": "6f6c9c2613885192cd0ef46b5c19a6d12d70950c5ffbca3ccd8e98cc7c9b6d0f"
+    },
+    "captured_originals_manifest": {
+      "path": "artifacts/judge-fixtures/s2d/reference-catalog-originals-v1/manifest.json",
+      "sha256": "ca2420a34ec3cd5e5bdbdf275b5884b092f79a4b708d0cb63bae923fd34ad36e"
+    },
+    "required": true,
+    "serialized_authority": false,
+    "work_not_yet_done": "After exact packet review/freeze, independent pure byte derivation of actual7Group/Joint/Plan and5primary canonical S2c Input, with full1183-row/predicate/rejection/tier projection checks. No actual adapter or constructor as expected-output oracle. Toy vectors do not satisfy this gate."
+  },
+  "schema_version": 1,
+  "status": "designer_handoff_for_independent_PM_review_NOT_scientific_acceptance",
+  "syntax_reference": {
+    "aggregate_bytes": 231154,
+    "authority": "NONE; not actual seven-anchor projections, not an accepted S2c input, not VerifiedTruth/catalog/checker evidence",
+    "designers_wire_readback": "canonical packets, fieldsets, raw/domain hashes and fresh-certificate execution change checked",
+    "files": 124,
+    "manifest_sha256": "fb91eb20c41b66a4be854b7363929d2bdd8254deb86e4e6d861c16ba3a3e7f57",
+    "path": "results/reviews/judge_fixture_s2d_packet_reference_v1.json",
+    "sha256": "5fe879550843fefd735b23b2bee6ab114cb1808eabb7d0e4b53da11ef60da18c",
+    "vectors": 14
+  },
+  "unchanged_scope": {
+    "baseline_modules": 66,
+    "catalogs": 49,
+    "manual_cases": 7,
+    "positions": 1183,
+    "primary_candidates": 845,
+    "primary_groups": 5,
+    "quotas": "Original exact2P1/1SW/2normal, P1panel1/SWpanels1+1, algebraicminimum0"
+  }
+}

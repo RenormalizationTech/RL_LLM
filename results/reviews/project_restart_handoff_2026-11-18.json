@@ -1,0 +1,340 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-18T20:04:16Z",
+  "state": "STOPPED_FOR_USER_AGENT_RESTART",
+  "project_goal": "Compare RLVR and reference-free local RLAIF for condensed-matter physics with shared GRPO/LoRA, evaluate both real adapters and publish to HuggingFace. No paidAPI dependency.",
+  "restart_order": [
+    "Read README.md, then this handoff, then cmt_rl_project_plan.md current action.",
+    "Re-establish PM, Codex scientific advisor and Codex worker roles as user directs; previous terminals are idle and may be restarted by user.",
+    "Start with PH1 physics correctness/reward/claim matrix, then offline calibration metrics and fair comparison preparation. Reuse accepted infrastructure.",
+    "Treat T1b as pending source candidate, not accepted or a reason to expand checkpoint infrastructure. Keep all evidence and known findings.",
+    "Keep GPU/model inference/training paused until user explicitly announces availability; no GPU polling or interference with other projects."
+  ],
+  "current_constraints": "No API credentials; localGemma4/Qwen3.8 allowed; downloadbettermodelifneeded; routineprojectlocalapprovalpreauthorized; leaveotherprojectGPUjobsuntouched",
+  "latest_milestones": {
+    "physics_data": "T1-T6 accepted;1640groups reproduced, datasetSHA bd58dc2e2a271e0c793062cd0f585700eeed3032a3b7f7b24ec6ebe4f89cd7ab. No trained-model/generalization claim.",
+    "reward_protocol": "G1-G4 accepted; localjudge qualification/calibration not run. All localinference services closed.",
+    "S2d": "ActualCPU catalogadapterV2 accepted:49catalogs/1183positions/23selectedrows/5proofs/137refs;57.0336s and2,613,474bytes; child/parent/outer exit0. V1 surrounding audit failure preserved.",
+    "native_cpu": "Tiny randommodel C1 two GRPO updates accepted compatibilityonly. Real4Bmodel training and native recovery unqualified.",
+    "T1b": "Correctedsourcecandidate100tests/Ruff/mypy, no actualSQL/proof/worker calls; review and knownV1compatibility findings pending. No integration accepted.",
+    "gpu_readiness": "Pinned Qwen3-4B cache and32group/2configuration offline tokenizer preflight done. GPU feasibility and real training remain paused.",
+    "release": "Localstagingsoftware only; both real trained/evaluatedLoRA Hub publications remain required."
+  },
+  "pending_T1b": {
+    "SCI_partial_status": "V2 handoff metadata/pins read for this restart note ONLY. No independent V2 resolver-delta audit or fix acceptance performed. V1 P1/P2 remain unresolved in SCI record; contracts hash is unchanged in worker V2. Do not treat worker blockers=[] as scientific clearance.",
+    "V1_SCI_decision": "BLOCKED; full frozen three-module source review plus narrow pure injected probes recorded. This is not acceptance.",
+    "additional_blockers": [
+      {
+        "correction": "Hash original historical bytes first; parse bounded historical JSON without canonical-wire demand; keep new wire packets canonical.",
+        "id": "T1B-SCI-V1-P1",
+        "issue": "RuntimeInputCarrier canonical decoder rejects actual pretty-printed pinned historical S1 handoff."
+      },
+      {
+        "correction": "Compare exact actual RECORD binary bytes, preserving line endings; identify Name/Version separately.",
+        "id": "T1B-SCI-V1-P2",
+        "issue": "_runtime compares distribution METADATA against enrolled dependency RECORD."
+      }
+    ],
+    "additional_observation": "Non-directory O_RDONLY opens lack O_NONBLOCK before fstat and may block on FIFO; pure flag probe only, no blocking/FIFO test performed.",
+    "allowed_restart_followup": "Finish only already-granted narrow source/mock fix review, preserve findings/evidence, then freeze. No actual G4 proof/SQL/workers or new infrastructure campaign.",
+    "candidate_source_pins": {
+      "tools/t9_cpu_recovery/controller_contracts_2048.py": {
+        "bytes": 57463,
+        "sha256": "a2eaaaa7c832eae16697e1e58e844ff64f37dfa96b141b8be1cd178c07a74394"
+      },
+      "tools/t9_cpu_recovery/g4_readonly_proof_2048.py": {
+        "bytes": 14485,
+        "sha256": "e5d93f9cba372960fffbb8de08fd2098c5277cd79b28c965760397c4526cc8c9"
+      },
+      "tools/t9_cpu_recovery/transaction_resolver_2048.py": {
+        "bytes": 39338,
+        "sha256": "a55f3562592f0875ec3b99772627bbf947c44bae797889666ead746955ef49e7"
+      }
+    },
+    "known_PM_owner_bug": "Confirmed copy.copy(owner) can enter consume(original permit), consuming clone while original stays unconsumed. Corrected candidate pending independent delta review.",
+    "latest_worker_candidate": {
+      "bytes": 9000,
+      "path": "artifacts/t9-cpu-recovery/t1b-source-implementation-v1/correction-early1-v2/handoff-v2.json",
+      "sha256": "f5e0ee6218ce658a2017b84a5abf9f1b071ce5f62b3c6125ac02bb206dcdb6e5"
+    },
+    "worker_reported_tests": "100passed4.11s;4targetedpassed;Ruff6files;scopedmypy3files"
+  },
+  "physics_priorities": {
+    "artifact": "results/reviews/physics_priority_next_tasks_v1.json",
+    "constraints": "Zero GPU/LLM inference. Keep50acceptance groups sealed. Binary correctness iff score==1; critical cases exactly0; no reference/verifier fallback in AIF reward. Reuse accepted infrastructure; no checkpoint assurance expansion.",
+    "first": "PH1: compact family-specific physics correctness/reward/claim matrix from accepted contracts and existing software fixtures.",
+    "then": "PH3: offline calibration metrics/uncertainty specification. Prepare PH2 independent tuning-fixture annotation details without opening rows; PH4 concise fair RLVR/RLAIF comparison sheet."
+  },
+  "agent_handoffs": {
+    "worker": {
+      "latest_accepted_baselines": {
+        "results/reviews/judge_fixture_s2d_source_acceptance_v3.json": {
+          "bytes": 1632,
+          "sha256": "09a514e1350387fb3acb488e766b379a35cf26a3017d0fe76a60ef9a5f39f6c9"
+        },
+        "results/reviews/t9_cpu_b1_acceptance.json": {
+          "bytes": 1775,
+          "sha256": "0456a72d5a8f3166d35ae9d757f98d13de350e22cdd4f6915e2b4c02eb096d01"
+        },
+        "results/reviews/t9_cpu_b2_acceptance.json": {
+          "bytes": 1541,
+          "sha256": "02f0f66bed95cf8b24e343c694d534b0efab3e8555ad5a5a0c3bed0d3784b3df"
+        },
+        "results/reviews/t9_cpu_c1_native_v4_acceptance.json": {
+          "bytes": 2396,
+          "sha256": "85c28247caf362d6815209b462b91c6639db76ba784998cb9867b2e6fad7c0e9"
+        },
+        "results/reviews/t9_cpu_t1a_acceptance.json": {
+          "bytes": 3279,
+          "sha256": "239a2624f87cfa156b81834df3fadf8e94d8cc3f583b5528bf5015b06de388c8"
+        }
+      },
+      "latest_pending_candidate": {
+        "SCI_status": "Independent source audit was pending/partial in last communication. Worker has no final SCI clearance and has not inferred acceptance from passing tests.",
+        "actual_core_SQL_worker_transport_native_calls": 0,
+        "changed_vs_original96_test_candidate": [
+          "tools/t9_cpu_recovery/transaction_resolver_2048.py",
+          "tests/test_t9_cpu_transaction_resolver_2048.py"
+        ],
+        "correction": "Issuer-held exact Resolver identity registration before state access; unconditional permit-owner correlation; copy/deepcopy/pickle/manual copied-shell regressions.",
+        "name": "T1b copied-Resolver correction, source/mock only",
+        "pins": {
+          "artifacts/t9-cpu-recovery/t1b-source-implementation-v1/correction-early1-v2/handoff-v2.json": {
+            "bytes": 9000,
+            "sha256": "f5e0ee6218ce658a2017b84a5abf9f1b071ce5f62b3c6125ac02bb206dcdb6e5"
+          },
+          "artifacts/t9-cpu-recovery/t1b-source-implementation-v1/correction-early1-v2/source-review-v2.json": {
+            "bytes": 8757,
+            "sha256": "248b636c4b94c13b971741b4005e78e7538d310ca13e8f11d47896b329f45c91"
+          },
+          "artifacts/t9-cpu-recovery/t1b-source-implementation-v1/handoff.json": {
+            "bytes": 41872,
+            "sha256": "5eb5c12a784624e9de4527175d16cba17761644cd8063b9880ddf10c3b8148f6"
+          },
+          "results/reviews/t9_cpu_t1b_source_implementation_approval_v1.json": {
+            "bytes": 32956,
+            "sha256": "7ec8d9f2c36ce94d0626acf660263b629099e8473b8599c5829c27ae4f7ce23f"
+          }
+        },
+        "preservation": {
+          "normative_inputs_sha256": {
+            "mismatches": [],
+            "verified": 117
+          },
+          "preserve_all68_core_source_sha256": {
+            "mismatches": [],
+            "verified": 68
+          },
+          "preserve_old14_tool_sha256": {
+            "mismatches": [],
+            "verified": 14
+          }
+        },
+        "science_record_paths_discovered_metadata_only": [],
+        "six_file_hashes": {
+          "tests/test_t9_cpu_controller_contracts_2048.py": {
+            "bytes": 10076,
+            "sha256": "4f5892f066dbe7f589799ef5e8bde7778181638d0c8f27e7230cefe0c693576c"
+          },
+          "tests/test_t9_cpu_g4_readonly_proof_2048.py": {
+            "bytes": 9780,
+            "sha256": "baf50595473a5863423325bcc58dea9faf13fc9d0f68759ea3bedff2f4cae7eb"
+          },
+          "tests/test_t9_cpu_transaction_resolver_2048.py": {
+            "bytes": 29295,
+            "sha256": "19a655cd18f97247148084d10a9fa17fe344a55105e26ed9d6ab16e066cefffb"
+          },
+          "tools/t9_cpu_recovery/controller_contracts_2048.py": {
+            "bytes": 57463,
+            "sha256": "a2eaaaa7c832eae16697e1e58e844ff64f37dfa96b141b8be1cd178c07a74394"
+          },
+          "tools/t9_cpu_recovery/g4_readonly_proof_2048.py": {
+            "bytes": 14485,
+            "sha256": "e5d93f9cba372960fffbb8de08fd2098c5277cd79b28c965760397c4526cc8c9"
+          },
+          "tools/t9_cpu_recovery/transaction_resolver_2048.py": {
+            "bytes": 39338,
+            "sha256": "a55f3562592f0875ec3b99772627bbf947c44bae797889666ead746955ef49e7"
+          }
+        },
+        "status": "frozen_for_PM_SCI_review; no final scientific or PM acceptance asserted",
+        "test_logs": [
+          "artifacts/t9-cpu-recovery/t1b-source-implementation-v1/correction-early1-v2/pytest-final.txt",
+          "artifacts/t9-cpu-recovery/t1b-source-implementation-v1/correction-early1-v2/ruff-final-v2.txt",
+          "artifacts/t9-cpu-recovery/t1b-source-implementation-v1/correction-early1-v2/mypy-final.txt"
+        ],
+        "tests_already_run": {
+          "Ruff": "sixfiles passed",
+          "correction_combined": "100passed4.11s",
+          "correction_targeted": "4passed46deselected0.52s",
+          "mypy": "three modules passed with exact legacy-scope flags in frozen logs",
+          "original_candidate": "96 passed in4.09s"
+        }
+      },
+      "next_task": "Await PM physics-focused CPU assignment: reward/calibration fixture preparation or evaluation preparation using existing excluded/manual software examples. No live judge/provider/model/production access implied; GPU paused.",
+      "other_pending_context": {
+        "S2d_actual_V1": "Genuine child exited0/feasible23rows; parent/outer failed due PM reader CandidateRef fields. Original evidence preserved. Corrected V2 harness source reviewed, but worker has no final actualV2 acceptance to assert.",
+        "T1b_semantic_design": "Independent19templates and API57negative/10controls frozen; engineering review found no extra scoped-source blocker. Full runtime/fixture binding and actual recovery integration never executed by worker."
+      },
+      "restart_instructions": [
+        "Read this handoff and the pinned correction handoff first. Do not rerun completed checks merely for restart.",
+        "Keep original and corrected evidence immutable; no further recovery expansion without a fresh explicit assignment.",
+        "PM/root owns documentation/status and the requested consistent git snapshot/commit. Worker did not commit or push."
+      ],
+      "role": "RL_LLM code worker",
+      "schema_version": 1,
+      "scope": "RL physics project. Recovery work deferred; no further T1b framework expansion, StageC setup/campaign or GPU activity.",
+      "snapshot_actions": "Only wrote this compact restart JSON; no new tests, source edits, integration, installs, commits or GPU calls.",
+      "snapshot_date": "2026-11-18",
+      "status": "stopped_for_user_restart_no_further_work",
+      "unfinished_findings": "No additional reproduced worker finding beyond the corrected copied-Resolver issue. Any independent SCI partial audit remains pending; preserve original96-test snapshot, negative-before reproduction, correction diff and all review records."
+    },
+    "science": {
+      "StageB_C_D": "STOPPED. Binder source is unexecuted, not imported/compiled (AST text parse only). Its87field names match candidate V1. No fresh runtime environment/enrollment, setup323formats13Mock, StageD binder or443campaign execution. User explicitly stopped expansion.",
+      "latest_accepted": {
+        "S2d": "Accepted actual software-only adapter interop V2:7excluded/manual anchors,49catalogs/1183positions,5primary groups,23selected rows. Source68 frozen. V1child valid but surrounding audit failed; V1 never retroactively accepted.",
+        "T1a_B1_B2": "Accepted byte/static inspection boundaries preserved; no native restore/recovery qualification from these.",
+        "local_judge": "Low-mode Qwen passed3known excluded P1 software finals only. No qualified judge or cross-family calibration/acceptance; earlier failed/interrupted profiles remain preserved.",
+        "physics": "T1-T6 exact bounded P1/SW/boson verification and1640-group dataset accepted; independent deterministic references accepted, not model learning or general CMT transfer.",
+        "reward_protocol": "G1-G4 accepted public-only request/exact score/cache/fresh-observation/full-vector machinery."
+      },
+      "next_physics_task": {
+        "artifact": "results/reviews/physics_priority_next_tasks_v1.json",
+        "constraints": "Zero GPU/LLM inference. Keep50acceptance groups sealed. Binary correctness iff score==1; critical cases exactly0; no reference/verifier fallback in AIF reward. Reuse accepted infrastructure; no checkpoint assurance expansion.",
+        "first": "PH1: compact family-specific physics correctness/reward/claim matrix from accepted contracts and existing software fixtures.",
+        "then": "PH3: offline calibration metrics/uncertainty specification. Prepare PH2 independent tuning-fixture annotation details without opening rows; PH4 concise fair RLVR/RLAIF comparison sheet."
+      },
+      "pending_T1b": {
+        "SCI_partial_status": "V2 handoff metadata/pins read for this restart note ONLY. No independent V2 resolver-delta audit or fix acceptance performed. V1 P1/P2 remain unresolved in SCI record; contracts hash is unchanged in worker V2. Do not treat worker blockers=[] as scientific clearance.",
+        "V1_SCI_decision": "BLOCKED; full frozen three-module source review plus narrow pure injected probes recorded. This is not acceptance.",
+        "additional_blockers": [
+          {
+            "correction": "Hash original historical bytes first; parse bounded historical JSON without canonical-wire demand; keep new wire packets canonical.",
+            "id": "T1B-SCI-V1-P1",
+            "issue": "RuntimeInputCarrier canonical decoder rejects actual pretty-printed pinned historical S1 handoff."
+          },
+          {
+            "correction": "Compare exact actual RECORD binary bytes, preserving line endings; identify Name/Version separately.",
+            "id": "T1B-SCI-V1-P2",
+            "issue": "_runtime compares distribution METADATA against enrolled dependency RECORD."
+          }
+        ],
+        "additional_observation": "Non-directory O_RDONLY opens lack O_NONBLOCK before fstat and may block on FIFO; pure flag probe only, no blocking/FIFO test performed.",
+        "allowed_restart_followup": "Finish only already-granted narrow source/mock fix review, preserve findings/evidence, then freeze. No actual G4 proof/SQL/workers or new infrastructure campaign.",
+        "candidate_source_pins": {
+          "tools/t9_cpu_recovery/controller_contracts_2048.py": {
+            "bytes": 57463,
+            "sha256": "a2eaaaa7c832eae16697e1e58e844ff64f37dfa96b141b8be1cd178c07a74394"
+          },
+          "tools/t9_cpu_recovery/g4_readonly_proof_2048.py": {
+            "bytes": 14485,
+            "sha256": "e5d93f9cba372960fffbb8de08fd2098c5277cd79b28c965760397c4526cc8c9"
+          },
+          "tools/t9_cpu_recovery/transaction_resolver_2048.py": {
+            "bytes": 39338,
+            "sha256": "a55f3562592f0875ec3b99772627bbf947c44bae797889666ead746955ef49e7"
+          }
+        },
+        "known_PM_owner_bug": "Confirmed copy.copy(owner) can enter consume(original permit), consuming clone while original stays unconsumed. Corrected candidate pending independent delta review.",
+        "latest_worker_candidate": {
+          "bytes": 9000,
+          "path": "artifacts/t9-cpu-recovery/t1b-source-implementation-v1/correction-early1-v2/handoff-v2.json",
+          "sha256": "f5e0ee6218ce658a2017b84a5abf9f1b071ce5f62b3c6125ac02bb206dcdb6e5"
+        },
+        "worker_reported_tests": "100passed4.11s;4targetedpassed;Ruff6files;scopedmypy3files"
+      },
+      "references": [
+        {
+          "bytes": 10472,
+          "path": "results/reviews/t9_cpu_t1b_source_science_review_v1.json",
+          "sha256": "e52add78b454fb1f2fde21657c8fe2ef1ef3202455e106c0c81e4d2379617c6a"
+        },
+        {
+          "bytes": 6938,
+          "path": "results/reviews/audit_t1b_frozen_source_science_v1.py",
+          "sha256": "2d28af44db4a6dc822223ca2f7d2da57c6c014723223c28810c2846554685db8"
+        },
+        {
+          "bytes": 2437,
+          "path": "artifacts/t9-cpu-recovery/t1b-science-source-review-v1/narrow-probes.json",
+          "sha256": "291661c68dcdeb0771107f906cbf36860f6cc3f6a8e5b53a9ae16ea8d9427072"
+        },
+        {
+          "bytes": 9000,
+          "path": "artifacts/t9-cpu-recovery/t1b-source-implementation-v1/correction-early1-v2/handoff-v2.json",
+          "sha256": "f5e0ee6218ce658a2017b84a5abf9f1b071ce5f62b3c6125ac02bb206dcdb6e5"
+        },
+        {
+          "bytes": 9534,
+          "path": "results/reviews/physics_priority_next_tasks_v1.json",
+          "sha256": "6b0645715c21a2d8522eaa97cbb472af95164201e1f5c04c082a4ec06ad43ca0"
+        },
+        {
+          "bytes": 23417,
+          "path": "results/reviews/bind_t1b_stage_b_runtime_science_v1.py",
+          "sha256": "2fa7d4c05e3e27038b3535b370ced2db61f9aa5591f363ccba4bf6bfbcf9e8d0"
+        },
+        {
+          "bytes": 8530,
+          "path": "results/reviews/t9_cpu_t1b_stage_b_runtime_binder_source_proposal_v1.json",
+          "sha256": "a9a299028c3fb5a5bb39684d7a17fa4868bb690a600876709174e1f7e8a30bcb"
+        },
+        {
+          "bytes": 2242,
+          "path": "results/reviews/judge_fixture_s2d_operational_acceptance_v2.json",
+          "sha256": "92671a815d965f6448d14106ffd1c17362c822eb5f2d2076dbb5427dae78b863"
+        },
+        {
+          "bytes": 15851,
+          "path": "results/reviews/judge_calibration_blueprint.json",
+          "sha256": "f39cfdd45fcae5c3b481edee6e88a94e9417e18c1b5d769e78a03f16bc770315"
+        },
+        {
+          "bytes": 1487,
+          "path": "results/reviews/judge_calibration_blueprint_pm_review.json",
+          "sha256": "c88ac200899146e7d44ecc39fbb5030f34ca7225ef5fe4dc90223a88f56cde4a"
+        },
+        {
+          "bytes": 10700,
+          "path": "results/reviews/t6_acceptance.json",
+          "sha256": "88ab4f8b3d81a9338b294aa95db42728dbfca6ff2b6b1d91365fc3080ea477e9"
+        }
+      ],
+      "restart_boundaries": [
+        "No production/test public/private question views opened in this work.",
+        "No further source edits/task work until restart steering.",
+        "Do not open immutable original SQLite even mode=ro: prior C1 bookkeeping incident/quarantine is preserved; use separately owned copies only if future explicit task requires.",
+        "Root owns documentation reconciliation and git commit. This advisor does not stage/commit or alter worker files.",
+        "No Daybreak/access request is needed."
+      ],
+      "role": "rl-science scientific advisor/auditor",
+      "schema_version": 1,
+      "snapshot_commit": "Root will commit consistent snapshot; no git command performed by this advisor.",
+      "state": "STOPPED for user-requested snapshot/restart; no further task work",
+      "test_execution_honesty": {
+        "SCI_V1": "Only preserved narrow probes: historical handoff parser call; private state copied-owner entry; mocked dependency comparison; mocked open flags; binder AST field-name comparison. Zero actual core/SQL/proof/worker/native/model calls. No broad suite rerun.",
+        "during_snapshot": "No tests/integration/installation performed; only metadata reads and this handoff write.",
+        "worker_V1": "96tests4.09s/Ruff6/mypy3 as recorded.",
+        "worker_V2": "100passed4.11s;4targetedpassed;Ruff6files;scopedmypy3files"
+      }
+    }
+  },
+  "reference_sha256": {
+    "results/reviews/judge_fixture_s2d_operational_acceptance_v2.json": "92671a815d965f6448d14106ffd1c17362c822eb5f2d2076dbb5427dae78b863",
+    "artifacts/t9-cpu-recovery/t1b-source-implementation-v1/correction-early1-v2/handoff-v2.json": "f5e0ee6218ce658a2017b84a5abf9f1b071ce5f62b3c6125ac02bb206dcdb6e5",
+    "results/reviews/t9_cpu_t1b_source_science_review_v1.json": "e52add78b454fb1f2fde21657c8fe2ef1ef3202455e106c0c81e4d2379617c6a",
+    "results/reviews/physics_priority_next_tasks_v1.json": "6b0645715c21a2d8522eaa97cbb472af95164201e1f5c04c082a4ec06ad43ca0",
+    "results/reviews/t7_tokenizer_preflight.json": "20b7fea7df1de86001e9266c5d18e5e925066ca3183c6808e1c66ff00986f0b2",
+    "artifacts/pm_cpu_state.json": "aff376d823f2734b4404b92c54dfa1ea2744178d00ad1cf740f9cb5766cd56df",
+    "artifacts/restart-handoff-2026-11-18/rl-worker.json": "bd3e182c1d7d3eca02a49b5c0bf385fc735f68983dae4ae1607319d4c5a92c1c",
+    "artifacts/restart-handoff-2026-11-18/rl-science.json": "0881fbbe57bffca25f33a72e5aa4e3913e6e148d40f97076d5ce74d74ca2f8f7"
+  },
+  "local_snapshot": {
+    "archive": "artifacts/restart-snapshots/2026-11-18/workspace-evidence.tar.gz",
+    "receipt": "results/reviews/project_snapshot_receipt_2026-11-18.json",
+    "included": "Source/config/data/reviews/documentation, all existing artifact evidence and stored wheels, PMstate and rolehandoffs.",
+    "excluded": "Git database; virtual environments; HF/model caches; reconstructable pip/mypy caches; snapshot archive/manifest/receipt itself. Existing excluded directories remain untouched locally.",
+    "meaning": "Durable data/code backup, not live runtime enrollment or a new experiment. Recorded original inode/PID/clock observations remain historical after extraction."
+  },
+  "git": "Local commit requested; no remote push authorized or performed."
+}

@@ -1,0 +1,157 @@
+{
+  "example_id": "b804ad399838f14471023a420432e7069079399b93f7e803a1f812592b82daf7",
+  "family": "sw",
+  "problem": {
+    "basis": [
+      "b0",
+      "b1",
+      "b2"
+    ],
+    "convention": "exp(S)Hexp(-S);offblock-skew-gauge",
+    "dimension": 3,
+    "energy_unit": "E_unit",
+    "expansion_variable": "lambda",
+    "family": "sw-real-order2-v1",
+    "h0_diagonal": [
+      {
+        "denominator": 3,
+        "numerator": -16
+      },
+      {
+        "denominator": 4,
+        "numerator": -7
+      },
+      {
+        "denominator": 3,
+        "numerator": 11
+      }
+    ],
+    "minimum_gap": {
+      "denominator": 2,
+      "numerator": 1
+    },
+    "order": 2,
+    "problem_id": "b804ad399838f14471023a420432e7069079399b93f7e803a1f812592b82daf7",
+    "retained": [
+      0,
+      1
+    ],
+    "schema_version": 1,
+    "v": [
+      [
+        {
+          "denominator": 3,
+          "numerator": -1
+        },
+        {
+          "denominator": 1,
+          "numerator": 1
+        },
+        {
+          "denominator": 1,
+          "numerator": 1
+        }
+      ],
+      [
+        {
+          "denominator": 1,
+          "numerator": 1
+        },
+        {
+          "denominator": 3,
+          "numerator": -7
+        },
+        {
+          "denominator": 3,
+          "numerator": -4
+        }
+      ],
+      [
+        {
+          "denominator": 1,
+          "numerator": 1
+        },
+        {
+          "denominator": 3,
+          "numerator": -4
+        },
+        {
+          "denominator": 4,
+          "numerator": 1
+        }
+      ]
+    ]
+  },
+  "reference": {
+    "coefficients": [
+      [
+        [
+          {
+            "denominator": 3,
+            "numerator": -16
+          },
+          {
+            "denominator": 1,
+            "numerator": 0
+          }
+        ],
+        [
+          {
+            "denominator": 1,
+            "numerator": 0
+          },
+          {
+            "denominator": 4,
+            "numerator": -7
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "denominator": 3,
+            "numerator": -1
+          },
+          {
+            "denominator": 1,
+            "numerator": 1
+          }
+        ],
+        [
+          {
+            "denominator": 1,
+            "numerator": 1
+          },
+          {
+            "denominator": 3,
+            "numerator": -7
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "denominator": 9,
+            "numerator": -1
+          },
+          {
+            "denominator": 1755,
+            "numerator": 346
+          }
+        ],
+        [
+          {
+            "denominator": 1755,
+            "numerator": 346
+          },
+          {
+            "denominator": 195,
+            "numerator": -64
+          }
+        ]
+      ]
+    ],
+    "method": "symmetric-denominators-v1",
+    "problem_digest": "5ff1f16b2c57083a67be442e2cb92b24c46de50c01c512da6d4088e585e0b658"
+  }
+}

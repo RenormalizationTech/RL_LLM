@@ -1,0 +1,185 @@
+{
+  "additional_actionable_source_observation": [
+    {
+      "correction": "Use O_NONBLOCK for file endpoint opens (including origin-file reads where relevant), then fstat regular/nlink/type validation before reads. Preserve nofollow and deadline checks. Add a harmless FIFO/no-writer rejection test under a short external bound, if separately permitted.",
+      "evidence": "Pure flag probe confirms O_NONBLOCK is absent. No actual FIFO, blocking child or extended test was launched; this is a source-level availability issue, not a demonstrated hard-wall overrun.",
+      "id": "T1B-SCI-V1-N1",
+      "issue": "Non-directory _open_at uses O_RDONLY|O_NOFOLLOW without O_NONBLOCK, before fstat rejects nonregular endpoints. A FIFO at an invalid leaf/managed sidecar endpoint can block the initial open before any cooperative budget tick/type rejection.",
+      "lines": [
+        75,
+        78,
+        92,
+        125
+      ],
+      "severity": "medium",
+      "source": "transaction_resolver_2048.py"
+    }
+  ],
+  "decision": "BLOCKED_frozen_T1b_V1_source_only",
+  "evidence": [
+    {
+      "bytes": 6938,
+      "path": "results/reviews/audit_t1b_frozen_source_science_v1.py",
+      "sha256": "2d28af44db4a6dc822223ca2f7d2da57c6c014723223c28810c2846554685db8"
+    },
+    {
+      "bytes": 2437,
+      "path": "artifacts/t9-cpu-recovery/t1b-science-source-review-v1/narrow-probes.json",
+      "sha256": "291661c68dcdeb0771107f906cbf36860f6cc3f6a8e5b53a9ae16ea8d9427072"
+    }
+  ],
+  "findings": [
+    {
+      "blocking": true,
+      "correction": "Register exact issued Resolver identity independently of copied attributes; validate it on every entry. Always require exact permit->owner registry binding even when permit is self._permit. Reject copy/deepcopy/pickle and unregistered __new__/copied shells before phase work. Preserve original permit for foreign-handle rejection.",
+      "history": "PM early finding cites an earlier resolver source hash; this independent reproduction also confirms final frozen V1 hash562747035d123db1b9640b91de261adac8a0b81a3c4cb1ff83f869b66e255b6d.",
+      "id": "T1B-SCI-V1-KNOWN-OWNER",
+      "known_PM_finding": true,
+      "lines": [
+        708,
+        730,
+        735
+      ],
+      "reproduction": "Injected exact frozen Resolver instance with issuer-registered permit; copy.copy(owner)._enter(consuming=True,permit=original) succeeds. Clone becomes consumed and original remains unconsumed; issuer mapping still points to original. No proof/selection is executed.",
+      "severity": "high",
+      "sha256": "562747035d123db1b9640b91de261adac8a0b81a3c4cb1ff83f869b66e255b6d",
+      "source": "transaction_resolver_2048.py"
+    },
+    {
+      "blocking": true,
+      "correction": "After validating original raw length/SHA against fixed handoff pin, parse this historical evidence with bounded duplicate/type/depth checks but no canonical-raw requirement. Keep canonical strictness on all new wire packets; do not replace original handoff/rawRef with reserialized bytes. Add a direct contract-only regression on the actual pinned historical handoff.",
+      "id": "T1B-SCI-V1-P1",
+      "lines": [
+        71,
+        95,
+        286
+      ],
+      "reproduction": "Exact identity-pinned34614-byte S1 handoff a5e40985c7c684a4802a7e2a3d5675076b5adfdf78050b26bcb0cb205cf741d3 is valid pretty-printed JSON. c.decode(raw) raises ControllerContractError(context_schema), because canonical(value)!=raw. RuntimeInputCarrier.__post_init__ unconditionally uses that same canonical-wire decoder for the handoff. Any otherwise-valid real87 carrier is therefore rejected at line286.",
+      "severity": "high",
+      "sha256": "a2eaaaa7c832eae16697e1e58e844ff64f37dfa96b141b8be1cd178c07a74394",
+      "source": "controller_contracts_2048.py"
+    },
+    {
+      "blocking": true,
+      "correction": "Identify the actual selected distribution/version separately, then read its actual enrolled RECORD endpoint as bounded nofollow binary bytes and compare with dependency.record/name. Avoid read_text(...).encode() normalization of RECORD line endings; preserve exact CRLF/LF/raw bytes and validate real path/identity. Add a distinct-METADATA-vs-RECORD pure mock regression and a CRLF RECORD byte-identity case.",
+      "id": "T1B-SCI-V1-P2",
+      "lines": [
+        435,
+        440,
+        444
+      ],
+      "reproduction": "Pure injected runtime/FD/distribution fixture supplies correct dependency RECORD raw and distinct METADATA with correct name/version. _runtime calls distribution.read_text(METADATA), compares that against dependency.record/name, and raises INTEGRITY_ERROR/SOURCE_RUNTIME_MISMATCH. This is not a dependency-version error.",
+      "severity": "high",
+      "sha256": "562747035d123db1b9640b91de261adac8a0b81a3c4cb1ff83f869b66e255b6d",
+      "source": "transaction_resolver_2048.py"
+    }
+  ],
+  "inputs": {
+    "artifacts/t9-cpu-recovery/t1b-source-implementation-v1/handoff.json": {
+      "bytes": 41872,
+      "path": "artifacts/t9-cpu-recovery/t1b-source-implementation-v1/handoff.json",
+      "sha256": "5eb5c12a784624e9de4527175d16cba17761644cd8063b9880ddf10c3b8148f6"
+    },
+    "artifacts/t9-cpu-recovery/t1b-source-implementation-v1/source-review-v1.json": {
+      "bytes": 41649,
+      "path": "artifacts/t9-cpu-recovery/t1b-source-implementation-v1/source-review-v1.json",
+      "sha256": "9bb0d69b3cb198e290c1b4e7fb80370df73d8f16dc737690ec0506deae6c37f3"
+    },
+    "results/reviews/t9_cpu_t1b_PM_early_source_finding_v1.json": {
+      "bytes": 548,
+      "path": "results/reviews/t9_cpu_t1b_PM_early_source_finding_v1.json",
+      "sha256": "384715ff8eae0ea9df69ed3d192794521433befa232fd60012a2bc2d5eb7eb2f"
+    },
+    "results/reviews/t9_cpu_t1b_source_implementation_approval_v1.json": {
+      "bytes": 32956,
+      "path": "results/reviews/t9_cpu_t1b_source_implementation_approval_v1.json",
+      "sha256": "7ec8d9f2c36ce94d0626acf660263b629099e8473b8599c5829c27ae4f7ce23f"
+    }
+  },
+  "next_gate": "Review corrected frozen candidate delta and targeted regression evidence. No real G4 proof, StageB capture, StageC setup or readiness acceptance is granted by this record.",
+  "reviewed_snapshot_pins": {
+    "artifacts/t9-cpu-recovery/t1b-source-implementation-v1/source-review-v1/tests/test_t9_cpu_controller_contracts_2048.py": {
+      "bytes": 10076,
+      "sha256": "4f5892f066dbe7f589799ef5e8bde7778181638d0c8f27e7230cefe0c693576c"
+    },
+    "artifacts/t9-cpu-recovery/t1b-source-implementation-v1/source-review-v1/tests/test_t9_cpu_g4_readonly_proof_2048.py": {
+      "bytes": 9780,
+      "sha256": "baf50595473a5863423325bcc58dea9faf13fc9d0f68759ea3bedff2f4cae7eb"
+    },
+    "artifacts/t9-cpu-recovery/t1b-source-implementation-v1/source-review-v1/tests/test_t9_cpu_transaction_resolver_2048.py": {
+      "bytes": 26357,
+      "sha256": "fe96403c64093cbc97233caf4a99627aa7a25abdbf9285d89ed8d9a57249c0f7"
+    },
+    "artifacts/t9-cpu-recovery/t1b-source-implementation-v1/source-review-v1/tools/t9_cpu_recovery/controller_contracts_2048.py": {
+      "bytes": 57463,
+      "sha256": "a2eaaaa7c832eae16697e1e58e844ff64f37dfa96b141b8be1cd178c07a74394"
+    },
+    "artifacts/t9-cpu-recovery/t1b-source-implementation-v1/source-review-v1/tools/t9_cpu_recovery/g4_readonly_proof_2048.py": {
+      "bytes": 14485,
+      "sha256": "e5d93f9cba372960fffbb8de08fd2098c5277cd79b28c965760397c4526cc8c9"
+    },
+    "artifacts/t9-cpu-recovery/t1b-source-implementation-v1/source-review-v1/tools/t9_cpu_recovery/transaction_resolver_2048.py": {
+      "bytes": 37919,
+      "sha256": "562747035d123db1b9640b91de261adac8a0b81a3c4cb1ff83f869b66e255b6d"
+    }
+  },
+  "schema_version": 1,
+  "scope": "Independent frozen three-module source and test-boundary review plus narrow stdlib/pure injected mocks. No accepted core imports, actual proof, SQL, cache, format worker, native/model or provider calls. Not review of the in-progress corrected candidate.",
+  "stageB_binder_schema": {
+    "binder_imported_or_executed": false,
+    "exact_candidate_RuntimeInputCarrier_top_fields_match": true,
+    "exact_names": "4 fixed +58 core.source/src/... +17 tool.source/... +8 dependency.record/... =87; runtime Python carrier remains runtime_wire plus tuple NamedOwnedRaw(name,value).",
+    "fields": [
+      "core_distribution_ref",
+      "core_handoff_ref",
+      "core_lock_ref",
+      "core_source_pins",
+      "dependency_pins",
+      "protocol",
+      "python_claim",
+      "schema_version",
+      "tool_source_pins"
+    ],
+    "status": "Source field names match frozen V1. Product handoff and RECORD issues must be fixed rather than changing binder to fabricate canonical handoff or METADATA-as-RECORD. Full enrollment still gated on fresh58 environment/new3 freeze."
+  },
+  "verification": {
+    "accepted_files_edited": false,
+    "actual_core_SQL_proof_worker_calls": 0,
+    "frozen_source_and_test_snapshot_files_checked": 6,
+    "independent_narrow_probes": {
+      "file_open_nonblocking_guard": {
+        "O_NONBLOCK_present": false,
+        "scope": "Flag observation via pure mock, no FIFO/device/open or blocking child executed."
+      },
+      "known_copied_owner": {
+        "registered_owner_is_original": true,
+        "reproduced": true,
+        "scope": "White-box injected private state; _enter only, no _run/private plan/actual proof."
+      },
+      "metadata_vs_record": {
+        "metadata_differs_from_enrolled_record": true,
+        "read_text_arguments": [
+          "METADATA"
+        ],
+        "reason": "SOURCE_RUNTIME_MISMATCH",
+        "reproduced": true,
+        "scope": "Pure injected runtime/filesystem/distribution mocks; only dependency comparison body real.",
+        "stage": "static",
+        "status": "INTEGRITY_ERROR"
+      },
+      "pinned_handoff_canonical_rejection": {
+        "canonical_wire_equals_historical_raw": false,
+        "error": [
+          "context_schema"
+        ],
+        "historical_JSON_valid": true,
+        "raw_bytes": 34614,
+        "reproduced": true,
+        "scope": "Exact parser call used at RuntimeInputCarrier line286; not a full carrier enrollment.",
+        "sha256": "a5e40985c7c684a4802a7e2a3d5675076b5adfdf78050b26bcb0cb205cf741d3"
+      }
+    },
+    "source_reviewed": "All three frozen modules, raw/model reconstruction and runtime/custody/lifecycle branches; worker tests inspected for mocking boundaries.",
+    "worker_recorded_tests": "96 passed4.09s; inspected recorded scope/evidence, no full suite rerun by SCI."
+  }
+}

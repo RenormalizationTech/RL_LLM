@@ -1,0 +1,59 @@
+{
+  "blockers": [],
+  "checks": {
+    "candidate_not_authorized": true,
+    "core_pins_limits_refs_unchanged": true,
+    "exact_count_schema": true,
+    "fixed_inputs_sha256_count_and_hashes": true,
+    "fresh_v2_paths": true,
+    "gate_paths": true,
+    "inputs_remained_unchanged": true,
+    "installed68_hashes": true,
+    "installed_source_sha256_count_and_hashes": true,
+    "outer4_pinned_fixed_input": true,
+    "output_audit_paths": true,
+    "parent_child_consumer_outer_links": true,
+    "reference_raw_pairs": true,
+    "review_context": true,
+    "source4_and_child_harness": true,
+    "source_sha256_count_and_hashes": true,
+    "wheel68_hashes": true
+  },
+  "execution_preflight_or_core_imports": 0,
+  "original_V1_sources_or_evidence_modified": false,
+  "reviewed": {
+    "results/reviews/capture_s2d_actual_outer_pm_v4.py": {
+      "bytes": 7382,
+      "sha256": "4e767478b06a04912e247629b82f46cfca53d2d904556efe726a716b59393454"
+    },
+    "results/reviews/consume_s2d_actual_pm_v3.py": {
+      "bytes": 14669,
+      "sha256": "7e847c5632e9c0971034665783c1814c9c9f61c817f459880e55f16e106beb7f"
+    },
+    "results/reviews/judge_fixture_s2d_actual_execution_gate_candidate_v3.json": {
+      "bytes": 16914,
+      "sha256": "de29ee8a8b0189790ee8d81307fd7bb02d143ed6301bd842a205ea2f411aa6c8"
+    },
+    "results/reviews/run_s2d_actual_pm_v4.py": {
+      "bytes": 8126,
+      "sha256": "892304b72d19642d5dd41e166cb35890f30212a58a8c933d1ebbc30115445169"
+    },
+    "results/reviews/s2d_outer_mechanism_pm_v1.py": {
+      "bytes": 20983,
+      "sha256": "71f61794b9a1152f1e462d38005b112050faf042ab504c9eb43aaac03c439a2a"
+    },
+    "tools/judge_fixture_solver/child_software_adapter_v2.py": {
+      "bytes": 23189,
+      "sha256": "b0401cd5b9e1abc270a3c920eb7d764ed079fcfdd932da22b1e73a6a37837f2d"
+    }
+  },
+  "schema_version": 1,
+  "scope": "Final read-only namespace and pin compatibility for prospective corrected V2 original",
+  "source_delta_review": {
+    "child_v2": "Approved namespace-only variant; frozen original retained.",
+    "consumer_v3": "Only CandidateRef projection removes descriptor_sha256/admitted_sha256/map_resource_sha256; catalog_id and position preserved, other validations unchanged.",
+    "outer_v4": "Only gate/parent/receipt namespaces changed from outer v3; closed directory checks retained.",
+    "parent_v4": "Only approved gate/child/consumer/output/audit namespaces changed from parent v3."
+  },
+  "status": "clear"
+}

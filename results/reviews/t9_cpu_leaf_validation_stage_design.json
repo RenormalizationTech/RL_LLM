@@ -1,0 +1,254 @@
+{
+  "schema_version": 1,
+  "protocol": "t9cpu-s1-leaf-validation-design-v1",
+  "status": "PROPOSAL_FOR_REVIEW_not_implementation_or_execution_approval",
+  "scope": "Bounded validation/decoding of supplied immutable leaf bytes only. Stdlib implementation; no Torch/NumPy/model/safetensors native import, arbitrary pickle/classes, state restoration, generation, optimizer execution, G4writes or production data.",
+  "inputs_sha256": {
+    "results/reviews/t9_cpu_s0_acceptance.json": "2af4a2b0ecdd63ce5c28ba950ebe139862ac0f6ec85ea52f54a17f840cbfd188",
+    "results/reviews/t9_cpu_s0_science_acceptance.json": "9831520ed4c0fd4d7c0fcc3aa875ef09e3fc951f4e1f16db2854227a46f28c5c",
+    "artifacts/t9-cpu-recovery/s0-handoff.json": "544f5086ada62a8e5d852f07cfef713bac36c1e4947860321621ce2dda8a1377",
+    "results/reviews/t9_cpu_environment_preparation.json": "f00ed0f37162ab6e51fb7a74143dca783b217bf258842a5955b53be07de43f72",
+    "results/reviews/t9a_cpu_compatibility_recovery_design_v2.json": "fdc2849e608ffff7db9d415535cf51743c238cd5c1fafc2e9fea2d2f963154f2",
+    "results/reviews/t9_cpu_generation_token_authority_addendum.json": "0fd9179d13b2bee3a4d4b0ea0c29b7881aa2e791053db6a3086a512264aafa4d",
+    ".venv-train-probe/lib/python3.13/site-packages/transformers/models/qwen3/modeling_qwen3.py": "4b95c371fd26d40c69083dab36ac1eafd8cf82b415a0bb827275097c5ad2305b",
+    ".venv-train-probe/lib/python3.13/site-packages/transformers/models/qwen3/configuration_qwen3.py": "27863e9718fdbc899f2d0e567621e4d3d36d8dc500c1d54b49dba4242d08d2bd"
+  },
+  "preserve": {
+    "S0_source_sha256": {
+      "tools/__init__.py": "487d5ec596b3fcd9e7f8fcca0342660b962f480570b72486b96964bd2ab90f90",
+      "tools/t9_cpu_recovery/__init__.py": "317fcb56a0aaa788cb6a4ae3a28bc97679fb653583f0328155193cf07461edca",
+      "tools/t9_cpu_recovery/contracts.py": "d5de3feffcb97a5d1d67923f9863e0cea84cbcfd61b6f6275934983142e68296",
+      "tools/t9_cpu_recovery/artifacts.py": "2fa39af2a1c5c3dd373b608877a9cf3a5877321832cc2ee7962a0c791960a159"
+    },
+    "S0_tests": [
+      "tests/test_t9_cpu_recovery_contracts.py",
+      "tests/test_t9_cpu_recovery_artifacts.py"
+    ],
+    "accepted_core_modules": 58,
+    "accepted_envs": "All unchanged; new53dependency environment may be used only under later explicit execution gate. No install required for stdlib parser tests."
+  },
+  "new_files_only": {
+    "sources": [
+      "tools/t9_cpu_recovery/leaf_contracts.py",
+      "tools/t9_cpu_recovery/safetensors_bytes.py",
+      "tools/t9_cpu_recovery/leaf_validation.py"
+    ],
+    "tests": [
+      "tests/test_t9_cpu_leaf_contracts.py",
+      "tests/test_t9_cpu_safetensors_bytes.py",
+      "tests/test_t9_cpu_leaf_validation.py"
+    ],
+    "no_edits": "No S0module/test/__init__ or accepted58core files changed. No CLI/model/tiny/trainer/runner added. Import new modules directly; no acceptedpackage reexports."
+  },
+  "APIs": [
+    {
+      "signature": "validate_safetensors_bytes(raw: bytes, expected_file_ref: FileRef, layout: FrozenTensorLayout) -> ValidatedTensorLeaf",
+      "contract": "Exact immutable bytes and finite declared bound, then observed bytes/SHA compare BEFORE reading header/JSON/float. Layout is externally frozen expected role schema, not derived from untrusted header. Return immutable scalar/tuple descriptors plus original bytes/hash, no tensors, mutable arrays, runtime object or training authority."
+    },
+    {
+      "signature": "validate_json_leaf(raw: bytes, expected_file_ref: FileRef, kind: LeafKind, context: FrozenLeafContext) -> ImmutableLeafRecord",
+      "contract": "Hash and byte bounds first; strict closed UTF8/schema parse; no paths, file opens, imports or global RNG mutation."
+    },
+    {
+      "signature": "validate_leaf_bundle(kind, manifest, supplied_leaves, *, expected_manifest_ref, context) -> ValidatedLeafBundle",
+      "contract": "Own immutable snapshots then unchanged S0control validation; match expected raw canonical manifest/FileRef/ObjectID, exact filenames/counts and every leaf size/SHA before any leaf decoder. Decode/check entire bundle only after ALLhashes verified. Hash-bound JSON summaries/immutable byte records, no authoritative checkpoint/model/G4 capability."
+    }
+  ],
+  "hash_and_type_boundary": {
+    "input": "bytes only, not bytearray/memoryview/path/filehandle. Snapshot caller manifest/layout/context/mapping before validation; immutable dataclass/tuple fields only on returned records. Exact int rejects bool/float; unknown field and nesteddict extras rejected. Every public consumption revalidates expected role/context/file pin.",
+    "no_pickle": "Never pickle, torch.load, eval, dynamic imports, numpy object arrays or interpreting class/path names from files. No safetensors.torch import.",
+    "identity": "Existing S0manifest/FileRef/ObjectID domains unchanged. Leaf schema protocol is independently pinned in this proposal/context; semantic validity never substituted for S0graph validation or G4proof verification."
+  },
+  "finite_limits": {
+    "JSON_file_bytes": 1048576,
+    "tensor_file_bytes": 33554432,
+    "checkpoint_total_bytes": 67108864,
+    "rollout_total_bytes": 2097152,
+    "safetensors_header_bytes": 65536,
+    "tensor_count": 64,
+    "tensor_name_ASCII_bytes": 256,
+    "rank": 2,
+    "dimension": 4096,
+    "elements_per_tensor": 8388608,
+    "nested_JSON_depth": 12,
+    "integer_lexeme_digits": 20,
+    "JSON_record_count": 256,
+    "RNG_u8_list_length_max": 16384,
+    "tensor_scan_chunk_bytes": 65536,
+    "test_cases": "Fixed synthetic cases only; no adaptive retries/limit relaxation."
+  },
+  "safetensors_parser": {
+    "framing": "At least8bytes; first8 unsigned little-endian header length N. Require2<=N<=65536 and8+N<=filebytes BEFORE slicing/parsing. Header must startASCII{, strictUTF8 one JSONobject with only trailingASCIIspace padding; reject BOM/NUL/tabs/newlines outside object, duplicate/escapedduplicate keys, nonfinite/float lexemes and excessive depth/ints. Accept serializer padding but do not infer tensor identity from header-key order.",
+    "header_schema": "Header tensor keys exactly equal role layout. Each descriptor exactly{dtype,shape,data_offsets}; dtype literalF32|I64; shape exact bounded inttuple; offsets exact2uint integers. __metadata__ absent or exactemptydict only; nonempty metadata unsupported. Empty tensor map is permitted ONLY genesis optimizer layout and requires empty payload.",
+    "offsets": "Offsets relative to payload start8+N, not file start. end>=start>=0; end<=payloadbytes; end-start==checked_product(shape)*dtypebytes. Scalar shape[]product1. Sort by start/end/name; require contiguous exact partition[0,payloadbytes), no overlaps, holes, duplicate slices, trailing bytes or wraparound. Reject zerodim shapes for these specific nonempty layouts. Check each dimension/count/product bound BEFORE multiplying/allocating; no arbitrary shape-derived allocation.",
+    "value_checks": "F32 decode using struct.iter_unpack(<f) in bounded chunks or equivalent zero-copy scan; reject everyNaN/+Inf/-Inf, including masked positions. I64 decode signed little-endian via struct; role-specific ranges below. Negative finitefloat is generally allowed; -0.0 is finite. No Torch tensor instantiation/native pointer/view execution.",
+    "outputs": "Immutable descriptors sorted by exact key, role/key/shape/dtype/valuecheck summary and original immutablebytes; do not materialize multi-million Python-float lists. A readonly byte view may be internal only, never a mutable owner."
+  },
+  "tensor_roles": {
+    "base.safetensors": {
+      "dtype": "F32",
+      "keys_shapes": {
+        "model.embed_tokens.weight": [
+          101,
+          32
+        ],
+        "model.norm.weight": [
+          32
+        ],
+        "lm_head.weight": [
+          101,
+          32
+        ],
+        "model.layers.0.self_attn.q_proj.weight": [
+          32,
+          32
+        ],
+        "model.layers.0.self_attn.k_proj.weight": [
+          16,
+          32
+        ],
+        "model.layers.0.self_attn.v_proj.weight": [
+          16,
+          32
+        ],
+        "model.layers.0.self_attn.o_proj.weight": [
+          32,
+          32
+        ],
+        "model.layers.0.self_attn.q_norm.weight": [
+          8
+        ],
+        "model.layers.0.self_attn.k_norm.weight": [
+          8
+        ],
+        "model.layers.0.mlp.gate_proj.weight": [
+          64,
+          32
+        ],
+        "model.layers.0.mlp.up_proj.weight": [
+          64,
+          32
+        ],
+        "model.layers.0.mlp.down_proj.weight": [
+          32,
+          64
+        ],
+        "model.layers.0.input_layernorm.weight": [
+          32
+        ],
+        "model.layers.0.post_attention_layernorm.weight": [
+          32
+        ]
+      },
+      "qualification": "Exact prospective plain pristine Qwen3state keys, not PEFTwrapper base_layer names; based on pinned local source, no model built. Include tied embed/lm_head values as independently stored clones and require exact payload byte equality for those two tensors. Realmodel naming/load/tie interoperability is deferred and may require separately reviewed schema revision."
+    },
+    "adapter.safetensors": {
+      "dtype": "F32",
+      "keys_shapes": {
+        "base_model.model.model.layers.0.self_attn.q_proj.lora_A.default.weight": [
+          2,
+          32
+        ],
+        "base_model.model.model.layers.0.self_attn.q_proj.lora_B.default.weight": [
+          32,
+          2
+        ],
+        "base_model.model.model.layers.0.self_attn.v_proj.lora_A.default.weight": [
+          2,
+          32
+        ],
+        "base_model.model.model.layers.0.self_attn.v_proj.lora_B.default.weight": [
+          16,
+          2
+        ]
+      },
+      "qualification": "Four raw named PEFTwrapper trainable tensors, not save_pretrained stripped names. Critical Vprojection output16, not32. No other modules/bias/embedding/DoRA states."
+    },
+    "optimizer.safetensors": {
+      "dtype": "F32",
+      "genesis": "No keys, zero payload; valid framed emptyfile required, not zero-bytefile.",
+      "after_step": "Exactly exp_avg::<name>,exp_avg_sq::<name> at adaptershape and step::<name> scalar[]for each4sortedadaptername. Allfinite, exp_avg_sq>=0, step exactintegerlogical_step1..3. No amsgradmax/fused/extra state."
+    },
+    "tokens.safetensors": {
+      "dtype": "I64",
+      "keys_shapes": {
+        "prompt_ids": [
+          "B",
+          "P"
+        ],
+        "prompt_mask": [
+          "B",
+          "P"
+        ],
+        "completion_ids": [
+          "B",
+          "C"
+        ],
+        "completion_mask": [
+          "B",
+          "C"
+        ]
+      },
+      "dimensions": "B=K*G whereK1|2,G4;P1..1024;C1..256 for scripted and1..8 for sampled original profile. Allfour tensors shareB/correspondingsequenceextent. IDs0..100; masks0|1; promptleftpadding and completionrightpadding checked against length metadata. SampledPAD/UNK inside activecompletion are legal; do not infer masks fromID!=0."
+    },
+    "stats.safetensors": {
+      "dtype": "F32",
+      "keys_shapes": {
+        "old_per_token_logps": [
+          "B",
+          "C"
+        ],
+        "ref_per_token_logps": [
+          "B",
+          "C"
+        ]
+      },
+      "checks": "Allfinite; paddedmask0slots exactly0 (+/-0 numericallyequal okay). Active fullsoftmax logps <=0 with +1e-6 roundoff tolerance; no claim recomputed policy/reference correctness. Original tokens/source/temp/policy hashes must bind via bundle; synthetic clipping logps from loss-only fixtures are not actual rollout certificates."
+    }
+  },
+  "JSON_contracts": {
+    "encoding": "Strict UTF8 and duplicate/escapedduplicate rejection; no floats/nonfinite JSONlexemes. Depth12/intdigit20 guards before recursive decode. Allrequiredkeysets from v2closed_artifact_schemas; recursive extras fail. Fixedfinite float values use canonical float.hex strings, roundtrip float(x).hex()==x; reject overflow/NaN/Inf/trailing whitespace. Arrays bounded and copied to tuples.",
+    "config.json": "Exact v2top fields schema_version,kind,model,lora,optimizer,scheduler,grpo,tokenizer,seeds,source_sha256,runtime_sha256; numeric/default/alphabet/ID/seed values must equal reviewed v2 plus generationaddendum, not merely compatible types. Fixed literal config.kind t9cpu_config_v2. Floatleaf strings canonicalhex. Source/runtime map keysets and hashes must exactly match externally supplied FrozenLeafContext frozenpolicy; bounded32entries, no sourcefile read or self-attestation. Before implementation freeze a full canonical goldenconfig with dummy external source/runtime claims, independently constructed; do not infer expected config from product decoder.",
+    "optimizer.json": "Exact v2fields/groupfields; param_names exactsorted4adapterkeys, onegroup; step_count equalscheckpointlogical_step. Groupflags exactly reviewed AdamW false values anddecoupled_weight_decaytrue; betas.9/.999 eps1e-8 weightdecay0,initial_lr.003. lr equal suppliedexpected schedulertrajectory from repeated nativefloat multiplication, not mathematically different closedform rounding. JSONstep/moment tensorstep coherent. Decode only; no optimizer.load_state_dict.",
+    "scheduler.json": "Exact v2StepLR fields, gamma.8 step_size1, base_lrs[.003], last_epoch=logical_step, _step_count=logical_step+1,_is_initial=false,_get_lr_called_within_step=false, one_last_lr matchingoptimizer.lr. Recompute at most3iterativefloat multiplications from.003; preserve nativehex values. No scheduler construction/load.",
+    "rng.json": "Exact v2fields Python/NumPy/TorchCPU/samplerTorchCPU. Pythonversion3:625MTstateuints, first624<=2^32-1,lastindex0..624, gaussnullorfinitehex. NumPyalgorithmMT19937:624uint32keys,position0..624,has_gauss exact0|1,cached_gaussfinitehex. Torch/samplerdevicecpu,u8tuple1..16384; lengths equal contextexpectedlengths if independently frozen, otherwise report lengthcompatibility_unassessed. Require same respective lengths across pre/post/checkpoints. Never call setstate/set_rng_state or import those runtimepackages.",
+    "cursor.json": "Exact v2keys, strictfinitecounters0..100000. Stable checkpoint trainer_global_step/optimizer_steps/scheduler_steps/next_update_index==logical_step0..3; no general assumption that numerical modelparameters move. data/sampler cursor and rollout counters validate against supplied trusted parent/context and exactphase rules; no dataloader/sampler execution or authorizing progress.",
+    "tasks.json": "Exact schema_version,kind,slots; exact v2taskslotfields. Slots0..B-1 unique originalrequest/sample/slot IDs, groupchunks contiguous, source IDs/hashprovenance fixedsoftwarepurpose. Do NOT introduce a second permissive publictask parser: context supplies previously accepted publictask/formatrequest canonicalbytes and exact shallow hashes; S1compares exact bytes/fieldsets only, does not call planner/oracle/G4 or open rows. Rich public-model validation remains accepted runtime API before a later executable harness.",
+    "completions.json": "Exact schema_version,kind,slots; slot fields slot_index,raw_ascii,truncated,termination,generated_length. rawASCII length<=32768,slotorderstrict; types strict. Termination eos|length|empty bound to tokenpacket/context; sampledEOS1st inclusive or8cap, lastPADwithoutEOS stilllength/truncated. Lossy specialskip+Fuse semantics independently checked below, no inverse-retokenization.",
+    "rng-boundaries.json": "Exact schema_version,kind,pre_generation,post_rollout, each fullrngschema. Both immutable states, even if equal for scriptedprovider. No requirement noRNGchange across actualgeneration. Pending preservation/restoration is not tested at this stage.",
+    "sampler-boundaries.json": "Exact schema_version,kind,pre_generation,post_rollout,reserved_indices,next_commit_cursor. Bothclosedcursorrecords; no arbitrary paths/states. Validate reservedindices finite0|1 countK, no duplicate ifK2. Logicaldata/sampler progress remains parentwhilepending; planned nextcursor separately checked. Counter changes allowed only declaredgeneration/logmetric fields; optimizer/scheduler/globalstep unchanged betweenpre/postrollout. No claim reservedindices follow an actually run sampler."
+  },
+  "cross_leaf_rules": [
+    "AllS0graph identities externallychecked via validate_graph before semanticbundlevalidation; leafvalidator rechecks exactexpectedmanifest/parent/policy/config hashes but does not inspect/modify S0store internally.",
+    "Base/reference declared hashes validated against contextexpectedpristine fingerprint convention; require exactbasefilevalue/equaltiedweights but actual constructedbase/reference model hash remains laterproof. No default trusting declared tensor SHA as proof of semantics.",
+    "Completiontokenactiveprefix ends at firstEOS inclusive or declaredcap; knownsynthetic tailpadding only aftereffective length. Prompt masks contiguousleftpad; completion masks contiguousrightpadfromlength, activePAD/UNK retained. rawbytes exactly deterministic decode(tokens): charID3..100 maps frozenASCII, PAD/EOS/UNK removed, no whitespacecleanup. Differenttokens may share raw; never coalesce slots/tokenhashes.",
+    "Statsdimensions matchoriginalB,C and masks; generationmode/temperature/policy/config and payload hashes tied by rolloutcore. No probability recomputation or conditional score claim.",
+    "Optimizerparamorder/shapes/groupstep all match4adapterkeys/checkpointphase; schedulerlr/counters consistent; pristinebase/reference leaves unchanged relative to suppliedparentcontext if available. These are static relationships, not executedAdamW correctness.",
+    "At prepared/postphase check expectedparent/context and fullcoreG4snapshothash identity only; G4snapshot/expectation/reward-vector leaves remain opaque FileRef identity. Do NOT produce a CompleteRewardVector or readypermission from JSON/proof-shaped bytes."
+  ],
+  "outputs_and_authority": "Immutable ValidatedLeafBundle includes protocol,expectedmanifestID,filehashes,validatedlayout/counts/crossleafchecks plus explicit runtime_compatibility_unassessed=true,restore_authorized=false,training_authorized=false,G4_proof_verified=false. This is byte/schema evidence, not checkpoint authority. Serialized/status/copied records grant no execution permission; future execution loader must independently rehash/revalidate under its reviewed gate.",
+  "tests_and_independence": [
+    "Manualstructpack synthetic safetensors fixtures only; explicitliteral expectedheaders/values/shapes built outside productparser, including emptygenesisoptimizer, scalarstep and V16x2 shape. Do not use parser output or productencoder as expectedoracle.",
+    "Hash-first trap invalidheader/JSONdecoder so wrongsize/SHA rejects BEFORE any parse/value decode; owned-snapshot mutation regressions and no changes toS0 acceptedfiles.",
+    "8byteframing:shortfile/hugeN/truncatedheader/invalidUTF8/BOM/duplicateescapedkeys/floatoffsets/booldims/extrakeys/missingkeys/unknowndtype/extrametadata; bounds exact/oneover.",
+    "Negative/reversed/OOB/overlap/hole/trailing/duplicate offsets; scalar/shapeproduct andbytecount mismatch; rank/dimension/elements/aggregatecaps; zero-lengthtensors unsupported exceptemptyoptimizer-map.",
+    "Bit-pattern quiet/signalingNaN,+/-Inf acrossbase/adapter/stats/moments andmaskedslots reject; validfiniteextremes/-0 allowed; negativeI64mask/outofvocab/negativeexp_avg_sq/nonintegerstep reject.",
+    "Exact4adapter/14basekeys and optimizerstate set; same-size wrongkey or Qvshape swap cannot pass. Baseembed/head mismatch caught. Validheader/shape never claims actualmodelinteroperability.",
+    "Closedconfig goldenvector, strictallJSONleaf extras/boolfloat/types/floathex/rnglength/counters; Pythontuple/NumPycache encoding accepted without restoringstates. Mutate everyindependentlyfrozen invariant and preservenegativeevidence.",
+    "PAD/UNK lossyddecode test; EOSfirst/cap/lastPADwithoutEOS andlength/mask/stats mismatch controls; no naturally sampledstructuredfinals asserted.",
+    "Import/call traps: no Torch/NumPy/Transformers/TRL/PEFT/nativeSafetensors/pickle/network/subprocess/oracle/productionloader/G4write; readonly suppliedbytes only. ExistingS0tests rerun only if justified by integration sourcechanges, neveredited."
+  ],
+  "gates": [
+    "PM/science review this proposal and independentcanonicalconfig plus tensorlayout/leafcontextgoldenvectors BEFORE approving three sourcefiles/threetests. Exact layout chosen from source here remains prospectivenot modelvalidated.",
+    "Implement/review stdlib leafparsers only; syntheticbyte tests and acceptedsourcepins. No runtime tensor/model imports authorized.",
+    "Later Tiny/source/execution gate must instantiate pristinebase under fixedseed, validate actualstatekeys/tiedweights/PEFTnaming, independently confirmTorchRNGserialization, safelymap validatedarrays to Torch, and verifyG4seals through actualacceptedAPI. S1byte/schema acceptance does not substitute any of these.",
+    "S2a source review takes priority as worker finishes two metadata modules; do not edit activeworkerfiles or open productionrows."
+  ],
+  "activity": {
+    "design_only": true,
+    "Tensor_or_Torch_or_model_imports": false,
+    "generation_training_GPU_HTTP": false,
+    "production_rows": false,
+    "S0_or_accepted_source_edits": false
+  }
+}

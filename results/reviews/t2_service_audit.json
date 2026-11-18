@@ -1,0 +1,266 @@
+{
+  "schema_version": 1,
+  "scope": "Independent T2 service and setup/IPC/deadline recovery checks, not physics evidence",
+  "passed": 51,
+  "checks": [
+    {
+      "id": "explanation",
+      "status": "correct",
+      "reason": "verified"
+    },
+    {
+      "id": "equivalent_fraction",
+      "status": "correct",
+      "reason": "verified"
+    },
+    {
+      "id": "reordered_json",
+      "status": "correct",
+      "reason": "verified"
+    },
+    {
+      "id": "missing",
+      "status": "invalid",
+      "reason": "final_tags"
+    },
+    {
+      "id": "unclosed",
+      "status": "invalid",
+      "reason": "final_tags"
+    },
+    {
+      "id": "duplicate",
+      "status": "invalid",
+      "reason": "final_tags"
+    },
+    {
+      "id": "nested",
+      "status": "invalid",
+      "reason": "final_tags"
+    },
+    {
+      "id": "second_incomplete",
+      "status": "invalid",
+      "reason": "final_tags"
+    },
+    {
+      "id": "reversed",
+      "status": "invalid",
+      "reason": "final_tags"
+    },
+    {
+      "id": "trailing_inside",
+      "status": "invalid",
+      "reason": "json"
+    },
+    {
+      "id": "duplicate_key",
+      "status": "invalid",
+      "reason": "json"
+    },
+    {
+      "id": "escaped_duplicate",
+      "status": "invalid",
+      "reason": "json"
+    },
+    {
+      "id": "too_few",
+      "status": "invalid",
+      "reason": "json"
+    },
+    {
+      "id": "extra_field",
+      "status": "invalid",
+      "reason": "json"
+    },
+    {
+      "id": "boolean_coefficient",
+      "status": "invalid",
+      "reason": "json"
+    },
+    {
+      "id": "numeric_coefficient",
+      "status": "invalid",
+      "reason": "json"
+    },
+    {
+      "id": "nonfinite",
+      "status": "invalid",
+      "reason": "json"
+    },
+    {
+      "id": "valid_but_truncated",
+      "status": "invalid",
+      "reason": "truncated"
+    },
+    {
+      "id": "wrong_coefficient",
+      "status": "incorrect",
+      "reason": "coefficient_mismatch"
+    },
+    {
+      "id": "forced_deadline",
+      "status": "timeout",
+      "reason": "timeout"
+    },
+    {
+      "id": "post_deadline_recovery",
+      "status": "correct",
+      "reason": "verified"
+    },
+    {
+      "id": "raw_exact_utf8_byte_limit",
+      "status": "correct",
+      "reason": "verified"
+    },
+    {
+      "id": "raw_one_over_byte_limit",
+      "status": "invalid",
+      "reason": "raw_limit"
+    },
+    {
+      "id": "final_body_limit_plus_0",
+      "status": "correct",
+      "reason": "verified"
+    },
+    {
+      "id": "final_body_limit_plus_1",
+      "status": "invalid",
+      "reason": "bounds"
+    },
+    {
+      "id": "scalar_byte_limit_256",
+      "status": "correct",
+      "reason": "verified"
+    },
+    {
+      "id": "scalar_byte_limit_257",
+      "status": "invalid",
+      "reason": "bounds"
+    },
+    {
+      "id": "literal_twelve_digits",
+      "status": "correct",
+      "reason": "verified"
+    },
+    {
+      "id": "literal_thirteen_digits",
+      "status": "invalid",
+      "reason": "bounds"
+    },
+    {
+      "id": "ast_64_nodes",
+      "status": "correct",
+      "reason": "verified"
+    },
+    {
+      "id": "ast_65_nodes",
+      "status": "invalid",
+      "reason": "bounds"
+    },
+    {
+      "id": "ast_depth_12",
+      "status": "correct",
+      "reason": "verified"
+    },
+    {
+      "id": "ast_depth_13",
+      "status": "invalid",
+      "reason": "bounds"
+    },
+    {
+      "id": "numerator_256_bits",
+      "status": "correct",
+      "reason": "verified"
+    },
+    {
+      "id": "denominator_256_bits",
+      "status": "correct",
+      "reason": "verified"
+    },
+    {
+      "id": "numerator_257_bits",
+      "status": "invalid",
+      "reason": "bounds"
+    },
+    {
+      "id": "oversized_intermediate_times_zero",
+      "status": "invalid",
+      "reason": "bounds"
+    },
+    {
+      "id": "setup_failure_os.pipe",
+      "status": "error",
+      "reason": "worker_error"
+    },
+    {
+      "id": "post_setup_recovery_os.pipe",
+      "status": "correct",
+      "reason": "verified"
+    },
+    {
+      "id": "setup_failure_Connection",
+      "status": "error",
+      "reason": "worker_error"
+    },
+    {
+      "id": "post_setup_recovery_Connection",
+      "status": "correct",
+      "reason": "verified"
+    },
+    {
+      "id": "setup_failure_subprocess.Popen",
+      "status": "error",
+      "reason": "worker_error"
+    },
+    {
+      "id": "post_setup_recovery_subprocess.Popen",
+      "status": "correct",
+      "reason": "verified"
+    },
+    {
+      "id": "abrupt_exit",
+      "status": "error",
+      "reason": "worker_died"
+    },
+    {
+      "id": "recovery_abrupt_exit",
+      "status": "correct",
+      "reason": "verified"
+    },
+    {
+      "id": "malformed_json",
+      "status": "error",
+      "reason": "bad_ipc"
+    },
+    {
+      "id": "recovery_malformed_json",
+      "status": "correct",
+      "reason": "verified"
+    },
+    {
+      "id": "oversized_ipc",
+      "status": "error",
+      "reason": "bad_ipc"
+    },
+    {
+      "id": "recovery_oversized_ipc",
+      "status": "correct",
+      "reason": "verified"
+    },
+    {
+      "id": "stalled_child",
+      "status": "timeout",
+      "reason": "timeout"
+    },
+    {
+      "id": "recovery_stalled_child",
+      "status": "correct",
+      "reason": "verified"
+    }
+  ],
+  "source_hashes": {
+    "src/cmt_verifier/worker.py": "cf4376ebc7fca88115b5ba7cbf3a7de2091880633236dfe37ab4fc518b5a391b",
+    "src/cmt_verifier/_worker_entry.py": "c541a19f0c905ef9a86ee7e5b3ac96a2f1dd2d051ee797ca883b80b1b80613d1"
+  }
+}

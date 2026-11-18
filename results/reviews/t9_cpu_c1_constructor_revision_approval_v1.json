@@ -1,0 +1,29 @@
+{
+  "additional_requirements": [
+    "Preserve exact source-final-v5 four files, handoff3, all accepted core and old v1 evidence/grant/wrapper/proposal.",
+    "Correct single stream field, refactor only necessary metadata into import-safe single constructor packet/factory reused by native work and installed contract regression; no native imports in preflight.",
+    "Version fresh native output/grant constants and parent guard consistently. Retain original generation/seed/caps/cadence.",
+    "Preflight positive exact accepted58core spec+zero-budget policy; negative omitted stream, stream=0 and True rejected, native import trap and installed-source origins/hash checks.",
+    "No native run until source diff + SCI review, separate exact grant."
+  ],
+  "allowed_semantic_correction": "Exact mock FrozenJudgeSpec parameters={} -> parameters={\"stream\":false}; preserve every generation, optimizer, model, seed, batch, training cadence and bounded run option. No accepted core changes.",
+  "attempt_policy": "Failed v1 remains immutable negative evidence. A revision is a separate corrected implementation diagnostic, never a successful retry of original v1; new output/grant/audit paths and exact reviewed source hashes required.",
+  "created_utc": "2026-11-18T09:13:54.642539+00:00",
+  "decision": "source_only_constructor_correction_no_native_execution",
+  "input_sha256": {
+    "artifacts/t9-cpu-recovery/c1-worker-implementation/handoff-v3.json": "9fce08947c97afcf75f7639bc35a8059301dcad57ce7d2721d0dd1f6c279fada",
+    "results/reviews/t9_cpu_c1_original_failure_pm.json": "32088f2eb845957cdac20bad571f018e08698c916c245ac6211712206fb44ea4",
+    "results/reviews/t9_cpu_c1_original_failure_science_review.json": "e8589cfe898a8e5eba54b12b91075fe758b7a42e437d83ae5dcddaa41a07ae7f",
+    "results/reviews/t9_cpu_c1_outer_audit_source_science_review.json": "ad52f5c87e99f61aff43c33be936737efee9634e44c62ad88da8c3ddd10162ec"
+  },
+  "native_execution_authorized": false,
+  "new_paths": {
+    "gate": "results/reviews/t9_cpu_c1_execution_approval_v2.json",
+    "native_output": "artifacts/t9-cpu-recovery/c1-native-trainer-v2",
+    "outer_output": "artifacts/t9-cpu-recovery/c1-native-original-pm-v2",
+    "outer_script": "results/reviews/audit_c1_native_original_pm_v2.py"
+  },
+  "schema_version": 1,
+  "status": "approve_narrow_source_revision_and_contract_only_preflight",
+  "validation": "Meaningful CPU-only exact installed58core mock-spec+RewardPolicy construction regression with old omitted field rejected, no Torch/Transformers/TRL import; retain standard-library supervision tests. Source diff and unrelated options independently checked."
+}

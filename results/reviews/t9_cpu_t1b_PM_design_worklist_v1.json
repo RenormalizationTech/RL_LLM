@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "status": "PM_next_stage_design_worklist_NOT_normative_schema_or_implementation_grant",
+  "stage": "T1b actual accepted G4 proof and private recovery permits, CPU only",
+  "inputs_sha256": {
+    "results/reviews/t9_cpu_t1a_acceptance.json": "239a2624f87cfa156b81834df3fadf8e94d8cc3f583b5528bf5015b06de388c8",
+    "results/reviews/t9_cpu_t1_transaction_design_v2.json": "f75c1587757c230f5bfb51324fdfe6fbf3794d6bdf6527ae36d28864b54adbf5",
+    "results/reviews/t9_cpu_t1_stage_and_custody_science_addendum_v1.json": "0a4f45ba842a36bffab2178358e7efa4f5e4dd1f40a5425cff8b542c29273c0e",
+    "results/reviews/t9_cpu_t1b_missing_original_pm_source_note_v1.json": "bb02626d5618efa1f87e8725bdfe677518820746733241f0adab58ec6e4162ef"
+  },
+  "keep_frozen": "Accepted T1a modules/tests/context/protocol and all earlier core/envs/evidence. New wrapper context owns stronger obligations; do not silently widen T1a.",
+  "design_questions_to_close": [
+    "Exact module/test scope and API signatures; strict owned controller/custody/source/runtime pin context, no caller proof callbacks or serialized capabilities.",
+    "Externally pin approved public fixture leakage tag separately: T1a deliberately validates only opaque syntax. Stronger binding must be represented in new controller-context digest, not misattributed to T1a or guessed from PublicTask. No production loader access.",
+    "Rebuild actual accepted UpdateSnapshot/SnapshotExpectation from every original core byte and actual public serializers, compare canonical declared snapshot/expectation before ledger lookup; no handwritten duplicate G4 schemas/tick certificate.",
+    "Use accepted RewardLedger.open trusted managed paths/global_cache_only=True, status for genuine absence, load_original exact bytes, resume transport=None and exact canonical returned vector. Do not catch RewardIntegrityError as generic WAIT; no raw SQL seal certificate.",
+    "Attest every required ancestral committed vector, not merely current focus/last commit. One valid final proof cannot bless earlier forged commits. Define per-resolve call/slot/worker/byte budgets explicitly.",
+    "Managed active ledger/cache and sidecars strictly outside every immutable S0/checkpoint/rollout/attempt/evidence prefix; reject path overlap/symlink custody changes before opening. Never connect a completed immutable original database; verified private copies for evidence readback only.",
+    "One-use private issuer object/PID/identity/weak registry, atomic burn before plan exposure, no copy/pickle/__new__/wire rehydration. Recheck current tip/custody/deadline after out-of-lock proof and under issuer lock before issuing/consuming. No numeric partial rewards, no model operations on WAIT.",
+    "Separate actual proof authority from unqualified native arithmetic/restore: T1b can authorize a reviewed controller plan, not prove genuine ML update/replay occurred. Native T2/C2/C3 hooks remain separately gated.",
+    "Exact failure envelopes and nullability: STOP incomplete generation, needs preparation, WAIT nonnumeric proof unavailable, integrity/custody mismatch, deadline unavailable, committed restore/replay/terminal only after all required genuine proofs. No unreviewed loss/backward/optimizer/RNG consumption.",
+    "Plan finite CPU integration fixtures using existing approved excluded public task only, accepted core58/env pins and real read-only proof APIs with bounded format workers. Any mock score path must be labeled scripted software proof, never local judge quality."
+  ],
+  "candidate_fixture_families": [
+    "Incomplete intent/partial STOP before database/model operations.",
+    "Complete core missing preparation; opaque forged snapshot/vector rejects without proof authority.",
+    "Missing main DB no create; missing original in existing DB via public status; unsealed ledger WAIT.",
+    "Actual sealed format-policy zeros and actual scripted-cache software scores through genuine proof revalidation.",
+    "Corrupt sealed cardinality/content/cache identity fails integrity; format-worker/cache operational unavailability remains WAIT.",
+    "All ancestral committed proofs required; earlier forged proof plus valid final proof never accepted.",
+    "Deadline/tip/custody change after proof; copied/foreign/PID-mismatched/reentrant/reused handle fail closed.",
+    "Prove application SQL/provider/transport counts unchanged; separately acknowledge SQLite-managed sidecars in managed namespace."
+  ],
+  "remaining_gates": [
+    "Scientific/engineering exact design and independent fixtures before source approval.",
+    "Source review before any real accepted-core/SQLite/format-worker integration execution.",
+    "No GPU/native Trainer/restore/campaign or production calibration access in this worklist."
+  ]
+}

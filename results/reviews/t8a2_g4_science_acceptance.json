@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "decision": "accept_G4_only",
+  "blockers": [],
+  "scope": "Offline immutable full-original reward barrier and reference-free G1/G2 mock routing. Not full T8, live judge qualification/calibration, private fixture builder, production access or Trainer/T9 acceptance.",
+  "handoff_sha256": "8c605ee03af675da8f1e58ad3b08228ba597c96a8b214a13a09ecb6c938e7d48",
+  "wheel_sha256": "d0dfa73840b31f8234acee20011606603fd8d936751d9ba469041f8f1d81fd44",
+  "verification": {
+    "input_source_test_evidence_entries_independently_verified": 127,
+    "source_snapshot_wheel_installed_modules_verified": 53,
+    "full_wheel_entries_verified": 60,
+    "typing_markers_verified": 2,
+    "unchanged_baseline_file_hashes_verified": 85,
+    "unchanged_prior_G3_modules": 49,
+    "all_four_final_source_hashes_match_scientific_fix_review": true,
+    "recorded_combined_tests": 527,
+    "recorded_new_G4_cases": 90,
+    "recorded_isolated_wheel_checks": 117,
+    "actual_PM_installed_audit_status": "passed",
+    "actual_PM_installed_cases": 9,
+    "tests_rerun_by_final_review": false
+  },
+  "resolved_findings": [
+    "G4-D1: dedicated exact independent digest whitelist/domain/canonical bytes and literal preimplementation PM reference, no nested batch cycles.",
+    "G4-D2: exact physical/prompt/contract group conditioning with immutable policy/template header.",
+    "G4-P1: G2 storage/deadline infrastructure errors -> nonnumeric Pending, corruption -> typed integrity.",
+    "G4-P2: preexisting sealed structure checked before proof availability, missing immutable associations -> integrity."
+  ],
+  "accepted_properties": [
+    "Atomic entire original B=K*G snapshot before candidate format/preparation/cache/judge; all original slots, duplicates and constant groups retained.",
+    "Fresh authoritative all-status original/format bindings including policy0 and replay; unavailable is never numerical0; no private physics fallback.",
+    "Current original slot bindings independent from shared winning cache attempt; exact visible fp/wire/spec plus immutable replayable G2 proof.",
+    "Cross-DB parent/link and success/association gaps repair idempotently with original snapshot/budgets and no resend of committed success.",
+    "Complete ordered strict ticks only via full proof revalidation plus immutable ready-set CAS seal. Pending exposes no partial numeric array or cause/context payload.",
+    "Strict global readonly returns existing sealed vector only after proof checks, unsealed stays pending despite hits; missing main DB not created; SQLite-managed sidecars/readmarks documented.",
+    "All fresh validators/scorers/subprocess/G2 work outside SQLite writers; bounded canonical/slot/snapshot fields; invalid UTF8 and raw32769 retained correctly."
+  ],
+  "negative_history": "All pinned v1 design/pre-review/fix history, source snapshots and failed test/harness logs preserved unchanged. No failed log reclassified as passing evidence.",
+  "limits": [
+    "No provider/model/network/GPU, calibrated or qualified judge, real ML-role eligibility/private annotation access or production rows.",
+    "G2 submission caps count external attempt intents, not model-token/financial hard caps; no hard cancellation guarantee for future noncooperating transport.",
+    "No optimizer/Trainer/RNG/data advancement, full tokenized policy conditioning, advantage/KL proof or exactly-once execution/consumption claim.",
+    "WAL/FULL is local-filesystem durability; database cache/ledger commits separate; unknown original requests retain frozen G2 policy."
+  ],
+  "pins": {
+    "artifacts/t8a2/g4/handoff.json": "8c605ee03af675da8f1e58ad3b08228ba597c96a8b214a13a09ecb6c938e7d48",
+    "artifacts/t8a2/g4/dist/cmt_rl-0.1.0-py3-none-any.whl": "d0dfa73840b31f8234acee20011606603fd8d936751d9ba469041f8f1d81fd44",
+    "results/reviews/t8a2_g4_pm_audit.json": "d764f238aa82b613da21b04d6f736b8fa3335b354daca4b9b879fd150fc56d23",
+    "results/reviews/audit_t8a2_g4.py": "1775a43f33a70143a9d8f3b1c81d3b95451ba83f2002e54e3fc8671df74d0c53",
+    "results/reviews/t8a2_g4_science_fix_review.json": "863761e60eb43eae125a4aea0162ef55ba161bfcec7dff3ac39c66f9f1706439",
+    "artifacts/t8a2/g4/pytest-final.txt": "e114f035e7ecc6dedd57c1138bf28080718f604bc008b0a5a202e5903a6ac808",
+    "artifacts/t8a2/g4/wheel-smoke.json": "632bc2a9bddb870b886d737e2d4608784bd993be5ca0bbf53c20e0edc282966e",
+    "artifacts/t8a2/g4/frozen-baseline-verification.json": "df5477fc6a733506a2d61bdc790121e22d7a07e17e785e67c79586f95fce1414"
+  },
+  "activity": {
+    "source_edits": false,
+    "tests_models_HTTP_GPU": false,
+    "production_rows": false,
+    "new_physics_groups": 0,
+    "read_only_artifact_and_hash_review": true
+  }
+}

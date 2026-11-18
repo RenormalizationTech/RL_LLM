@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "original_command": "timeout --signal=TERM --kill-after=5s 180s .venv-judge-fixture-s2b-core/bin/python -I -B results/reviews/capture_s2d_catalog_originals_pm_v1.py",
+  "actual_exit_code": 0,
+  "reported_elapsed_seconds": 5.600841389968991,
+  "manifest_sha256": "ca2420a34ec3cd5e5bdbdf275b5884b092f79a4b708d0cb63bae923fd34ad36e",
+  "files_readback": 58,
+  "bytes_readback": 1729725,
+  "catalogs": 49,
+  "positions": 1183,
+  "no_runtime_authority_from_serialized_evidence": true
+}

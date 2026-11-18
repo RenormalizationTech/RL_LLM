@@ -1,0 +1,21 @@
+{
+  "reason": "Clear harness error: decoded JSON lists sent to strict model_validate(Python) instead of model_validate_json(JSON); all six rejected before oracle computation.",
+  "original_report": "results/reviews/private_truth_resource_preflight_harness_v1.json",
+  "original_scripts": [
+    "results/reviews/probe_private_truth_resource_preflight_worker.py",
+    "results/reviews/probe_private_truth_resource_preflight.py"
+  ],
+  "corrected_scripts": [
+    "results/reviews/probe_private_truth_resource_preflight_worker_v2.py",
+    "results/reviews/probe_private_truth_resource_preflight_v2.py"
+  ],
+  "limits_cases_oracle_sources_unchanged": true,
+  "correction": "Use model_validate_json(json.dumps(problem)) for the accepted strict JSON tuple mode. No contract/coercion/physics/resource change.",
+  "preserved_pins": {
+    "results/reviews/private_truth_resource_preflight_harness_v1.json": "b8982b2bfab0a04eeb2dfbdace88d39202a86b60ed52dc3900b85325b0c40dab",
+    "results/reviews/probe_private_truth_resource_preflight_worker.py": "4fb781bdbef2a0fa418c25414c733a96b68623c1b44814a616c171390e5fb63b",
+    "results/reviews/probe_private_truth_resource_preflight.py": "6d34cdc182d0096a569de43c64c9981f8447a769b9d2a511cf66391ee200a388",
+    "results/reviews/probe_private_truth_resource_preflight_worker_v2.py": "2e7a624f7177c00ecd25d4a8a7e419a9ba35fddeead71fdb0b99a4c22a10a401",
+    "results/reviews/probe_private_truth_resource_preflight_v2.py": "3a8cf0e598e10aedc41b8a65b6983e8ed1a9f13c9b04a52b987c6b134e0f9d5c"
+  }
+}

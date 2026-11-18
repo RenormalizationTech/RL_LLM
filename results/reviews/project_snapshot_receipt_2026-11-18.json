@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "status": "archive_complete_every_member_verified",
+  "archive": "artifacts/restart-snapshots/2026-11-18/workspace-evidence.tar.gz",
+  "archive_bytes": 560557792,
+  "archive_sha256": "727659c93803abdde5a333750f6576850d315c3bb1f0480312dc3e5ac2dedb2f",
+  "manifest": "results/reviews/project_snapshot_manifest_2026-11-18.json",
+  "manifest_sha256": "b245304eaaec41af898a6a9271b43b1b9831fdf49a584b0efc984747fd7623d0",
+  "entries_verified": 6967,
+  "uncompressed_file_bytes": 650345866,
+  "exclusions": [
+    "artifacts/restart-snapshots",
+    "artifacts/t1/pip-tools-cache",
+    "artifacts/t7/cuda-pip-cache",
+    "artifacts/t7/pip-cache",
+    "artifacts/t8a/mypy-cache"
+  ],
+  "environments_models_and_Git_excluded": true,
+  "original_artifacts_modified": false,
+  "snapshot_metadata_not_inside_archive": [
+    "results/reviews/project_snapshot_manifest_2026-11-18.json",
+    "results/reviews/project_snapshot_receipt_2026-11-18.json"
+  ],
+  "notes": "All declared source/documentation/data/review and artifact evidence bytes verified, including stored wheel artifacts. Agent handoffs and PMstate included. Reconstructable caches excluded; excluded directories remain untouched. Local archive is ignored by Git; this receipt and manifest are versioned. No remote push."
+}

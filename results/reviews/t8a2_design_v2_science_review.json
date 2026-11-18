@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "decision": "scientific_design_gate_clear_for_G1_only",
+  "unresolved_blockers": [],
+  "design_version": "t8a2-offline-judge-design-v2",
+  "design_sha256": "5259af561e5d5faea3d7ebd71ff08b5a12ead09889aba6697b795b77d87ab0b1",
+  "previous_negative_review": {
+    "path": "results/reviews/t8a2_design_science_review.json",
+    "sha256": "71dcc35ad584a49174e30e782a422d96bf0254fb237260ee98bd9765ee9a6d5d",
+    "preserved": true
+  },
+  "resolution": {
+    "B1": "Resolved. OriginalSlotInput/expected snapshot and independent expected IDs govern all statuses. Backend invokes accepted validator on original bytes, verifies task/contract/versions/digests/truncation/span, binds invalid raw_limit explicitly, and rejects corrupted replay before zero/cache/transport/vector.",
+    "B2": "Resolved at design level. One durable transaction classifies uncertainty, applies policy, reserves per-logical-request/observation and total-update/plan budgets, allocates fence/token/attempt/deadline/intent. Expired lease cannot authorize default retry; late commit requires both attempt and lease validity. Default stop versus opt-in duplicate race tests are explicit.",
+    "plan_pin": "Refreshed; all nine current input pins match.",
+    "cache_vs_slot": "Content-based judge request cache may coalesce identical visible finals, while original raw completion hashes, four IDs, format receipts and every ordered slot remain distinct. Duplicate slots share request budget, not slot cardinality."
+  },
+  "G1_scope": [
+    "Strict contracts and original-slot binding helpers with pure/excluded inputs",
+    "Public-only immutable prepared request/rubric renderer and exact fingerprint/wire representation",
+    "Exact Decimal score validation to integer ticks",
+    "Generic transport protocol and scripted mocks only; no real endpoint calls"
+  ],
+  "mandatory_G1_immutability_rule": {
+    "authority": "Explicit PM/user steering in current assignment; complements design frozen/canonical-byte requirements.",
+    "requirement": "Pydantic frozen=True is shallow. Use immutable canonical bytes, tuples and frozen nested records for authoritative messages/options/spec/request/response proof fields, or recompute and revalidate all canonical byte/digest/wire relationships at every consumption boundary. Never send or hash a mutable nested dict/list as independent authority after construction.",
+    "preferred": "Canonical spec/fingerprint/wire bytes are the immutable source of truth; any decoded convenience views are defensive copies and cannot mutate the send bytes or cache identity.",
+    "acceptance_cases": [
+      "Mutate original options/messages/schema dictionaries after construction: prepared wire/fingerprint stays unchanged or consumption rejects mismatch.",
+      "Mutate a nested view exposed by a prepared model: cannot change transport bytes under old fingerprint.",
+      "Tamper one canonical byte/digest/spec/final field via model_copy or deserialization: reject before mock send/cache lookup.",
+      "Revalidate PublicTask/FormatRequest/receipt/original CompletionInput on all status branches, including invalid-zero and oversize raw_limit."
+    ]
+  },
+  "G2_scope": "Not authorized by this review. Storage/claims/SQLite/budgets/uncertainty/commit behavior require separate gate after G1 acceptance; these are design commitments, not implemented proofs.",
+  "other_checks": [
+    "Public rubric literal equals pinned public_rubric_spec; template SHA256 matches; private examples absent.",
+    "Strict five-anchor Decimal recognition precedes float conversion and applies globally to all families.",
+    "Calibration observations remain fresh and isolated from training cache; cache-only remains zero-call/claim.",
+    "Complete original-slot barrier/no partial vectors and actual T9a trainer recovery remain later gates.",
+    "Failed v1/local thinking-probe quality does not block generic mock implementation or establish a calibrated judge."
+  ],
+  "pins": {
+    "cmt_rl_project_plan.md": "e41af545cd6193155218cbf5dd612f2d854a924def28c6df848683abf8d32104",
+    "results/reviews/judge_rubric_proposal.json": "8f12b81800205df62983f69984dc5a2a08d22fbb795d3cfa1e218bf6df5ad138",
+    "results/reviews/judge_score_parsing_requirements.json": "d9c2233781eddb229b58abe5359cc7dca57d866c780896cf09b1c94a84cce59e",
+    "artifacts/t8a/handoff.json": "d5da973e6b2ea86b9b391d9c6afb4e390ec533e84190ae1bc0833764c56e0b72",
+    "artifacts/t8a/pins.json": "c5d05ce574f66cd2c1ec237e2a393dbab61d0319cf02f5dc0d39aad8ceb51650",
+    "results/reviews/t8_format_pm_audit.json": "17cf7c053401032dfe0f5bd079b1418839684d2894c5e58814607b5fb6b277ae",
+    "artifacts/local-judge/cpu-feasibility-v1/execution-pins.json": "57b7943b04377db0b35131c95a95dfafbd0d284c8b5abd3e939a5f6f165feeed",
+    "results/reviews/local_judge_feasibility_protocol.json": "889ed55b64d2bd7f68c74f0cda1d101d4d5f37e1216fa323e3f8581098174b27",
+    "results/reviews/t8a2_design_science_review.json": "71dcc35ad584a49174e30e782a422d96bf0254fb237260ee98bd9765ee9a6d5d"
+  },
+  "activity": {
+    "production_views_opened": false,
+    "inference_or_network_calls": false,
+    "new_physics_groups": 0,
+    "worker_source_or_existing_reviews_edited": false
+  }
+}

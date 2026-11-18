@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "status": "Concrete CPU-only staging proposal; no publication or real-model loading",
+  "protocol_sha256": "80387d9c0dab8b2aa3dfcea89ee5d2f025e773af72f0c6bab4311985f58ac224",
+  "scope": "Prepare a small standalone local validator/copier for a single reviewed RLVR or RLAIF adapter package. Eventual remote publication and base-model reload remain separate gates.",
+  "new_files": [
+    "tools/stage_adapter_release.py",
+    "tests/test_adapter_release_staging.py"
+  ],
+  "old_baseline": "No accepted src/tests/env/locks modifications; standalone stdlib-only tool, no HF/Torch/PEFT dependency or credentials.",
+  "package_schema": {
+    "required_files": [
+      "adapter_config.json",
+      "adapter_model.safetensors",
+      "README.md",
+      "LICENSE",
+      "reproduce.json",
+      "evaluation_summary.json"
+    ],
+    "manifest_name": "release_manifest.json",
+    "conditional_files": "None in v1. Exact base tokenizer/template provenance referenced in manifest; if extra tokenizer files become necessary, version schema and review explicit names first.",
+    "manifest": "Closed top-level schema_version=1, branch=rlvr|rlaif, repo_id owner/name, private strict bool, base_model {repo_id,revision40hex}, training {run_id,checkpoint,code_sha256,config_sha256,initial_adapter_sha256}, tokenizer {revision40hex,template_sha256}, data {protocol_sha256,content_sha256}, evaluation {protocol_sha256,summary_sha256}, judge null forRLVR or closed {condition_sha256,calibration_acceptance_sha256} forRLAIF, files six exact names -> {bytes strictint>0,sha256}.",
+    "self_reference": "files excludes manifest itself to avoid cyclic hash. Exact manifest byte SHA recorded in separate local staging report; manifest copied as seventh file.",
+    "authority": "All identity/digest references are declarations. Staging does not establish training, provenance, calibration, tensor validity, license compliance or release readiness."
+  },
+  "validation_order": [
+    "Parse manifest with exact duplicate-key/nonfinite/size checks. Validate closed nested schema, exact versions/types, immutable identities, explicit repo/visibility, no placeholders.",
+    "Resolve absolute paths and reject symlink at any source/destination path component; source must be exact flat seven regular files, no directories/dotfiles/extra checkpoint files; reject equal or nested source/destination. Refuse preexisting destination.",
+    "Bound manifest/text metadata sizes and adapter file size; hash all six required payload files and exact manifest bytes; parse adapter_config JSON strict duplicate policy and requirepeft_type=LORA,inference_mode strictbool,r positiveint,nonempty explicit target_modules list, no modules_to_save or additional state. Preserve full PEFT config; unsupported features fail clearly.",
+    "Check evaluation_summary bytes agree with declared digest. No automatic README/license claims or arbitrary metadata stripping.",
+    "Create destination only after all validation succeeds, copy each with exclusive regular-file opens/no-follow and a bounded streaming loop. Hash copied bytes, reread final directory and manifest; fail closed on mutation, preserve partial evidence and never overwrite/retry silently.",
+    "Report exact files/sizes/hashes plus manifest SHA and status local_staging_only; write report exclusively outside source/destination. Never emit external-upload instructions based only on this status."
+  ],
+  "filesystem_threat_model": "Protect accidental symlink/traversal/extra-file inclusion and detect source changes during copy. No guarantee against malicious concurrent parent-directory rename or hardlink mutation; actual release stage requires exclusive custody and independent final audit. Do not claim adversarial race-proof staging.",
+  "tests": [
+    "Synthetic dummy adapter bytes explicitly not trained and never uploaded. Happy paths RLVR/RLAIF with identical seven-file copy; report no release readiness.",
+    "Reject symlink components/entries, traversal/extra dirs/files, existing destination, wrong hashes/sizes, duplicate escaped JSON keys, bool-as-size/rank, invalid revisions, missing judge forRLAIF or judge forRLVR, inappropriate PEFT fields.",
+    "Mutating copy input cannot produce a successful staged report; no network/credentials imports or calls.",
+    "No real training artifacts, base weights, GPUs or API calls."
+  ],
+  "remaining_release_gates": [
+    "Real safe tensor key/shape/finite checks and CPU PEFT reload with exact base config/weights",
+    "Both finalized packages, evaluated provenance/judge qualification and license review",
+    "Exact remote repository/account/visibility configuration and durable reconcile-before-retry publisher",
+    "Revision-pinned remote hash verification/empty-cache reload/fixed inference and both adapter URLs"
+  ]
+}

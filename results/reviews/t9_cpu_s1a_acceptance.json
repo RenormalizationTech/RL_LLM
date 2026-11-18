@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "decision": "accepted T9 CPU S1a tensor byte parser only",
+  "source_and_test_sha256": {
+    "tools/t9_cpu_recovery/leaf_contracts.py": "e459c2b7d2077d13272ffa329ee2100ad0d486030c78af937b4a8d96a0f76ff7",
+    "tools/t9_cpu_recovery/safetensors_bytes.py": "34e3d70b9087f41c605e27f61dc62a36065ce5c6961f063e2a865c10d0913247",
+    "tests/test_t9_cpu_leaf_contracts.py": "280351a79a22531cb37970cd8ec4a936bc477157160f58645be9558c1c7dd128",
+    "tests/test_t9_cpu_safetensors_bytes.py": "bc940444f11ba4ee6fc49f1d8b722e02d37465780e62b45f5aff78dcbb78e0c8"
+  },
+  "handoff_sha256": "eae6ebc301728a94e8ae33f7943a28e024d59da732a16961578970a66a675da1",
+  "science_sha256": "36e3a8b1dcc0071fef41b5972bb02f661960cfc45164db378d3739bfef798c00",
+  "focused_tests": 59,
+  "independent_science_cases": 11,
+  "S0_unchanged": true,
+  "accepted_core_modules_unchanged": 60,
+  "scope": "Only2newstdlibtensorbyte/layoutmodules+2tests accepted. No fullSafetensorssupport/modelnative/PEFTlayout interoperability, config/RNG/cursor/optimizerJSON/bundle/G4proof semantics, tensor restoration or training/recovery acceptance. Futureexecutionconsumption must rehash/revalidate under separatelyreviewed runtimecontext.",
+  "blockers": [],
+  "restore_or_training_accepted": false,
+  "GPU_authorized": false,
+  "freeze": "Two new modules, two tests and snapshot s1a-source-v1 frozen; new work separate modules/tests"
+}

@@ -1,0 +1,268 @@
+{
+  "activity": {
+    "core_SQL_worker_native_provider_GPU_calls": false,
+    "design_source_inspection_only": true,
+    "product_source_edits": false,
+    "production_data": false,
+    "self_issued_source_or_execution_grant": false,
+    "unaffected_full_history_reaudit": false
+  },
+  "actual_blocker_or_context_limit": null,
+  "call_resource_counts": {
+    "format_worker_limits_unchanged": {
+      "CPU_seconds": 2,
+      "address_space_bytes": 536870912,
+      "concurrent_format_workers_max": 1,
+      "wall_seconds": 3
+    },
+    "integration_execution_bounds": "Exact outer supervision/campaign wall/process/AS limits need separate source/execution gate; this draft does not launch anything or claim hard containment.",
+    "per_resolve": {
+      "B_max": 8,
+      "build_snapshot_max": 3,
+      "format_validations_max": 96,
+      "ledger_open_max": 1,
+      "load_original_max": 3,
+      "required_updates_max": 3,
+      "resume_max": 3,
+      "slots_max": 24,
+      "status_max": 3,
+      "transport_provider_claim_registration_application_write_calls": 0
+    },
+    "proposed_resolver_deadline": "One absolute monotonic deadline<=300s from open, not reset on resolve/consume. Cooperative before/after each public call and final emission. Accepted core methods have internal defaults and may overrun a caller deadline before returning; late return produces no permit. No hard cancellation/fsync/SQL runtime guarantee.",
+    "source_basis": "Each sealed shared_format_policy slot revalidates format once. Each cached judge slot has at most4 fresh validations: original, request, cache.lookup request, cached-winning outcome validate_prepared_request. Thus <=4*B*obligations; structural failures may stop before workers. No cache-hit repeat treated as independent judge observation."
+  },
+  "concrete_remaining_gaps": [
+    {
+      "id": "TB-SG1",
+      "item": "Write exact nested controller/runtime/custody/public view/failure/receipt/plan schemas, protocols/domains/whitelists, nullability and failure precedence. No opaque future hash placeholders as actual pins."
+    },
+    {
+      "id": "TB-SG2",
+      "item": "Freeze exact controller-to-G4 header construction whitelist/constant values and per-proof missing/unsealed/mismatch cases, plus required-obligation selection algorithm independent of caller focus."
+    },
+    {
+      "id": "TB-SG3",
+      "item": "Specify managed path/file identity transitions and absent->present handling, immutable store revision recheck algorithm, permit expiry and contract-error redaction details."
+    },
+    {
+      "id": "TB-SG4",
+      "item": "Freeze independent byte/schema vectors and actual-core serializer-capture plan, deterministic setup/fault counts and resource bounds. Source and actual proof/SQLite/format-worker integration require separate approvals."
+    }
+  ],
+  "created_utc": "2026-11-18T12:37:19.202158+00:00",
+  "finite_fixture_plan": {
+    "case_count": 16,
+    "cases": [
+      {
+        "B": 4,
+        "case_id": "TB00_genesis",
+        "declared_committed_steps": 0,
+        "expected_status": "RESTORE_COMMITTED",
+        "format_validations_max": 0,
+        "load_calls_max": 0,
+        "resume_calls_max": 0,
+        "status_calls_max": 0
+      },
+      {
+        "B": 4,
+        "case_id": "TB01_intent_only",
+        "declared_committed_steps": 0,
+        "expected_status": "STOP_INCOMPLETE_GENERATION",
+        "format_validations_max": 0,
+        "load_calls_max": 0,
+        "resume_calls_max": 0,
+        "status_calls_max": 0
+      },
+      {
+        "B": 4,
+        "case_id": "TB02_partial_after_commit",
+        "declared_committed_steps": 1,
+        "expected_status": "STOP_INCOMPLETE_GENERATION",
+        "format_validations_max": 0,
+        "load_calls_max": 0,
+        "resume_calls_max": 0,
+        "status_calls_max": 0
+      },
+      {
+        "B": 4,
+        "case_id": "TB03_core_without_preparation",
+        "declared_committed_steps": 0,
+        "expected_status": "NEEDS_G4_PREPARATION",
+        "format_validations_max": 0,
+        "load_calls_max": 0,
+        "resume_calls_max": 0,
+        "status_calls_max": 0
+      },
+      {
+        "B": 4,
+        "case_id": "TB04_forged_opaque_preparation",
+        "declared_committed_steps": 0,
+        "expected_status": "INTEGRITY_ERROR",
+        "format_validations_max": 0,
+        "load_calls_max": 0,
+        "resume_calls_max": 0,
+        "status_calls_max": 0
+      },
+      {
+        "B": 4,
+        "case_id": "TB05_absent_managed_ledger",
+        "declared_committed_steps": 0,
+        "expected_status": "NEEDS_G4_PREPARATION",
+        "format_validations_max": 0,
+        "load_calls_max": 0,
+        "resume_calls_max": 0,
+        "status_calls_max": 1
+      },
+      {
+        "B": 4,
+        "case_id": "TB06_absent_update_existing_ledger",
+        "declared_committed_steps": 0,
+        "expected_status": "NEEDS_G4_PREPARATION",
+        "format_validations_max": 0,
+        "load_calls_max": 0,
+        "resume_calls_max": 0,
+        "status_calls_max": 1
+      },
+      {
+        "B": 4,
+        "case_id": "TB07_unsealed_current",
+        "declared_committed_steps": 0,
+        "expected_status": "WAIT_PROOF",
+        "format_validations_max": 0,
+        "load_calls_max": 1,
+        "resume_calls_max": 0,
+        "status_calls_max": 1
+      },
+      {
+        "B": 4,
+        "case_id": "TB08_sealed_format_zeros",
+        "declared_committed_steps": 0,
+        "expected_status": "REPLAY_SAVED_ORIGINALS",
+        "format_validations_max": 4,
+        "load_calls_max": 1,
+        "resume_calls_max": 1,
+        "status_calls_max": 1
+      },
+      {
+        "B": 8,
+        "case_id": "TB09_sealed_scripted_cache_K2",
+        "declared_committed_steps": 0,
+        "expected_status": "REPLAY_SAVED_ORIGINALS",
+        "format_validations_max": 32,
+        "load_calls_max": 1,
+        "resume_calls_max": 1,
+        "status_calls_max": 1
+      },
+      {
+        "B": 4,
+        "case_id": "TB10_all3_ancestral_seals",
+        "declared_committed_steps": 3,
+        "expected_status": "TERMINAL",
+        "format_validations_max": 12,
+        "load_calls_max": 3,
+        "resume_calls_max": 3,
+        "status_calls_max": 3
+      },
+      {
+        "B": 4,
+        "case_id": "TB11_forged_earlier_vector_valid_final",
+        "declared_committed_steps": 3,
+        "expected_status": "INTEGRITY_ERROR",
+        "format_validations_max": 4,
+        "load_calls_max": 1,
+        "resume_calls_max": 1,
+        "status_calls_max": 1
+      },
+      {
+        "B": 4,
+        "case_id": "TB12_corrupt_sealed_cardinality",
+        "declared_committed_steps": 0,
+        "expected_status": "INTEGRITY_ERROR",
+        "format_validations_max": 0,
+        "load_calls_max": 1,
+        "resume_calls_max": 1,
+        "status_calls_max": 1
+      },
+      {
+        "B": 8,
+        "case_id": "TB13_last_slot_format_unavailable_K2",
+        "declared_committed_steps": 0,
+        "expected_status": "WAIT_PROOF",
+        "format_validations_max": 8,
+        "load_calls_max": 1,
+        "resume_calls_max": 1,
+        "status_calls_max": 1
+      },
+      {
+        "B": 4,
+        "case_id": "TB14_corrupt_cached_winning_proof",
+        "declared_committed_steps": 0,
+        "expected_status": "INTEGRITY_ERROR",
+        "format_validations_max": 4,
+        "load_calls_max": 1,
+        "resume_calls_max": 1,
+        "status_calls_max": 1
+      },
+      {
+        "B": 4,
+        "case_id": "TB15_uncertain_unsealed_no_retry",
+        "declared_committed_steps": 0,
+        "expected_status": "WAIT_PROOF",
+        "format_validations_max": 0,
+        "load_calls_max": 1,
+        "resume_calls_max": 0,
+        "status_calls_max": 1
+      }
+    ],
+    "controlled_faults": "Use existing case08 genuine proof for bounded post-proof deadline/tip/custody and handle reuse/copy/foreign/reentrant checks. Fault injection is test-only and cannot be caller proof callbacks. Exact finite suffix vector list remains to freeze.",
+    "current_limit_sum": {
+      "resolution_format_validations_max": 64
+    },
+    "fixture_input": "Only same existing excluded C1 public software task. B1/B2/C0 syntax states and scripted token controls; no real actor sampling, model updates, new Hamiltonians or question groups. Real G4 APIs are used only after separate execution authorization. Mock cache scores are scripted software proof, never judge quality.",
+    "independence": "Independent preimplementation raw/schema/digest and actual accepted-serializer capture fixtures before source; no new wrapper as expected-output oracle. SQL corruption, if used, occurs only in separately owned managed fixture copies with explicit tamper inventory; no immutable originals touched.",
+    "setup_separation": "Future separately approved fixture builder uses real accepted G4/G2 writers only in managed test namespace; proof adapter itself remains read-only. Conservative setup format bound<=20 per valid submitted slot /4 per invalid slot, to verify before integration. Proposed main-case setup cap480 format validations and13 total scripted MockTransport sends, zero external providers. No certification/oracle/model calls. Exact setup recipes/counts still need freeze."
+  },
+  "inputs_sha256": {
+    "results/reviews/t9_cpu_t1_stage_and_custody_science_addendum_v1.json": "0a4f45ba842a36bffab2178358e7efa4f5e4dd1f40a5425cff8b542c29273c0e",
+    "results/reviews/t9_cpu_t1_transaction_design_v2.json": "f75c1587757c230f5bfb51324fdfe6fbf3794d6bdf6527ae36d28864b54adbf5",
+    "results/reviews/t9_cpu_t1a_acceptance.json": "239a2624f87cfa156b81834df3fadf8e94d8cc3f583b5528bf5015b06de388c8",
+    "results/reviews/t9_cpu_t1b_PM_design_worklist_v1.json": "4fc4ac03a52e1238c2f4aaa8db6c40d30bbbe0b920ededd69eb82aa0fee26176",
+    "results/reviews/t9_cpu_t1b_missing_original_pm_source_note_v1.json": "bb02626d5618efa1f87e8725bdfe677518820746733241f0adab58ec6e4162ef"
+  },
+  "protocol": "t9cpu-t1b-design-checkpoint-v1",
+  "schema_version": 1,
+  "scope": "Only actual accepted G4 canonical proof/custody/private one-use byte-plan wrapper around frozen T1a. No T2 model construction, restore implementation, optimizer/RNG arithmetic, crash campaign, production access or new physical inputs.",
+  "settled_decisions": {
+    "G4_reconstruction": "Build actual fresh PublicTask/FormatRequest/IdentityWithoutBatch/BatchPrimitive and UpdateHeader using accepted core models/serializers only. Header uses parent raw checkpoint SHA, validated base/adapter/policy identities, full original B, fixed execution mode, exact provenance, raw stats/rng/sampler refs and acyclic core metadata whitelist. Call actual build_snapshot; compare model_bytes(snapshot) and model_bytes(SnapshotExpectation.from_snapshot(snapshot)) byte-for-byte to prepared leaves before ledger lookup. No duplicated G4 serializer/seal verifier.",
+    "actual_readonly_sequence": "One RewardLedger.open(managed_ledger,CacheLocation,global_cache_only=True) per resolve. For each required update: status(exact expectation). Missing current ->NEEDS_G4_PREPARATION, missing ancestor ->WAIT_PROOF. Existing ->load_original and exact model_bytes comparison. Pending/unsealed ->WAIT_PROOF without resume. Sealed ->resume(expectation,transport=None), fresh exact CompleteRewardVector parsing and canonical comparison to declared vector if present. Close in finally. No raw SQL in resolver/adapter; no writes/registration/seal/claim/send.",
+    "controller_binding": "New context owns full accepted B1 profile claims, run/genesis, one existing approved C1 software PublicTask/prompt/contract bytes, exact external leakage-group claim and claim-source ref, fixed selection schedule, exact canonical RewardPolicy bytes, conditioning bytes and fixed limits. Semantic context digest excludes physical paths/PIDs/clock. Leakage tag matches every slot against the new explicit claim; no inference from PublicTask and no change to T1a opaque semantics.",
+    "core_environment": "Propose separate fresh core-only .venv-t9-t1b-core with accepted immutable58-module S1 wheel ccd70acd2d9df9cb7a5873bac85affaf68e60d23907c648a557f92c15afb4fed and unchanged core.lock. No install in this task. Trusted declared source/runtime pins are checked against actual files/origins before core proof; required new-tool hashes supplied externally, never selfhash constants. Source/runtime qualification is separate from syntax-only B1/B2 claims.",
+    "custody": "Managed active ledger/cache roots must be disjoint from all immutable S0/checkpoint/rollout/attempt/evidence roots. Guard lexical/real-path overlap, symlink ancestry, regular-file identity and hardlink aliasing before any DB open; pin managed parent identities and expected main-file presence/inode. Sidecars permitted only in managed namespace. Never file-open a frozen original DB through SQLite.",
+    "failures": "Malformed trusted contexts/handle misuse are bounded contract errors. Actual identity/schema/RewardIntegrityError/CacheIntegrityError remain INTEGRITY_ERROR; never blanket-catch load_original failure as absence. status genuinely missing can safely wait. Operational format/cache/storage/deadline unavailable yields nonnumeric WAIT/UNAVAILABLE. Redact tick/vector/partial-result values from public view/repr/args/cause/context.",
+    "module_test_scope": {
+      "accepted_changes": "none; T1a/S0/B1/B2/core/envs remain frozen",
+      "new_modules": [
+        "tools/t9_cpu_recovery/controller_contracts_2048.py",
+        "tools/t9_cpu_recovery/g4_readonly_proof_2048.py",
+        "tools/t9_cpu_recovery/transaction_resolver_2048.py"
+      ],
+      "new_tests": [
+        "tests/test_t9_cpu_controller_contracts_2048.py",
+        "tests/test_t9_cpu_g4_readonly_proof_2048.py",
+        "tests/test_t9_cpu_transaction_resolver_2048.py"
+      ]
+    },
+    "no_caller_authority": "No API accepts caller proof callbacks, supplied ready/ticks/vector receipts, preverified flags, SQL connection objects or already-validated StaticView as authority. Re-run accepted T1a over owned actual byte snapshot; T1b derives current focus, not caller-selected last-only proof.",
+    "private_one_use": "Issuer registry keyed by exact opaque identity and PID; atomic burn before any private plan exposure. Before issue/consume recheck store tip/object refs, custody and same absolute deadline. Copy/pickle/model_copy/__new__/foreign issuer/PID/reentrant/used handles reject. Failure burns. Unchanged live unconsumed resolution may reuse same handle without new proof calls. Restart must freshly revalidate all obligations; no serialized capability. Byte-plan is not proof native arithmetic happened or a native execution grant.",
+    "proof_obligations": "Every unique committed update from trusted genesis through tip PLUS current prepared uncommitted update, oldest first, maximum3 total. Never last-only. Committed obligations require declared immutable vector comparison; current sealed proof without StepIntent may yield NEEDS_STEP_INTENT, never a replay permit. All required canonical packets and all required real proofs must pass before any actionable permit or TERMINAL status.",
+    "public_API": [
+      "open_readonly_resolver(controller_context,runtime_pin_context,custody_context) -> Resolver or redacted open-failure view",
+      "Resolver.resolve() -> ResolutionResult(view,opaque_permit_or_none)",
+      "Resolver.consume(opaque_permit) -> private owned byte-plan or redacted stale/unavailable/integrity view; invalid/foreign/reused handles raise bounded PermitContractError",
+      "Resolver.close() -> closes all owned DB/file handles and invalidates its outstanding capability"
+    ],
+    "store_snapshot": "Read bounded store/attempt inventory under existing shared .writer.lock, preserving read-only semantics and no new lockfile/HEAD repair. Release lock before actual core/worker/DB proof calls. Recheck immutable objects/unique committed tip/custody/deadline before mint and consume; changed tip is stale, changed trusted custody is fail-closed. No native action under lock.",
+    "uncertainty": "Readonly unsealed state may not expose why G2 is uncertain. Return honest WAIT_PROOF/READONLY_UNSEALED, not invented WAIT_UNCERTAIN or numeric zero. Source never sends/retries; a separate writer bridge remains out of scope."
+  },
+  "status": "compact prospective design checkpoint for PM review; NOT source or integration grant"
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "handoff_sha256": "8a4b021379289571c65531bb380f9cbbf6cb28ad93acc0f84331c11e8cafe4dd",
+  "declared_paths_verified": 165,
+  "matching_source_build_wheel_installed_modules": 66,
+  "wheel_entries_and_RECORD": 73,
+  "old64_sources_unchanged": true,
+  "candidate2_environment_frozen": ".venv-judge-fixture-s2c-core",
+  "candidate3_environment": ".venv-judge-fixture-s2c-core-v3",
+  "wheel_sha256": "dcc0b28f8d487f0a28d9dab9920ecab8280f27a2ea69559823a430ec04ce9224",
+  "model_or_GPU_calls": 0
+}

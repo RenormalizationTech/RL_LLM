@@ -1,0 +1,63 @@
+{
+  "case_index": 2,
+  "example_id": "4f2d1612fe0031c0b2b20f7d902d21853e61b28ce2804366ccb5229786e1f535",
+  "family": "p1",
+  "input_sha256": "1d1ae54de171102b958221dd4a8f885cab251a3fa1cf4167f15577ae053d0521",
+  "pid": 85,
+  "exit_code": 0,
+  "wall_timeout": false,
+  "parent_measured_fresh_process_wall_seconds": 0.8174031679518521,
+  "parent_measured_fresh_process_cpu_seconds": 0.7804209999999998,
+  "stdout_bytes": 1410,
+  "stdout_sha256": "40995249ab47250e90500d7eaa58602538c87da4816c6ae51db1c642f61f1e16",
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_file": "results/reviews/private_truth_resource_preflight_evidence_v2/case-2.stdout",
+  "stderr_file": "results/reviews/private_truth_resource_preflight_evidence_v2/case-2.stderr",
+  "result": {
+    "accepted": true,
+    "method": "characteristic-polynomial-v1",
+    "certificate_json": "{\"method\":\"characteristic-polynomial-v1\",\"target_matches\":true,\"root_derivative\":{\"numerator\":3,\"denominator\":1},\"residual_coefficients\":[{\"numerator\":0,\"denominator\":1},{\"numerator\":0,\"denominator\":1},{\"numerator\":0,\"denominator\":1},{\"numerator\":985,\"denominator\":216},{\"numerator\":970225,\"denominator\":186624}]}",
+    "certificate_bytes": 313,
+    "certificate_sha256": "fad6221817e64ab04c3af96466f4545cebe509a019554e295bc45b270888b69b",
+    "four_byte_framed_certificate_bytes": 317,
+    "checks": {
+      "target_matches": true,
+      "simple_root": true,
+      "retained_residual_checks": 3,
+      "retained_residual_zero": true,
+      "residual_coefficients_recorded": 5
+    },
+    "import_compute_wall_seconds": 0.6557390443049371,
+    "import_compute_cpu_seconds": 0.6558981220000001,
+    "self_cpu_total_seconds": 0.6741649999999999,
+    "max_rss_kib": 64688,
+    "oracle_path": "/home/angkunwu/Documents/RL_LLM/.venv-t8a2-g3-core/lib/python3.13/site-packages/cmt_verifier/p1_oracle.py",
+    "oracle_sha256": "7b3702bcfecff417c73de455fcffd158027f8fbf1e5c76bb26dc190204418943",
+    "pid": 85,
+    "python": "3.13.3 (main, May 23 2026, 16:52:01) [GCC 9.4.0]",
+    "limits": {
+      "cpu": [
+        2,
+        2
+      ],
+      "address": [
+        536870912,
+        536870912
+      ]
+    },
+    "environment": {
+      "CUDA_VISIBLE_DEVICES": "-1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "cuda_or_training_imports": [],
+    "numpy_imported": false
+  },
+  "full_certificate_within4092": true,
+  "four_byte_framed_within4092": true,
+  "certificate_matches_preexisting_stored_oracle": true,
+  "status": "passed"
+}

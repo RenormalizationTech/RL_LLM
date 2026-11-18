@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "decision": "revise_one_plan_stop_schema_blocker_before_G3_implementation",
+  "design_version": "t8a2-g3-fresh-observations-proposal-v1",
+  "design_sha256": "2de009e8052860f6205141047ea40ab2b9d77bda2395cd0649a2349ea98720e9",
+  "blocking_findings": [
+    {
+      "id": "G3-D1",
+      "severity": "medium",
+      "area": "SQLite.plan_stops / recovery.clock_and_durability / reservation",
+      "issue": "plan_stops requires nonnull attempt_id referencing observation_attempts, but clock/integrity failures may require a durable plan halt before any attempt exists. The design promises observed clock discontinuity stops the affected plan and that no restart clears it. There is no legal stop row for that state.",
+      "design_reproduction": [
+        "Register valid plan with no observation attempts/charges.",
+        "Before first reservation, injected trusted-clock wall/monotonic discontinuity is detected (or plan-level integrity condition needs latching).",
+        "Writing plan_stops requires an existing attempt; no attempt exists. A process-local error flag is lost on restart, while fabricating an attempt would incorrectly reserve/charge an unsubmitted observation."
+      ],
+      "correction": "Permit explicitly typed plan-level clock/integrity stops without an attempt FK (for example nullable attempt_id plus CHECK requiring it for uncertain stops, or separate immutable plan-level stop table). Retain immutable plan/evidence/clock/reason binding, no attempt/charge creation. Unknown-intent stops must still bind the exact existing attempt. Any stop remains append-only and blocks sends after restart; cache-only may not write a stop.",
+      "required_tests": [
+        "Clock jump before first reservation persists plan stop with0 attempts/0 charges/0 calls.",
+        "Close/reopen with apparently healthy clock cannot submit next observation because stop remains latched.",
+        "Plan-level integrity stop before any attempt follows same no-fabricated-attempt rule.",
+        "Unknown-intent stop rejects missing/wrong attempt binding; readonly/cache-only creates no stop."
+      ]
+    }
+  ],
+  "other_design_checks": "Sequential lowest-nonterminal scheduling, one SQL-unique attempt/charge/dispatch per observation, immutable plan-key/full schedule binding, separate DB/no training cache coalescing, persistent unknown-intent stop, historical completed reuse, atomic plan budget/intent/fence, G1 checks outside writes and G2-derived bounded replay admission/diagnostics are otherwise consistent at design level.",
+  "pins": {
+    "artifacts/t8a2/design.json": "5259af561e5d5faea3d7ebd71ff08b5a12ead09889aba6697b795b77d87ab0b1",
+    "artifacts/t8a2/g2/design.json": "3a6cece1cccce1d2543d9f071a51a64f183310a7c5268142900d37736dc26823",
+    "artifacts/t8a2/g2/handoff.json": "aee81b05e892c2d44c2bd68c7579fc31a3ffc87a845b275191a39ab001d863d8",
+    "results/reviews/t8a2_g2_implementation_approval.json": "66a68b84be6e8118d682066795851434af5c62a4358e8588878114ba0e9148c9",
+    "results/reviews/t8a2_g2_pm_audit.json": "8bcd8a5d121567e99ba8d855d09b562e93fd91d09fef60c0f99041bda5afec0c",
+    "artifacts/t8a2/g1/handoff.json": "ca877dcdbf9125435b9d091fc6b85e80a01cdc2d33a92824054864a46195b818",
+    "results/reviews/t8a2_g1_acceptance.json": "3d60d6e689b554a22592a0ca3a9974f76a02e539a525e68dcdc158ad59d532f2"
+  },
+  "scope": "Design review only; no implementation, SQLite creation, inference, tests or production rows. G1/G2 remain frozen and accepted.",
+  "nonblocking_freeze_note": "Before implementation approval include the now-available actual G2 scientific acceptance and PM acceptance record (once written) in input freeze; current seven declared inputs match.",
+  "activity": {
+    "implementation_or_SQLite_or_tests_executed": false,
+    "production_rows_opened": false,
+    "inference_or_network_or_GPU_calls": false,
+    "new_physics_groups": 0,
+    "worker_files_edited": false
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "decision": "approve_C1_source_only_three_targeted_corrections",
+  "input_sha256": {
+    "results/reviews/t9_cpu_c1_full_source_science_review.json": "4d2e9ff53cf5c50e495ee84fd2f4456516ca5bf098663aa85a02fd62d96094b4",
+    "results/reviews/t9_cpu_c1_pm_source_pre_review.json": "6da211ebc09db39a713e8e7829f39a97f4afe4e2678838229485c36054ac351d",
+    "results/reviews/t9_cpu_c1_pm_source_pre_review_v2.json": "eea05440b4677d8cc9f246af7f2d213aa16b4f61ccdf28e8982a965b72cbd6a0",
+    "results/reviews/t9_cpu_c1_implementation_amendment_v4.json": "234aeef182fd7931fb94083a33aab005fa330ba6b02b884cec12fd6045600941",
+    "artifacts/t9-cpu-recovery/c1-worker-implementation/handoff-v2.json": "7a90fa5b1e3e56e122f40a6a6e6f1c0fd92fcf624eb7c4cba104009eb3015e28"
+  },
+  "source_scope": "Same4C1files only; preserve oldsource-final/handoff/negativeSCIprobe history and allacceptedcore/S0/S1/C0/environment.",
+  "fixes": [
+    "C1-PM-S1 removeHOMEreassignment; no repurposingHOME/home/CODEX_HOME. PreserveCPU/offlineallowlist/secret exclusion.",
+    "C1-PM-S2 typedcanonicalbytescompare atboth67constructor/preparedguards; actual67optionvalues unchanged.",
+    "C1-SCI-S1 oneoriginalclock/deadline throughsupervision/finalhash/evidence/markerpublication, checksbeforeandafterboundedstages; versionedexplicitcompletionconsumer with actualindependentlyobservedparentexit0/wholewall<=180 and exactevidence/marker/receiptrefs; marker/filesaloneprovisional, no hardfsync/parentdeath guarantee. Declareexactconsumer/statusfieldsets beforecode in a new sourceprotocolrecord."
+  ],
+  "limits": {
+    "attempts": 1,
+    "wall_seconds": 180,
+    "aggregate_bytes": 16777216,
+    "log_bytes": 1048576,
+    "failure_reserve_bytes": 65536
+  },
+  "unchanged": "NativeTrainer/G4/model/LoRA/seeds/tokenIDs/PublicTask1618prompt/2048cap/processororiginaldelegation/all67options/fullB4/twoCPUupdates; no generateddata/model/import/calls yet.",
+  "native_execution_authorized": false,
+  "remaining": "Frozen revisedsource/tests/protocol/sourcepins, independentPM/SCIclosure and separateexecutionapproval."
+}

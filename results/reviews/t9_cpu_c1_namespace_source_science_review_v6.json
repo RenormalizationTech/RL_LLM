@@ -1,0 +1,99 @@
+{
+  "activity": {
+    "native_execution": false,
+    "native_imports": false,
+    "new_grant_created": false,
+    "product_source_edits": false,
+    "production_rows_opened": false
+  },
+  "blockers": [],
+  "decision": "clear_exact_C1_namespace_source_v6",
+  "delta_verification": {
+    "exact_source_after_reversing_only_v4_output_and_gate_literals": true,
+    "files": {
+      "tests/test_t9_cpu_c1_metadata.py": {
+        "changed_lines": [
+          "--- \n",
+          "+++ \n",
+          "@@ -408,2 +408,2 @@\n",
+          "-assert module.OUTPUT == root / \"artifacts/t9-cpu-recovery/c1-native-trainer-v3\"",
+          "-assert module.EXECUTION_APPROVAL == root / \"results/reviews/t9_cpu_c1_execution_approval_v3.json\"",
+          "+assert module.OUTPUT == root / \"artifacts/t9-cpu-recovery/c1-native-trainer-v4\"",
+          "+assert module.EXECUTION_APPROVAL == root / \"results/reviews/t9_cpu_c1_execution_approval_v4.json\""
+        ],
+        "new_sha256": "9bf7107bd15fd8ee73a13609c9254c1fb11e6a270a2dc158e8fdf2413ae93345",
+        "old_sha256": "b688d184705db1240e3e502aac6c6e8daa90f71e694a491f99c485b4c96b9a4a"
+      },
+      "tests/test_t9_cpu_c1_supervision.py": {
+        "changed_lines": [],
+        "new_sha256": "342f0cdab775e74d88f264d8915c7ed8b1612cce3d055a7c41c61843be1094a3",
+        "old_sha256": "342f0cdab775e74d88f264d8915c7ed8b1612cce3d055a7c41c61843be1094a3"
+      },
+      "tools/t9_cpu_recovery/c1_trainer_probe.py": {
+        "changed_lines": [
+          "--- \n",
+          "+++ \n",
+          "@@ -95,2 +95,2 @@\n",
+          "-OUTPUT = WORKSPACE / \"artifacts/t9-cpu-recovery/c1-native-trainer-v3\"",
+          "-EXECUTION_APPROVAL = WORKSPACE / \"results/reviews/t9_cpu_c1_execution_approval_v3.json\"",
+          "+OUTPUT = WORKSPACE / \"artifacts/t9-cpu-recovery/c1-native-trainer-v4\"",
+          "+EXECUTION_APPROVAL = WORKSPACE / \"results/reviews/t9_cpu_c1_execution_approval_v4.json\""
+        ],
+        "new_sha256": "7507dfc7fe385c97e955ec51e5467bcf9d781d435aacbcd5ee144ea9c8949a29",
+        "old_sha256": "b334d41e99ae26994b3d22ebe6c481bd2f555e7ec984777d17bd24d4e53c500e"
+      },
+      "tools/t9_cpu_recovery/run_c1_trainer_probe.py": {
+        "changed_lines": [
+          "--- \n",
+          "+++ \n",
+          "@@ -19 +19 @@\n",
+          "-EXECUTION_APPROVAL = WORKSPACE / \"results/reviews/t9_cpu_c1_execution_approval_v3.json\"",
+          "+EXECUTION_APPROVAL = WORKSPACE / \"results/reviews/t9_cpu_c1_execution_approval_v4.json\""
+        ],
+        "new_sha256": "58c347f328150fe2567ceec0ea4cb973dfa20f325f393a5b1138ca624fda7a6b",
+        "old_sha256": "edd85ac2e1f03ba130d90097a139104e786cc3b704bedb2042dd326d4c786a77"
+      }
+    },
+    "matching_test_strings_changed": 2,
+    "source_constants_changed": 3,
+    "worker_and_supervisor_function_and_class_AST_unchanged": true
+  },
+  "handoff": {
+    "path": "artifacts/t9-cpu-recovery/c1-worker-implementation/handoff-v6.json",
+    "sha256": "18d092c590cab98b80fde100a72e55fa6db93429218171d80db5fa36293b10a6"
+  },
+  "pin_counts_verified": {
+    "additional_inspected_runtime_source_sha256": 1,
+    "evidence_sha256": 114,
+    "input_sha256": 97,
+    "runtime_source_sha256": 19,
+    "source_sha256": 4,
+    "source_snapshot_sha256": 4
+  },
+  "preservation": {
+    "B1_B2_acceptance_source_and_evidence_pins_verified": true,
+    "all_preserved_map_entries_verified": 138,
+    "archived_h5_source_bound_to_accepted_h5": true,
+    "original_failed_artifact_files_verified": 132,
+    "prior_failed_originals_remain_failed": true
+  },
+  "remaining_gates": [
+    "Exact final tracker/wrapper/capture/proposal pin review after replacing h6/science placeholders.",
+    "Separate PM execution grant and metadata preflight before any native original."
+  ],
+  "reviewed_utc": "2026-11-18T10:32:49.210150+00:00",
+  "schema_version": 1,
+  "scope": "Exact h6 namespace-only source revision; no execution authorization or native compatibility/training acceptance.",
+  "source_sha256": {
+    "tests/test_t9_cpu_c1_metadata.py": "9bf7107bd15fd8ee73a13609c9254c1fb11e6a270a2dc158e8fdf2413ae93345",
+    "tests/test_t9_cpu_c1_supervision.py": "342f0cdab775e74d88f264d8915c7ed8b1612cce3d055a7c41c61843be1094a3",
+    "tools/t9_cpu_recovery/c1_trainer_probe.py": "7507dfc7fe385c97e955ec51e5467bcf9d781d435aacbcd5ee144ea9c8949a29",
+    "tools/t9_cpu_recovery/run_c1_trainer_probe.py": "58c347f328150fe2567ceec0ea4cb973dfa20f325f393a5b1138ca624fda7a6b"
+  },
+  "test_evidence": {
+    "Ruff": "passed",
+    "fresh_scoped_namespace_tests": 3,
+    "historical_41_tests_rerun": false,
+    "reviewer_behavioral_rerun": false
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "handoff_sha256": "84b463279b9ba07892992877e2672efae3e953a48de2e654aba22fb7b524ebad",
+  "wheel_sha256": "38e45673066c069150e090027c70e57119961de6498a2343453457b90e1347be",
+  "input_source_test_evidence_pin_entries": 117,
+  "source_wheel_installed_modules": 49,
+  "typing_markers": 2,
+  "accepted_baseline_files_unchanged": 80,
+  "science_acceptance": "pending final record"
+}

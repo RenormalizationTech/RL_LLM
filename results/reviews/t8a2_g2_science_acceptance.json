@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "decision": "accept_T8a2_G2_only",
+  "unresolved_blockers": [],
+  "scope": "Mock-only single-request cache, durable attempts/budgets, validated immutable outcomes/successes and recovery. Not G3 observations, G4 complete reward vectors, live transport, judge calibration or T9 trainer acceptance.",
+  "pins": {
+    "artifacts/t8a2/g2/handoff.json": "aee81b05e892c2d44c2bd68c7579fc31a3ffc87a845b275191a39ab001d863d8",
+    "results/reviews/t8a2_g2_pm_audit.json": "8bcd8a5d121567e99ba8d855d09b562e93fd91d09fef60c0f99041bda5afec0c",
+    "results/reviews/audit_t8a2_g2.py": "90a720d3ad87c78d462590cc1dfbff17569de20d9d599c874759a6d3701824e1",
+    "artifacts/t8a2/g2/dist-final/cmt_rl-0.1.0-py3-none-any.whl": "b1a1938b0752068512a806a74884234d467b0bd694d33c39ffcac19087c03cfa",
+    "artifacts/t8a2/g2/pytest-final-verified.txt": "4a5fe11cc2db5657768955a98d33be36933a014b88f5372ba527c31ceadd4d2b",
+    "artifacts/t8a2/g2/wheel-smoke.json": "367365e36c0ef12c202f8592c723c00fa4ba592cc1b056784fcadaf076cbba5d",
+    "results/reviews/t8a2_g2_science_pre_review.json": "e5329e3010ae23e83f51afe4428a3371c3b8abd95519a7d2ae6d2500e55cf01e",
+    "artifacts/t8a2/g2/design.json": "3a6cece1cccce1d2543d9f071a51a64f183310a7c5268142900d37736dc26823"
+  },
+  "new_source_sha256": {
+    "src/cmt_rl/judge_cache.py": "dc927ba2279c980dc9f051b60515d1b98c3a8f2cf9852c0df40f5a8d0a643639",
+    "src/cmt_rl/judge_cache_contracts.py": "87ca46286b9f1639150423fb6d015983007a03766150a8df341e9d44721ea3b9",
+    "src/cmt_rl/judge_store.py": "d8777d9666606faea914889fbfd0634cf5f0e2762b038dc5834938e93041b7e8"
+  },
+  "integrity": "All handoff input/source/test/evidence pins match.46 source/wheel/installed modules and2 typing markers matched in preceding audit.43 accepted baseline sources,32 frozen test pins and32/37/43 prior accepted installed module sets unchanged. Original negative evidence preserved.",
+  "findings_closed": {
+    "G2-P1": "Complete serialized replay envelope<=262144 and exact deserialize equality required before score admission. Oversize/serialization/roundtrip failure gives no ticks or cache success, preserving raw/usage and bounded diagnostic length/hash/prefix.262144 admitted/reopened replay succeeds;262145 rejected.",
+    "G2-P2": "Dedicated8MiB evidence codec supports hex expansion. Exact60000/65536 raw and full legal envelope, large usage and reopen diagnostics verified. No raw truncation to fit configuration limits.",
+    "known_deadline_fixture": "Final tests cover receive/commit after actual attempt deadline while lease remains open; old incorrect61s fixture failure preserved as history."
+  },
+  "checks": {
+    "identity": "All-status original task/request/raw/truncation/contract binding via frozen G1 outside writes. Parent fixes lineage/checkpoint/step/policy/batch/config and caps. Shared resolution=parent+request fingerprint, excludes per-slot/raw identity.",
+    "score_zero": "Executed exact0 is ready/cacheable, never mistaken for miss. Format-invalid remains unavailable in G2; zero adapter is later scope.",
+    "atomicity": "BEGIN IMMEDIATE jointly handles prior uncertainty/policies, request+parent charges, root ambiguity caps, fence/token/deadlines and intent. Charges survive committed reservation/crash. Last-unit races tested across connections/fresh processes.",
+    "unknown_and_permits": "Unknown old intent stops default retry across restart/new parent. Single-use process-local permits never reconstructed. idempotent_replay unsupported; explicit bounded_duplicate requires root/prior/new policy caps.",
+    "outcome_and_deadline": "Private raw-delivery commit internally validates executed/direct-score/content/raw/context/attestation/Decimal proof. No bare-ticks success API. Both attempt deadline and lease plus local timing/fence/token required; late A evidence cannot change B/cache.",
+    "writer_boundary": "Fresh G1 validation/scorer/workers/transport outside write locks; independent writer-progress instrumentation passed. Raw capture precedes local revalidation failures.",
+    "cache_only": "Zero calls/claims/registration/reservations/recovery/access writes; missing path no creation. Stored proof revalidation fails closed on corruption.",
+    "durability": "Effective WAL/FULL/FK and reviewed STRICT schema, immutable facts, monotone claim head, bounded busy/deadline, exact evidence replay. Fault/rollback/fresh-process crash stages preserve uncertainty or reuse committed success without sends."
+  },
+  "verification": {
+    "worker_selected_tests": "362 passed in174.41s",
+    "new_G2_cases": 86,
+    "installed_wheel_checks": 109,
+    "PM_independent_installed_audit": "Actual status=passed and audit source SHA matched. Includes0 ready/cache, shared charge, no-write/missing-file, unknown restart/new-parent, envelope rejection, exact60000/65536 diagnostics,32768 original-raw replay and immutable success rejection.",
+    "static_checks": "Ruff/format/all46-source mypy and isolated pip check pass. No full historical test-tree/generator rerun claim.",
+    "review_harness_note": "Initial reviewer wrapper expected status passed for baseline reports; actual field value is unchanged. Corrected metadata assertion and recomputed all listed pins; not a product issue."
+  },
+  "limitations": [
+    "G3 fresh-observation ledger/cache isolation and G4 full-slot barrier unimplemented/unaccepted.",
+    "No live transport or Ollama envelope codec; future synchronous adapter must enforce supplied deadline. No forcible interruption guarantee for arbitrary adapter.",
+    "Submission/ambiguity caps only; unknown usage null. No exactly-once, token/financial hard-cap, hostile-DB replacement or network-FS durability claim.",
+    "Actual optimizer/checkpoint/rollout replay and GPU-policy feasibility remain separate gates. Current M1 negative feasibility does not qualify any trained judge.",
+    "Historical preliminary hash annotations came from active edits; final handoff/current source/wheel pins govern acceptance."
+  ],
+  "G3_principles_pre_review": [
+    "Separate observation DB is appropriate: preserve frozen G2 exact DDL and exclude training-cache coalescing from fresh-observation path. No distributed atomic transaction across DBs is implied.",
+    "Immutable plan binds exact allowed observation inventory, request fingerprints, replicate indices/member identities, budget and stop rules. Same request can have multiple distinct planned fresh observations; arbitrary new IDs cannot evade failed observations or plan caps.",
+    "Default one durable attempt per observation, no replacement after malformed/late/uncertain result. Append late raw outcomes without overwriting immutable terminal unavailable/success.",
+    "Cache-only makes zero calls/claims/reservations/attempts/plan registration, including when training cache is seeded. Exact completed observation reuse is historical, never fresh.",
+    "Any unclosed committed intent makes plan halted by default; lease expiry is not evidence of nonexecution. Halt and attempt/plan-budget/fence/intent transitions must be atomic in observation DB.",
+    "Independent full bounded raw-envelope/Decimal/identity/deadline admission uses frozen G1 checks outside writes; no training cache score or bare tick can satisfy an observation."
+  ],
+  "next_gate": "Record G2 acceptance; review concrete G3 design before implementation. No inference authorized by this review.",
+  "activity": {
+    "new_tests_or_models_or_network_or_GPU_calls": false,
+    "production_views_opened": false,
+    "new_physics_groups": 0,
+    "generator_runs": false,
+    "worker_or_existing_artifacts_edited": false
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "scope": "T6 software-pilot service round trip, not model evaluation",
+  "content_sha256": "0c2cbf7c8cdd9db40be39763a8e729685543559ea2ca2d2e10e9be56f54fcf68",
+  "correct_references_by_family": {
+    "p1": 20,
+    "sw": 20,
+    "normal_order": 16
+  },
+  "mutated_answer_rejected_by_family": [
+    "normal_order",
+    "p1",
+    "sw"
+  ],
+  "new_physics_groups_created": false,
+  "source_sha256": "0b773855d1daffba5e5644fa6e89c323d690fdeab136d382bc2c8b5ab9b14dbe"
+}

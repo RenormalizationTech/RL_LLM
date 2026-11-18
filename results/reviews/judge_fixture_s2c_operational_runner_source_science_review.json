@@ -1,0 +1,87 @@
+{
+  "blockers": [
+    {
+      "category": "reviewed dependency pin consistency",
+      "correction": "Merge ancestorpin maps with conflict rejection, never overwrite an existing reviewed expectation using freshbytes. Validate actualfiles against implementation.input_sha256 and sourceacceptance.evidence_sha256, then require executiongate contains SAMEvalues. Add directfile hashes only when absent or proven equal. Regression: conflicting ancestorpins rejected before installed/core/use/output; no changes to acceptedcore or authority assumptions.",
+      "finding": "preflight builds required from reviewed implementation/evidence pins, then silently overwrites conflicts via update and fresh reads of IMPLEMENTATION/SOURCE_ACCEPTANCE/ACCEPTANCE/HANDOFF. A new executiongate matching currentbytes can pass while contradicting the implementation-approved ancestor pin. This defeats the promised frozen reviewed dependency chain even though fresh installed66hash checks still pass.",
+      "id": "OR-SCI-P1",
+      "line": 482,
+      "path": "tools/judge_fixture_solver/run_abstract.py",
+      "reproduction": "Pure metadata preflight fixture: reviewed implementation expects core-acceptance SHA f*64, actualfixture has SHA af18395e..., executiongate pinsactual; preflight ACCEPTS. Genuineinstalled66files checked by hash but no core imported.",
+      "severity": "high",
+      "source_sha256": "212fc1d1340f1863628bd60fe4bda44b7b9ba2eb9b33b27cbf1f98e0f88cd858"
+    },
+    {
+      "category": "reported classification versus pinned proof",
+      "correction": "Bind completed header classification to the already pinned reference Summary state (and its exact input/local/familyref identity) or equivalently validate that actual pinned Summary semantics agree. Do not trust mutually agreeing reportheaders alone. No new physicschecker/coreimport needed in parent: this runner executes only three frozen referencecases. Preserve unavailablemetadata behavior; reject wrongclassification before completedpublication.",
+      "finding": "Parent validates proofbytes/hashes and equal solver/checker headerstates but never ties those states to the pinned Summary classification. A structurallyvalid childreport with solver_state=checker_state=quota_infeasible and exact frozen FEASIBLE proofbytes passes validate_result, both extra run_casepin checks, disposition and durablepublication as completed/quota_infeasible.",
+      "id": "OR-SCI-P2",
+      "line": 696,
+      "path": "tools/judge_fixture_solver/run_abstract.py",
+      "related_lines": [
+        610,
+        856
+      ],
+      "reproduction": "metadatafixture reported_state_vs_pinned_proof: exact zero-min3proofs, verifiedinput/source/process/ref fields, headersquota_infeasible, actualpinnedSummary software_graph_feasible; completedreceipt emitted. No child/solver executed.",
+      "severity": "medium",
+      "source_sha256": "212fc1d1340f1863628bd60fe4bda44b7b9ba2eb9b33b27cbf1f98e0f88cd858"
+    },
+    {
+      "category": "late-publication receipt finality/consumer contract",
+      "finding": "If durable control.write finishes after deadline, publish_outcome correctly raises to caller but leaves immutable outcome.json saying completed with prepublication elapsedtime. The on-disk body alone is therefore not an authoritative timely completed outcome. Current closedreceipt/sourceconditions do not explicitly encode this finality distinction.",
+      "id": "OR-SCI-P3",
+      "line": 790,
+      "path": "tools/judge_fixture_solver/run_abstract.py",
+      "proportional_correction": "No hardreal-time fsync/parentdeath guarantee is requested. Before launch freeze an explicit completion-consumer rule: outcome body is provisional unless independentlycaptured parentexit0, matching returnedreceiptRef/actualreceiptbytes, no publicationexception and observedwholeattemptwall<=180. Capture that outerdisposition durably in actualoperationalaudit. Alternatively publish a separate authoritativefailed finalization/invalidation or preserve latebody as unacceptedhistory and publish failedoutcome without rewriting negativebytes. Any additionalrecord/field convention needs versionedapproval. Do not extend/reset budget or treat standalonecompletedbody as sufficient.",
+      "reproduction": "Pure clock injection: write starts/records elapsed179s, completes at181s; caller raises publication_failure:deadline_elapsed_during_publication; retained outcome.json still execution_disposition completed and elapsed_ns179000000000. No realwait or childlaunch.",
+      "severity": "medium",
+      "source_sha256": "212fc1d1340f1863628bd60fe4bda44b7b9ba2eb9b33b27cbf1f98e0f88cd858"
+    }
+  ],
+  "decision": "reject_operational_runner_candidate1_pending_three_narrow_closures",
+  "evidence_scope": {
+    "accepted66core_and_C1_files_untouched": true,
+    "candidate_source_and_snapshot_unchanged": true,
+    "harness_faults": "None in these two probes; each completed while recording expected counterexamples.",
+    "independent_reproductions": "3puremetadata findings plus1partialstaging fault; no solver/core imports, no actualrunnerchild, no OSlimit changes or model/native/GPU/role calls.",
+    "positive_preflight": "Uses reviewed3casefiles as abstractmetadata and genuineinstalled66filehash checks, under temporaryfixturepath and isolatedinterpreter only. No production/private row access or realexecutionapprovalfile created.",
+    "reported_Ruff": "passed",
+    "reported_focused_tests": 15
+  },
+  "frozen_snapshot": "artifacts/judge-fixtures/s2c/operational-source-v1",
+  "next_gate": "Root may implement targeted fixes/prospectiveconsumer-contract amendment with v1history preserved. Refreshedsource/test/protocolpins and independentfixreview required before sourceacceptance; actualthree-case launch stillrequires separategrant.",
+  "nonblocking_staging_result": {
+    "classification": "allocation_unavailable/source_or_gate_error; coarse but honest prelaunchbucket, not a definiteCPU/memory/physics attribution. No child/solver/checker state and no proofclaim. Document bucket includes staging failures.",
+    "inventory": "inventory_completeTrue correctly means complete retained-filesystem enumeration with hashes, NOT valid stagedinput or success. Partialinput ref reflects actual1byte; intended original input remains in invocation. Actual receiptbytes included in total, no fabricatedaggregate.",
+    "source_change_required": false,
+    "tested": "Injectedpartial1-byte inputwrite then OSError, with run_command trapped."
+  },
+  "reproduction_sha256": {
+    "artifacts/judge-fixtures/s2c/operational-source-science-v1-reproductions.json": "e3bdea9acd5c0c1e733cba9b1abdff248e4e075cb5e93221107a5e97db6534a2",
+    "artifacts/judge-fixtures/s2c/operational-source-staging-science-v1.json": "51ec165b7b54368c1edb28f8c23d9b30a6c3b78b71f82ad978ae3236a1fae5eb",
+    "results/reviews/audit_solver_operational_source_v1_science.py": "c64d3454f897ebf3283b0af1179b99df2b9eb30e38b55e7f8e3ea879b442f1be",
+    "results/reviews/audit_solver_runner_staging_science.py": "bd958bc4b13996fad1cd9644b9822ae44296fb1399a235737c2307d99485f344"
+  },
+  "reviewed_good_boundaries": [
+    "Gates prevent actualmain/child corecase without sourceacceptance/executiongrant; import-time code remains stdlibonly. No actualsolveroperationalcase ran during review.",
+    "ChildCPU120/AS512MiB/FSIZE16MiB set/readback before coreimport; strictisolatedprefix/environment guards and genuineinstalled66source/hash/origin checks; no editable src path. Bootstraploads only fixed hash-pinned parentbytes.",
+    "Same parentstartedclock across staging/child/solve/check/settling; bounded logstreaming/prooffiles, resourcefailures notinfeasibility, unknownSIGKILL cause leftunknown. No OSaggregate-diskquota/same-account-security/parentdeath/hardreal-time claim.",
+    "FD/dev/inode ownership and exclusivewrites, owned-PG cleanup afterleaderexit/onfault, directchildreaping only, independentexternalfailurepublication. Unsafeoutput uses incompleteinventory/priorNone and cannotcomplete.",
+    "Core/proof/sourcecaps remain frozen; childcallsacceptedsolve once/checkonce only for complete feasible/infeasible certificate. Unavailableprefix never claims successfulverification."
+  ],
+  "reviewed_handoff_sha256": "c061cb45c0f1ff324a28afc7f4730413b8c0744e4e2c0e7b1f66b0b2ee93ec49",
+  "reviewed_input_sha256": {
+    "artifacts/judge-fixtures/s2c/implementation/handoff-v3.json": "8a4b021379289571c65531bb380f9cbbf6cb28ad93acc0f84331c11e8cafe4dd",
+    "results/reviews/judge_fixture_s2c_acceptance.json": "f5e7e61dca119a4c330d6e8aa4b72c78307e52ef844f43dd248e43c0dcec4db0",
+    "results/reviews/judge_fixture_s2c_operational_runner_design_science_review.json": "8007e6302caa9c2ddb7647e0681d92da4f57f8a7d2333a13e4b171bd346e9d70",
+    "results/reviews/judge_fixture_s2c_operational_runner_implementation_approval_v3.json": "4e977a5d05a74e38f7db3e427627c2a5a57fa745d094e2b8aa51d0f991887cbf",
+    "results/reviews/judge_fixture_s2c_os_limits_preflight_pm.json": "0faa7f93a00535f912ac6e60e3cc29744febc830edc303602ed63d66408d750f"
+  },
+  "reviewed_source_test_sha256": {
+    "tests/test_fixture_solver_supervision.py": "361ff191ad74e8de5659163c401ff6ea095b469e62ff5df32938c419d3cb0f88",
+    "tools/judge_fixture_solver/__init__.py": "4d013a03866bc5d4c7a30ad761032763702b4b38b7ee3f26cecd216b21e0c80b",
+    "tools/judge_fixture_solver/child_abstract.py": "d576c30ebf96ae75bb711717029c75e40f036acd268a698825268ebb1c5b3dc6",
+    "tools/judge_fixture_solver/run_abstract.py": "212fc1d1340f1863628bd60fe4bda44b7b9ba2eb9b33b27cbf1f98e0f88cd858"
+  },
+  "schema_version": 1
+}

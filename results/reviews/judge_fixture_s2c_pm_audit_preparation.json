@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "source": "results/reviews/audit_s2c_installed_pm.py",
+  "source_sha256": "6eaf919d56d16acbcc32264bbcf1967da73f2fd9423d02c77afa5919e3531314",
+  "status": "prepared_not_executed",
+  "preconditions": [
+    "Completed immutable S2c handoff",
+    "New .venv-judge-fixture-s2c-core installed66core only",
+    "All66installed source pins match handoff; no editable source"
+  ],
+  "checks": [
+    "All9output proof packets match independent preimplementation byte references across3abstract cases",
+    "Native checker verifies3full packet chains",
+    "Per-case5semantic proof attacks with full chain hashes recomputed",
+    "Per-case3scope attacks reject catalog_metadata/productionroles"
+  ],
+  "limits": "Only abstract software, no real catalog adapter, truth, production row, model, GPU or hard OS isolation proof"
+}

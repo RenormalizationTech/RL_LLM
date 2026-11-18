@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-18T07:22:08.950274+00:00",
+  "decision": "accept_S2c_abstract_software_solver_candidate3",
+  "evidence_sha256": {
+    "artifacts/judge-fixtures/s2c/implementation/handoff-v3.json": "8a4b021379289571c65531bb380f9cbbf6cb28ad93acc0f84331c11e8cafe4dd",
+    "results/reviews/judge_fixture_s2c_science_acceptance_v3.json": "8a1561daaa9bf4086ed74bce6ea832c77c78bbb1d10f40a583c07d4b100ee6b9",
+    "results/reviews/judge_fixture_s2c_pm_pin_audit_v3.json": "5220cd1e0d76f5a792ac4ed1c5bc27754abe621cd3bde5f2144d6ffa441bcf59",
+    "results/reviews/judge_fixture_s2c_installed_pm_audit_v3.json": "c23747e7f686e9b4a5d112fac01bd37c076185d13d35337863f1f07dabdd88ae",
+    "results/reviews/judge_fixture_s2c_checker_stop_pm_v3.json": "ff3b6389b54cf0bc7028375bab3f166b4c7d93d01323a27d1aaa3cb102302fea"
+  },
+  "accepted_source_sha256": {
+    "src/cmt_rl/fixture_solver.py": "21ccb9d103d76abd1c02fdd0172cb32cd9d52bdb975c223f3c4387a995d338a5",
+    "src/cmt_rl/fixture_solver_contracts.py": "0b347049700ef5ad761bd764fe064061bc5b36a600c127217b4aeabf5a7baa36"
+  },
+  "accepted_test_sha256": {
+    "tests/test_fixture_solver.py": "98d64b90bb05100c4022cf4c69acd418e1fed4606515a764215c89689969afff",
+    "tests/test_fixture_solver_contracts.py": "167f5fe33f215c606b80c16d19d8df276a8b6cd8fd096792379b216294c45040"
+  },
+  "frozen_environment": ".venv-judge-fixture-s2c-core-v3",
+  "wheel": {
+    "path": "artifacts/judge-fixtures/s2c/implementation/dist-v3-final/cmt_rl-0.1.0-py3-none-any.whl",
+    "sha256": "dcc0b28f8d487f0a28d9dab9920ecab8280f27a2ea69559823a430ec04ce9224",
+    "bytes": 222247,
+    "python_modules": 66,
+    "typing_markers": 2,
+    "entries": 73,
+    "sdist": "artifacts/judge-fixtures/s2c/implementation/dist-v3-final/cmt_rl-0.1.0.tar.gz",
+    "sdist_sha256": "fa4deb594ef6b4a9b1d1d0204e800b0fcbcca83b7b3e54967c4c3899f22b24b1",
+    "environment": ".venv-judge-fixture-s2c-core-v3",
+    "build_source": "artifacts/judge-fixtures/s2c/implementation/build-source-v3-final",
+    "build_metadata_sha256": {
+      "artifacts/judge-fixtures/s2c/implementation/build-source-v3-final/pyproject.toml": "677e59cd02f32ae5d7555967074ba2f73118736820124a964bc190cef665ac8a",
+      "artifacts/judge-fixtures/s2c/implementation/build-source-v3-final/README.md": "69bc77235efcacad0eb09ee46ac195998261008f52f82d249faadca12ab4c30a",
+      "artifacts/judge-fixtures/s2c/implementation/build-source-v3-final/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    }
+  },
+  "verification": {
+    "focused_tests": 107,
+    "strict_mypy_and_Ruff": "passed",
+    "PM_reference_cases": 3,
+    "PM_exact_output_packets": 9,
+    "PM_rehash_scope_attacks": 24,
+    "PM_exact_cap_fault_cases": 6,
+    "matching_source_build_wheel_installed_modules": 66,
+    "wheel_entries_RECORD_checked": 73,
+    "old64_sources_unchanged": true
+  },
+  "scope": "Abstract software graphs only: matching, quotas, proof generation and checking, bounded honest unavailable metadata. No catalog adapter, role access, physics truth, actual fixture selection/export, calibration, judge/training or GPU. In-process bounds only; hard OS CPU/AS runner remains separately gated.",
+  "history": "Rejected candidates1/2, W1coercion and SCIoperation-limit finding, intermediate type/lint logs, all wheel/source/env snapshots retained.",
+  "freeze": "Accepted66core source/tests/build/wheel/environment and handoff-v3 immutable. Earlier candidate2 core environment retained separately."
+}

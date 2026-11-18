@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "checks": [
+    "independent preimplementation literal digest/raw/expected-packet fixture",
+    "complete original4slot barrier, policyzero and transient unavailable resume in exact order",
+    "sealed repeat/read-only revalidation zero new calls or application writes",
+    "unsealed read-only stays pending despite cached visible requests",
+    "duplicate visible request shares one judge send but retains both constant-group positions",
+    "absent read-only ledger creates no file or directory",
+    "all-invalid UTF8/raw32769 batch sealed without cache creation or transport",
+    "unopenable cache classified pending without numeric/exception payload",
+    "sealed missing-association corruption raises integrity with zero resend"
+  ],
+  "source_sha256": "1775a43f33a70143a9d8f3b1c81d3b95451ba83f2002e54e3fc8671df74d0c53",
+  "scope": "Installed G4 CPU mocks, previously excluded public task and protocol-only completions. No production rows, new physics groups, real model/network/GPU or trainer."
+}

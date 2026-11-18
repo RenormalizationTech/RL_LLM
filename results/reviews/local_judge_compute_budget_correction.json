@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "status": "Append-only PM correction acknowledged; no future inference clearance",
+  "finding": "RC-1",
+  "review_sha256": "cdc6ca8cd7289fa68b25eda392bbe17c3da3f1bf5f26612bffae0edb6219ac90",
+  "corrected_interpretation": "On the pinned Ollama Go-rendered thinking+structured-output path, one external API observation can invoke up to two internal completion passes. Both receive original NumPredict. Returned EvalCount aggregates passes on completed response; response<=N is score admission, not preventive total compute enforcement.",
+  "historical_evidence": "Preserve all original protocols/source/outcomes. Completed thinking768 returned totals382/507/768, within admission cap; third remained length/emptyfinal/unavailable. External3observations/zero-client-retries remain true. Do not interpret those as exactly3backend completions.",
+  "future_protocol_requirements": [
+    "Either implement/review actual remaining-total enforcement, OR declare up to2*N generated backend tokens per external observation, plus bounded restart/template/context overhead.",
+    "At N768, provisional physical maximum1536generated tokens per original external observation; up to6internal backend passes for3original APIobservations. No claim that all passes always occur.",
+    "Freeze conservative initial/context/restart guards and fail-closed no-truncation/no-shift behavior; verify actual renderer/linked runtime before inference. Account for internal thinking-prefix reuse within same observation, not cross-observation/policy-reasoning feedback.",
+    "Retain postresponse aggregateEvalCount<=768 if desired as unchanged final-admission rule, while recording and rejecting any overrun honestly. Do not call rejected overrun a free retry.",
+    "Absolute client wall budget includes both passes, but cancellation/unknown execution is still reconciled conservatively; no hard instantaneous server-cancellation claim.",
+    "Submission caps in G2/G3/G4 count external attempts/observations, not internal model passes or guaranteed financial/token spending. Unknown usage remains unknown.",
+    "A prospective loweffort trial must be rewritten/reviewed with these units before any preparation/model calls. No silent amendment to completed profile caps or outputs."
+  ],
+  "current_activity": "No model services or inference active. G4/S1 offline work continues."
+}

@@ -1,0 +1,165 @@
+{
+  "C1_native_compatibility_accepted": false,
+  "created_utc": "2026-11-18T09:37:50.507881+00:00",
+  "decision": "confirm_preserved_v2_harness_diagnostic_serializer_failure",
+  "evidence_sha256": {
+    "artifacts/t9-cpu-recovery/c1-native-original-pm-v2/audit-failure.json": {
+      "bytes": 210,
+      "sha256": "41145d1632bdf576f83a36bb9aae15e3c74b47174c884aed780cbbb2610cb1b8"
+    },
+    "artifacts/t9-cpu-recovery/c1-native-original-pm-v2/audit-invocation.json": {
+      "bytes": 835,
+      "sha256": "889ded5723d9603c02cafb01ab04d9d2d665d4b0a683d3264d6262424f575776"
+    },
+    "artifacts/t9-cpu-recovery/c1-native-original-pm-v2/outer-cleanup.json": {
+      "bytes": 163,
+      "sha256": "d29a4122d652bc189e1f9384909ad9a2423cbcaefa53e4ef64d968debbdf2dee"
+    },
+    "artifacts/t9-cpu-recovery/c1-native-original-pm-v2/outer-observation.json": {
+      "bytes": 679,
+      "sha256": "4fde3d26308781c583bcea946fc389033704cf7cc7c94df6c6232a0b2002dfc3"
+    },
+    "artifacts/t9-cpu-recovery/c1-native-original-pm-v2/owned-output.json": {
+      "bytes": 161,
+      "sha256": "4b5f26626bba4caed37a5e49b62990f606f819fae305062450ebf459f123d84c"
+    },
+    "artifacts/t9-cpu-recovery/c1-native-original-pm-v2/parent.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "artifacts/t9-cpu-recovery/c1-native-original-pm-v2/parent.stdout": {
+      "bytes": 273,
+      "sha256": "b672ad1aa0c75c406eeaa0cee0f166c806a4fa3733d76dfb148dbe4062c045a0"
+    },
+    "artifacts/t9-cpu-recovery/c1-native-root-capture-v2/invocation.json": {
+      "bytes": 314,
+      "sha256": "d58078003818c6a742e4ba3792a9ab0caa1d87ad62353f4b1c0576050a35e280"
+    },
+    "artifacts/t9-cpu-recovery/c1-native-root-capture-v2/observation.json": {
+      "bytes": 385,
+      "sha256": "7eb9391ff0d7f73e81438fb6398865a8ee100da6bf89859c15bed962af84090e"
+    },
+    "artifacts/t9-cpu-recovery/c1-native-root-capture-v2/outer.stderr": {
+      "bytes": 751,
+      "sha256": "085d8e773a86d811dc2423eb1afaf1c5b7da404d82032b866717a7d1058b5582"
+    },
+    "artifacts/t9-cpu-recovery/c1-native-root-capture-v2/outer.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "artifacts/t9-cpu-recovery/c1-native-trainer-v2/attempt.reserved": {
+      "bytes": 13,
+      "sha256": "f9c10f0f10bf23aea4e6c8f6694c7250f64a0214b004140e4991b1d256b78c04"
+    },
+    "artifacts/t9-cpu-recovery/c1-native-trainer-v2/child.log": {
+      "bytes": 2188,
+      "sha256": "cf844860dca0e987d01c25ff6ce83562aae972261a1ea69808c1c28d33cbe933"
+    },
+    "artifacts/t9-cpu-recovery/c1-native-trainer-v2/execution-pins.json": {
+      "bytes": 13596,
+      "sha256": "cefd0d4d59cdc0853b5e16dcb55234da54f5b3bfbb852ce410c6b5c62462a475"
+    },
+    "artifacts/t9-cpu-recovery/c1-native-trainer-v2/failure.json": {
+      "bytes": 316,
+      "sha256": "32e59c46788fa07ba4d3921b76985ee1fce2a984218b94b444f93673c7e3522a"
+    },
+    "artifacts/t9-cpu-recovery/c1-native-trainer-v2/g4-ledger.sqlite": {
+      "bytes": 102400,
+      "sha256": "4e8d3d65f8ff1453ab062c0d9ec20347d5e7241de1a599ba7df04965f5ddd498"
+    },
+    "artifacts/t9-cpu-recovery/c1-native-trainer-v2/generation-config.json": {
+      "bytes": 1871,
+      "sha256": "3ca65418161ee3f69293bb0540ae0c2484f23a007447c6cff50f814df13e5eed"
+    },
+    "artifacts/t9-cpu-recovery/c1-native-trainer-v2/invocation.json": {
+      "bytes": 760,
+      "sha256": "916020d46ea70189f5b55451c11bf98ecd752c7d23b94aa75fedac7ed7e73719"
+    },
+    "artifacts/t9-cpu-recovery/c1-native-trainer-v2/pristine-base.safetensors": {
+      "bytes": 64528,
+      "sha256": "a008451a70933347442c686cd6bec5a7590240afc3961b7165f1121c440c89aa"
+    },
+    "artifacts/t9-cpu-recovery/c1-native-trainer-v2/public-task.json": {
+      "bytes": 2825,
+      "sha256": "7f3b188977b07a18a4aa40fb7fb468a911cea9a756151ef6810b0d0602f2e921"
+    },
+    "artifacts/t9-cpu-recovery/c1-native-trainer-v2/supervision.json": {
+      "bytes": 272,
+      "sha256": "dd01d26987b5c6cb736239f6cc3794edc558a3689ec78c0c6dde2aa9ebc28759"
+    },
+    "artifacts/t9-cpu-recovery/c1-native-trainer-v2/tokenizer-spec.json": {
+      "bytes": 1064,
+      "sha256": "caad9769a274eab4dccf699952b3587472d92b277f50663ed597a88c7a484703"
+    },
+    "artifacts/t9-cpu-recovery/c1-native-trainer-v2/tokenizer.json": {
+      "bytes": 1009,
+      "sha256": "fbedcd9ea081a15ce96aa12d0cbbd551e4c1b089d564ffe4d00e01a43c4a33d3"
+    }
+  },
+  "history_and_scope": [
+    "Originalv1 and correctedv2 are both failed; preserve23+16 output files and source snapshots/grants. Any revised diagnostic needs fresh version/source review and prospective grant.",
+    "Earlier static source/constructor-only reviews missed this documented native mapping type; they do not establish complete native compatibility.",
+    "One reviewer inventory assertion initially assumed all root entries were regular files; actual trainer-internal is an empty native-created directory. Corrected to recursive regular-file inventory matching all23 PM pins; no product finding or original modification.",
+    "No serializer source implementation, native/core import/reload/run, GPU, production access, option/seed/cap change or new grant occurred in this review."
+  ],
+  "minimal_prospective_correction": [
+    "Add model_config_observation on a deep-owned diagnostic copy only. Require exact default id2label length2, exact int keys0/1 (never bool/float), exact string labels, and exact typed label2id inverse. Python dict equality alone is insufficient.",
+    "Represent only this known diagnostic field losslessly with a frozen encoding tag and sorted typed entries, e.g {encoding:integer-label-entries-v1,entries:[[0,LABEL_0],[1,LABEL_1]]}. Define inverse roundtrip and version diagnostic profile/canonical bytes accordingly.",
+    "Leave base.config and all actual constructor options unchanged. Do not stringify arbitrary keys, serialize via native JSON to erase key types, drop the field, alter model labels or relax generic string-map validation.",
+    "Give unsupported leaves bounded stable path diagnostics (root/string field/list index/key type), without arbitrary __str__/repr callbacks. Unknown integer maps elsewhere remain errors."
+  ],
+  "observed": {
+    "actual_outer_exit": 1,
+    "child_exit": 1,
+    "direct_child_reaped": true,
+    "failure": "metadata_key_type",
+    "failure_type": "MetadataError",
+    "native_parent_elapsed_ns": 18994596886,
+    "native_parent_exit": 1,
+    "whole_outer_elapsed_ns": 19436119149
+  },
+  "preflight_requirements": [
+    "Stdlib literal native default map+inverse roundtrip, canonical byte determinism, input/output copy isolation and untouched source/native config assertions.",
+    "Negatives: bool/float keys, mixed integer0/string0, missing/extra keys, wrong label values/inverse, unknown mappings/unsupported values in every other actual-config component.",
+    "One shared observation factory must assemble/own the complete actual model, PEFT, GRPO, tokenizer, generation, source/runtime and mock-spec packet. Exercise all component shapes in literal source-derived fixtures and exact path errors before source acceptance; label these as fixtures, not an observed native dump.",
+    "At a separately granted future original, serialize the ACTUAL completed constructor packet once before train and reuse those exact owned bytes for config/policy identity. No fresh model construction retries/reseeding or option/cap rescue. Actual native config-class imports, if desired as a preflight, require their own explicit gate; none were done here.",
+    "Retain installed58 mock spec/RewardPolicy streamFalse preflight, whose successful scope is narrower than full native observation serialization."
+  ],
+  "reach": {
+    "completed": [
+      "ObserverTrainer construction",
+      "CPU single-process/reference guards",
+      "typed full67 GenerationConfig constructor guard and saved config",
+      "pristine base guard/serialization",
+      "empty G4 ledger creation"
+    ],
+    "not_reached": [
+      "actual config publication",
+      "initial RNG/native observation",
+      "trainer.train",
+      "sampling/reward vector/backward/optimizer update"
+    ]
+  },
+  "retained_directories": [
+    "artifacts/t9-cpu-recovery/c1-native-trainer-v2/trainer-internal"
+  ],
+  "root_cause": {
+    "classification": "harness diagnostic metadata projection defect before trainer.train; not demonstrated native training/TRL incompatibility",
+    "confidence": "Traceback confirms metadata-key rejection; default pinned source plus pure literal reproduction identifies model.id2label as statically determined incompatible field. Failed native actual_config was not persisted, so no raw native mapping dump is claimed.",
+    "harness_source_evidence": "actual_config.model=base.config.to_dict(); normalize requires exact string keys at179. Traceback fails during normalize(actual_config) at2084, before c1-config.json/constructor-exit-RNG/train.",
+    "literal_stdlib_reproduction": "normalize({model:{id2label:{0:LABEL_0,1:LABEL_1}}}) raises metadata_key_type",
+    "native_source_evidence": "Pinned transformers/configuration_utils.py lines303-307 and353-355 create default id2label={0:LABEL_0,1:LABEL_1}, label2id inverse; to_dict938-969 deep-copies native state without changing integer label keys. Qwen3/C1 supplies no overriding label map.",
+    "nonfatal": "WANDB_DISABLED warnings are not the fatal error."
+  },
+  "schema_version": 1,
+  "source_and_PM_sha256": {
+    ".venv-t9-cpu-recovery/lib/python3.13/site-packages/transformers/configuration_utils.py": "08a3889c1b8a73d340a37c93f72346ee0e385e339b7a72a03b5c026d4943baf7",
+    "results/reviews/t9_cpu_c1_v2_failure_pm.json": "7661edae5e23ed403d596cf1c77a85162da9b58cbc6a72fa4c78fcb5d660608a",
+    "tools/t9_cpu_recovery/c1_trainer_probe.py": "70565b65055b211a41de3d9ee40755d747c9c1ad645b9473c8dd372a2e5a27d7"
+  },
+  "verification": {
+    "old_baseline_non_snapshot_files_unchanged": 128,
+    "v1_failure_files_unchanged": 16,
+    "v2_files": 23
+  }
+}

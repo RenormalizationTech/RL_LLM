@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "decision": "S0_software_design_clear_no_blockers",
+  "design_version": "judge-fixture-software-design-v1",
+  "design_sha256": "e66e9269c292f5660072a8cd810fd2291553ee2e1b5741e57466dce79e6897da",
+  "unresolved_blockers": [],
+  "scope": "Prospective offline private scorer/transform software on existing excluded/manual anchors only. No source implementation, generalized truth certification, production-role access/materialization, model calls or acceptance launch approved by this review.",
+  "pins": {
+    "results/reviews/judge_fixture_software_design.json": "e66e9269c292f5660072a8cd810fd2291553ee2e1b5741e57466dce79e6897da",
+    "results/reviews/judge_rubric_proposal.json": "8f12b81800205df62983f69984dc5a2a08d22fbb795d3cfa1e218bf6df5ad138",
+    "results/reviews/judge_calibration_blueprint.json": "f39cfdd45fcae5c3b481edee6e88a94e9417e18c1b5d769e78a03f16bc770315",
+    "results/reviews/judge_fixture_trace_audit_approval.json": "0a67446a39d96aa7a1c0d09059e2f164c2315fa7833cba9592ba22ada9330868",
+    "results/reviews/component_rubric_trace_science_review.json": "dd98ba93d9f51368bdacb1d72b2729d30ebcc8ed9cc3cfe8023403a3f28b21f1",
+    "results/reviews/component_rubric_trace_audit.json": "b7f1594380ce58e5cc2a00febdee64b813844cfdf7af50ac452e24b7e5dc9276"
+  },
+  "checks": {
+    "input_pins": "All nine declared source pins match.",
+    "exact_math": "Exact-first, mandatory identity, SW symmetry, opposite nonzero signs versus zero omission, required-zero/spurious predicates, integer3*k<=m threshold and same-sign nonzero secondary-only.75 are mutually coherent. P1-zero-e2/zero-core and HP binary cases explicit.",
+    "complete_components": "P1 three orders; SW12cells with symmetric offdiagonal counted once; normal all15 eta0 coordinates partition nonzero truth against merged commuting baseline; HP all30 eta0/1 coordinates. No omitted obligations or default/copied-leading credit alone.",
+    "alternatives": "Finite signed/permuted fixed-basis SW matrices transform all orders; exact truth excluded. Public algorithmic other-branch/commuting/HP alternatives never imply hidden derivation or continuous rotation equivalence.",
+    "transforms": "At most32 fixed deterministic full-final transforms/slot, original input/group unchanged, independent grade recheck, exact grammar/intermediate bounds, complete attempt inventory. Unreachable anchor/coverage shortage fails before calls, never posthoc refill or relabel.",
+    "privacy_custody": "Independent truth/masks/grades/instantiated alternatives stay private and outside runtime AIF modules. Future tuning and custodial acceptance role access separate; acceptance candidates themselves reveal content and remain withheld from selectors, even when artifact called public/judge-visible.",
+    "independence": "Future constructor/scorer and annotation audit separately implemented/reviewed.27 fixed traces corroborate predicates only; cannot substitute for general physics certification, complete input validation or builder."
+  },
+  "S1_acceptance_conditions": [
+    "Freeze concrete files/schema/limits and PM implementation gate before coding. No data generators or new Hamiltonian/operator inputs.",
+    "Validate truth/problem/family/task/basis/order/certificate digests and complete/disjoint/exhaustive component masks; reject missing/duplicate/out-of-range metadata rather than silently grading.",
+    "Implement constructor/scorer independently from PM audit_component_rubric.py; reuse frozen manual expected traces but not audit logic as its own oracle.",
+    "Independent truth checks use P1 charpoly/simple-root retained-order route, SW linear solve/BCH, and bounded exact number-state actions; generating a new certificate is distinct from trusting a status boolean. Generic certificate implementation needs explicit audit before S2/S3.",
+    "For normal truth derivation, exact five-point actions certify a supplied bounded map; if deriving one, use a separately reviewed bounded interpolation/linear solve or independent certificate input. Do not misstate five checks as a derivation algorithm.",
+    "All27 known traces plus mandatory-identity failure, partial-core/inexact-secondary, metadata/duplicate/zero-map/grammar/bounds and accidental alternative coincidences tested on existing inputs/manual vectors.",
+    "Bounded audit time/resource or invalid certification is unavailable/integrity failure, never expected0. Format-invalid tests are separate from judge-eligible graded case quotas.",
+    "Source/file-open/sentinel tests ensure no private inputs reach G1 requests and no private grader is callable as production RLAIF fallback.",
+    "No role-specific production rows until separately reviewed concrete builder/custody gate after software acceptance. Keep50 untouched acceptance content/labels/candidates sealed from selectors."
+  ],
+  "next_gate": "Concrete S1 software implementation proposal/approval, then independent source/software acceptance. S0 is not general scorer, builder, M2 or calibration acceptance.",
+  "activity": {
+    "implementation_or_tests_or_SQLite_executed": false,
+    "production_rows_opened": false,
+    "model_or_network_or_GPU_calls": false,
+    "new_physics_groups": 0,
+    "worker_or_pinned_design_modified": false
+  }
+}

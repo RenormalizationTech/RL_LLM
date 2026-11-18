@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "task": "T2",
+  "status": "accepted",
+  "accepted_at_utc": "2026-11-17T19:50:02.460744+00:00",
+  "worker_evidence": {
+    "blockers": [],
+    "checks": [
+      "Ruff",
+      "format",
+      "strict mypy",
+      "pip check",
+      "sdist-to-wheel build",
+      "core-only non-editable wheel subprocess verification",
+      "parent NumPy plus 1 GiB virtual mapping without caller re-import"
+    ],
+    "independent_cases": "results/reviews/t2_adversarial_cases.json (read-only)",
+    "limitations": [
+      "Linux worker runtime only",
+      "three rational coefficient strings only",
+      "reference derivation, symbolic parameters, matrices and operators deferred"
+    ],
+    "limits": {
+      "ast_depth": 12,
+      "ast_nodes": 64,
+      "canonical_rational_bits": 256,
+      "default_address_space_bytes": 536870912,
+      "default_cpu_seconds": 2,
+      "default_wall_seconds": 3.0,
+      "final_bytes": 4096,
+      "literal_digits": 12,
+      "literal_exponents": [
+        -4,
+        4
+      ],
+      "raw_bytes": 32768,
+      "scalar_bytes": 256
+    },
+    "pytest": {
+      "errors": 0,
+      "failures": 0,
+      "junit": "pytest.xml",
+      "log": "pytest.txt",
+      "passed": 147
+    },
+    "recorded_at_utc": "2026-11-17T19:47:46.959385+00:00",
+    "scope": "Bounded rational series comparison against supplied private references; no physics derivation",
+    "source_sha256": {
+      "src/cmt_rl/__init__.py": "9a2aeb23ad8eb39ca02f18e4459cc653ddf830106682d099497a7a272190c0f0",
+      "src/cmt_rl/config.py": "20267c5f0e6d8e605f3a2910d8f205aa834e8576c9bfb7dbb7df5a47525451d9",
+      "src/cmt_rl/rewards.py": "133370293f9d82d29bb5907955ad62d128a4107230192603ba077fa6aaf3640e",
+      "src/cmt_verifier/__init__.py": "17d928a2aeff665b71586527e99f712087af9d18c99d2eb62ae0b05ebf762ff3",
+      "src/cmt_verifier/_worker_entry.py": "c541a19f0c905ef9a86ee7e5b3ac96a2f1dd2d051ee797ca883b80b1b80613d1",
+      "src/cmt_verifier/contracts.py": "a794e4315b7ba9dc2fa470969d05f83f161a3349bcb18912d554bb31a80a875f",
+      "src/cmt_verifier/rational.py": "418bd511b0bcbe53474086b7cfc51fc705d38072cad74bf94f73a9f9b59c37f9",
+      "src/cmt_verifier/worker.py": "cf4376ebc7fca88115b5ba7cbf3a7de2091880633236dfe37ab4fc518b5a391b",
+      "tests/conftest.py": "9e1b45831d9404a0feb67ec2977a4457e728ed1acc5103471c8cc6ca2291d358",
+      "tests/test_config.py": "c093c8175771e133ac403aa669021eb5432ad3c2838cd4297f606319c5e01797",
+      "tests/test_package.py": "48920afcde668183c1701306b32a3cc834491a0c8e722d5e91007b1ed511a0d7",
+      "tests/test_rational.py": "121bf4a6798bacdde420b0b25de001382bb4c27d090302b5d203a57daf1f3158",
+      "tests/test_verifier.py": "6155362ab87d5b83f34fe7756b421cd298db03a54172e91f8b75d866e6c6abc9",
+      "tests/test_verifier_contracts.py": "79eb43b3229410edb6ce577c94c2f9bca94da0a240d7d864dff42c0dc63653ea",
+      "tests/test_worker.py": "e5991612a9d814b73fefc6a92a8f7d0705049356bd429e2f8fd8bc59c7977899",
+      "tests/worker_faults.py": "1dcf41f2dbdbc3e7d8f7108f16f3588e6f9583ff7032f6e2b0d0dd8552c2dd4c"
+    },
+    "task": "T2",
+    "wheel_sha256": "ea4a26527457c28d5286f5460e28178405478cad595526df69786a95bba46920"
+  },
+  "advisor_review": "No remaining blockers; hashes and saved evidence reviewed",
+  "pm_independent_evidence": {
+    "parser_audit": "results/reviews/t2_parser_audit.json",
+    "fixed_parser_cases": 50,
+    "generated_tree_cases": 949,
+    "service_audit": "results/reviews/t2_service_audit.json",
+    "service_checks": 51
+  },
+  "limitations": [
+    "Trusted reference comparison only; no physics derivation acceptance",
+    "Linux-only process isolation",
+    "Rational series triple only"
+  ]
+}

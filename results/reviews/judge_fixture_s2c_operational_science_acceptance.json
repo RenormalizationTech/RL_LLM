@@ -1,0 +1,170 @@
+{
+  "activity": {
+    "GPU": false,
+    "accepted_source_or_case_files_edited": false,
+    "child_reruns": false,
+    "core_imports": false,
+    "model_or_native_imports": false,
+    "production_rows": false,
+    "runner_imports": false
+  },
+  "blockers": [],
+  "cases": [
+    {
+      "actual_output_identity": {
+        "device": 66308,
+        "inode": 20730265
+      },
+      "artifact_bytes": 47213,
+      "attempts": 1,
+      "case": "five_groups_panel",
+      "child_process": {
+        "group": 4,
+        "pid": 4,
+        "session": 4
+      },
+      "classification": "software_graph_feasible",
+      "effective_limits": {
+        "AS": [
+          536870912,
+          536870912
+        ],
+        "CPU": [
+          120,
+          120
+        ],
+        "FSIZE": [
+          16777216,
+          16777216
+        ]
+      },
+      "outcome_ref": {
+        "bytes": 2163,
+        "sha256": "0fdee9f94e92a17e0c3bf6f98197b127f62cc22f13c28c97b469be7202d8a27e"
+      },
+      "parent_elapsed_ns": 1382531925,
+      "parent_exit": 0,
+      "proofs_exact": 3
+    },
+    {
+      "actual_output_identity": {
+        "device": 66308,
+        "inode": 20730270
+      },
+      "artifact_bytes": 52545,
+      "attempts": 1,
+      "case": "six_groups_saturation",
+      "child_process": {
+        "group": 6,
+        "pid": 6,
+        "session": 6
+      },
+      "classification": "software_graph_feasible",
+      "effective_limits": {
+        "AS": [
+          536870912,
+          536870912
+        ],
+        "CPU": [
+          120,
+          120
+        ],
+        "FSIZE": [
+          16777216,
+          16777216
+        ]
+      },
+      "outcome_ref": {
+        "bytes": 2166,
+        "sha256": "c2eaec7625822fa8ab8bcd767e205e73ec430c0deb2179aafa4b08be863bed80"
+      },
+      "parent_elapsed_ns": 1159425236,
+      "parent_exit": 0,
+      "proofs_exact": 3
+    },
+    {
+      "actual_output_identity": {
+        "device": 66308,
+        "inode": 20730283
+      },
+      "artifact_bytes": 20982,
+      "attempts": 1,
+      "case": "zero",
+      "child_process": {
+        "group": 8,
+        "pid": 8,
+        "session": 8
+      },
+      "classification": "software_graph_feasible",
+      "effective_limits": {
+        "AS": [
+          536870912,
+          536870912
+        ],
+        "CPU": [
+          120,
+          120
+        ],
+        "FSIZE": [
+          16777216,
+          16777216
+        ]
+      },
+      "outcome_ref": {
+        "bytes": 2147,
+        "sha256": "20be62401946c2f223f8508f1b33f5109be04cbdfe4d5d937152656b3eb8d7cc"
+      },
+      "parent_elapsed_ns": 1092367062,
+      "parent_exit": 0,
+      "proofs_exact": 3
+    }
+  ],
+  "created_utc": "2026-11-18T08:53:30.254866+00:00",
+  "decision": "accept_three_frozen_abstract_software_OS_limited_operational_originals",
+  "evidence_sha256": {
+    "artifacts/judge-fixtures/s2c/operational-audit-v1/campaign.json": "4be1c1e4528109e93d9a82d36b9f3fffacf706e3a0eeb9431774707cfaa86c5f",
+    "artifacts/judge-fixtures/s2c/operational-audit-v1/science-settled-byte-audit.json": "5607328ca00a807e6cf187627469e8112396fdae7f6bee9b6043c1e42d140a7d",
+    "artifacts/judge-fixtures/s2c/operational-science-audit-history/canonical-metadata-overreach.py": "2214a14578c12b99d5a414e2e9ebb96b46522a1527daaf00fd36502abc9558f2",
+    "artifacts/judge-fixtures/s2c/operational-science-audit-history/harness-fault.json": "6f02897ea9d7647443d7cedfc6114b690abc4060485648fb6ea54a8e24feffbc",
+    "results/reviews/audit_solver_operational_cases_pm.py": "7a20186ae70ccc7c7ba3745d1953e3a25fd330282ccccc35e68a1463594a4b37",
+    "results/reviews/audit_solver_operational_science.py": "b5de1910ec6248e60b18a480699ad46e39f60496ca5aee844051c6beb8f9ffd1"
+  },
+  "execution_gate": {
+    "path": "results/reviews/judge_fixture_s2c_operational_execution_approval.json",
+    "sha256": "3d3a5cab73a909f3b692e4d2a582653d09fcee121702ee3a0fd38e8012eff34a"
+  },
+  "history": "Prior candidate findings and counterexamples preserved. Reviewer initially overapplied canonical JSON to pretty source metadata; that harmless harness error and original script are retained separately, corrected before this acceptance.",
+  "limitations": [
+    "Acceptance covers recorded original runs only, with measured external parent times1.382531925/1.159425236/1.092367062 seconds. No reruns were performed.",
+    "No actual catalog adapter,50-group allocation,production role materialization,private truth or physics-family feasibility is established.",
+    "One exclusive recorded original per case is supported by intent/source/attempt artifacts and the reviewed audit code; no general exactly-once physical execution guarantee is claimed.",
+    "Per-file FSIZE and polled aggregate accounting are distinct; no hard aggregate OS disk quota,hard-real-time filesystem cancellation,parent-death cleanup or same-account tamper protection is claimed.",
+    "Process completion/cleanup is supported by recorded parent/child observations and source; no present live-process inference or new process control was attempted.",
+    "No C1 native compatibility/training/recovery or GPU acceptance, and no future launches are authorized by this record."
+  ],
+  "reviewed_runner_handoff": {
+    "path": "artifacts/judge-fixtures/s2c/operational-source-v3/handoff.json",
+    "sha256": "3b9e953de7efd52c0887ac93141b542aa131007504aed42c08b786e826ee9833"
+  },
+  "schema_version": 1,
+  "scope": "S2c tools-only isolated runner: exactly the three fixed abstract software inputs and their nine frozen proof outputs.",
+  "source_acceptance": {
+    "path": "results/reviews/judge_fixture_s2c_operational_source_acceptance.json",
+    "sha256": "63ff0080ac477259983c0e11f06b4b88203fbdf1c61f29438a6f2ffdd98afb6a"
+  },
+  "verification": {
+    "all_child_results_reaped": true,
+    "all_effective_limit_readbacks_match": true,
+    "all_external_wall_under180s": true,
+    "all_original_outer_parent_exit0": true,
+    "case_intents_and_exclusive_output_evidence_one_attempt_each": true,
+    "complete_actual_inventory_matches_receipts": true,
+    "execution_input_pins": 30,
+    "gate_source_pins": 4,
+    "independent_method": "Independent stdlib settled-file/ref/hash/domain/identity/schema checks; no product runner/consumer/core imports.",
+    "installed_core_source_pins": 66,
+    "pinned_files": 141,
+    "proof_files_exact_against_preexecution_goldens": 9,
+    "unchanged_core_isolation_metadata": "Core observations retain hard_CPU_or_AS_isolation_proven=false; the separately gated child supplies actual OS set/readback evidence. These claims are kept distinct."
+  }
+}

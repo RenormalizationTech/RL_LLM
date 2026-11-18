@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "decision": "accept_T8a2_G1_only",
+  "unresolved_blockers": [],
+  "scope": "Offline immutable strict contracts, original-slot/format binding, public-only prepared requests, exact Decimal anchor scores and generic scripted mocks. No G2/storage/cache/barrier/fullT8/trainer or calibrated-model acceptance.",
+  "pins": {
+    "artifacts/t8a2/g1/handoff.json": "ca877dcdbf9125435b9d091fc6b85e80a01cdc2d33a92824054864a46195b818",
+    "results/reviews/t8a2_g1_pm_audit.json": "fde5c1d9e8380f8e64dc579bdfc1637a8bfe4810ec0dfbfa1f75ffa6f81c89be",
+    "results/reviews/audit_t8a2_g1.py": "95168b8b6c7c1193ca93fddd14a989611daeb404ce87efdc513b1fc1b467ea98",
+    "artifacts/t8a2/g1/pytest-science-fixed.txt": "f44fb3036ace37e082dc2991fc12a8d123d090e203cffd932bb08228cf2d340c",
+    "artifacts/t8a2/g1/wheel-smoke.json": "457594d5d72352f2b1a739f5ea24f1a60737dd8e205c5efb8fc2db1219791f95",
+    "artifacts/t8a2/g1/dist/cmt_rl-0.1.0-py3-none-any.whl": "054ffa6c8d6aba4d18bd3cf30fd3dc7f4ff6a65013bc6fbe4c410c5af42460b3",
+    "results/reviews/t8a2_g1_science_pre_review.json": "627d764755b65e76a41c6f213a2861f64a1514f94e7d37a8ec432f0554969ccb",
+    "artifacts/t8a2/design.json": "5259af561e5d5faea3d7ebd71ff08b5a12ead09889aba6697b795b77d87ab0b1"
+  },
+  "new_source_sha256": {
+    "src/cmt_rl/judge_binding.py": "f67c6a207eeb8a7ce247ed34a9a4997cdc3973c842ba687b0670bcbb3ba6bdef",
+    "src/cmt_rl/judge_contracts.py": "52a8459c483787a17ceddfab3fad9496da4a8c9f6a0dc49da059006d184ba58b",
+    "src/cmt_rl/judge_request.py": "cc2fac3abfe591ea0e00b82d21982da831cc857b93bdba7fc838327b4f504d1f",
+    "src/cmt_rl/judge_rubric.py": "4cca44ad9b08b57c283d092ecc445a8ca500bfa5900f333e0b917ba11df64dea",
+    "src/cmt_rl/judge_scores.py": "1cc140cf807fb48d5d72a9bf4c752de54b516c544c5a93bc51e27854cda7ff72",
+    "src/cmt_rl/judge_transport.py": "6aa156401c2cf27f53736503d6dcd72c67c50e38088f8c31a079d27c8fbfad9f"
+  },
+  "handoff_integrity": "All reviewed-input, new/all source, new test and evidence hashes recomputed and matched.43 Python source/wheel/installed modules agree, wheel has both typing markers.37 baseline sources and accepted .venv-t8-core modules unchanged;32 accepted .venv-core modules unchanged. Dependency lock/pyproject pins match.",
+  "findings_closed": {
+    "G1-P1": "Response coherence requires executed. Scripted not_executed/uncertain replies become unavailable; direct/replayed contradictory outcomes rejected. Scoring checks execution before ticks; raw evidence retained.",
+    "G1-P2": "direct-score-v1 codec requires score_content exactly captured raw_response, enters request fingerprint and is checked at consumption. Independent overrides become unavailable; rehashed content/replay forgery rejected. Future provider-envelope codec requires separate review."
+  },
+  "scientific_contract_checks": {
+    "original_binding": "Independent immutable snapshot and expected IDs/task/contract/raw/truncation revalidated before all statuses. Fresh accepted format validator runs before request consumption. Foreign invalid/raw_limit/unavailable and corrupted stored proofs cannot authorize zero or judge calls.",
+    "deep_immutability": "Authoritative spec/options/parameters/messages/wire/fingerprint are immutable canonical bytes or frozen typed records. Decoded nested views defensive; consumption re-renders and revalidates all canonical relationships and fresh format. model_copy/deserialization tampering fails closed.",
+    "cache_vs_slot_identity": "Same extracted final with different invisible prefixes shares reusable judge identity, while original completion digest/receipt/IDs/ordered slots remain distinct. G1 demonstrates identity only, no cache persistence.",
+    "privacy": "Only public problem and exact final in user data; approved public rubric/schema in system message. Prefix/suffix, private truth/component masks, examples and policy/run/slot labels not forwarded. No private loader or oracle invocation.",
+    "strict_score": "Whole original inner JSON parsed using Decimal integer/fraction lexemes and exact anchors before float conversion. Duplicate/escaped duplicate/nonfinite/bool/string/extra fields, refusal/truncation/oversize/identity/finish failures remain unavailable with no ticks. All five anchors accepted globally; reachable subsets assessed in future calibration.",
+    "mock_isolation": "Only ScriptedMockTransport implemented, no HTTP/model/socket calls. Real-local specs cannot execute through mock; immutable request identity includes model/runtime/endpoint/options/template/rubric/schema/codec. AttemptContext is correlation, not durable send authority."
+  },
+  "evidence": {
+    "worker_selected_tests": "276 passed in87.87s",
+    "worker_installed_wheel_checks": 88,
+    "PM_independent_installed_audit": "Actual passed JSON read after fixture defaults_resolved=True correction; no pass inferred from intended output. Covers prefix/cache distinction, nested mutation isolation, foreign receipt, uncertain/not_executed, raw-content mismatch/rehash, changed final and exact .75 ticks.",
+    "lint_types_dependencies": "Recorded Ruff, scoped formatting, all-source/new-test mypy and isolated-core pip checks pass. Historical immutable test-tree mypy caveat remains explicitly scoped."
+  },
+  "limitations": [
+    "No SQLite, fenced leases/atomic durable budgets, recovery cache, fresh-observation ledger or complete-update reward barrier proven; G2 and later gates remain separate.",
+    "No reviewed Ollama envelope extractor or production transport implemented; direct-score mock contract is not real-model acceptance.",
+    "No calibrated local judge: prior Gemma failures/length outcomes remain separate, and multi-M1 observations continue under their own unchanged protocol.",
+    "Actual optimizer/trainer recovery, sampled rollouts and GPU/policy feasibility remain unaccepted."
+  ],
+  "next_gate": "G2 storage implementation requires separately reviewed concrete design/gate; G1 acceptance does not authorize bypassing it.",
+  "activity": {
+    "new_tests_or_generator_runs": false,
+    "model_or_network_or_GPU_calls": false,
+    "production_views_opened": false,
+    "new_physics_groups": 0,
+    "worker_or_existing_artifacts_edited": false
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "status": "passed_genuine_positive_and_rehashed_metadata_negatives",
+  "positive": {
+    "status": "checked_software_allocation_bytes_accepted",
+    "state": "software_graph_feasible",
+    "resolved_raw_refs": 137,
+    "artifact_count": 157,
+    "semantic_checker_rerun": false,
+    "GPU": false,
+    "training": false
+  },
+  "controls": [
+    {
+      "mutation": "version_bool",
+      "rejected": true,
+      "reason": "result_protocol"
+    },
+    {
+      "mutation": "version_float",
+      "rejected": true,
+      "reason": "result_protocol"
+    },
+    {
+      "mutation": "solve_count_bool",
+      "rejected": true,
+      "reason": "actual_entrypoint_counts"
+    },
+    {
+      "mutation": "solve_count_float",
+      "rejected": true,
+      "reason": "actual_entrypoint_counts"
+    },
+    {
+      "mutation": "rlimit_float",
+      "rejected": true,
+      "reason": "effective_rlimits"
+    },
+    {
+      "mutation": "artifact_bytes_float",
+      "rejected": true,
+      "reason": "exact_artifact_inventory"
+    },
+    {
+      "mutation": "identity_inode_float",
+      "rejected": true,
+      "reason": "live_output_identity"
+    },
+    {
+      "mutation": "observed_count_float",
+      "rejected": true,
+      "reason": "complete_delivery"
+    },
+    {
+      "mutation": "outcome_ref_bytes_float",
+      "rejected": true,
+      "reason": "unresolved_raw_ref"
+    },
+    {
+      "mutation": "selected_position_alias",
+      "rejected": true,
+      "reason": "selected_position"
+    },
+    {
+      "mutation": "selected_ticks_float",
+      "rejected": true,
+      "reason": "selected_original_metadata"
+    },
+    {
+      "mutation": "selected_map_wrong",
+      "rejected": true,
+      "reason": "selected_full_map"
+    },
+    {
+      "mutation": "selected_raw_wrong",
+      "rejected": true,
+      "reason": "selected_original_bytes"
+    },
+    {
+      "mutation": "foreign_checker_input",
+      "rejected": true,
+      "reason": "actual_checker_metadata"
+    }
+  ],
+  "original_output_modified": false,
+  "semantic_solver_checker_calls": 0,
+  "scope": "Independent source-bound byte consumer only"
+}

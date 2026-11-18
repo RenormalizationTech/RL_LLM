@@ -1,0 +1,57 @@
+{
+  "status": "passed6pure_graph_data_controls_only",
+  "helper_sha256": "4d13d65aa5cc02127ddd647e958d27d5666bc609d659736c74a15658307f893e",
+  "controls": [
+    {
+      "base": "ZERO3_GOOD",
+      "B": 4,
+      "C": 8,
+      "token_delta": 6487,
+      "genesis_matches_frozen_profile": true,
+      "raw_decode_masks_exact": true
+    },
+    {
+      "base": "ZERO3_FORGED_DECLARED_VECTOR1",
+      "B": 4,
+      "C": 8,
+      "token_delta": 6487,
+      "genesis_matches_frozen_profile": true,
+      "raw_decode_masks_exact": true
+    },
+    {
+      "base": "JUDGE8_FRESH",
+      "B": 8,
+      "C": 256,
+      "token_delta": 13440,
+      "genesis_matches_frozen_profile": true,
+      "raw_decode_masks_exact": true
+    },
+    {
+      "base": "JUDGE4_FRESH",
+      "B": 4,
+      "C": 256,
+      "token_delta": 6720,
+      "genesis_matches_frozen_profile": true,
+      "raw_decode_masks_exact": true
+    },
+    {
+      "base": "UNKNOWN4_MIXED",
+      "B": 4,
+      "C": 256,
+      "token_delta": 6547,
+      "genesis_matches_frozen_profile": true,
+      "raw_decode_masks_exact": true
+    },
+    {
+      "base": "ZERO8_FORMAT_FAULT",
+      "B": 8,
+      "C": 8,
+      "token_delta": 12974,
+      "genesis_matches_frozen_profile": true,
+      "raw_decode_masks_exact": true
+    }
+  ],
+  "core_SQL_worker_native_model_calls": 0,
+  "fixture_setup_executed": false,
+  "scope": "Only stdlib bytes constructed in memory. No managed fixture publication/DB or live identity capture."
+}

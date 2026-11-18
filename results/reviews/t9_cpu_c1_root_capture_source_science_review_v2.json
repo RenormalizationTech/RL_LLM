@@ -1,0 +1,39 @@
+{
+  "activity": {
+    "GPU": false,
+    "child_launches": 0,
+    "grant_created": false,
+    "native_imports": false,
+    "production_rows": false,
+    "script_imported": false,
+    "source_edited": false
+  },
+  "blockers": [],
+  "created_utc": "2026-11-18T09:31:41.813599+00:00",
+  "decision": "clear_exact_minimal_C1_v2_root_capture_source",
+  "execution_authorized": false,
+  "limits_and_scope": [
+    "This is a minimal root capture, not an additional hard supervisor: subprocess.run has no independent timeout or streaming truncation, and stream readback relies on exact pinned reviewed wrapper bounds. No extra hard containment or filesystem cancellation claim.",
+    "Elapsed records completion of actual wrapper process; it does not assert subsequent capture fsync/hash/publication completed inside180s.",
+    "File fsyncs preserve ordinary successful capture bytes; no stronger power-loss atomic directory/publication or same-account adversarial guarantee is inferred.",
+    "Source clearance creates no grant and permits no native launch in this review. Future gate must pin this source, exact wrapper/proposal/handoff4/constructor closure and applicable source reviews.",
+    "Originalv1 failure and existing output prefixes remain unchanged; no C1 compatibility/training/recovery acceptance yet."
+  ],
+  "reviewed_source": {
+    "path": "results/reviews/capture_c1_native_v2_pm.py",
+    "sha256": "810d4d123f6cf926fdd609655994e904d0fca851271be455b38bf5d20aea7d69"
+  },
+  "reviewed_wrapper": {
+    "path": "results/reviews/audit_c1_native_original_pm_v2.py",
+    "sha256": "b6be54b8a53da8a9cf14c73326fe8b49705007c58c9d5e4ed39df6eb26999b5f"
+  },
+  "schema_version": 1,
+  "single_subprocess_run_line": 51,
+  "source_checks": [
+    "No native/core imports or work at module load. Explicit --execute-one required; no retry/loop/relaunch path.",
+    "Requires prospective gate pinning its own actual source and the exact wrapper before creating output. Uses fixed ENV/bin/python -I -B wrapper --execute-original and stdin DEVNULL.",
+    "Exclusive fresh output prefix and immutable invocation/stdout/stderr/observation filenames preserve original attempts; existing prefix rejects.",
+    "Captures real subprocess return code, elapsed monotonic envelope starting before prefix/intent and ending after actual wrapper exit, and exact stream hashes/sizes. Nonzero, late or oversized observations fail acceptance and return1; no file-based inference of wrapper success.",
+    "Observed outer-exit/wall flag is a necessary boundary condition only; the reviewed wrapper and subsequent actual artifact/consumer audit remain necessary for C1 acceptance."
+  ]
+}

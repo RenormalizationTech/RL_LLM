@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "handoff_sha256": "aee81b05e892c2d44c2bd68c7579fc31a3ffc87a845b275191a39ab001d863d8",
+  "wheel_sha256": "b1a1938b0752068512a806a74884234d467b0bd694d33c39ffcac19087c03cfa",
+  "input_source_test_evidence_pins": 58,
+  "source_wheel_installed_modules": 46,
+  "G2_acceptance": "awaiting final scientific record"
+}

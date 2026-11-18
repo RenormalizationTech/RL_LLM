@@ -1,0 +1,53 @@
+{
+  "actual_new_semantic_calls": 0,
+  "blockers": [],
+  "candidate": {
+    "path": "results/reviews/judge_fixture_s2d_actual_execution_gate_candidate_v3.json",
+    "sha256": "de29ee8a8b0189790ee8d81307fd7bb02d143ed6301bd842a205ea2f411aa6c8"
+  },
+  "candidate_status": "NOT_AUTHORIZED;42fixedpins/4sources/68core map verified, allfreshoutput/audit/receipt/grant paths absent at reviewtime. Root must bind this concrete review and final protocol/source/provenance into NEWauthorization before launch.",
+  "created_utc": "2026-11-18T14:05:52.775220+00:00",
+  "decision": "clear_exact_fresh_V2_namespace_sources_for_prospective_corrected_wrapper_qualification_ONLY",
+  "execution_authorized_by_science_record": false,
+  "fresh_source_sha256": {
+    "results/reviews/capture_s2d_actual_outer_pm_v4.py": "4e767478b06a04912e247629b82f46cfca53d2d904556efe726a716b59393454",
+    "results/reviews/consume_s2d_actual_pm_v3.py": "7e847c5632e9c0971034665783c1814c9c9f61c817f459880e55f16e106beb7f",
+    "results/reviews/run_s2d_actual_pm_v4.py": "892304b72d19642d5dd41e166cb35890f30212a58a8c933d1ebbc30115445169",
+    "results/reviews/s2d_outer_mechanism_pm_v1.py": "71f61794b9a1152f1e462d38005b112050faf042ab504c9eb43aaac03c439a2a",
+    "tools/judge_fixture_solver/child_software_adapter_v2.py": "b0401cd5b9e1abc270a3c920eb7d764ed079fcfdd932da22b1e73a6a37837f2d"
+  },
+  "namespace_proof": {
+    "path": "artifacts/judge-fixtures/s2d/science-actual-v1-readonly/fresh-namespace-review.json",
+    "scope": "Only declaredGATE/OUTPUT/HARNESS and parent/outer path constants change; all function/class AST unchanged. Consumer correction separate exact3keys above.",
+    "sha256": "6135bddf1d70276f15f0ac4b1b38c137c97f0b69e77b449f5ea79708057d996d"
+  },
+  "originalV1remainsfailed_surrounding_audit": true,
+  "prospective_protocol": {
+    "attempts": 1,
+    "bounds": {
+      "FSIZE_bytes": 16777216,
+      "address_space_bytes": 536870912,
+      "catalog_construct_total": 98,
+      "certifier_workers_max": 7,
+      "combined_final_evidence_bytes": 16777216,
+      "consume": 2,
+      "grade_private": 468,
+      "main_child_cpu_seconds": 120,
+      "outer_wall_seconds": 180,
+      "prepare": 1,
+      "retries": 0,
+      "semantic_check": 1,
+      "semantic_solve": 1,
+      "tree_depth": 3,
+      "tree_entries": 256
+    },
+    "failure": "Preserve all originalV1andnewV2bytes/statuses, no quota/cap/seed/resampling rescue or replacement attempt. Source/proof issues require explicit separate future review, not silent retry.",
+    "fresh_capabilities": "Seven actual fresh certifications; serializedV1certificates do not rehydrateauthority; executionnonce refs may differ, semanticjoint/plan/input must remain exact.",
+    "input": "Exact same359071B frozen software input/joint/plan/quotas; no witness in sourcegrant fixedinputs or solver seeds.",
+    "nonclaims": "No model/training/GPU/HF/judge-quality/native recovery/data release.",
+    "objective": "One new fixed original to qualify corrected child/parent/consumer/outer chain, not an automatic retry under oldgrant; no independence/calibration/generalization claim.",
+    "success": "Actual child+parent+outer exits0, realmonotonic<=180 throughreceipt/finalinventory/cleanup, genuinefeasible23result independently structurally read, fullactualcounts/effectiveRLIMITs and closed refs. Checkedinfeasible is contradiction audit evidence due independent feasiblewitness, never success for exactinput."
+  },
+  "schema_version": 1,
+  "source_clearance_not_grant": "User/PM new prospective execution gate remains required; science created no grant and launched nothing."
+}

@@ -1,0 +1,140 @@
+{
+  "activity": {
+    "T1a_four_sources_unchanged": true,
+    "accepted_core_sources_envs_changed": false,
+    "certifiers_or_solver_or_checker_or_workers": false,
+    "execution": "stdlib byte/hash/JSON/AST readback only; no semantic solver/checker or physics oracle",
+    "native_SQL_GPU_HTTP": false,
+    "product_imports_or_constructors": false,
+    "production_or_new_physics_groups": false
+  },
+  "actual_reference_compatibility": {
+    "canonical_input_bytes": 359071,
+    "checks": [
+      "All current proposal/actual/public/original manifest file counts and raw hashes checked with stdlib reads; all66 normative baseline source pins match.",
+      "Canonical exact packet fieldsets checked against v4 spec and FIELDS literals read via AST from frozen S2c source; no product class construction/import.",
+      "All7 full GroupCommitments and public projections bind exact approved task identity, physical-body/opaque ID formula, canonical public problem/contract and exact captured accepted render bytes. Capture JSON model key order is canonicalized as normative projection requires; original captured raw remains unchanged.",
+      "Joint7 group records, HP plus/minus relation, Plan5 primary IDs, exact family order/quotas, group pool hashes and Input plan hash form the prescribed nonrecursive DAG.",
+      "All1183 original catalog positions retained.845 primary Candidates individually compared to captured rows for descriptor/position/state/admitted original bytes/fullmap/rationalpairs/ticks/sorted critical set/algebraic exact bool/rejection/local and active flags. Full3/12/15/30 coordinate domains checked, with grade4 iff truth and bytes-to-map functional consistency. No live authority is inferred.",
+      "Current quotas2P1/1SW/2normal with fixed P1panel1/SWpanels1+1 and algebraic minimum0 preserved. No matching/feasibility/proof evaluation, physics derivation or new question group."
+    ],
+    "counts": {
+      "catalogs": 49,
+      "critical": 118,
+      "graded": 234,
+      "groups": 7,
+      "positions": 1183,
+      "primary_candidates": 845,
+      "primary_sorted_corrections": 10,
+      "sorted_critical_corrections": 14
+    },
+    "delta_from_reference_v2": [
+      {
+        "changed_top_level_fields": [
+          "adapter_spec_sha256"
+        ],
+        "file": "joint.json"
+      },
+      {
+        "changed_top_level_fields": [
+          "adapter_spec_sha256",
+          "joint_pool_sha256"
+        ],
+        "file": "plan.json"
+      },
+      {
+        "changed_top_level_fields": [
+          "plan_sha256"
+        ],
+        "file": "solver-input.json"
+      }
+    ],
+    "files_verified": {
+      "actual": 18,
+      "original_catalog_capture": 58,
+      "public_API_capture": 21
+    },
+    "input_domain_sha256": "e3b7e4b7288f30fd5b4dee27e677ab91ca94a90c374d5297439c24ab43804937",
+    "joint_domain_sha256": "8b41fb3361ba399718b074f28d435561bba0dd32b5b158832a49449ecd6529ee",
+    "plan_domain_sha256": "f8d0021d80e7b743a8c74ad87e450e1092951d6c1e671e0a36d2b2e2e1dfb522",
+    "unchanged_semantics": "Every other one of18 reference packet files is byte-identical v2->v3. No catalog data, public task, coordinate, candidate, predicate/label, eligibility, quota or physical identity changed. No producer hash refresh was needed for old records."
+  },
+  "closure": [
+    {
+      "basis": "V4 exact typed_early_failure branch matches frozen S2c SolveResult packets=()/failure EarlyFailure semantics. It captures actual returned result/early failure/counters/wall, proof count0 and complete empty delivery; starts no checker and propagates validated operational versus integrity state. Empty claimed feasible/infeasible is invalid proof. Concrete identity/schema/checker rejection takes priority over operational metadata; no generic resource stop implies corruption. No-call and raised-before-result started/nullability distinctions remain intact.",
+      "id": "S2D-ENG-1",
+      "status": "closed"
+    },
+    {
+      "basis": "Required exact prepare/consume signatures and immutable68-pair expected_source_sha256 context are explicit. All66 accepted values must match; two new values come from external source gate without source-selfhash constants or I/O scan. Duplicates/unknown/missing/unsorted/contradictory maps fail preflight invalid_source_pin before new grading. The map is a trusted declared claim, independently checked by root source/wheel audits. PreparationFailure and AdapterContractError paths, mandatory actual RubricSpec and no guessed defaults are explicit.",
+      "id": "S2D-ENG-2",
+      "status": "closed"
+    },
+    {
+      "basis": "V4 requires original predicate uniqueness then sorted copied tuple; original annotation and S2b semantic pool bytes remain unchanged. Actual7-group reference handles all14 unsorted original tuples (10 in five primary groups);234 graded maps and118 critical-class labels project consistently.",
+      "id": "S2D-ENG-C1",
+      "status": "closed_and_actual_projection_verified"
+    },
+    {
+      "basis": "V4 maps existing integer rational pairs directly and Fraction truth coefficients to reduced pairs; it spells actual result.input_sha256, domain packet.ref.sha256 versus plain raw SHA, exact checker returned-ref comparison and actual ExecutionEvidence fields. Checked successful pool execution digest is unchanged original, not a fabricated re-certification.",
+      "id": "S2D-ENG-C2",
+      "status": "closed_and_actual_projection_verified"
+    }
+  ],
+  "created_utc": "2026-11-18T12:04:04.394165+00:00",
+  "decision": "engineering_clear_v4_exact_design_and_actual_reference_v3; no_unresolved_engineering_blockers; NOT_source_authorization",
+  "evidence_sha256": {
+    "artifacts/judge-fixtures/s2d/worker-engineering-review-v1/actual-reference-readback-v2.json": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts/judge-fixtures/s2d/worker-engineering-review-v1/actual-reference-readback-v2.stderr": "7e275cddc3d7359c37b207f7a7eadd8744d160556b89abfc8d4931257189e674",
+    "artifacts/judge-fixtures/s2d/worker-engineering-review-v1/actual-reference-v3-readback-attempt1.json": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts/judge-fixtures/s2d/worker-engineering-review-v1/actual-reference-v3-readback-attempt1.stderr": "ff8cd71560588807b51b53f75aed271549cacf819c31f700e935b59f00aeeb56",
+    "artifacts/judge-fixtures/s2d/worker-engineering-review-v1/actual-reference-v3-readback-attempt2.json": "a391ffae86e5aee42ac2d6910f24e5543fa92e3815a39d8f0e386d10737ffbf0",
+    "artifacts/judge-fixtures/s2d/worker-engineering-review-v1/actual-reference-v3-readback-attempt2.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts/judge-fixtures/s2d/worker-engineering-review-v1/check_actual_reference.py": "b7c055967db9e019ad6955dddd576c8e5d58bfff0b12c4df9f557430d684d710",
+    "artifacts/judge-fixtures/s2d/worker-engineering-review-v1/check_actual_reference_v2.py": "6ad92567da1c28e6c5388ed1eabfda7ee115f8242b3b76ac8a8cc97c4586b0fc",
+    "artifacts/judge-fixtures/s2d/worker-engineering-review-v1/check_actual_reference_v3.py": "04058c730fdf999ec4db2058cf5bc6c26fdfaf0d2dfae851f3f19e6c21ae203e",
+    "artifacts/judge-fixtures/s2d/worker-engineering-review-v1/judge_fixture_s2d_exact_packet_addendum_v3.json": "c111830a9a2fc1e24d2690fba126e84f121d3f3dc0a9b579f48051096d4b6284",
+    "artifacts/judge-fixtures/s2d/worker-engineering-review-v1/judge_fixture_s2d_exact_packet_addendum_v4.json": "ccd80be14f30f3e728aadbf8142fe11d37c694a9b1ba7fc79530e4b8f96b6818",
+    "artifacts/judge-fixtures/s2d/worker-engineering-review-v1/judge_fixture_s2d_packet_designer_handoff_v2.json": "c2599f63bf76e0d880eeee42bccd2d9bd033b35374600ebb5bc9cfeb6281e22d",
+    "artifacts/judge-fixtures/s2d/worker-engineering-review-v1/raw-catalog-metadata.json": "1baa8e6127e0339c6c4e69a6c4d6df3692b4c40ddf3abf7d23a908ccbbab705d"
+  },
+  "harness_history": [
+    "check_actual_reference.py initial attempt stopped on original execution manifest elapsed_seconds because packet integer-only JSON parsing was over-applied to metadata. Failed stdout/stderr/script retained.",
+    "check_actual_reference_v2.py correctly admitted execution metadata but initially compared canonical projection strings to raw captured model-field order. It stopped; script/stdout/stderr retained.",
+    "check_actual_reference_v3.py uses canonical captured problem/contract objects per normative projection while keeping prompt bytes exact, passed complete byte/projection readback. This changed review harness only; all product/reference inputs unchanged."
+  ],
+  "implementation_acceptance_cases_not_run": [
+    "Typed operational/integrity EarlyFailure empty delivery; empty claimed feasible/infeasible; nonempty unavailable summary; checker stop/rejection; solver/checker raise-before-result; post-burn authority failure with zero calls.",
+    "Exact68 external pins/contradiction/mutation and proper caller-error versus PreparationFailure boundary before grading.",
+    "One-shot concurrent/reentrant/PID/forged-handle rejection and consumed failure lifetime; no resend/refill/fallback; malformed/partial/bounded capture retained without false complete proof."
+  ],
+  "input_sha256": {
+    "artifacts/judge-fixtures/s2d/actual-independent-reference-v2/manifest.json": "c78f9edb0cd101108bdead9c284603137fef3984fb7091a9ed46b6ab36cfefc7",
+    "artifacts/judge-fixtures/s2d/actual-independent-reference-v3/manifest.json": "df79dc4786fe5917ee6614236fbac4c01f321e18b02a2e889ddf44c14e146661",
+    "artifacts/judge-fixtures/s2d/public-derivations-v1/manifest.json": "3f9feb623014183ecd37afab9b7e44a318fb620fca69b0cab83539317843b08d",
+    "artifacts/judge-fixtures/s2d/reference-catalog-originals-v1/manifest.json": "ca2420a34ec3cd5e5bdbdf275b5884b092f79a4b708d0cb63bae923fd34ad36e",
+    "results/reviews/judge_fixture_s2d_exact_packet_addendum_v4.json": "ccd80be14f30f3e728aadbf8142fe11d37c694a9b1ba7fc79530e4b8f96b6818",
+    "results/reviews/judge_fixture_s2d_worker_engineering_review_v1.json": "491ee0ea37c4981f40b532f5ab97e23cadca607731008b8e17d2eabb42b302dc",
+    "results/reviews/prepare_s2d_actual_reference_pm_v3.py": "dfab25785cd990a44a7bdb7c9faae7297011b3fd07de568be43dcca3d18a00cf",
+    "results/reviews/t9_cpu_t1a_acceptance.json": "239a2624f87cfa156b81834df3fadf8e94d8cc3f583b5528bf5015b06de388c8",
+    "src/cmt_rl/fixture_catalog.py": "38a5fae984664ee2c8c67463015683b97bbcd5db064e7377552daed9871bd7f2",
+    "src/cmt_rl/fixture_catalog_contracts.py": "4718c4546903389932b38f0cb1324efedba0387a46de382a85c53ac1d982714b",
+    "src/cmt_rl/fixture_solver.py": "21ccb9d103d76abd1c02fdd0172cb32cd9d52bdb975c223f3c4387a995d338a5",
+    "src/cmt_rl/fixture_solver_contracts.py": "0b347049700ef5ad761bd764fe064061bc5b36a600c127217b4aeabf5a7baa36"
+  },
+  "next": "Await SCI/PM gate; no implementation in this assignment.",
+  "predecessor": {
+    "history_preserved": true,
+    "path": "results/reviews/judge_fixture_s2d_worker_engineering_review_v1.json",
+    "sha256": "491ee0ea37c4981f40b532f5ab97e23cadca607731008b8e17d2eabb42b302dc"
+  },
+  "remaining_implementation_ambiguities": [],
+  "reviewed": {
+    "actual_input_domain_sha256": "e3b7e4b7288f30fd5b4dee27e677ab91ca94a90c374d5297439c24ab43804937",
+    "actual_reference_manifest_sha256": "df79dc4786fe5917ee6614236fbac4c01f321e18b02a2e889ddf44c14e146661",
+    "adapter_spec_sha256": "8dc62df4a5240861d84ba75c70befe448ddde7d47cc61ab443ee8ff3583ee0f1",
+    "proposal_sha256": "ccd80be14f30f3e728aadbf8142fe11d37c694a9b1ba7fc79530e4b8f96b6818"
+  },
+  "schema_version": 1,
+  "source_gate": "Engineering packet/reference compatibility is clear. PM/source authorization remains held pending assigned independent SCI actual-reference audit and explicit implementation grant. This record does not issue it."
+}

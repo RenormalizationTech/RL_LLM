@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "decision": "C0-W1/W2 source corrections awaiting independent closure",
+  "inputs": {
+    "results/reviews/t9_cpu_c0_worker_source_review.json": "0f451752eac1ab7e2f5a48d8b3ac4d8ecbba762348acb2f0ab187956a1e104a5",
+    "results/reviews/t9_cpu_c0_worker_source_review_v2.json": "f960d7c552145630ea8321b8ae4d5f7ca08fc3eb214f34d88fd7620f25ca4e10"
+  },
+  "new_sources_sha256": {
+    "results/reviews/probe_t9_cpu_native_layouts_v3.py": "c037b4d56f1a10a173ca043a2c5b78e57cdf355575108aaf0dcb14ee9e0ead34",
+    "results/reviews/run_t9_cpu_native_layouts_v3.py": "92866b5c365d99f568756e1669fdd658a6ddd858862d0afa60993b8ba7b604a2"
+  },
+  "changes": {
+    "C0-W1": "OUTPUT_OWNED false until successful fresh mkdir; record_failure never writes before ownership",
+    "C0-W2": "Bounded immutable diagnostic JSON snapshots before native key/shape assertions; require_native_keys retains expected/observed keysets before assertion; owned failure includes snapshots",
+    "C0-W3": "Retains v2 flatteneduint8 comparison dtype/shape checks"
+  },
+  "tests": {
+    "source_failure_tests": 8,
+    "source": "6f2a5aeb4a6cf181b0a8b6fe647af83c2eb831d02c1504ed6a8068237407a4d4",
+    "log": "1aa0e443d6a2862389f7bee3ed0eda88e529d0c587a357ebc29f39d56207d12e"
+  },
+  "native_model_execution": false,
+  "original_sources_unchanged": true,
+  "resource_limits_unchanged": true
+}

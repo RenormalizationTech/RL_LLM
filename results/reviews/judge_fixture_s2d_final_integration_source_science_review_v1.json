@@ -1,0 +1,49 @@
+{
+  "T1b_progress": {
+    "results/reviews/t9_cpu_t1b_SG3_custody_checkpoint_v1.json": "76c36dd3671ba0894a95e889d02d4e6974f83edb477dce9056ebd9d153bbe3ac",
+    "results/reviews/t9_cpu_t1b_SG4_fixedcase_count_checkpoint_v1.json": "7cc45bda94d74ca426fc05db000ea471795840a34d687c27d6667d0dbf0d0c6d",
+    "results/reviews/t9_cpu_t1b_controller_reference_v1.json": "be051325f78b360248b614a49fc3d55f5cab6a3d4a5c10020aa02e6d9e7ebf64"
+  },
+  "blockers": [
+    {
+      "correction": "Either require exact allowed directory set (child root has ONLY expected flatfiles plus blobs, blobs contains ONLY referenced flat regular files, audit has ONLY expected flatfiles; no other directories) then count all real entries, or add bounded nofollow directory-aware inventory counts and combine those with externalreceipt. Do not increase cap or count by recursive Path traversal without identity/nofollow checks. Add this specific harmless counterexample and valid-empty-blobs/normal-directory controls.",
+      "id": "INT-OUTER-SCI-B2",
+      "issue": "Combined entry formula len(audit_files)+len(output_files)+2 omits unexpected empty directories, although each helper snapshot counts directories toward256 separately. File-ref equality does not detect these directories.",
+      "location": "results/reviews/capture_s2d_actual_outer_pm_v2.py combined_final_tree_entries",
+      "reproduction": "Harmless audit7files +output8flatfiles/oneblobfile/blobsdirectory/240emptydirectories passes both helper snapshots. Outer formula18<=256 while actual combined descendant entries+receipt=258. This is an inventory guard demonstration, not a claimed full semantic forgery. Adding empty directories to otherwise valid output leaves all consumer file dictionaries/ref equalities unchanged.",
+      "severity": "medium"
+    }
+  ],
+  "child_source_checks": [
+    "Bootstrap fixed -I/-B/nonoptimized/env, exact gate and current68source/review/reference pins, sanitized CPU threads, effective CPU120/AS512MiB/FSIZE16MiB set/readback BEFORE core/numpy/private-worker imports. No weights/network/provider or dataset loader calls in actual path.",
+    "Seven original manual binding raw problems/finals feed actual certify_proposed_truth; original process-local VerifiedTruth passed to49catalog constructions and prepare. No serialized certificate rehydration, no cloned authority, no product semantic callback replacement or witness injection.",
+    "Observer matches actual __code__ objects, bounded7exchange request/reply pairs, no mutation of solver/checker return/inputs. 49direct+49prepare reconstructions,468private_grade from234raw-admitted nominations twice,7certifications/exchanges,1prepare/solve/check,2consume including negative reuse. Frozen raw49readback independently counted1183records/234annotations.",
+    "Fixed joint/plan/input raw equality checked before consume. All private returned evidence copied to bounded content-addressed blobs, raw worker exchanges retained, fresh certificate nonce affects execution only.",
+    "Writer exclusive nofollow dirFD files, owned blobdir identity and aggregate byte reserve, original failure prefix retained, no retry. Completion closes exact artifact refs; effective limits read back postcore.",
+    "ParentV3 differs from acceptedV2 by ONLY two audit_identity fields (invocation/outcome), inverse full AST equal. ConsumerV2 strict primitive closure retained."
+  ],
+  "created_utc": "2026-11-18T13:53:23.989253+00:00",
+  "decision": "final_integration_source_review_one_outer_entry_accounting_blocker_no_execution_clearance",
+  "proof_refs": {
+    "artifacts/judge-fixtures/s2d/science-final-source-review-v1/inventory-probe.json": "73bd770b418be887683f7a8bb82f7a856ebde3a93806488b41209e7f0db11063",
+    "results/reviews/audit_s2d_final_inventory_science_v1.py": "987f191df1d107778ea9ca89957e2f41dc4456d9a906b78dcd5b951365d325b9",
+    "results/reviews/judge_fixture_s2d_harness_import_safety_PM_v1.json": "5873c8d60246782024f0a2ee4920330fa5ea7c955f1145085d0847397be1a38a",
+    "results/reviews/judge_fixture_s2d_parent_identity_delta_PM_v3.json": "7c67128eac530558008ce8f09a3223bfe3e814de3bc155220bff8cb34590c33f"
+  },
+  "remaining_nonblocking_precision": [
+    "Outer subprocess timeout does not prove escaped/child cleanup; failure cannot qualify and must remain preserved/no retry. Pinned parent boundedstdout assumption is necessary because subprocess.run collects it before final64KiB admission.",
+    "Use observed actualouterexit0 and original full monotonic wall<=180 through finalreceipt/shutdown; parent-exited-zero record alone remains provisional.",
+    "Independent feasible witness is evaluation-only: actual quota_infeasible would require contradiction audit, not final acceptance. Keep witness outside fixed execution inputs and do not seed actual solver.",
+    "Exact final child/parent/consumer/outer/helper hashes plus installed68source/package acceptance must all be pinned by future grant after B2fix. No gate currently created by science."
+  ],
+  "resolved_outer_B1": "OuterV2 now sums actual settled child+audit bytes+externalreceipt after receipt fsync, enforces16MiB, binds audit/output identities through actual captured parentstdout receiptSHA->outcome, holds FDs through final clock, and uses remaining original outer deadline minus1second. Original B1 closed; no actual deadline/cleanup guarantees beyond declared source/actual-tool qualifiers.",
+  "reviewed_sha256": {
+    "results/reviews/capture_s2d_actual_outer_pm_v2.py": "660dad2671b2f279f3ca2c3eb414cb862f4f7861101d188b93c8acd86a517ada",
+    "results/reviews/consume_s2d_actual_pm_v2.py": "56bce064201ac8df04d3f3e1b32a8d621b7225301b07d469645ba8e5639f4601",
+    "results/reviews/run_s2d_actual_pm_v3.py": "7dac78f231fc16e3877568dbfac6d4e25b229f51a25ecff239a4e0611026c2f4",
+    "results/reviews/s2d_outer_mechanism_pm_v1.py": "71f61794b9a1152f1e462d38005b112050faf042ab504c9eb43aaac03c439a2a",
+    "tools/judge_fixture_solver/child_software_adapter.py": "3ec52d7c7d86aab60f29a7fab8d0a415e7d17715f8779970a5c2fc4a65573619"
+  },
+  "schema_version": 1,
+  "scope": "Exact child/bootstrap/profiling/Writer plus parentV3 and outerV2 source review. Only harmless stdlib directory fixture and source/metadata reads; no actual child/parent launch or solver/checker/certification/catalog/core/model/SQL/worker/GPU/provider calls."
+}

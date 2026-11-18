@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-18T07:21:26.680267+00:00",
+  "status": "Prospective CPU operational runner design only; scientific/source/launch reviews pending",
+  "inputs_sha256": {
+    "artifacts/judge-fixtures/s2c/implementation/handoff-v3.json": "8a4b021379289571c65531bb380f9cbbf6cb28ad93acc0f84331c11e8cafe4dd",
+    "results/reviews/judge_fixture_s2c_pm_pin_audit_v3.json": "5220cd1e0d76f5a792ac4ed1c5bc27754abe621cd3bde5f2144d6ffa441bcf59",
+    "results/reviews/judge_fixture_s2c_installed_pm_audit_v3.json": "c23747e7f686e9b4a5d112fac01bd37c076185d13d35337863f1f07dabdd88ae",
+    "results/reviews/judge_fixture_s2c_checker_stop_pm_v3.json": "ff3b6389b54cf0bc7028375bab3f166b4c7d93d01323a27d1aaa3cb102302fea",
+    "results/reviews/judge_fixture_s2c_packet_spec_v2.json": "ac46f8a294fa05e4a9ad90ed36efa3b21724584d4177a942718457a709116a52",
+    "results/reviews/judge_fixture_s2c_source_boundary_addendum_v1.json": "f2f35185f1e936ae98c7026b10259c0efed82853bfb3a86d08d42f19219f1f89"
+  },
+  "purpose": "Run the already bounded ABSTRACT/software solver/checker in one isolated OS-limited child, retaining exact proof bytes and honest unavailable failures. No catalog adapter, role data, physics, teacher or training.",
+  "new_file_scope": {
+    "source": [
+      "tools/judge_fixture_solver/__init__.py",
+      "tools/judge_fixture_solver/run_abstract.py",
+      "tools/judge_fixture_solver/child_abstract.py"
+    ],
+    "tests": [
+      "tests/test_fixture_solver_supervision.py"
+    ]
+  },
+  "runtime": {
+    "environment": ".venv-judge-fixture-s2c-core-v3",
+    "command": "Exact pinned env/bin/python -I -B child_abstract.py with fixed owned-input/output paths; no shell",
+    "source_origin": "All66installed source hashes match accepted handoff; exact new runner/child source pinned; no editable repo/src, user site, PYTHONPATH, PYTHONHOME or inherited API/model credentials",
+    "CPU_only": "Set CUDA/ROCR visibility-1, threads1, offline/telemetryoff; network audit rejects socket.connect/bind/getaddrinfo before core import. No Torch/Transformers/NumPy/model imports required."
+  },
+  "limits": {
+    "one_owned_child_per_attempt": true,
+    "wall_seconds": 180,
+    "CPU_seconds_RLIMIT_CPU": [
+      120,
+      120
+    ],
+    "AS_bytes_RLIMIT_AS": [
+      536870912,
+      536870912
+    ],
+    "file_bytes_RLIMIT_FSIZE": [
+      16777216,
+      16777216
+    ],
+    "input_bytes": 4194304,
+    "proof_bytes_aggregate": 8388608,
+    "artifact_bytes_aggregate": 134217728,
+    "log_bytes_combined": 1048576,
+    "failure_receipt_reserve": 65536,
+    "inherit_parent_limits": "Set and read back exact finite values before core import. Refuse unsupported/insufficient platform limits; no pretend acceptance."
+  },
+  "ownership": "Fresh exclusive attempt root and independent exclusive external invocation/receipt. Pin directoryFD/dev/inode; nofollow fd-relative writes, verify identity through settled accounting. Kill only original owned PG on every failure and unexpected descendants; reap actualchild, no arbitrary-session containment or descendant-reaping claim. Do not modify caller input, old outputs, existing env or another project process.",
+  "protocol": "Parent validates immutable input bytecap/domainhash and stages exact bytes in owned root before launch. Child revalidates actual staged bytes/hash, strict purposeabstract/software, all core/source pins and RLIMITs, calls solve_abstract exactly once then check_abstract once only if complete proof returned. Publish only complete immutable bounded proof packets via exclusive fsynced files. Exact solver failure/operational_stop distinct from math infeasibility; never retry/resample/edit inputs.",
+  "resources": "Child writer counts raw staged input + all proof files + log/receipts within original aggregate; proof cap8MiB independently enforced by unchanged core. Parent monitors cooperative whole-tree bytes including sidecars and reserves failure receipt; RLIMIT_FSIZE is per-file only, not a false aggregate OS quota. SIGXCPU/SIGKILL/memory/deadline means allocation_unavailable and retained diagnostics, never infeasibility.",
+  "tests": [
+    "Stdlib import-safe parent/child until explicit gated main; no native model imports",
+    "Harmless child demonstrates exact RLIMIT_CPU/AS and process exit behavior with separate short harness limits, not altered production limits",
+    "Closed pipes sleeping child still hits parent deadline; log overflow, write overflow, missing executable, symlink/output replacement, duplicate attempt reservation",
+    "Final one-original-per-case operational smoke on three previously audited abstract inputs with exact9proof-byte comparison, full installed pins and effective limit receipts"
+  ],
+  "remaining_gates": [
+    "S2c candidate3 scientific acceptance and root source freeze",
+    "Independent review of this operational design then exact source implementation approval",
+    "Concrete source + harmless tests audit before any operational case launch"
+  ],
+  "GPU_authorized": false,
+  "native_model_execution_authorized": false
+}

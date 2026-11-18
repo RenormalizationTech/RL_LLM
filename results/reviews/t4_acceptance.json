@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "task": "T4",
+  "status": "accepted",
+  "accepted_at_utc": "2026-11-17T20:30:39.469812+00:00",
+  "worker_evidence": {
+    "all_12_cells_individually_tested": true,
+    "analytic_fixtures": 4,
+    "blockers": [],
+    "checks": [
+      "Ruff",
+      "format",
+      "strict mypy",
+      "pip check",
+      "sdist-to-wheel build",
+      "core-only wheel reload"
+    ],
+    "isospectral_wrong_fixed_basis_rejected": true,
+    "limitations": [
+      "Development pilot only; no sealed splits",
+      "Numerical sampling is diagnostic, not matrix-equality proof",
+      "Only real SW, exactly two retained states, through order two",
+      "Linux process/pipe runtime; no accumulation/distributed training implemented"
+    ],
+    "numeric_anchor_count": 4,
+    "numeric_evidence": "numeric-anchors.json",
+    "oracle_route": "Independent off-block linear solves and full explicit BCH for S1/S2",
+    "physics_mutations_rejected": 14,
+    "pilot": {
+      "attempts": 36,
+      "config": {
+        "count": 32,
+        "dimensions": [
+          3,
+          4
+        ],
+        "generator_version": "sw-python-mt19937-v1",
+        "h0_bound": 8,
+        "max_attempts": 64,
+        "max_denominator": 4,
+        "minimum_gap": {
+          "denominator": 2,
+          "numerator": 1
+        },
+        "schema_version": 1,
+        "seed": 20261118,
+        "v_bound": 3
+      },
+      "count": 32,
+      "dimensions": {
+        "3": 13,
+        "4": 19
+      },
+      "independent_oracle_passed": 32,
+      "purpose": "SW development-only; no sealed splits",
+      "rejections": {
+        "cross_gap": 4
+      },
+      "schema_version": 1,
+      "sha256": {
+        "private.jsonl": "fad3384a80c24b4f8d23073e033a23245bc431b3f36c99224d75e7b845d1e507",
+        "public.jsonl": "ede164ffe5516895fcf83f92e5b6fa3af953901586beaed766a6af693e30f014"
+      }
+    },
+    "pilot_byte_identical_regeneration": true,
+    "pilot_service_passed": 32,
+    "pytest_passed": 328,
+    "recorded_at_utc": "2026-11-17T20:24:51.163584+00:00",
+    "reference_overflow_raises_contract_error": true,
+    "s1_only_projection_valid_but_full_c2_needs_s2": true,
+    "scope": "Real symmetric rational SW; d=3/4; two ordered retained lower-cluster basis states; order two",
+    "source_sha256": {
+      "configs/foundation.json": "479c5e3faeb17df7b31679cb01ac54f005c5d477cc843ee1e3628ac30880b70d",
+      "configs/p1_development.json": "a892600d3192b86b4c7b3e72024c3be8831295a57a796498cc332d069e038f79",
+      "configs/sw_development.json": "44fd8588cbb3998608ba2a48eafd4b10152a6310f2a096420060fb1431c7333f",
+      "src/cmt_rl/__init__.py": "9a2aeb23ad8eb39ca02f18e4459cc653ddf830106682d099497a7a272190c0f0",
+      "src/cmt_rl/config.py": "20267c5f0e6d8e605f3a2910d8f205aa834e8576c9bfb7dbb7df5a47525451d9",
+      "src/cmt_rl/p1_development.py": "c4a72a3231278ef97c42b42018d3e6e8aa43fafe2f19e46ffba111c9a6266cf4",
+      "src/cmt_rl/rewards.py": "133370293f9d82d29bb5907955ad62d128a4107230192603ba077fa6aaf3640e",
+      "src/cmt_rl/sw_development.py": "1df93424a518a05cfd3fae7dff27d52e5e6b5c37689cfbe7a86ed45dbc10fe11",
+      "src/cmt_verifier/__init__.py": "98db732a5e993f5d4a80cfe002a2e032f15d28015652ec13a2c368b5f0a2e0a3",
+      "src/cmt_verifier/_worker_entry.py": "c541a19f0c905ef9a86ee7e5b3ac96a2f1dd2d051ee797ca883b80b1b80613d1",
+      "src/cmt_verifier/contracts.py": "7f22dc495b3c7b63ee4f1831328d3710fbbd7f785a6a867aa5e760b4c17a866c",
+      "src/cmt_verifier/p1_contracts.py": "d7b0b80043adafa3aec00590cd8e90353d29f4b557a58ac6762b28d3e75dc326",
+      "src/cmt_verifier/p1_oracle.py": "7b3702bcfecff417c73de455fcffd158027f8fbf1e5c76bb26dc190204418943",
+      "src/cmt_verifier/perturbation.py": "48d6d108afa414568a66801cf17b3b3995124a439d7dcfa7948ecf01f17e9f2d",
+      "src/cmt_verifier/rational.py": "4180631e463c9af92118500756d4a7d451bf58c610429cd6090a814e405e7ddd",
+      "src/cmt_verifier/schrieffer_wolff.py": "f5a63dca05072b3e39bc5f5956f63de25c6f1a85c9a2c2f35710b180e0fb7840",
+      "src/cmt_verifier/sw_contracts.py": "7454690c7d54d611ad2c8e232ad3670d704775d0bcea230a05c5749ee9e8d5d4",
+      "src/cmt_verifier/sw_oracle.py": "cc8670a5bde21d41065a0d682dc3e04faa4b6baaf7214858e4017aa1178ead72",
+      "src/cmt_verifier/worker.py": "2b3fcee607a686b9e2bad1df3546332670feb1e15237525a922e28465fc5f7f4",
+      "tests/conftest.py": "f3f53427e965bc9809bd4e4acc91c90dd2169e7c62d396a0a2afc20158e435b5",
+      "tests/sw_fault_worker.py": "6f89c5ccdd0f99a5f40bd5d7d800658398d66e8683e82c3e767a30750bde8623",
+      "tests/test_config.py": "c093c8175771e133ac403aa669021eb5432ad3c2838cd4297f606319c5e01797",
+      "tests/test_matrix_protocol.py": "7e970217ff0bdae00869c1f32fc0d39a9c6d8c94a1f2d9c943dde5f5aa2a5d20",
+      "tests/test_p1.py": "aa88055f208b0d03d64cdf409e74c7a47bb8fa8fab88b4aa811fb554c43c6061",
+      "tests/test_p1_generation.py": "eac998ea4a2b53cab2db4608d272b3af3a520d12c9ca503a6d3daa5960db8b0f",
+      "tests/test_p1_numeric.py": "353dc265abc8c1a155ee7c8a961b2b1ec39df2ed6ec71d7cafc959ee5deca960",
+      "tests/test_package.py": "48920afcde668183c1701306b32a3cc834491a0c8e722d5e91007b1ed511a0d7",
+      "tests/test_rational.py": "121bf4a6798bacdde420b0b25de001382bb4c27d090302b5d203a57daf1f3158",
+      "tests/test_sw.py": "ea5686538bcb0a783c197f79b07ceafbaf1a6dca8838a84d486335121e15fb7f",
+      "tests/test_sw_development.py": "16b8c7cf6a2bf416054a9845078bcc9ae07e74ac1453b425e3fecdd9d91b7d5e",
+      "tests/test_sw_numeric.py": "7abe34f9ec0e9f6edaf3acfb4a7e4df7a8f2b7a5a0b84fb49c9d683db0074d3c",
+      "tests/test_verifier.py": "6155362ab87d5b83f34fe7756b421cd298db03a54172e91f8b75d866e6c6abc9",
+      "tests/test_verifier_contracts.py": "79eb43b3229410edb6ce577c94c2f9bca94da0a240d7d864dff42c0dc63653ea",
+      "tests/test_worker.py": "e5991612a9d814b73fefc6a92a8f7d0705049356bd429e2f8fd8bc59c7977899",
+      "tests/worker_faults.py": "1dcf41f2dbdbc3e7d8f7108f16f3588e6f9583ff7032f6e2b0d0dd8552c2dd4c"
+    },
+    "targeted_sw_protocol_tests": 87,
+    "task": "T4",
+    "transport_evidence": "transport-proof.json",
+    "wheel_sha256": "da8a3c82090730e1bae8b64a98fc5541d0f0c6a892eb6029dc56341fc0b6f747"
+  },
+  "advisor_review": "Final source/test/config, wheel, independent-audit and pilot hashes verified; no blockers",
+  "pm_independent_audit": "results/reviews/t4_sw_audit.json",
+  "limitations": [
+    "Real rational SW only, two retained lower-cluster basis states",
+    "Development pilot, no sealed dataset or model evaluation",
+    "Numerical spectra supplement exact fixed-basis BCH certification"
+  ]
+}

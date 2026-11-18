@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-18T08:59:53.933037+00:00",
+  "decision": "accept_exact_C1_source_v3_only",
+  "source_sha256": {
+    "tests/test_t9_cpu_c1_metadata.py": "63585b892b753c87d95bf66eff0a34aea6a1d975d9caa6b5a27f952dbc7b0472",
+    "tests/test_t9_cpu_c1_supervision.py": "342f0cdab775e74d88f264d8915c7ed8b1612cce3d055a7c41c61843be1094a3",
+    "tools/t9_cpu_recovery/c1_trainer_probe.py": "84582a34385e8f83b152cf8685c74e75a9a5cf32efa1cc21e8fec7003307246c",
+    "tools/t9_cpu_recovery/run_c1_trainer_probe.py": "ffd48f82152732252343b120f09f33e3cca600e374ebdd5393f17f8e864f0ebb"
+  },
+  "evidence_sha256": {
+    "artifacts/t9-cpu-recovery/c1-worker-implementation/handoff-v3.json": "9fce08947c97afcf75f7639bc35a8059301dcad57ce7d2721d0dd1f6c279fada",
+    "results/reviews/t9_cpu_c1_full_source_science_closure_v3.json": "bf37283ef5850ecc5533c7a20a9ca31f714c044f50e06ed924db89d4059a47ea",
+    "results/reviews/t9_cpu_c1_pm_native_source_audit.json": "df9e28725fd6e2993bee6cbc40fd6a8e92f6492e4902d4056960c5e04f90a9c9"
+  },
+  "scoped_stdlib_tests": 36,
+  "runtime_source_files": 19,
+  "source_protocol_sha256": {
+    "artifacts/t9-cpu-recovery/c1-worker-implementation/source-publication-protocol-v2.json": "8f09405a92747de4868c6612ef872112b7976dc302e2d8d7efb8578abf5f11c3",
+    "artifacts/t9-cpu-recovery/c1-worker-implementation/source-publication-required-evidence-v1.json": "3cba93336408c8dd962a57d175c094e33c1fa75a420d4dec44cf0bc29219bdf5"
+  },
+  "native_execution_authorized": false,
+  "scope": "Source only for one randomtiny CPU actualGRPOTrainer train2steps/fullB4 completeG4format0. All3sourcefindings resolved; oldsource/history preserved. Actualcompatibility andtiming untested; separategate required, actualouterexit/wall/evidence/COMPLETE qualification mandatory.",
+  "GPU_authorized": false
+}

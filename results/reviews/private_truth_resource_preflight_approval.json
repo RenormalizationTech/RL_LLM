@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "decision": "approve narrow CPU-only resource/evidence-size preflight of existing accepted independent oracles",
+  "design_sha256": "25ff9762b303e89952e9cda3a813d8a89d379a1311dfbe095286a5d3b8e6be0d",
+  "review_sha256": "26d530ea22faacf3b3412fe4be6dfdd3a944cd54edf2ee1181a65ac116c5ba09",
+  "scope": "Existing excluded software public+private/manual reference anchors only, accepted check_energy_series/check_sw_series/check_operator_polynomial in fresh clean Python processes. Measure import+compute time,2sCPU/3swall/512MiB address limit feasibility and full certificate JSON byte size versus4092.",
+  "limits": "No S1 product implementation/authority minting/fixture transforms, no generators/new physics inputs, no production/50role data, no realmodel/HTTP/GPU. Preserve every failure; no silent limit changes. Diagnostic helper under results/reviews or/tmp only.",
+  "outputs": "Scientific report with exact existing input/source/runtime pins and per-case timing/certificate/check/domain/size/resource result. Full cert larger than4092 must be reported; not accepted by truncation.",
+  "reason": "Validate prospective S1 clean-worker resource/IPC assumptions before coding; separate from any S1 implementation gate."
+}

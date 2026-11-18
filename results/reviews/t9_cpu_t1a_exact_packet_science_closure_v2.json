@@ -1,0 +1,63 @@
+{
+  "D1": "Resolved: exact context/inventory node/intentrng/approved-input projections, literal domains, binding protocol, sorting/duplicate behavior and per-case selected refs are specified and materialized.",
+  "D2": "Resolved: generation intent carries its separate RNG bytes, never partial-rollout metadata; P01/P02 stages remain distinct. Missing intent RNG is specified as LEAF_IDENTITY, not an invented stream.",
+  "activity": {
+    "accepted_source_edits": false,
+    "native_core_SQL_worker_calls": false,
+    "product_code_imports_or_calls": false,
+    "production_rows_or_new_physics_groups": false,
+    "source_implementation_authorized_by_reviewer": false
+  },
+  "blockers": [],
+  "decision": "clear_T1a_exact_packet_v2_and_freeze_independent_24_case_reference_pending_PM_source_grant",
+  "preserved_harness_history": {
+    "directory": "artifacts/t9-cpu-recovery/t1a-independent-reference-history",
+    "items": [
+      "Historical PublicTask model order canonicalized explicitly for trusted fixture bytes.",
+      "Dataset leakage-group metadata taken from already-pinned separate C1 public design, not nonexistent PublicTask field.",
+      "Readback literal ASCII ID39 corrected from D to A; emitted reference bytes unchanged."
+    ],
+    "reference_or_product_failures_concealed": false
+  },
+  "reference_bundle": {
+    "aggregate_bytes": 1320745,
+    "all_raw_refs_and_FULL_expected_view_and_binding_packets_frozen": true,
+    "cases": 24,
+    "expected_context_inventory_view_hashes_recomputed": true,
+    "files": 201,
+    "fixed_views_unchanged_from_v1_proposal": true,
+    "largest_logical_input_bytes": 988269,
+    "manifest_sha256": "5033f8f5ba213f8b531ba144247acc011fbde403e8d560f0d4a6ad4b7429d314",
+    "negative_cases": 12,
+    "no_aliases_in_expected_output_packets": true,
+    "positive_cases": 12,
+    "prescribed_negative_faults_readback_checked": 12,
+    "raw_unique_files": 175,
+    "root": "artifacts/t9-cpu-recovery/t1a-independent-reference-v1"
+  },
+  "reviewed_sha256": {
+    "results/reviews/audit_t9_cpu_t1a_reference_science_v1.py": "3ee7e54434cc25c92dbdc756c9704b713562ee786a4289f1756726bb657edd35",
+    "results/reviews/prepare_t9_cpu_t1a_independent_reference_v1.py": "79c570cc3ac80251a54e547f236228dc985a0ac51f7590b43edb9be7de8a4021",
+    "results/reviews/t9_cpu_t1a_exact_packet_addendum_v2.json": "ecac8720584cfc28c0df8b3fa15ca8c9019f4bf828a22c486e30301de6b6db3e",
+    "results/reviews/t9_cpu_t1a_fixture_schema_proposal_v1.json": "c571bee3581236729c9c41e16f57d96c2e0467d0f879fbd7a39410a003a05f1b",
+    "results/reviews/t9_cpu_t1a_fixture_schema_science_review_v1.json": "87b1d2caf3cfae10540f7b5eb3bf1565363d0236480bf002fb89654471977d10",
+    "results/reviews/t9_cpu_t1a_independent_reference_v1.json": "361bbd9127a40149bf030a1dc5c0b01b257152dcee009950484e713ade797c37",
+    "results/reviews/t9_cpu_t1a_reference_science_readback_v1.json": "d4d95693f85f0c83f6e4a1012f4726ca866776f7e7b8edd280521377faaaad60"
+  },
+  "reviewed_utc": "2026-11-18T11:29:57.971902+00:00",
+  "schema_version": 1,
+  "scientific_boundary": {
+    "all_authority_flags": "G4_structure_verified/G4_proof_verified/restore_authorized/training_authorized false for every expected case; runtime/publication unassessed true.",
+    "lineage": "Three structural commits are byte controls, not three observed ML updates. Borrowed RNG arrays may repeat; no native draw, restore or arithmetic trajectory is claimed.",
+    "opaque_G4": "Nonempty bounded literal opaque bytes deliberately include non-JSON controls. Fake score/seal vector is also frozen. Both remain unverified G4 structure/proof and NEEDS_PROOF_T1B; no permit or numeric reward is produced.",
+    "source_claims": "Raw reference records the full T1v2 declared source-claims formula and its existing handoff SHA for byte consistency. T1a does not attest installed core provenance.",
+    "sources": "Known C0 CE tensor/metadata syntax and B1/B2 independent syntax/config references plus the same approved excluded public task. No novel physical inputs or model outputs."
+  },
+  "source_gate_conditions": [
+    "PM pins both normative schema files, this closure and the full independent reference manifest/summary before approving the exact two new modules/two tests.",
+    "Product code/tests must construct/check their own behavior and compare literal frozen outputs; do not import the independent preparer or copy it as a validator/oracle.",
+    "No core/SQL/worker/native imports, filesystem loading or permits in T1a. Validate exact typed owned carriers and revalidate at consumption.",
+    "Keep hash-first checkpoint checks, original identity/geometry, actual missing-vs-unpublished distinctions and prescribed fault precedence; error outputs select no refs.",
+    "UNAVAILABLE extra resource tests use deterministic null context/inventory hashes and bounded redacted view digest per addendum. No new 25th fixture case is implied."
+  ]
+}

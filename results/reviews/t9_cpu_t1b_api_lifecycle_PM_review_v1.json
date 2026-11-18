@@ -1,0 +1,12 @@
+{
+  "status": "PM_design_review_approve_core_lifecycle_one_argument_boundary_simplification",
+  "proposal_sha256": "5e0b0b9106af96934b6edf954ce848fd29b4ab640baf7cc64cd09c628f5f0136",
+  "approved": [
+    "open returns Resolver or redacted operational ResolutionFailure; malformed admitted carriers raise fixed ContractError, no IO at open.",
+    "One cached resolve phase, cached expiry retires permit, valid registered consume burns beforefresh revalidation; no resolve after consume/failure; closed idempotence; busy rejects close without cancelling owner.",
+    "Strict owned carriers and no callback/clock injection, registry/PID identity, no openSQLite across phases,57negativevectors+10controls asprecode semantics only."
+  ],
+  "required_narrow_revision": "Use explicit typed Python public signatures. Missing/extra Python arguments before function entry follow normal TypeError, as accepted S2d API. Bounded ControllerContractError covers admitted carrier/schema/lifecycle errors; do not add variadic wrappers merely to remap Python call binding. No57negativevector currently depends on argument_shape. Remove argument_shape from proposed fixed code inventory and adjust api.argument_errors only.",
+  "source_grant": false,
+  "remaining": "SCI exact16+3 semantic outputs and typedvector literal completeness; StageB actualruntimepins and source/countcampaign later; noactualDB/proof/worker authorization."
+}

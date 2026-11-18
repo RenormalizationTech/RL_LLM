@@ -1,0 +1,50 @@
+{
+  "blockers": [],
+  "decision": "accept_S2b_fixed_existing_software_catalogs_only",
+  "evidence": {
+    "PM_certificate_stability_and_clone_alias_rehash_negatives": "passed; bound to exact current4installedmodule hashes and handoff",
+    "PM_complete_catalogs": 49,
+    "PM_component_traces": 234,
+    "PM_fresh_existing_truth_certifications": 8,
+    "PM_independent_behavioral_audit_actual_status": "passed",
+    "PM_semantic_execution_hash_pairs": 49,
+    "fresh_full_validations": 49,
+    "frozen_accepted_old_sources": 60,
+    "isolated_complete_catalogs": 49,
+    "isolated_literal_positions": 1183,
+    "science_pure_constructor_positions": 1183,
+    "science_raw_map_comparisons": 234,
+    "source_build_wheel_installed_matches": 64,
+    "typing_markers": 2,
+    "wheel_entries": 71,
+    "worker_focused_tests": 166
+  },
+  "handoff_sha256": "536130ffb357574a5a07cf8f22e71fba982904ef7626c2cbd351e2aab43f904f",
+  "negative_history_preserved": true,
+  "pre_review_sha256": "dfe3195d9a8a7376e06acdcaf58521422f74d21ef5b23a9ed08f72eb3496b547",
+  "reviewed_sha256": {
+    "artifacts/judge-fixtures/s2/s2b-catalog-addendum-v2.json": "7af8fc4e6dee1f6713c89d4f6ffb85192b64ae478a7fdebb8c618487f02bc188",
+    "artifacts/judge-fixtures/s2b/implementation/handoff.json": "536130ffb357574a5a07cf8f22e71fba982904ef7626c2cbd351e2aab43f904f",
+    "results/reviews/audit_judge_fixture_s2b_pm.py": "183a908d648b1c853d2d4dfd0469c062745b721f04f08881d6823b455a68e515",
+    "results/reviews/audit_s2b_science_source.py": "a2868ecc0ea84fc7f59980996171ce0e22c2bdef14741436018856d3d0ddc4b1",
+    "results/reviews/judge_fixture_s2b_candidate_reference.json": "03552e24d6c4cf41dfe4f49234b60cf0361a2097e1a4162557bc642513b39cba",
+    "results/reviews/judge_fixture_s2b_pm_audit.json": "95e12a7c2bd13283a068baf056d272f4d284d4c8b77fe0b8f3d8b69bd5e446cb",
+    "results/reviews/judge_fixture_s2b_pm_pin_audit.json": "5a4288a41f5cbd1044c32f7208fea1b1ec265e87432cab08cc83cc5f7c91f68c",
+    "results/reviews/judge_fixture_s2b_software_bindings.json": "216e03b89a17b7279bc0d7f4e614c6fe746266de6a6500affd998f5263199ddf",
+    "src/cmt_rl/fixture_catalog.py": "38a5fae984664ee2c8c67463015683b97bbcd5db064e7377552daed9871bd7f2",
+    "src/cmt_rl/fixture_catalog_construct.py": "74baa810abff267101a15b0568ca7784b78f0e8fdc88006e039a9b147de3a299",
+    "src/cmt_rl/fixture_catalog_contracts.py": "4718c4546903389932b38f0cb1324efedba0387a46de382a85c53ac1d982714b",
+    "src/cmt_rl/fixture_catalog_spec.py": "f99db2a8056d4ab2ce09375db5f920fc65c9a9b14f2864c2f46f00b7954f6008",
+    "tests/test_fixture_catalog.py": "79140a52f9e29545dc2905d90f694ed44bd24cfe3a96f744f95649c54e6ac0fa",
+    "tests/test_fixture_catalog_construct.py": "bbb2064720837f9996196ed44718c67b69bbc94ceebb951b4231799d1c1c9519",
+    "tests/test_fixture_catalog_spec.py": "c2b767efe57de5ff06c2fbe6b3af747895ab935770e99ce7fc83cf9cac4105bb"
+  },
+  "schema_version": 1,
+  "scope": [
+    "Only four private software-catalog modules and three tests using exact7existing manual/excluded bindings and169literalpositions/case.",
+    "No production rows/new physics/canonical groups, allocation or export authority, role truth/custody, model/judge calls or calibration qualification.",
+    "No new worker/oracle implementation, sourcegrader/grammar/caps changes, private reference fallback in AIF/runtime rewards or changed acceptedcore/environment baselines.",
+    "S2c remains design-only; S3 role custody, actual pool feasibility, public publication and untouched acceptance calibration remain separate gates."
+  ],
+  "wheel_sha256": "447e7d26b48039cab01ca26346ed3b8e557c2d0b25f4ec928ff5f2fd26187454"
+}

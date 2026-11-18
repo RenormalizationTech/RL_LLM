@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "decision": "accept narrow CPU GRPO clipping/variable-length loss and adapter-gradient evidence",
+  "science_review_sha256": "ca4d515b6fe05d6dd9bbfe0ad00cc3e6fc6fe32ba49385627fa25aa91d577a01",
+  "pm_probe_sha256": "380aeefedecb57deb92054a500a1d85d1d58912b7a8dde92b2ef0cdb50c6af08",
+  "scope": "Three tiny random-model cases, no generation/optimizer steps/project data; no CUDA context",
+  "maximum_loss_error": 1.4901161193847656e-08,
+  "maximum_adapter_gradient_error": 2.2351741790771484e-08,
+  "not_T9_acceptance": [
+    "real rollout preparation and recovery",
+    "durable optimizer/checkpoint lineage",
+    "actual4B/GPU feasibility",
+    "full trainer integration"
+  ]
+}

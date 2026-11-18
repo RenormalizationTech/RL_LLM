@@ -1,0 +1,259 @@
+{
+  "PM1_fixed_policy": {
+    "K_rule": {
+      "B": "4*K",
+      "cache_namespace": "t1b-software-cache-v1 (same literal for bothK, modes and all fixed software cases)",
+      "format_version": "cmt-format-v1",
+      "group_size": 4,
+      "permitted_K": [
+        1,
+        2
+      ],
+      "total_update_submissions": "4*K: exactly4 atK1,8 atK2"
+    },
+    "byte_field_encoding": "FrozenJudgeSpec uses inherited UTF8 byte serialization, so native/application/options/parameters/runtime_files/rubric/schema byte fields in expected model_bytes(spec) are JSON STRINGS of exact UTF8, not decoded nested objects or base64. RewardPolicy wrapper has own base64 config but nested spec retains its own schema serializer; independent expected nested spec is exactly same field-value record. Actual accepted serializer capture must confirm this assumption before source freeze.",
+    "classification": "Complete source-derived literals of the ACTUAL accepted FrozenJudgeSpec/RetryPolicy/RewardPolicy fieldsets; canonical bytes above are independent expected model_bytes results, NOT observed actual serialization. Actual accepted-model equality to these fixed bytes requires separately authorized serializer-only capture; mismatch fails gate, not silently rewritten expectations.",
+    "exact_raw_files": {
+      "mock-judge-spec.json": {
+        "bytes": 5475,
+        "path": "artifacts/t9-cpu-recovery/t1b-policy-reference-v1/mock-judge-spec.json",
+        "sha256": "4597098a7d63954a84c3acb427903165fc46156b371f0a94be66b039243f1611"
+      },
+      "retry-policy.json": {
+        "bytes": 178,
+        "path": "artifacts/t9-cpu-recovery/t1b-policy-reference-v1/retry-policy.json",
+        "sha256": "d15cedfffae2dc03eca134a95d2a3a3fb521ca8719f3a0ccda4b59149a3d8a8a"
+      },
+      "reward-policy-K1.json": {
+        "bytes": 5782,
+        "path": "artifacts/t9-cpu-recovery/t1b-policy-reference-v1/reward-policy-K1.json",
+        "sha256": "55b614be438763df4edcace81f6bb65e90403234b710b140e9ec4e317de9b7bd"
+      },
+      "reward-policy-K2.json": {
+        "bytes": 5782,
+        "path": "artifacts/t9-cpu-recovery/t1b-policy-reference-v1/reward-policy-K2.json",
+        "sha256": "edaf6b66f7c0f973784acedef35240236149437a5714614a1b5403a28db7b4c2"
+      }
+    },
+    "explicit_nondefault_source_options": {
+      "defaults_resolved": true,
+      "endpoint": "mock://t1b-software/score",
+      "options": {},
+      "parameters": {
+        "stream": false,
+        "think": false
+      },
+      "runtime_files_json": "{}",
+      "transport_kind": "mock"
+    },
+    "no_judge_claim": "Synthetic model/runtime digests hash fixed named mock identity bytes, not real weights/runtime attestation. MockTransport only in separately authorized fixture setup; current design performs no sends.",
+    "policy_ownership": "No per-case/run/time/PID/sourcehash/nonce interpolation and no unreviewed override. Same namespace label does not merge physical fixture databases; SG3 separates managed physical custody. G4 exact parent policy caps remain immutable; readonly proof phases make0 submissions and cannot reset/create budget.",
+    "reference_manifest": {
+      "bytes": 1258,
+      "path": "artifacts/t9-cpu-recovery/t1b-policy-reference-v1/manifest.json",
+      "sha256": "ed338db9a751359df60737e885fe729712112942c05fffce6942f6ee49704342"
+    },
+    "retry_exact": {
+      "ambiguity_mode": "stop",
+      "attempt_timeout_ns": 60000000000,
+      "cleanup_margin_ns": 5000000000,
+      "max_ambiguous_duplicates": 0,
+      "max_attempts": 1,
+      "retryable_failures": [],
+      "schema_version": 1
+    },
+    "setup_adjustment": "Any uncertain or cache-sharing fixture setup must fit this exact policy without changing budgets. Original480format/13Mock counts remain PROVISIONAL; derive after final setup source, including nested calls. If planned fixture needs different policy, revise fixture before grant rather than silently override fixed header.",
+    "spec_fields": [
+      "schema_version",
+      "fingerprint_version",
+      "transport_kind",
+      "defaults_resolved",
+      "endpoint",
+      "model_name",
+      "model_digest",
+      "quantization",
+      "runtime_name",
+      "runtime_version",
+      "runtime_artifact_digest",
+      "native_template_version",
+      "native_template_utf8",
+      "native_template_digest",
+      "application_template_version",
+      "application_template_utf8",
+      "application_template_digest",
+      "renderer_version",
+      "response_codec_version",
+      "options_json",
+      "parameters_json",
+      "runtime_files_json",
+      "rubric_version",
+      "rubric_proposal_sha256",
+      "rubric_public_json",
+      "score_schema_version",
+      "score_schema_json"
+    ]
+  },
+  "PM2_domains": {
+    "controller": {
+      "ascii_prefix": "t9cpu-t1b-controller-context2048-v1",
+      "digest_preimage": "bytes.fromhex(prefix_plus_separator_hex) + exact canonical packet bytes",
+      "prefix_plus_separator_hex": "74396370752d7431622d636f6e74726f6c6c65722d636f6e74657874323034382d763100",
+      "separator_hex": "00"
+    },
+    "private_plan": {
+      "ascii_prefix": "t9cpu-t1b-private-byte-plan2048-v1",
+      "digest_preimage": "bytes.fromhex(prefix_plus_separator_hex) + exact canonical packet bytes",
+      "prefix_plus_separator_hex": "74396370752d7431622d707269766174652d627974652d706c616e323034382d763100",
+      "separator_hex": "00"
+    },
+    "receipt": {
+      "ascii_prefix": "t9cpu-t1b-proof-receipt2048-v1",
+      "digest_preimage": "bytes.fromhex(prefix_plus_separator_hex) + exact canonical packet bytes",
+      "prefix_plus_separator_hex": "74396370752d7431622d70726f6f662d72656365697074323034382d763100",
+      "separator_hex": "00"
+    },
+    "runtime": {
+      "ascii_prefix": "t9cpu-t1b-runtime-context2048-v1",
+      "digest_preimage": "bytes.fromhex(prefix_plus_separator_hex) + exact canonical packet bytes",
+      "prefix_plus_separator_hex": "74396370752d7431622d72756e74696d652d636f6e74657874323034382d763100",
+      "separator_hex": "00"
+    },
+    "view": {
+      "ascii_prefix": "t9cpu-t1b-resolution-view2048-v1",
+      "digest_preimage": "bytes.fromhex(prefix_plus_separator_hex) + exact canonical packet bytes",
+      "prefix_plus_separator_hex": "74396370752d7431622d7265736f6c7574696f6e2d76696577323034382d763100",
+      "separator_hex": "00"
+    }
+  },
+  "PM2_flat_names": "Flat filenames are exact ASCII1..160, contain no slash/backslash/NUL, and must not equal WHOLE \".\" or \"..\". Interior dots allowed (config.json, stats.safetensors valid). Relative source map paths use the separate exact reviewed path whitelist; not FlatASCII.",
+  "PM3_carriers": {
+    "ApprovedInputCarrier": {
+      "exact_python_fields": {
+        "approved": "actual accepted owned ApprovedPublicInput2048 with task_json_utf8,prompt_utf8,answer_contract_json_utf8 bytes and admitted metadata"
+      },
+      "wire": "Exactly accepted approved.to_wire() refs+metadata; rederive three refs from owned bytes and compare. No new all-family handwritten validator, no read from PublicTask reference/private loaders."
+    },
+    "ControllerInputCarrier": {
+      "checks": "Hash/count/check external leakage source before any possible JSON decoding. Reconstruct approved wire record from owned accepted object and require exact controller field match. Reward-policy and conditioning raw bytes are already present as lowerhex in controller_wire; decode to owned bytes only under explicit bounded fields, compare policy exact K-dependent literal from this addendum before accepted-model validation. No caller-supplied already-validated controller is authority.",
+      "exact_python_fields": {
+        "approved_input": "ApprovedInputCarrier",
+        "controller_wire": "exact canonical immutable bytes <=1MiB",
+        "leakage_claim_source": "OwnedRaw"
+      }
+    },
+    "NamedOwnedRaw": {
+      "checks": "Exact sorted unique tuple names; no arbitrary path resolution, lazy iterator, callback, borrowed mutable mapping or subclasses. Entries may alias identical immutable raw bytes only when expected name-bound refs agree.",
+      "exact_python_fields": {
+        "name": "exact ASCII name from required_name_set",
+        "value": "OwnedRaw"
+      }
+    },
+    "OwnedRaw": {
+      "checks": "Exact class/field primitive types; positive byte length equals expected_ref count, raw SHA matches; individual cap before hashing and decode. Clone ref tuple, own bytes, revalidate before each consumption. RawRef wire alone does not make raw available.",
+      "exact_python_fields": {
+        "expected_ref": "Exact tuple(int bytesCount1..67108864,str lowerSHA64)",
+        "raw": "exact immutable bytes"
+      }
+    },
+    "ResolverPythonAPI": {
+      "consume": "consume(exact live handle)->owned private byte plan OR fixed redacted failure/view; burn before fresh validation",
+      "open": "open_readonly_resolver(controller_inputs:ControllerInputCarrier,runtime_inputs:RuntimeInputCarrier,custody:future_SG3_ExactCustodyContext)",
+      "resolve": "resolve()->(exact owned redacted ResolutionView, exact issuer registry reservation orNone)",
+      "rule": "No function accepts free-floating wire refs in lieu of required raw bytes; no caller proof/score/callback/native objects. Wire JSON only carries references/hex described above; Python carriers bind actual immutable bytes separately."
+    },
+    "RuntimeInputCarrier": {
+      "checks": "Exactly87 named entries (4+58+17+8); aggregate owned raw<=64MiB, each<=64MiB, metadata JSON decode caps<=1MiB. Hash every raw against context rawRef or source map before its decoding/use. Core distribution/handoff/lock independently pinned in v1; parse handoff only after raw identity. Raw source files/python executable hashed but NOT imported/executed as byte carriers. Actual runtime/module-origin checks later require SG3 physical binder, not asserted by possession of copies.",
+      "exact_python_fields": {
+        "artifacts": "exact immutable tuple<NamedOwnedRaw>",
+        "runtime_wire": "exact canonical immutable bytes <=1MiB"
+      },
+      "required_name_set": {
+        "core_sources": "core.source/ + each EXACT accepted58 relative source path (including src/ prefix)",
+        "dependency_metadata": "dependency.record/ + each EXACT8 dependency distribution name",
+        "fixed": [
+          "python.executable",
+          "core.distribution",
+          "core.handoff",
+          "core.lock"
+        ],
+        "tool_sources": "tool.source/ + each EXACT17 proposed tool source path"
+      }
+    }
+  },
+  "PM3_staged_independent_goldens": [
+    {
+      "forbidden": "No fake all-zero/repeated-digit hashes or self-derived new-wrapper pin as actual fixture authority; new wrapper never expected-output oracle.",
+      "freeze": [
+        "Exact four policy expectation files and controller inputs (including one known task, B1 full claim syntax, actual known leakage source raw ref).",
+        "Independent deterministic G4 source primitives/header semantic inputs and source-independent expected snapshot/expectation bytes for each declared fixed case; no new3tool hash required in G4 header because its source_sha256 is unchanged accepted T1a source-claim digest, NOT new wrapper runtime_sha256.",
+        "Exact domain prefixes+NULhex; unbound receipt/view/private-plan SEMANTIC expected fields, state/action/proof obligations/call bounds/failure nullability. Clearly label these as unbound expectations, not serialized valid packets with placeholder runtime hashes."
+      ],
+      "mechanism": "Stdlib-only independent projections before implementation; separately authorized bounded actual accepted serializer-only capture may verify actual accepted spec/retry/policy/header/snapshot/expectation byte equality. No SQLite, core reward execution, format workers or models. Actual capture not authorized/performed by this proposal.",
+      "stage": "A_before_new_wrapper_source"
+    },
+    {
+      "freeze": [
+        "Independently hash actual candidate new3 tool files plus old14/core58/dependency claims and actual selected CPython artifact metadata. Fill runtime context only from those concrete reviewed values.",
+        "Independently bind source-reviewed runtime context digest into all full receipt/view/private-plan expected packets, compute exact canonical bytes/domain hashes from literal semantic expectations plus real bindings.",
+        "Keep precode semantic expectations unchanged except a separately versioned reviewed correction if actual field evidence proves a design error. Pin source/candidate/independent binder script/evidence; no circular source assertion."
+      ],
+      "mechanism": "External PM/SCI stdlib binder, not new resolver function calls. Full packet fixtures cannot be finalized precode; this staged exception is explicit. Core/G4 header golden bytes remain source-independent and should remain identical across this new-wrapper runtime bind.",
+      "stage": "B_after_candidate_new3_source_frozen_before_acceptance"
+    }
+  ],
+  "PM_review": {
+    "bytes": 3088,
+    "path": "results/reviews/t9_cpu_t1b_exact_packet_PM_review_v1.json",
+    "sha256": "3b06558b713f5e90e4f5c87016ac848e750c553a4838054abd01d9fb61582923"
+  },
+  "actual_calls": {
+    "SQL": 0,
+    "accepted_serializers": 0,
+    "format_workers": 0,
+    "native_models": 0,
+    "product_imports": 0,
+    "providers": 0
+  },
+  "created_utc": "2026-11-18T13:03:59.306215+00:00",
+  "predecessor": {
+    "bytes": 37971,
+    "path": "results/reviews/t9_cpu_t1b_exact_packet_proposal_v1.json",
+    "sha256": "396484ac42482dbd576df934e741604d75f5afa3ca1b4611bcbc1906df5c0aaf"
+  },
+  "protocol": "t9cpu-t1b-exact-packet-correction-v2",
+  "remaining_gates": [
+    "PM review four policy bytes and domain/carrier/staging corrections before any separately authorized serializer-only reference capture.",
+    "SG3 physical custody identity/absence-to-presence and actual imported-origin binding still pending; raw byte carriers alone are not live runtime attestation.",
+    "SG4 exact setup counts/bounded fixture campaign/source tests and later actual proof integration still pending."
+  ],
+  "schema_version": 1,
+  "scope": "Only resolves TB-PM1/2/3 exact SG1/SG2 design. V1 remains immutable; no source/core/serializer/model/SQLite/worker calls. All unaffected v1 obligations/fresh consume/96perphase192combined/TERMINALnohandle remain unchanged.",
+  "source_pins": {
+    "src/cmt_rl/judge_cache_contracts.py": {
+      "bytes": 3396,
+      "path": "src/cmt_rl/judge_cache_contracts.py",
+      "sha256": "87ca46286b9f1639150423fb6d015983007a03766150a8df341e9d44721ea3b9"
+    },
+    "src/cmt_rl/judge_contracts.py": {
+      "bytes": 14917,
+      "path": "src/cmt_rl/judge_contracts.py",
+      "sha256": "52a8459c483787a17ceddfab3fad9496da4a8c9f6a0dc49da059006d184ba58b"
+    },
+    "src/cmt_rl/judge_rubric.py": {
+      "bytes": 4931,
+      "path": "src/cmt_rl/judge_rubric.py",
+      "sha256": "4cca44ad9b08b57c283d092ecc445a8ca500bfa5900f333e0b917ba11df64dea"
+    },
+    "src/cmt_rl/reward_ledger_contracts.py": {
+      "bytes": 24961,
+      "path": "src/cmt_rl/reward_ledger_contracts.py",
+      "sha256": "8c248f16bbc4914fefcc0085593b360bcdf30ebf4b9b3ff32bc46e2fba8c4e2c"
+    },
+    "tools/t9_cpu_recovery/transaction_contracts_2048.py": {
+      "bytes": 18192,
+      "path": "tools/t9_cpu_recovery/transaction_contracts_2048.py",
+      "sha256": "53e90e6fe256b9a83164afa449d3558c8f0740f8ff068b8ac6cd9cabae68e22a"
+    }
+  },
+  "status": "COMPACT_PM1_PM2_PM3_PROPOSAL_NOT_SOURCE_OR_SERIALIZER_GRANT"
+}

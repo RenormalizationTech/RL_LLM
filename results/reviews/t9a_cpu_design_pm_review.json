@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "decision": "accept direction; require exact acyclic artifacts and remaining finite defaults before implementation",
+  "design_sha256": "3277857e461494e9df59749cc3fcf84c7cf5366ee0879f7a1aad00661d8417c5",
+  "findings": [
+    {
+      "id": "T9C-D1",
+      "finding": "Design pins token/fullrollout manifest in G4header while pre-update bundle also contains G4snapshot expectation/artifacts. Without distinct whitelists, manifest/snapshot/hash identities can become cyclic (same class as G4-D1).",
+      "required": "Define exact acyclic levels: immutable ParentCheckpointManifest independent of futureupdate; RolloutCoreManifest(tokens/raw/masks/oldref/RNG/sampler only, noG4snapshot/header/outermanifest/commit); G4header references core/leafhashes; G4snapshot expectation derives next; PreparedUpdateManifest binds originalcore+G4snapshot; postbundle/commit bind these. Enumerate fields/hash domains and never include a manifest own/future digest."
+    },
+    {
+      "id": "T9C-D2",
+      "finding": "Optimizer eps/betas/defaults, seeds/tokenizer exact alphabet, checkpoint filenames and closed schemas are explicitly not frozen yet. Source hooks remain proposals.",
+      "required": "Freeze CPU1 FP32 AdamW lr.003 betas(.9,.999),eps1e-8,weight_decay0,amsgrad/foreach/fused/maximize/capturable/differentiablefalse; StepLR1/.8; explicit RNGseeds andalphabet/specialIDs/decoder/EOS; concrete new source/tests/CLI/schema files and exact crashmatrix/manifest fields. Verify actual local49wheel cache before gate without network/modelcalls. No changed seed/retry on smoke failure."
+    }
+  ],
+  "scope": "No implementation gate yet; retain tinyC1compatibility/C2controlledtransaction/C3actualRNG distinction, no GPU/T9aacceptance."
+}

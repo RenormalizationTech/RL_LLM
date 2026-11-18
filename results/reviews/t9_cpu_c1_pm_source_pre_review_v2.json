@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "status": "Additional PM static source finding; native execution remains disabled",
+  "predecessor": "results/reviews/t9_cpu_c1_pm_source_pre_review.json",
+  "source_sha256": "22eea98d239d548a438e10924a081cb4ae9f2d71255d20c9feff35dfe479156b",
+  "finding": {
+    "id": "C1-PM-S2",
+    "locations": [
+      "native_prepared_generation_options",
+      "full67_constructor_generation_guard"
+    ],
+    "problem": "normalize(actual)==normalize(expected) compares Python dictionaries, so booleans and integers collapse (False==0, True==1). This does not enforce the reviewed identical typed67field contract.",
+    "stdlib_reproduction": {
+      "actual": {
+        "pad_token_id": false
+      },
+      "expected": {
+        "pad_token_id": 0
+      },
+      "normalize_dict_equality": true,
+      "canonical_encode_normalized_equality": false
+    },
+    "correction": "Compare canonical encoded normalized values (or explicit type-tagged primitives) for both fullconstructor and preparedconfig guards; preserve all real options and floats exactly. Add nested bool/int mismatch negative test.",
+    "scope": "Sourceguard bug only; no claim actual frozen native options differ."
+  },
+  "activity": {
+    "source_edited": false,
+    "native_imports": false,
+    "model_or_GPU": false
+  }
+}

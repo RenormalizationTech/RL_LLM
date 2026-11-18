@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "decision": "accept_frozen_partial_C1_v2_snapshot_only",
+  "evidence_sha256": {
+    "results/reviews/t9_cpu_c1_partial_source_v2.json": "ea8239efcf2330e20dec14526693433edfbc1ad8f5308e303240440115e23399",
+    "results/reviews/t9_cpu_c1_partial_source_v2_science_review.json": "9b7ef5044a869b79caa1f5c0edd6b9ed959b305d1d4f2c725725b928334a2913"
+  },
+  "snapshot": "artifacts/t9-cpu-recovery/c1-partial-source-v2",
+  "passed_tests": 16,
+  "native_or_GPU_execution": false,
+  "scope": "Stdlib token boundary and reusable supervisor only. Current C1files are being extended separately; no full source/Trainer/G4/launch approval.",
+  "history": "v1three concrete findings and test/reviewer harness faults retained."
+}

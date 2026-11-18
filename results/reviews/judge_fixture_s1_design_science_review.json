@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "decision": "S1_design_clear_no_scientific_blockers_PM_implementation_gate_remains",
+  "design_sha256": "25ff9762b303e89952e9cda3a813d8a89d379a1311dfbe095286a5d3b8e6be0d",
+  "blockers": [],
+  "scope": "Prospective software-only private certifier/evaluator/transforms on existing excluded/manual anchors. No production role loading, fixture materialization, runtime reward use or implementation performed by this review.",
+  "verified_design": {
+    "source_pins": "All8 declared input hashes match. Accepted S0 scoring/independence/privacy limits remain applicable.",
+    "supplied_truth_not_derivation": "certify_proposed_truth validates a supplied bounded coefficient map with accepted independent check_* routes. Five-point normal/HP actions certify equality within the bounded class; they are not asserted to derive a normal map.",
+    "physics_checks": [
+      "P1: exact requested target, nonzero characteristic-polynomial root derivative, residual coefficients0..2 zero. Higher residual coefficients are diagnostics, not required zero.",
+      "SW: exact12 flattened fixed-basis coefficient checks plus both off-block cancellations, skew/off-block gauge, symmetry and S1-only projected equality. No eigenvalue/continuous-basis equivalence.",
+      "Normal/HP: accepted180 flat action comparisons over both eta orders, all9shifts, five occupations4..8 and cutoffs13/17, including headroom and cutoff stability. Complete15/30 coordinate grading is separate from these180 certificate checks."
+    ],
+    "authority": "Parent mints process-local VerifiedTruth only after an actual bounded clean worker computation and validated input/request/nonce/method/source/proposed-map bindings. Serialized certificate, source tag, boolean, public constructor or copied model alone cannot mint authority; reloaded evidence requires recertification.",
+    "resource_and_failure": "CPU2s/wall3s/address512MiB, bounded65536B trusted typed request and framed reply<=4092B, checked summary/full-result digest, timeout kill/reap. Failed proof/resource/storage/internal/parser status is unavailable/integrity, never correctness0.",
+    "private_grader": "Exact frozen S0 rubric, complete/disjoint/exhaustive masks, SW symmetric-pair counting once, exact-first/critical/no-core/HP/same-sign-secondary rules; no PM trace-auditor implementation copied as the product scorer.",
+    "transforms": "At most32 fixed attempts/slot, input/group unchanged, independently recomputed labels and complete failure inventory. Unreachable anchors fail honestly; no outcome-driven refill or relabel.",
+    "custody": "No production row loader in S1; no runtime G1-G3/private-oracle fallback or private annotation input to judge. Separate S2 freeze/audit and S3 role-custody gate retained."
+  },
+  "implementation_acceptance_checks_already_required_by_design": [
+    "Parent must verify exact problem/task/basis/order/grammar/source and full proposed-map hash, nonce and exhaustive check counts before minting authority; a forged well-shaped child response or cached certificate cannot serve as a caller authority.",
+    "Fresh worker routes consume bounded typed rational objects; no SymPy string parsing/eval, producer derivation helper, general operator domain or limit relaxation.",
+    "VerifiedTruth is tied to exact immutable problem/map/method identity; swapped/forged/model_copy/deserialized/cross-process objects fail without new certification.",
+    "Keep all12SW and180operator checks exhaustive and flat; no nested-container truthiness or vacuous zero-map certification.",
+    "Small fixed worker reply must fit including framing and preserve safe transport/reap semantics; summary overflow or invalid summary cannot become accepted proof.",
+    "Implement all27 manual traces independently and test metadata/duplicates/zero/core/secondary/alternative coincidences plus forged authority, swapped maps, deadline/frame faults and private-runtime import/file-open sentinels.",
+    "Final separate core-wheel/software evidence must establish the resource limits work for admitted known anchors. Slow/oversize cases stay unavailable; design clearance is not a claim of future production certification coverage."
+  ],
+  "pins": {
+    "artifacts/judge-fixtures/s1/design.json": "25ff9762b303e89952e9cda3a813d8a89d379a1311dfbe095286a5d3b8e6be0d",
+    "results/reviews/judge_fixture_software_design.json": "e66e9269c292f5660072a8cd810fd2291553ee2e1b5741e57466dce79e6897da",
+    "results/reviews/judge_fixture_software_design_science_review.json": "9118a479698be7d52f055dda89cf3408bad0940a6172ebea4d199b261e6ea2e2",
+    "results/reviews/judge_fixture_software_S0_acceptance.json": "b5cf5b7af6514b4674509e1b2bd1526afdc51897b3b60e4fa4bba23e6d89b5af",
+    "results/reviews/judge_calibration_blueprint.json": "f39cfdd45fcae5c3b481edee6e88a94e9417e18c1b5d769e78a03f16bc770315",
+    "results/reviews/component_rubric_trace_acceptance.json": "5d397094ec0e3e29dde6261b152b83474aef30e0fb0551c898893f87f24d8b78",
+    "src/cmt_verifier/p1_oracle.py": "7b3702bcfecff417c73de455fcffd158027f8fbf1e5c76bb26dc190204418943",
+    "src/cmt_verifier/sw_oracle.py": "cc8670a5bde21d41065a0d682dc3e04faa4b6baaf7214858e4017aa1178ead72",
+    "src/cmt_verifier/operator_oracle.py": "8ec0d7fc9f8d1d60062ff65d7317771070ba4de079fcbd64485b8a9c34a3135c"
+  },
+  "activity": {
+    "source_implementation_or_edits": false,
+    "tests_or_worker_executed": false,
+    "production_public_private_rows": false,
+    "new_physics_groups": 0,
+    "model_API_GPU": false
+  },
+  "priority": "G3 final frozen handoff and actual PM installed audit take priority when available; no G3 acceptance inferred here."
+}

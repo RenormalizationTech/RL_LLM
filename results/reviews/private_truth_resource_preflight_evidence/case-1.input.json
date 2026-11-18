@@ -1,0 +1,153 @@
+{
+  "example_id": "455cf4a5f8268ae9ce9e3f2b73a4ca2b3bc3bc94dbd3ffa381c30b4837a56810",
+  "family": "p1",
+  "problem": {
+    "basis": [
+      "b0",
+      "b1",
+      "b2"
+    ],
+    "dimension": 3,
+    "energy_unit": "E_unit",
+    "expansion_variable": "lambda",
+    "family": "p1-energy-order2-v1",
+    "h0_diagonal": [
+      {
+        "denominator": 3,
+        "numerator": -16
+      },
+      {
+        "denominator": 4,
+        "numerator": 19
+      },
+      {
+        "denominator": 2,
+        "numerator": 11
+      }
+    ],
+    "minimum_gap": {
+      "denominator": 2,
+      "numerator": 1
+    },
+    "order": 2,
+    "problem_id": "455cf4a5f8268ae9ce9e3f2b73a4ca2b3bc3bc94dbd3ffa381c30b4837a56810",
+    "schema_version": 1,
+    "target": 1,
+    "v": [
+      [
+        {
+          "imag": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "real": {
+            "denominator": 1,
+            "numerator": 0
+          }
+        },
+        {
+          "imag": {
+            "denominator": 3,
+            "numerator": -8
+          },
+          "real": {
+            "denominator": 2,
+            "numerator": -1
+          }
+        },
+        {
+          "imag": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "real": {
+            "denominator": 1,
+            "numerator": 0
+          }
+        }
+      ],
+      [
+        {
+          "imag": {
+            "denominator": 3,
+            "numerator": 8
+          },
+          "real": {
+            "denominator": 2,
+            "numerator": -1
+          }
+        },
+        {
+          "imag": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "real": {
+            "denominator": 4,
+            "numerator": -3
+          }
+        },
+        {
+          "imag": {
+            "denominator": 3,
+            "numerator": -4
+          },
+          "real": {
+            "denominator": 2,
+            "numerator": -1
+          }
+        }
+      ],
+      [
+        {
+          "imag": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "real": {
+            "denominator": 1,
+            "numerator": 0
+          }
+        },
+        {
+          "imag": {
+            "denominator": 3,
+            "numerator": 4
+          },
+          "real": {
+            "denominator": 2,
+            "numerator": -1
+          }
+        },
+        {
+          "imag": {
+            "denominator": 1,
+            "numerator": 0
+          },
+          "real": {
+            "denominator": 1,
+            "numerator": 0
+          }
+        }
+      ]
+    ]
+  },
+  "reference": {
+    "coefficients": [
+      {
+        "denominator": 4,
+        "numerator": 19
+      },
+      {
+        "denominator": 4,
+        "numerator": -3
+      },
+      {
+        "denominator": 3267,
+        "numerator": -6448
+      }
+    ],
+    "method": "nondegenerate-formula-v1",
+    "problem_digest": "4e832c9b8f7a4c5bfa9583462ee99f91132c4a9d42ccf204b48ad88acfad34ae"
+  }
+}

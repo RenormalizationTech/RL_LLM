@@ -1,0 +1,16 @@
+{
+  "allowed_transition": "Same PID/startticks; originally admitted directly beneath known owned parent in that parent PG/SID; allow exactly one transition to PG=SID=ownPID. Never permit root transition, arbitrary PG/SID, PID/starttick mismatch, or replacement signal. Preserve flag until fresh own-session observation; bounded transition count.",
+  "decision": "source_only_controlled_inherited_to_self_session_transition_amendment",
+  "evidence": "Harmless sequential48 failed after16 retirements at PID21: initial captured PG/SID4 inherited from ownedparent4, identity mismatch at latercheck. Harmless child command uses start_new_session=True; no native run. Preserve first candidate and negative capture.",
+  "first_candidate_sha256": "e545b59ddbefb248e77ef756feb40f8e1ab1adfdbbed64c3aa671f7c2f3a0ae6",
+  "future_tests": [
+    "deterministic inherited->ownsession transition",
+    "all existing mismatch negatives remain failclosed",
+    "real48sequential observed children",
+    "trueoutstandingoverflow withcleanup",
+    "original6harmlesscases"
+  ],
+  "native_execution_authorized": false,
+  "proof": "Known original descendant identity plus unique newly self-owned session; fresh cleanup rechecks identity. No model/token/wall/artifact changes; normal32 plusfailure-onlyoverflow1 unchanged.",
+  "schema_version": 1
+}

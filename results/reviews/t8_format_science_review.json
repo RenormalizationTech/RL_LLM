@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "decision": "accept_format_public_subtask_only",
+  "unresolved_blockers": [],
+  "full_t8_accepted": false,
+  "scope": "Provider-independent reference-free bounded format validation and selected typed public-task access. No judge/provider/cache/reward-batch/calibration/training acceptance.",
+  "evidence_pins": {
+    "artifacts/t8a/handoff.json": "d5da973e6b2ea86b9b391d9c6afb4e390ec533e84190ae1bc0833764c56e0b72",
+    "results/reviews/t8_format_pm_audit.json": "17cf7c053401032dfe0f5bd079b1418839684d2894c5e58814607b5fb6b277ae",
+    "artifacts/t8a/pytest-offline-final.txt": "4508591da69751b167039bb5292fecd5373fabc23055174de5ac41f3affc5c53",
+    "artifacts/t8a/transport-proof.json": "44d34867465a316e795db357a50a76d3d79413b853dbaf29be395455c8482406",
+    "artifacts/t8a/wheel-smoke.json": "2bccf3205705db2810b6e0439f4fb87dc4e5394a775fae1c89c4bc6a4f44c387",
+    "artifacts/t8a/dist/cmt_rl-0.1.0-py3-none-any.whl": "017ede7c9e45b22b3bee8742c29b77bcda79be216c90d4e76e65d00c1762ca49"
+  },
+  "reviewed_source_sha256": {
+    "src/cmt_rl/public_tasks.py": "be7563d02807deda7f0f6a6fdfe4319b94a4126c9e710a8ae8cde408598344bc",
+    "src/cmt_verifier/format_contracts.py": "2fdf42b2d2642bea711af0dbefffc39b8abca73bd5fb1a1310e03b730ad8e778",
+    "src/cmt_verifier/format_parse.py": "005cc80c60aa90d4a22c32d0c23fde068a5abd5931fbd42c8d4bb9a93edfb354",
+    "src/cmt_verifier/format_worker.py": "0f03405f4cf74182a57aeea24bcdc95262a6d67e8b25c150474fb279582ea467",
+    "src/cmt_verifier/_format_worker_entry.py": "b48d96394727c99115f66c14054deab471b781f0bc82bb3c553e5b4ea22b1e21"
+  },
+  "checks": {
+    "source_test_artifact_pins": "All handoff source_files, new_test_files and file_sha256 entries recomputed and matched.",
+    "packaging": "All 37 packaged Python sources match source tree, reviewed wheel and isolated .venv-t8-core installation; 32 previously accepted T6 sources unchanged.",
+    "reference_boundary": "Format requests contain IDs and public answer-contract metadata only. Format parser invokes legacy parse_completion without reference comparison or oracle derivation. Public loading uses selected public view and metadata only, without private loader/certification calls.",
+    "format_not_physics": "Arbitrary in-domain wrong coefficients, nonsymmetric matrices, empty operator maps and wrong in-domain HP terms remain format-valid; no correctness score emitted.",
+    "legacy_grammar": "Shared unchanged rational parser preserves exact shapes, rational bounds, undefined powers, zero terms/maps, duplicate keys/monomials, strict integer metadata, task eta limits and truncation rules.",
+    "public_task": "Typed problem determines contract. Opaque identity, rendered public prompt, exact partition/development role, content pin and purpose validated. PolicyExample projection preserves compatibility.",
+    "extraction": "UTF-8 byte offsets select exact original JSON object bytes, excluding only outer JSON whitespace. IDs, versions, contract/request digests, complete admitted raw bytes/length and truncation flag checked before slicing. No candidate text or coefficients in IPC.",
+    "outcomes": "Candidate-invalid and infrastructure-unavailable remain separate. Invalid admitted raw-limit/truncation receipts rejected; faults never become correctness-zero labels.",
+    "transport": "Reviewed bounded frame/EOF and deadline paths, strict receipt coherence, group kill/reap and recovery evidence. Typed worst-case frame 888 bytes within 4096; PM independent installed-wheel fault and recovery audit passed.",
+    "tests": "Recorded 355 selected tests passed; Ruff/format/source mypy passed. PM audit reports 37 installed source pins, wrong/nonhermitian format-valid cases, four candidate-invalid cases and five fault/recovery cases.",
+    "independent_advisor_cases": "Earlier 64 pure answer-contract parser/span parity cases passed, including Unicode prefixes, whitespace, wrong-but-wellformed values, duplicate fields, malformed final tags and truncation."
+  },
+  "limitations": [
+    "Public-task loading transitively imports existing reference/oracle modules through dataset infrastructure, but does not invoke them or access private references; no claim of import isolation.",
+    "Full-tree mypy reports an unused ignore in unchanged accepted tests/test_dataset.py:441; handoff leaves accepted T6 tests untouched. Not a format/public scientific blocker.",
+    "Judge transport/cache/ledger, complete reward vectors, local inference feasibility, untouched calibration and training integration remain separate gates."
+  ],
+  "activity": {
+    "new_physics_groups": 0,
+    "production_question_answer_views_opened": false,
+    "model_inference": false,
+    "live_calls": false,
+    "worker_source_edits": false,
+    "tests_or_data_generated": false
+  },
+  "written_by": "scientific advisor; source/evidence review only"
+}

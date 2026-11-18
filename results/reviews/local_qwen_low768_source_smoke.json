@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "requests": [
+    {
+      "case": 1,
+      "only_request_factor_changed": "think:true to think:low",
+      "messages_identical": true
+    },
+    {
+      "case": 2,
+      "only_request_factor_changed": "think:true to think:low",
+      "messages_identical": true
+    },
+    {
+      "case": 3,
+      "only_request_factor_changed": "think:true to think:low",
+      "messages_identical": true
+    }
+  ],
+  "source_sha256": "acbe34fe49daddfd5466bef8d4b67e8238248e98c0231f6b5927d1037586e595",
+  "resource_units": "768perpass;up2passes;1536aggregatecompute;<=768reportedfinaladmission;initialcontext+1664guard",
+  "HTTP_or_model_calls": 0
+}

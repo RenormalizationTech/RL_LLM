@@ -1,0 +1,93 @@
+{
+  "status": "StageC_SOURCE_PROTOCOL_PROPOSAL_NO_EXECUTION_GRANT",
+  "scope": "Six software-only accepted G4 writer fixture bases +private managed case copies; no newresolver/proof reexecution asoracle, no native/model/GPU/provider/production data.",
+  "source_helper": {
+    "path": "results/reviews/t1b_fixture_graph_builder_PM_v1.py",
+    "sha256": "4d13d65aa5cc02127ddd647e958d27d5666bc609d659736c74a15658307f893e"
+  },
+  "pure_helper_controls": "results/reviews/t9_cpu_t1b_pure_graph_builder_controls_PM_v1.json",
+  "kernel": "Accepted58 S1wheel / frozen G4 public APIs; fresh separately approved core-only environment.",
+  "bases": [
+    {
+      "Mock_sends": 0,
+      "base": "ZERO3_GOOD",
+      "derivation": "3updates*4slots*4zero validations; prefix/suffix/terminal copies",
+      "setup_formats": 48
+    },
+    {
+      "Mock_sends": 0,
+      "base": "ZERO3_FORGED_DECLARED_VECTOR1",
+      "derivation": "Separate3updates*4slots*4; actual3seals genuine, first declared vector wrong and descendant hashes/headers repinned",
+      "setup_formats": 48
+    },
+    {
+      "Mock_sends": 8,
+      "base": "JUDGE8_FRESH",
+      "derivation": "8distinct valid finals*15fresh-judged validations",
+      "setup_formats": 120
+    },
+    {
+      "Mock_sends": 4,
+      "base": "JUDGE4_FRESH",
+      "derivation": "4distinct valid finals*15; private copy then corrupt winning cacheproof",
+      "setup_formats": 60
+    },
+    {
+      "Mock_sends": 1,
+      "base": "UNKNOWN4_MIXED",
+      "derivation": "first valid uncertain slot6validations+3invalid slots*3; final validation/seal skipped on errors",
+      "setup_formats": 15
+    },
+    {
+      "Mock_sends": 0,
+      "base": "ZERO8_FORMAT_FAULT",
+      "derivation": "Existing TB13 isB8zero-proof, requiring8slots*4zero validations; not interchangeable with B4proof",
+      "setup_formats": 32
+    }
+  ],
+  "writer_schedule": {
+    "ledger_open_per_base": 1,
+    "total_base_ledger_opens": 6,
+    "register_snapshot_total": 10,
+    "writer_resume_total": 10,
+    "Mock_sends_total": 13,
+    "format_invocations_exact": 323,
+    "actual_format_worker_launch_max": 323,
+    "new_resolver_calls": 0,
+    "extra_capture_resume_or_cache_lookup": 0
+  },
+  "base_steps": [
+    "Exclusive owned workspace, one disjoint managed namespace per base with separate fresh ledger/cache physical files. Bind exact source/input/model policy and profile refs before operations; no protected artifact SQLite connections.",
+    "For each update construct pure byte core/durable generation-intent from pre-frozen software syntax; publish core and raw3artifacts. Parent checkpoint/config/policy links derived before G4 preparation. No actual generation or arithmetic.",
+    "Use accepted build_snapshot once perupdate on exactsourceapprovedheader+allBprimitives, serialize snapshot/expectation canonical, create immutableprepared object, register_snapshot with exact oldstats/RNG/sampler read paths. Nonewresolver oracle.",
+    "Actual accepted writable resume once per registered snapshot with fixed ScriptedMockTransport onlyjudged/unknown; capture actual returned CompleteRewardVector/model_bytes immediately; UNKNOWN4 PendingRewards expected no vector. No extra validation/resume to populate observations.",
+    "Keep genuine accepted vector separate. For FORGED_DECLARED firstvector only mutate firsttick0->1 and recompute consistentVectorContent/seal identity then builddeclaredStepIntent; repin parent/post/commit/update2/3 snapshot links acyclically. ActualG4seals remain genuine.",
+    "Build postcheckpoint fixed oldCEsyntax arrays and correct derived cursor/mask counts; declaration says no realGRPOtrajectory. Derive raw/domainIDs and commit afterprepared/intent/vector. No value dependsfuture containingrecordhash.",
+    "Close all accepted ledger/cache connections in finally. Export knownclosed consistentmanaged DB backups under owned privateworkspace forcase copies; all mutation solelyprivatecopies. No manualdeletion ofimmutableoriginalsidecars, no SQL onfrozenevidence."
+  ],
+  "case_derivation_scope": {
+    "readonly_types": "All19 pre-frozen caseIR profiles/node selections/attempt filenames/status expectations; independentStageD binder reconstructs caseinventory and allfullgoldenpackets from capturedbytes, never newresolver.",
+    "noformat_extra_writes": [
+      "Create missing-update existing emptyledger schema (no formatcalls).",
+      "Register samecurrent snapshot in separatefresh ledger without drive forunsealedcases (no formatcalls).",
+      "Negativecopy TB12 remove finalreadyassociation while sealclaimsfullcardinality; TB14 corrupt firstwinningcacheproof in privatecopy using exactcapturedwinningpointer.",
+      "TB13 format-unavailable fault is applied later only inapprovednegativeproofcampaign, not during goodZERO8 setup."
+    ],
+    "remaining_before_source_freeze": "Freeze exactcopy/backup/corruption operations, column/row bindings, backup consistency handling and count attemptedSQL/ledgerregister/open calls separately; no unknown helper-side resume."
+  },
+  "proposed_outer_limits": {
+    "wall_seconds": 1800,
+    "main_child_CPU_seconds": 120,
+    "address_space_bytes": 536870912,
+    "FSIZE_bytes": 16777216,
+    "combined_output_bytes": 134217728,
+    "tree_entries": 2048,
+    "tree_depth": 5,
+    "simultaneous_format_workers": 1,
+    "per_worker_CPU_seconds": 2,
+    "per_worker_wall_seconds": 3,
+    "per_worker_AS_bytes": 536870912,
+    "semantics": "Prospective initialproposal basedfixed6bases and bounded19privatecopies. Requires source/inventory-size review, separately pinned supervision with declaredcap changes and independent actualclock/exit/finalFDinventory checks. No execution or claim capalreadyaccepted."
+  },
+  "count_separation": "StageC323format/13Mock only. Future19resolve/consume cases120format total; combined443 originallysource-derived schedule unchanged. Serializer/model constructors have separate counters; no stage capturedproof rebinding calls mutate counters or fabricateUUIDs."
+}

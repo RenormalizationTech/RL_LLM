@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "decision": "authorize PM independent software trace predicate audit only",
+  "design_sha256": "e66e9269c292f5660072a8cd810fd2291553ee2e1b5741e57466dce79e6897da",
+  "file": "results/reviews/audit_component_rubric.py",
+  "scope": "Exact Fraction-vector scoring of fixed existing excluded/manual trace cases from reviewed design; complete coordinate zero/core/secondary/critical logic and finite SW alternatives",
+  "not_authorized_here": [
+    "production-role row access",
+    "fixture materialization",
+    "generic truth certification",
+    "model judging",
+    "runtime RLAIF reward backend",
+    "copying this private auditor into judge input construction"
+  ],
+  "boundary": "This is an independent annotation-audit prototype outside the production package. Parser/physics-truth certification and actual fixture builder remain separate gates."
+}

@@ -1,0 +1,107 @@
+{
+  "activity": {
+    "C1_imports_or_edits": false,
+    "GPU": false,
+    "accepted_core_edits": false,
+    "actual_operational_case_launch": false,
+    "core_solver_or_checker_calls": false,
+    "harmless_test_children_only": true,
+    "native_or_model_imports": false,
+    "production_rows": false,
+    "source_edits": false
+  },
+  "blockers": [
+    {
+      "acceptance_tests": [
+        "Reject null/boolean/float/string/malformed/extra-key variants for nested fields while retaining valid completed receipt acceptance.",
+        "Reject a well-formed but foreign output identity against the trusted invocation/owned identity; never infer trusted identity from the same receipt being checked."
+      ],
+      "category": "closed completion receipt nested schema",
+      "correction": "Before completion acceptance, strictly validate every receipt field and nested structure: positive exact-int child PID; exact-bool cleanup; exact device/inode object with exact integer constraints; positive bounded child-result Ref; strict invocation Ref and source/hash maps. Bind output identity to the settled invocation/owned identity supplied by the outer auditor, rather than merely accepting an arbitrary well-shaped identity. Retain existing outer exit/deadline/status checks.",
+      "finding": "validate_completed_publication checks closed top-level fields but does not validate several mandatory nested/primitives. A completed canonical receipt with child_pid=null, output_identity=null, child_result_ref=null, or owned_group_cleanup=\"not-a-boolean\" is accepted after updating the status receipt hash/total. All are impossible under the reviewed completed protocol. Matching byte hashes alone do not establish schema coherence.",
+      "id": "OR-W1",
+      "line": 918,
+      "path": "tools/judge_fixture_solver/run_abstract.py",
+      "reproduction": "consumer-results.json: valid baseline and four independent malformed-field mutations accepted; parent_exit=0 and bounded independent elapsed supplied as metadata; no actual child launched.",
+      "severity": "medium",
+      "source_sha256": "eeb8c17d7ea2615f576f1f390aa8b45bee2852c7d6b064601993647978220410"
+    },
+    {
+      "acceptance_tests": [
+        "Reject missing, substituted or renamed required entries even after receipt/status hashes and totals are recomputed.",
+        "Reject traversal/unknown scope/nonflat inventory names; retain correct empty child.log byte count support.",
+        "Keep completed classification tied to the already-pinned Summary, and unavailable/failure receipts ineligible."
+      ],
+      "category": "completed inventory and frozen proof reference coverage",
+      "correction": "Validate inventory key grammar (allowed scope plus flat filename) and required completed entries. Require control/invocation.json ref == expected invocation Ref; output/input.json ref == frozen input Ref; output/child-result.json ref == positive child_result_ref; the three output/proof-N.json refs == the frozen expected proof byte/SHA refs, including Summary. Require the expected bounded child log entry. If the outer audit supplies a settled independently verified inventory, compare exactly to it; otherwise do not claim an independent actual-file audit. Preserve integer/aggregate accounting and the external parent observation requirement.",
+      "finding": "The completion consumer accepts inventory={} with prior_artifact_bytes=0 and a recomputed receipt/status total. It also accepts replacing all three proof file refs with arbitrary one-byte f*64 refs while keeping the original completed classification. It never requires invocation/input/child-result/proof entries or binds their refs to frozen expected input/proof identities. Thus a receipt can qualify as completed without carrying its required evidence inventory.",
+      "id": "OR-W2",
+      "line": 942,
+      "path": "tools/judge_fixture_solver/run_abstract.py",
+      "reproduction": "consumer-results.json: empty_inventory and proof_refs_replaced both accepted; these are pure metadata mutations of a structurally valid published receipt, without core calls or new groups.",
+      "severity": "medium",
+      "source_sha256": "eeb8c17d7ea2615f576f1f390aa8b45bee2852c7d6b064601993647978220410"
+    }
+  ],
+  "closures_and_positive_review": [
+    "OR-SCI-P1: declared implementation/evidence/actual receipt expectations are merged with explicit conflict rejection, pin_files checks actual bytes, and gate values must match. Existing actual conflicting-ancestor metadata negative passes.",
+    "OR-SCI-P2: preflight binds pinned Summary input/local/family identities; completed child validation requires exact frozen proofs, matching Summary state and exact Summary bytes. Existing wrong-classification regression passes.",
+    "OR-SCI-P3: receipt body explicitly provisional; external actual parent exit/wall/status required; post-fsync deadline failure raises without rewriting historical bytes. Existing late-publication and outer-observer negatives pass. New consumer validation gaps above remain.",
+    "Parent/child remain stdlib import-safe before launch gates; child Linux/isolated/nonoptimized environment and exact source/origin/66-core/wheel checks precede solver imports.",
+    "Child CPU/AS/FSIZE limits are set/read back before core imports; one solve and conditional one check; unavailable is not mathematical infeasibility.",
+    "Exclusive nofollow FD-relative writes with dev/inode checks; original owned PG cleanup even after leader exit; direct-child reap, bounded logs, shared wall deadline and resource accounting. No stronger escaped-session/parent-death/hard-real-time isolation claim.",
+    "Failure receipt uses independent owned control directory; unsafe/replaced output cannot complete; publication failures propagate with prefixes preserved."
+  ],
+  "created_utc": "2026-11-18T08:19:03.223154+00:00",
+  "decision": "withhold_source_clearance_pending_two_narrow_completion_consumer_fixes",
+  "evidence_sha256": {
+    "artifacts/judge-fixtures/s2c/operational-worker-review-v2/consumer-results.json": "d29e2d1383db579e86c8bfdc8587a4015d64f6c345d586f1e1f2aa873c8507f5",
+    "artifacts/judge-fixtures/s2c/operational-worker-review-v2/pin-verification.json": "4179197d220dc8a591b9eaef976b6b3ee3e04b17c0e778ec787cc83a35acd3d2",
+    "artifacts/judge-fixtures/s2c/operational-worker-review-v2/probe_consumer.py": "24f1eabfc2bd2c19effc5d89400c687c7c7fd57dd01c7e8e1093c44cdf36d84a",
+    "artifacts/judge-fixtures/s2c/operational-worker-review-v2/ruff.txt": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "artifacts/judge-fixtures/s2c/operational-worker-review-v2/stdlib.txt": "902d6bd38084a6aa67021d69515030b4dcb2175c00e9e42c18f558045bd8347b"
+  },
+  "next_gate": "Root may correct only the concrete findings in a new versioned source candidate preserving candidate2/negative evidence; independent closure and source acceptance remain required before separate execution approval.",
+  "reviewed_handoff": {
+    "path": "artifacts/judge-fixtures/s2c/operational-source-v2/handoff.json",
+    "sha256": "1a34d5f517dfeaf5c1d455479cbd6b2ae203c1ca72b9be31c90dacd694172298"
+  },
+  "reviewed_input_sha256": {
+    "artifacts/judge-fixtures/s2c/implementation/handoff-v3.json": "8a4b021379289571c65531bb380f9cbbf6cb28ad93acc0f84331c11e8cafe4dd",
+    "results/reviews/judge_fixture_s2c_acceptance.json": "f5e7e61dca119a4c330d6e8aa4b72c78307e52ef844f43dd248e43c0dcec4db0",
+    "results/reviews/judge_fixture_s2c_operational_runner_design_science_review.json": "8007e6302caa9c2ddb7647e0681d92da4f57f8a7d2333a13e4b171bd346e9d70",
+    "results/reviews/judge_fixture_s2c_operational_runner_implementation_approval_v3.json": "4e977a5d05a74e38f7db3e427627c2a5a57fa745d094e2b8aa51d0f991887cbf",
+    "results/reviews/judge_fixture_s2c_operational_runner_implementation_approval_v4.json": "4c06010084dc40993604c202c62860376c461ceb31a4a46946bba9db8445fcf9",
+    "results/reviews/judge_fixture_s2c_operational_runner_source_science_review.json": "294adf26a96575e387534d5ccb1b19c8ce24380b74f3fc0c3e78688371ff1a31",
+    "results/reviews/judge_fixture_s2c_os_limits_preflight_pm.json": "0faa7f93a00535f912ac6e60e3cc29744febc830edc303602ed63d66408d750f"
+  },
+  "reviewed_source_test_sha256": {
+    "tests/test_fixture_solver_supervision.py": "d73c84717439c517e698f7eda00f8deaa3956c0e15362112baa946d4a72ed487",
+    "tools/judge_fixture_solver/__init__.py": "4d013a03866bc5d4c7a30ad761032763702b4b38b7ee3f26cecd216b21e0c80b",
+    "tools/judge_fixture_solver/child_abstract.py": "d576c30ebf96ae75bb711717029c75e40f036acd268a698825268ebb1c5b3dc6",
+    "tools/judge_fixture_solver/run_abstract.py": "eeb8c17d7ea2615f576f1f390aa8b45bee2852c7d6b064601993647978220410"
+  },
+  "schema_version": 1,
+  "scope": "Independent exact-source review; harmless stdlib tests and pure abstract-metadata probes only. No operational solver case or core/native import.",
+  "verification": {
+    "gate_and_output_checks": "Execution/source acceptance gates and operational-v1 output absent at audit.",
+    "independent_metadata_probes": {
+      "harness": "artifacts/judge-fixtures/s2c/operational-worker-review-v2/probe_consumer.py",
+      "malformed_variants_accepted": 6,
+      "record": "artifacts/judge-fixtures/s2c/operational-worker-review-v2/consumer-results.json",
+      "valid_baseline_accepted": true
+    },
+    "limitations": "No actual solver operational launch, OS-limit mechanism rerun, production/catalog access, native import or GPU. No claims of hard CPU/memory feasibility or real-run completion.",
+    "pin_checks": "4 source/test files, all 7 declared input pins, four snapshot copies, actual installed 66 core modules and frozen four C1 files match their respective handoffs.",
+    "ruff": {
+      "command": ".venv/bin/ruff check tools/judge_fixture_solver/__init__.py tools/judge_fixture_solver/run_abstract.py tools/judge_fixture_solver/child_abstract.py tests/test_fixture_solver_supervision.py",
+      "log": "artifacts/judge-fixtures/s2c/operational-worker-review-v2/ruff.txt",
+      "result": "passed"
+    },
+    "stdlib": {
+      "command": ".venv/bin/python -B -m unittest tests.test_fixture_solver_supervision",
+      "log": "artifacts/judge-fixtures/s2c/operational-worker-review-v2/stdlib.txt",
+      "passed": 19
+    }
+  }
+}

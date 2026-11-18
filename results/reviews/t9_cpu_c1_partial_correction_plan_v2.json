@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "status": "PM prospective correction plan; independent review still in progress",
+  "predecessor_sha256": "250fdca2ca11b119c989352f97d7739dd67f8a0633cadc5c3da6656860577580",
+  "token_ownership": "Accept exact built-in list/tuple only, immediately own tuple before length/type/EOS reads; subclasses rejected. Keep integral IDs and no inverse re-encoding.",
+  "supervisor_ownership": "Own created directory via no-follow directory fd and original device/inode. Check path identity every scan and before completion. Open reservation/log relative to fd. Reject symlinks and path replacement without following or modifying foreign output.",
+  "process_cleanup": "After reaping leader, inspect and kill any surviving original process-group members; report unexpected descendants as failed original. Finally cleanup on every exception, even after leader exit. Never select processes by command-name or terminate unrelated jobs.",
+  "failure_receipt": "Return bounded explicit failed outcome for artifact/spawn faults. Full launcher must publish a durable external receipt even if output identity is lost; no existing-path append. Native child remains disabled.",
+  "tests_to_add": [
+    "Changing list subclass",
+    "Exact integral tuple/list ownership",
+    "Leader exits but descendant closes pipes and sleeps",
+    "Artifact symlink/path replacement while child runs",
+    "Launch failure reservation/log preserved",
+    "All previous token/EOS/deadline/output ownership faults"
+  ],
+  "native_execution_authorized": false
+}

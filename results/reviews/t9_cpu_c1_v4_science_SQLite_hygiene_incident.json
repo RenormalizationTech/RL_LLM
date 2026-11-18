@@ -1,0 +1,35 @@
+{
+  "actor": "scientific reviewer in this turn",
+  "cause": "Two earlier stdlib inspection tool calls opened original g4-ledger.sqlite through SQLite URI mode=ro, then closed both connections. SQLite read-only WAL mode may create WAL/SHM bookkeeping. The saved main audit script failed inventory assertion before reaching its own SQL connection; it did not create these sidecars.",
+  "classification": "reviewer-induced SQLite ancillary filesystem mutation; no application row writes",
+  "connections": "Both earlier connections closed explicitly; no original database will be reopened.",
+  "current_directory_exact_inventory_qualification": false,
+  "frozen_failed_audit_source_sha256": "7cdeb151d65f299806798446b8c9538f1dd4b89bfcf6ef0339f579c724e86569",
+  "harness_failure": "AssertionError on exact settled inventory, correctly detecting new sidecars; not a native product failure.",
+  "next_method": "sqlite3.connect(:memory:).deserialize(frozen verified main database bytes); no original file SQLite open.",
+  "no_deletion_no_native_rerun": true,
+  "original_main_DB_matches_frozen_outcome": true,
+  "original_settled_files_verified_unchanged": 108,
+  "prior_success_scope": "Successful original wrapper independently captured a sidecar-free settled inventory. Original-run evidence may be assessed historically against frozen refs; do not claim current unmodified output-directory acceptance.",
+  "recorded_utc": "2026-11-18T10:43:30.540622+00:00",
+  "schema_version": 1,
+  "sidecars": {
+    "g4-ledger.sqlite-shm": {
+      "bytes": 32768,
+      "ctime_ns": 1794998451306461374,
+      "device": 66308,
+      "inode": 20739430,
+      "mtime_ns": 1794998451306461374,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    "g4-ledger.sqlite-wal": {
+      "bytes": 0,
+      "ctime_ns": 1794998426048956988,
+      "device": 66308,
+      "inode": 20739422,
+      "mtime_ns": 1794998426048956988,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "sidecars_preserved_at_original_paths_and_copied_to": "artifacts/t9-cpu-recovery/c1-v4-science-audit-history"
+}

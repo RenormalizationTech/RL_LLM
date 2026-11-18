@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "decision": "C1 scopedCPUdesign direction reviewed; scientific/source/execution gates pending",
+  "design_sha256": "9df97821119a20c7564409ac15b472ad85e015565952ddabc129796c7e3fbc93",
+  "input_pins_verified": 27,
+  "scope": "One nativeGRPOTrainer.train(max_steps2),4originals/group, honestG4format0; randomtinyCPU only",
+  "reviewed": [
+    "C1-only2048prompt cap prospectivelydeclared becauseunchangedsoftwarepublicprompt1618ASCII; no oldprofile qualification/caprescue",
+    "Actualsource software_validation/train root04a08... canonicalPublicTask, no provenance/physicalgroup fabrication; no productioncalibrationview",
+    "Exactfixedarchitecture4trainableLoRAnames/suppliedAdamW+StepLR, nativeTrainerownssteps/shuffle andone trainingseed reset",
+    "Observerhooksdelegateonce, preserveactualtoken/roworders andglobalRNG; no eagercontext orcompletevectorfabrication",
+    "G4fulloriginal4snapshot beforeformatwork,allinvalidReady0/no judge/cache/pathcreation, anyPendingescapeswholeattempt",
+    "Parentlineagebytehashpointsactualsaveddeclarednative-stateobservation, explicitlynotS0checkpoint/committedgraph; no recovery/RNGreplay proof",
+    "ExplicitCPU/offline/normalPython/fixedsource/runtime/generation/attempt/budget/sourceownership safeguards"
+  ],
+  "source_precision": [
+    "SanitizePYTHONPATH/PYTHONHOME/user-site or -I; assertactual importedcmt_rl/cmt_verifier moduleorigins in .venv-t9-cpu-recovery58core, notrepo/src64",
+    "Freeze early/log/SQLite/WAL artifact accounting andfailureowner guard; finalsuccessonlysettledinventoryall<=16MiB",
+    "Observeeffectivegeneration derivedmax_length=actualpromptwidth+8 andeffectiveprocessors/stoppingcriteria without falselyrequiringdynamicvalues equalinitialdefaultmax_length20"
+  ],
+  "native_model_execution_authorized": false,
+  "GPU_or_newrole_authorized": false
+}
