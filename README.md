@@ -13,4 +13,4 @@ This project studies condensed-matter calculations with Qwen3-14B and LoRA. Its 
 
 Measure reserved-answer inference reliability with multiple draws on fresh P1 groups. Report exact accuracy, truncation, and uncertainty by group and difficulty stratum. [Current plan](cmt_rl_project_plan.md#12-current-plan)
 
-Raw experiment data, checkpoints, model caches, and private archives live under ignored local paths. Published receipts carry hashes for verifying restored evidence.
+Raw experiment data, checkpoints, model caches, and private archives live under ignored local paths. Versioned receipts carry hashes for verifying restored evidence.

@@ -208,7 +208,7 @@ Use one TRL GRPO runner with a reward backend switch and PEFT adapters. Explicit
 
 Both branches start independently from the same base revision and initial adapter state. Match tokenizer/chat template, prompts/order, seeds, LoRA targets/rank/scale/dropout, precision, optimizer/scheduler, batch/accumulation, group size, sampling settings, token limits, update budget, validation cadence and checkpoint selection. RLAIF never initializes from the RLVR checkpoint. If sharing base weights for the reference, verify adapter-disabled reference logits remain fixed.
 
-Select one 3B–8B model from license, exact revision, available memory and development reward diversity. Prefer unquantized LoRA if measured feasibility permits; QLoRA is an identical-for-both alternative. Hardware presence is not availability; do not interrupt unrelated jobs. Start with CPU work while GPUs are occupied. Add rollout acceleration only after a measured bottleneck.
+Pin Qwen3-14B at revision `40c069824f4251a91eefaf281ebe4c544efd3e18`. The recorded SFT and inference profiles use BF16 base weights. Reserve an idle project GPU for model runs and leave unrelated jobs running. Add rollout acceleration after measuring a bottleneck.
 
 Match training exposure, not dollars or elapsed runtime; report actual tokens, compute and judge costs separately. Identical seeds do not maintain identical rollouts after policy divergence. Nearly universal all-zero/all-one reward groups trigger a development difficulty/configuration review before substantive runs. Freeze the shared resolved configuration before either branch launches.
 
@@ -255,7 +255,7 @@ Initially commit a checkpoint after every optimizer update, retaining the previo
 
 The table records the original RL dependencies. The approved SFT sequence in section 12 has its own gates.
 
-T0 is complete at the specification level; T1–T6, T8a format validation and G1–G4 reward interfaces are accepted, with supporting S1–S2d software-fixture components accepted separately. T7 GPU/model feasibility remains pending. Partial CPU trainer/recovery checks do not establish T9a acceptance, and software-fixture checks do not establish T8b judge qualification. Later experiment and release gates remain pending until their own artifacts demonstrate acceptance. The table defines dependencies; current acceptance summaries are above and in README.md, with historical evidence recorded below.
+T0 specifications, T1–T6, T8a format validation, and G1–G4 reward interfaces have accepted records. The S1–S2d software fixtures have separate acceptance records. The table lists the original gates. See the [README](README.md) and section 12 for the current model, replay, and judge status.
 
 | ID / owner | Depends on | Deliverable and acceptance gate |
 |---|---|---|
@@ -312,4 +312,4 @@ The two bounded local judge campaigns closed without a qualified judge. RLAIF re
 
 The accepted [production dataset](results/reviews/t6_acceptance.json) and [public-task format validation](results/reviews/t8_format_acceptance.json) record the verifier and data foundations. Experiment receipts link to the local artifacts by hash. Keep private prompts, references, generations, checkpoints, and restart archives outside Git. Earlier plans and review history remain available in Git and the private restart archive.
 
-The superseded numbered status reports are available in the private review history at `artifacts/review-history-pre-minimal-2026-11-24/`. The latest operational roadmap remains available for the local restart state.
+The superseded numbered status reports and archived review copies are available in the private review history at `artifacts/review-history-pre-minimal-2026-11-24/`. The latest operational roadmap remains available for the local restart state.
