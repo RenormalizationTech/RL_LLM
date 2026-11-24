@@ -1,0 +1,35 @@
+{
+  "version": "student14b-RLVR-dev8-eval-acceptance-v1",
+  "author_role": "root project manager",
+  "decision": "ACCEPTED_descriptive_complete_null_result",
+  "report_sha256": "a246420be64f854a0db82bd7c1817579bcaf338fafc10b09939bdb23ace9572e",
+  "freeze_sha256": "45870f99605a25c60746211db6689dced8b40a85f7eb8258769c3d1f3996e245",
+  "grant_sha256": "784fa569f46741ab32bf37cc8415f49c9a57540ac28eb9ef1025bd6852e81fa4",
+  "independent_audit": {
+    "path": "results/reviews/student14b_RL_RLVR_dev8_eval_operational_review_v1.json",
+    "sha256": "33200fb50cbe05d69781a91b7e39733f6c08962cf4d1543712677161ccd77130"
+  },
+  "final_adapter_sha256": "55e220786bd99530b28b4e3399f2283470a5a9b7471567c0d9d662bed1338125",
+  "final_step": 4,
+  "complete_pairs": 32,
+  "aggregate_only_summary": {
+    "correct_before": 7,
+    "correct_after": 7,
+    "valid_before": 8,
+    "valid_after": 10,
+    "truncated_before": 20,
+    "truncated_after": 18,
+    "correct_gains": 1,
+    "correct_losses": 1
+  },
+  "length_sidecar": {
+    "path": "results/reviews/student14b_RL_RLVR_dev8_length_aggregate_v1.json",
+    "sha256": "a3ca20b67c8644a671e39c58f3e097bc4b4c1721a8ff8e8734e801d0197011da"
+  },
+  "interpretation": "Four-update bounded RLVR pilot exercised actual updates but this small paired descriptive screen shows no correctness gain. Validity/truncation shifts do not establish learning; mean length3288.125->3281.125,median4096unchanged. No training-time length-growth conclusion from changing problems.",
+  "root_checks": "234pins rehashed0mismatch;report/freeze/grant/final4/pairs-hash match;rc0;no extra optimizer/backward,regeneration,checkpoint selection or rerun.",
+  "gpu_sequence_released": true,
+  "next_authority": "Separately reviewed JQ2 run grant permitted after student process exit and this disposition; no further student updates/experiments or unqualified RLAIF.",
+  "statistical_improvement_claim": false,
+  "acceptance_test_content_access": false
+}

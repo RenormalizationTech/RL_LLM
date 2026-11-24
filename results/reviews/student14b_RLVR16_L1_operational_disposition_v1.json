@@ -1,0 +1,26 @@
+{
+  "decision": "CLOSED_L1_replay_gate_failure_training_blocked",
+  "evidence_sha256": {
+    "results/reviews/student14b_RLVR16_L1_operational_review_v1.json": "5a3a5b871128a72db24c3b598b8ea4c687f5fec75620cc6d4ddfb6242bf0d849",
+    "artifacts/student14b-rlvr16/L1-fresh-v1/FAILED.json": "d35dd252502dd732a90df41da1b3752748b75a1aa49cdfa8364c19b5c92f7960",
+    "artifacts/student14b-rlvr16/L1-fresh-v1/actions.json": "cc986b4454cdc7f71bceedebba847d365e00c545fddf7f716c05262f1da07f08",
+    "artifacts/student14b-rlvr16/L1-fresh-v1/freeze.json": "37f83a864e4264ef555b2fac5e9a0ba0b0d15a8ae60099ff7d30b6e64c2f57f7",
+    "artifacts/student14b-rlvr16-cpu/L1_v1_completion.json": "c98a224ffb6d62747bd0a1615d3f0a13fc1489c32851e5fa3cb78c4f324b7d10"
+  },
+  "real_synthetic_steps": 2,
+  "flagged_replay_steps": 1,
+  "backward_checks": 48,
+  "sequence_tokens": 5111,
+  "memory": {
+    "peak_reserved_gib": 32.080078125,
+    "max_fraction": 0.6768111071192647
+  },
+  "replay_diagnosis": {
+    "actual_step2_delta_l2": 0.02409570387834298,
+    "cosine_lower_bound_if_relative_l2_at_most_one_percent": 0.9999499987499375,
+    "inference": "The saved actual step delta puts both norm floors out of play if relative L2 is at most 0.01. Then cosine must exceed 0.999, so the observed gate failure implies relative L2 exceeded 0.01. Exact metrics and cause are unknown. Neither replay tensors nor metrics were saved."
+  },
+  "next_scope": "Continue independent runner source work and prepare a versioned CPU-only diagnostic implementation and audit. Any diagnostic GPU run requires explicit new disposition and exact reviewed grant. Gate and training math remain fixed.",
+  "automatic_retry": false,
+  "training_authorized": false
+}

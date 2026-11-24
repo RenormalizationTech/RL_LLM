@@ -1,0 +1,16 @@
+{
+  "status": "DRAFT_user_scientific_choice_needed",
+  "evidence_sha256": {
+    "results/reviews/student14b_RLVR16_L1_diagnostic_operational_disposition_v1.json": "8c1da872cf7452c75e7801d4c2b0d7e7c6948c7bee24896851f6d90aecf2551d",
+    "results/reviews/student14b_RLVR16_L1_operational_disposition_v1.json": "d4ab379294cf260fa028f35d76bbb21623cd97ba19b094e0534c10776ca1bb79"
+  },
+  "option_prospective_gate_amendment": {
+    "description": "Require exact equality for captured adapter, optimizer, RNG, mode, batch and position before replay. Adopt FP64 relative L2 <= 0.05 and cosine >= 0.999 as prospective execution agreement limits, and persist metrics and evidence before checking the limits.",
+    "limits": "Five percent is a proposed engineering tolerance, not a calibrated noise bound. The observed same-profile failure is censored above .01. A single new eligible instrumented smoke may still fail.",
+    "authorized_if_chosen": "Freeze the amendment and review source and CPU tests. Then run one separately granted eligible 5111-token L1 from original a56, requiring memory, finite activity, restore equality and replay agreement. Only a positive independent audit enables a separate training grant."
+  },
+  "option_deterministic_profile": "Keep current replay limits. Design and review a deterministic CUDA profile and predeclare its feasibility and memory checks before any run. Numerical execution and memory characteristics may change, so apply the reviewed profile to L1 and the live runner.",
+  "option_pause": "Preserve evidence and defer expanded training.",
+  "automatic_retry": false,
+  "execution_authority": false
+}

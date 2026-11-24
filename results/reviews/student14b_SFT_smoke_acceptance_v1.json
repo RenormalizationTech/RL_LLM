@@ -1,0 +1,44 @@
+{
+  "decision": "ACCEPTED_mechanics_only_real_model_smoke",
+  "evidence_sha256": {
+    "artifacts/sft-14b-smoke-v1/adapter/adapter_config.json": "28c0d2e1e49ce624fc5b402ad5f59fa95cc369f1ea5106f906fe9898bfdca7aa",
+    "artifacts/sft-14b-smoke-v1/adapter/adapter_model.safetensors": "92d1b2fe2053e7673f88b16681e0cd62f0da7bf08b56e015a0a234c939f78526",
+    "artifacts/sft-14b-smoke-v1/probe.safetensors": "26c41b09e79c0c367ba6feed521b162a1bcb693741cc78fe14d157289ac13489",
+    "artifacts/sft-14b-smoke-v1/reload-report.json": "0269bf04a32207b06bebd2b08af70f0db30507ea919553af84100d80cbcea2e3",
+    "artifacts/sft-14b-smoke-v1/report.json": "be24f666b1dd93ca6d8cc25a392f2fb873a1e7559bbacc140a1e99089d0c0033",
+    "artifacts/sft-public-sources-nxus5gh8/smoke-reference-review-v1.json": "ab2c5242ff773ec3dfe8279f6790621df0672aab0f746aa7df9fb495b3ffca6c",
+    "artifacts/sft-public-sources-nxus5gh8/smoke-tokens-v1.json": "3f18da0c97dfa47b98474f428072ae2ad0fdd88c66dc43888d3bf5868f6042ae",
+    "artifacts/sft-public-sources-nxus5gh8/split-v1.json": "38535cd3bc96b916a963e034aaee08a0c235ce2dab08bea289f94b1721f45264",
+    "tools/sft_14b_smoke.py": "822719f5727cb66383de0a968a8a7d850dabfcd6fb4340e3b7214fc3cd7e7d6d"
+  },
+  "fresh_process_reload": {
+    "adapter_effect_max_abs": 0.25,
+    "probe_atol": 0.0,
+    "probe_max_abs_error": 0.0,
+    "probe_rtol": 0.0,
+    "profile": "qwen3-14b-sft-smoke-v1",
+    "status": "reload_passed"
+  },
+  "model_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+  "next": "Prepare rank-study split and reference eligibility review, with reviewed smoke groups kept on the training side. Qualify a separate expression evaluator before validation scores.",
+  "outcomes": {
+    "adapter_effect_max_abs": 0.25,
+    "changed_adapter_tensors": 320,
+    "examples": 16,
+    "groups": 16,
+    "lora_alpha": 16,
+    "peak_reserved_bytes": 40651194368,
+    "rank": 8,
+    "supervised_tokens": 21154,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ],
+    "unchanged_base_tensors": 443,
+    "updates": 16
+  },
+  "profile": "qwen3-14b-sft-smoke-v1",
+  "scope": "One pass through the 16 reviewed CMPhysBench training-only examples, rank 8, fresh-process reload. No development/test evaluations or RL updates."
+}

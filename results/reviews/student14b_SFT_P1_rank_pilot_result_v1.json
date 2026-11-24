@@ -1,0 +1,96 @@
+{
+  "evidence_sha256": {
+    "artifacts/sft-p1-rank-data-v1/COMPLETE.json": "f4a854bd00f49b98ed188cba465dd2de49913ccb02de66c3b393f54fd669494a",
+    "artifacts/sft-p1-rank-heldout-source-v2.json": "db6c3fca66de9cd339667747dd6d20a778a13affd5f3ccd07eda6a535e612de7",
+    "artifacts/sft-p1-rank-heldout-v2/base-parameter_test/report.json": "82122a15479be7f85e176db85f7ea6e7e66e3909a96abd6027b8b23833630894",
+    "artifacts/sft-p1-rank-heldout-v2/base-parameter_test/rows.json": "bfdd87bb4962a4932e9efb09e56980e46a335a13f50f5e36ce8fef386c41e376",
+    "artifacts/sft-p1-rank-heldout-v2/base-structural_test/report.json": "4bc5c59ac59c4f8c7920efa59ca7b021c84037012a978fe55f2f3a9b42d9d7f2",
+    "artifacts/sft-p1-rank-heldout-v2/base-structural_test/rows.json": "89a1f1620094d5044307e17120a683db97aa681c5539ef28aeaaa44f9ac6ab33",
+    "artifacts/sft-p1-rank-heldout-v2/diagnostic-report.json": "7458fea485bec9c8d0351f31c7e2186a346c4c180cea00afd05d0b0712d4a410",
+    "artifacts/sft-p1-rank-heldout-v2/paired-report.json": "15d489edd3481d1f2ef1fd52bfe35196fc2712febb8328e3a25534982b1f56ee",
+    "artifacts/sft-p1-rank-heldout-v2/rank32-parameter_test/report.json": "1e5cf564cfb0a31fff34742f6f0eac48163504d954db1bb0edd54ae7099991e1",
+    "artifacts/sft-p1-rank-heldout-v2/rank32-parameter_test/rows.json": "30a496dca6dad464efe8de303f863befbbb5e3b28168d3d7e676e527010d084b",
+    "artifacts/sft-p1-rank-heldout-v2/rank32-structural_test/report.json": "a9aa32238319dc07406db84d68cd73e8fe584927a830299d1ee1a3b3ab937e7c",
+    "artifacts/sft-p1-rank-heldout-v2/rank32-structural_test/rows.json": "e5f2346b5f926e2e510c5c908dff26bfa5dac9ec06facf7c1b0b073549b93349",
+    "artifacts/sft-p1-rank-heldout-v2/rank8-parameter_test/report.json": "4f9b622707f5dfe81a1b13e7a327e7ea2b5f6965640ce4bb1ded610abf5da57d",
+    "artifacts/sft-p1-rank-heldout-v2/rank8-parameter_test/rows.json": "fe88519d903554b5a0a97f5ae71b8748ac695d38f1b8aad5cd807c49ef71a9e7",
+    "artifacts/sft-p1-rank-heldout-v2/rank8-structural_test/report.json": "c5eb7f61f4d43f7030c2a06546504b02de242f1017ee25dc83b7d39a50643cfe",
+    "artifacts/sft-p1-rank-heldout-v2/rank8-structural_test/rows.json": "d3b0fd360ca43102bd39501942f74c18777e03833e922019b132ba48c20bb34e",
+    "artifacts/sft-p1-rank-protocol-v1.json": "aab9257234497c13bbd3070084cae8c233253d2a17d223746988299093e6c9f9",
+    "artifacts/sft-p1-rank-selection-v1.json": "da4e45e9eb3062b876304bdb8134b0985763990df7f74be2495fb2fa1bb2ca89",
+    "artifacts/sft-p1-rank32-train-v1/adapter/adapter_config.json": "4f93c5c51367041771fab1ee60e9a03a960aa199080d4badb3328a6eb6798c87",
+    "artifacts/sft-p1-rank32-train-v1/adapter/adapter_model.safetensors": "6f80d3b18e1295ddfdcc2b1104668791742d258329f4e50ed518956ef61c6ec5",
+    "artifacts/sft-p1-rank32-train-v1/report.json": "9464e08289315226198c57f36d62655de5d34e0ac1285909b55cdb35633292b3",
+    "artifacts/sft-p1-rank8-train-v1/adapter/adapter_config.json": "28c0d2e1e49ce624fc5b402ad5f59fa95cc369f1ea5106f906fe9898bfdca7aa",
+    "artifacts/sft-p1-rank8-train-v1/adapter/adapter_model.safetensors": "093b78f0dc28b48cd0e5e17f8f1dc8dce7651dc4e99ae1a47ae92e66504b270d",
+    "artifacts/sft-p1-rank8-train-v1/report.json": "9728d8a09e5db7245c03452921562b3173081d87a5e38d30ab0bdbd30782a706"
+  },
+  "followup_scope_decision": "Targeted P1 second-order arithmetic study or a multi-family study. Reuse present test outcomes only for diagnosis; prospective evaluation needs fresh test groups.",
+  "profiles": "Aborted math-generation heldout attempt released no scores. All completed holdout generation used common fused SDPA; NLL used math SDPA. Both final adapters reloaded and reproduced validation NLL exactly.",
+  "results": {
+    "base": {
+      "parameter_test": {
+        "grades": {
+          "incorrect": 11,
+          "invalid": 37
+        },
+        "items": 48,
+        "mean_per_item_supervised_nll": 1.0758222192525864,
+        "truncated": 7
+      },
+      "structural_test": {
+        "grades": {
+          "incorrect": 16,
+          "invalid": 24
+        },
+        "items": 40,
+        "mean_per_item_supervised_nll": 0.9247151434421539,
+        "truncated": 8
+      }
+    },
+    "rank32": {
+      "parameter_test": {
+        "grades": {
+          "correct": 6,
+          "incorrect": 42
+        },
+        "items": 48,
+        "mean_per_item_supervised_nll": 0.032312222829204984,
+        "truncated": 0
+      },
+      "structural_test": {
+        "grades": {
+          "correct": 5,
+          "incorrect": 34,
+          "invalid": 1
+        },
+        "items": 40,
+        "mean_per_item_supervised_nll": 0.03079985064032371,
+        "truncated": 1
+      }
+    },
+    "rank8": {
+      "parameter_test": {
+        "grades": {
+          "correct": 4,
+          "incorrect": 44
+        },
+        "items": 48,
+        "mean_per_item_supervised_nll": 0.03515267483696031,
+        "truncated": 0
+      },
+      "structural_test": {
+        "grades": {
+          "correct": 4,
+          "incorrect": 35,
+          "invalid": 1
+        },
+        "items": 40,
+        "mean_per_item_supervised_nll": 0.038015836841077545,
+        "truncated": 1
+      }
+    }
+  },
+  "scope": "Qwen3-14B, attention-only LoRA, rank 8/alpha 16 and rank 32/alpha 64, one matched pass through 96 P1 examples. No RL or cross-family scores.",
+  "status": "completed_single_seed_descriptive_rank_pilot"
+}

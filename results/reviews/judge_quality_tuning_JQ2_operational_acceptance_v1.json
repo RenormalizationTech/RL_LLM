@@ -1,0 +1,67 @@
+{
+  "version": "judge-quality-tuning-JQ2-quality-acceptance-v1",
+  "author_role": "root project manager",
+  "decision": "ACCEPTED_JQ2_tuning_failure_closed",
+  "status": "tuning_failed_gates",
+  "report_sha256": "0e4c2f7425b03ebce41fa13d73a93b1ea6f2088ae4d8cbc9785acad80ef65f98",
+  "reduction_freeze_sha256": "40c74e5541c59170964556f70709f5adffe53eac03607628c9528e9828411e87",
+  "reduce_grant_sha256": "b743ad4f29845119f6c9b2841e362b76c1d70ef692c29845bfd475cf5dc1dae8",
+  "independent_audit": {
+    "path": "results/reviews/judge_quality_tuning_JQ2_quality_review_and_next_choice_advice_v1.json",
+    "sha256": "db8079c92ceed77e26256e916657b1b90f0762beee7435bd09905f8f52eb1bf3"
+  },
+  "root_hash_receipt": {
+    "path": "artifacts/judge-tuning-JQ2-cpu/reduction_root_hash_receipt_v1.json",
+    "sha256": "a3f0953810ad353361da6bf84da0e331d1a6733c3fa9c102fa4eb4a580c0a01f"
+  },
+  "released_counts": {
+    "missing": 0,
+    "scheduled": 260,
+    "unavailable": 108,
+    "valid": 152
+  },
+  "gates": {
+    "all_case_grades": false,
+    "critical_exact_zero": false,
+    "equivalence": false,
+    "graded_panel": false,
+    "primary_binary": false,
+    "repeatability": false,
+    "response_validity": false,
+    "severity_order": false
+  },
+  "output_usage": {
+    "known_output_usage": 260,
+    "observed": 260,
+    "output_token_bins": {
+      "over_8192": 0,
+      "tokens_4097_to_8192": 0,
+      "tokens_769_to_4096": 233,
+      "up_to_768": 27
+    },
+    "output_tokens_max": 4096,
+    "output_tokens_mean": 2570.8615384615387,
+    "output_tokens_min": 440,
+    "scheduled": 260,
+    "truncated": 108,
+    "truncation_rate": 0.4153846153846154,
+    "truncation_rate_given_observed": 0.4153846153846154,
+    "unknown_output_usage": 0,
+    "usage_integrity_violations": 0
+  },
+  "audit_limit": "Only the accepted closed reducer semantically parsed private annotations and CalibrationInput. Independent advisor/root review is source/hash/releasedaggregate only; no private metric recomputation and no accuracy-among-valid claim. Frozen reviewed PH3 computation is trusted, with unchanged sources and bound byte hashes.",
+  "frozen_decision": "All8gatesfalse closes JQ2negative. All108unavailable remain denominators. No valid-onlyselection,thresholdchange,rerun,automaticJQ3,configsearch or acceptanceprep.",
+  "interpretation_limits": [
+    "The profile fails qualification; this does not establish that the underlying model cannot judge physics under other methods.",
+    "The observed token-distribution shape suggests but does not prove a separate reasoning-loop failure mechanism. No token budget success probability is identified by this censored run.",
+    "The earlier4update RLVR descriptive null is not sufficient evidence to abandon RL or prove RLAIF cannot help.",
+    "Small old software probes do not rule out Gemma4 or think-off at a separately justified profile; neither is quality-qualified."
+  ],
+  "next_decision": "Genuine user choice before any new teacher method/model experiment. A controlled reasoning/answer-budget design is one candidate with unproven feasibility; Gemma4 is another prospective candidate. Existing bounded programmes stop here; no new arm adopted.",
+  "judge_quality_qualified": false,
+  "RLAIF_training_allowed": false,
+  "actual_acceptance_materialization_authorized": false,
+  "additional_custodian_policy_permission_exists": false,
+  "model_experiments_authorized": false,
+  "all_prior_evidence_preserved": true
+}

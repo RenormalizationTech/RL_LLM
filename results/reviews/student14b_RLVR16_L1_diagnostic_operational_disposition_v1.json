@@ -1,0 +1,18 @@
+{
+  "decision": "CLOSED_diagnostic_pass_observational_only",
+  "evidence_sha256": {
+    "results/reviews/student14b_RLVR16_L1_diagnostic_operational_review_v1.json": "21ebd93a70494763a2d6d885b9c900730c026aa5e5140e99c06f61df298edd56",
+    "artifacts/student14b-rlvr16-cpu/L1_diagnostic_v1_completion.json": "3b32d504771b81a8a86feb66e5f0d1064090bebd342470813d297fe51dc5c21e",
+    "artifacts/student14b-rlvr16/L1-diagnostic-v1/report.json": "de3af6c3296502c29b75177ee2da90c72884b2d88d1ced06223bb68a97799d8f",
+    "artifacts/student14b-rlvr16/L1-diagnostic-v1/diagnostics/manifest.json": "202fd1bd4704dfa9469c3d5c9ffa553e3e5baa49f01d5b6c02d98e7d36234707",
+    "artifacts/student14b-rlvr16-cpu/L1_diagnostic_root_CPU_receipt_v1.json": "8e0ecce2c67c05da851dfeb8dc59602bf994195c56cf317069e04dac4f021c4f",
+    "artifacts/student14b-rlvr16-cpu/L1_diagnostic_cross_run_receipt_v1.json": "bce10fac6cb6254e15f3141fa16cb65f94ea5dc7e6a564a2c4bc3f260ffd3d05"
+  },
+  "relative_l2": 0.00731531521749589,
+  "cosine": 0.9999732443894674,
+  "captured_pre_step_state_equal": true,
+  "interpretation": "Captured restore state matched in the diagnostic. Its optimizer moments and adapter diverged after execution. Same-geometry original and instrumented launches already differed at step1. This supports execution variability without identifying a specific kernel or ruling out uncaptured state. Exact original failure magnitude is unknown.",
+  "positive_L1_eligible": false,
+  "training_authorized": false,
+  "automatic_retry": false
+}
