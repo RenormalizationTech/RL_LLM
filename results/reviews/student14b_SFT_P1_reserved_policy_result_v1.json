@@ -1,0 +1,129 @@
+{
+  "cap_including_injected_tokens": 4096,
+  "evidence_sha256": {
+    "artifacts/sft-p1-reserved-policy-v1/paired.json": "1c054b3b8242ae62dfdbea72c5643b9058b254df3375af08ea00b8d8e726bd33",
+    "artifacts/sft-p1-reserved-policy-v1/prompts.json": "ccc42d92c512d51bee7f7085be8204a4854355d4205369376551dbac1bc9e948",
+    "artifacts/sft-p1-reserved-policy-v1/protocol.json": "da580ff49076746b1dc881eb19365cd58b4d3ad462d9c2343717ccfbe64db1c7",
+    "artifacts/sft-p1-reserved-policy-v1/references.json": "117fce9765317d67ca1f7f814ff19aa00d980cfa2ae6752f84b7c8a7e866c885",
+    "artifacts/sft-p1-reserved-policy-v1/samples/continuation-token-ids.json": "b1816d006eb6c93b1e917df5c4db76baafc93a2a76463a4c62a1e84dfeb97c43",
+    "artifacts/sft-p1-reserved-policy-v1/samples/native-rows.json": "e1c03ad4ad6ad42101874d931ed1f9deaa98d7175e6e3039d6c1da279a0ad6f3",
+    "artifacts/sft-p1-reserved-policy-v1/samples/report.json": "f5c466a8707d54176aa32a78b2e3be58d66a7773291d60284ad8cda113dc3e37",
+    "artifacts/sft-p1-reserved-policy-v1/samples/reserved-rows.json": "d88ebf8ebd24ea6387ce141d02f91635a93e586bf4351185c1796f4f82789c52",
+    "artifacts/sft-p1-reserved-policy-v1/samples/shared-prefixes.json": "d799eda1a06acddd8acfd7542eeb0437a09e3212bc7eb57567ca3ae165fef412",
+    "src/cmt_rl/dataset_keys.py": "f4914abc2e70281b4011b9f8bb60262669e542b3d2918c1e202c497af093ce51",
+    "src/cmt_rl/dataset_pool.py": "e85668f665815db7884a979f5b361ac38d8d42f428a368ee4a1b2e59e327101c",
+    "src/cmt_rl/p1_worked_solution.py": "1bb35760b583ca21067134ff107e4493e60db90cb052b3f3a9001b7987f45afa",
+    "src/cmt_verifier/rational.py": "3f0ab7e3666a191d185e0853b050de6e3fc3a475fe92a84ab551cc08f74e3dc0",
+    "src/cmt_verifier/worker.py": "1ce5242d750ed29d773bc76d8380e3a348cbcd68815d235ffc9aa0b8c2fa7f12",
+    "tools/build_sft_p1_rank.py": "4ce8cf9ab0395c5a7e43972696da932a71292e2bf8812cb7f4eff4206f324279",
+    "tools/eval_sft_p1_arithmetic.py": "a732fbd02990bf77edd6ddf81b1e33dd7b17b46c51f7453d3f653701e441b5af",
+    "tools/eval_sft_p1_rank.py": "dd8a459e60ddcb554d57c12ffee60b0d6e41f23e770a0bde5aaf27af8ef679f2",
+    "tools/sft_14b_smoke.py": "822719f5727cb66383de0a968a8a7d850dabfcd6fb4340e3b7214fc3cd7e7d6d",
+    "tools/sft_p1_diversity.py": "385ccae4308d611ffc2abf086b79064e68d7fa789737ff4fa82d5cd7c7ee4607",
+    "tools/sft_p1_exposure.py": "324f3095560dbf5f3020e080238511a182e6b3e43a12993311440de975e93e1b",
+    "tools/sft_p1_final_reservation.py": "b7ec7a7cae4cd20eca532f860bd80f9f508f626d9c85c133ba5e8a944a72b913",
+    "tools/sft_p1_rank.py": "097526ac073a3d79c033853fda3b139ce8e066bb9028f15d102f730072469347",
+    "tools/sft_p1_reserved_policy.py": "40c32d00948fa05a4afbf933fafd3c91d6e8e6697bb64b1fda4697f32f72b5b8",
+    "tools/sft_p1_thinking_budget.py": "1b7cc691076dcade0855ccc78f7cafe586bf900c2b9d94b94fa8945645a02477"
+  },
+  "interpretation": [
+    "The sampled branches share exact token IDs up to the split.",
+    "Both tails re-prefill instead of continuing the prefix KV cache. The native control is branched.",
+    "One draw per group does not measure within-group reward variation or qualify RLVR."
+  ],
+  "primary": {
+    "endpoint": "exact second-order energy coefficient, all frozen items in denominator",
+    "exact_e2_difference": 0.5,
+    "exact_mcnemar_two_sided_p": 0.125,
+    "items": 8,
+    "native_correct": 2,
+    "paired_counts": {
+      "both_exact": 2,
+      "native_only_exact": 0,
+      "neither_exact": 2,
+      "reserved_only_exact": 4
+    },
+    "paired_gains": 4,
+    "paired_losses": 0,
+    "reserved_correct": 6,
+    "truncated": {
+      "native": 6,
+      "reserved": 1
+    }
+  },
+  "results": {
+    "native": {
+      "exact_e2": 2,
+      "grades": {
+        "correct": 2,
+        "invalid": 6
+      },
+      "injected_close": 0,
+      "items": 8,
+      "median_generated_tokens": 4096.0,
+      "per_stratum": {
+        "p1_d2": {
+          "exact_e2": 2,
+          "items": 2,
+          "truncated": 0
+        },
+        "p1_d3_extreme": {
+          "exact_e2": 0,
+          "items": 2,
+          "truncated": 2
+        },
+        "p1_d3_interior": {
+          "exact_e2": 0,
+          "items": 2,
+          "truncated": 2
+        },
+        "p1_d4_extreme": {
+          "exact_e2": 0,
+          "items": 2,
+          "truncated": 2
+        }
+      },
+      "truncated": 6
+    },
+    "reserved": {
+      "exact_e2": 6,
+      "grades": {
+        "correct": 6,
+        "incorrect": 1,
+        "invalid": 1
+      },
+      "injected_close": 6,
+      "items": 8,
+      "median_generated_tokens": 3878.5,
+      "per_stratum": {
+        "p1_d2": {
+          "exact_e2": 2,
+          "items": 2,
+          "truncated": 0
+        },
+        "p1_d3_extreme": {
+          "exact_e2": 1,
+          "items": 2,
+          "truncated": 0
+        },
+        "p1_d3_interior": {
+          "exact_e2": 2,
+          "items": 2,
+          "truncated": 0
+        },
+        "p1_d4_extreme": {
+          "exact_e2": 1,
+          "items": 2,
+          "truncated": 1
+        }
+      },
+      "truncated": 1
+    }
+  },
+  "scope": "Inference on the frozen Qwen3-14B base, eight fresh ordinary groups and one draw per group.",
+  "shared_prefix_states": {
+    "completed": 2,
+    "thinking_open": 6
+  },
+  "status": "completed_prospective_fixed_budget_p1_reserved_answer_test"
+}

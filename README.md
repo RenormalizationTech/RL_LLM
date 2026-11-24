@@ -7,6 +7,8 @@ A planned comparison of reinforcement-learning rewards for condensed-matter reas
 
 The initial scope covers finite-matrix perturbation theory, finite-dimensional Schrieffer–Wolff transformations, and restricted single-mode bosonic algebra. The base model and both adapters will be evaluated under a shared independent correctness protocol. An optional separate-model solver may provide a contextual reference. No paid API is required.
 
+The adopted P1 inference policy reserves the final 256 tokens under a 4,096-token cap. [Policy and evaluation](docs/p1_reserved_inference.md)
+
 Work follows the [project plan](cmt_rl_project_plan.md), organized by task dependencies and acceptance gates, with no calendar deadlines.
 
 Both trained LoRA adapters will be uploaded to Hugging Face using the tuneLLM release workflow: staged adapter packages and model cards, file-hash verification at a pinned Hub revision, and a clean-download reload check. Publication is a required deliverable; repositories will be linked here once verified.

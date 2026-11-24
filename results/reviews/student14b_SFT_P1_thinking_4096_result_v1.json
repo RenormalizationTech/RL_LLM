@@ -1,0 +1,234 @@
+{
+  "evidence_sha256": {
+    "artifacts/sft-p1-diversity-v1/training/adapter/adapter_config.json": "28c0d2e1e49ce624fc5b402ad5f59fa95cc369f1ea5106f906fe9898bfdca7aa",
+    "artifacts/sft-p1-diversity-v1/training/adapter/adapter_model.safetensors": "ded11264ad399f67a935a58ab7c253faa07d2f4fdde2853b262f3e7a27d1faf3",
+    "artifacts/sft-p1-diversity-v1/training/report.json": "31858f624177a25cd9b23d3664854d4b14ccd05271b7858996c7a005679fc336",
+    "artifacts/sft-p1-thinking-4096-v1/base/batch-0000.json": "e6f4ef0535b76ef97398bfa586f84588c75e93f7137246156ca86c29e491cf1d",
+    "artifacts/sft-p1-thinking-4096-v1/base/batch-0008.json": "4fb32484404bcee57152c8ff51eccc4d7b0b456f0a2afa73e1628df75afe14db",
+    "artifacts/sft-p1-thinking-4096-v1/base/report.json": "f1207f58541addbf7116a0020523a8a4914863589cf0490b3f8f5085dabc3455",
+    "artifacts/sft-p1-thinking-4096-v1/base/rows.json": "b62e7805e4401391c22b3d10b1cba2ecb33bb6c88ea500b8d5466534241ada11",
+    "artifacts/sft-p1-thinking-4096-v1/diagnostic-source.sha256": "241c678069befe57017abfceba4bd38ffaee861e8b01770ff1c4f967d0cfd40f",
+    "artifacts/sft-p1-thinking-4096-v1/diagnostic.json": "5f669f5fb9607d70a781521ff0303f7899860e6a023dc63b067cbecc6511e5ec",
+    "artifacts/sft-p1-thinking-4096-v1/final-reservation-source.sha256": "36d20496de2b330581f88f0e55effb22a70911eb208297db60c2a49233016295",
+    "artifacts/sft-p1-thinking-4096-v1/final-reservation/base-report.json": "1a784b703c2cadc1459ceac9662688b374dbf4bf5cffa3541f251908a86dac24",
+    "artifacts/sft-p1-thinking-4096-v1/final-reservation/base-rows.json": "e010c5035f643f9aafbeba47762f201c0ae23a25ac3f3252014709f4c9ce5826",
+    "artifacts/sft-p1-thinking-4096-v1/final-reservation/sft-report.json": "ac809ae7da5248f8d83f6f94b2f750c57f9bda491aac8842b41c1d5415efda3c",
+    "artifacts/sft-p1-thinking-4096-v1/final-reservation/sft-rows.json": "f187a1fe358d86ac973018b67a4a93bebe74be481fcd734018d718c158368d71",
+    "artifacts/sft-p1-thinking-4096-v1/literal-controls.json": "ac2dfbe0f5c17f576c1bfb4495c0365fd574d88fe27505373fd31bd3bad457f2",
+    "artifacts/sft-p1-thinking-4096-v1/literal-controls.py": "672742e1fae44983a43c6f5224f9c3525faadec1b7126f654ff67512b6b8f6ab",
+    "artifacts/sft-p1-thinking-4096-v1/paired.json": "1f7892b86ce63eb09f1f9de1caae138e4cbe0d4d26cf9aa5f47a068a35d7774e",
+    "artifacts/sft-p1-thinking-4096-v1/previous-cap-diagnostic.json": "1596b8003bff68d36fe1da35d3e7462b5b30bea929e9fde9342b9789f6f2572d",
+    "artifacts/sft-p1-thinking-4096-v1/prompts.json": "029c821d9df796808242c733dbd79e93ff4a737809bdf3ce07def5ceff3ae151",
+    "artifacts/sft-p1-thinking-4096-v1/protocol.json": "f8ee0f6f90a7fa5569dd571d5124f1a23694a38436aae73f83f745a90ac29cb4",
+    "artifacts/sft-p1-thinking-4096-v1/references.json": "4a7f278e308583f22ebef60a97127abd034203412a948bf5cb7bb5d2153fd67a",
+    "artifacts/sft-p1-thinking-4096-v1/sft/batch-0000.json": "cad3321f1a9b7de5d7f6b8c8cd858c9db0fba473c951296dd0c55377f8cb540f",
+    "artifacts/sft-p1-thinking-4096-v1/sft/batch-0008.json": "ca3b5a2ffacc77f2f7308b0f6a732256cb4e1a722c674da72158bba20121279f",
+    "artifacts/sft-p1-thinking-4096-v1/sft/report.json": "c581df41b9ae13d7ba6738a8f4b6c01b11e2c9275396cf763987bc09c8d877d4",
+    "artifacts/sft-p1-thinking-4096-v1/sft/rows.json": "7f6ae5ccf4b84bf1cc11af2292b6875a936317d023863ceb460c474d29869aab",
+    "src/cmt_rl/dataset_keys.py": "f4914abc2e70281b4011b9f8bb60262669e542b3d2918c1e202c497af093ce51",
+    "src/cmt_rl/dataset_pool.py": "e85668f665815db7884a979f5b361ac38d8d42f428a368ee4a1b2e59e327101c",
+    "src/cmt_rl/p1_worked_solution.py": "1bb35760b583ca21067134ff107e4493e60db90cb052b3f3a9001b7987f45afa",
+    "src/cmt_verifier/rational.py": "3f0ab7e3666a191d185e0853b050de6e3fc3a475fe92a84ab551cc08f74e3dc0",
+    "src/cmt_verifier/worker.py": "1ce5242d750ed29d773bc76d8380e3a348cbcd68815d235ffc9aa0b8c2fa7f12",
+    "tools/analyze_p1_thinking_budget.py": "0e6bf2ca8a280e30cf841ffd642b69017f2cc50534f6d09063bc03d19e79a83c",
+    "tools/build_sft_p1_rank.py": "4ce8cf9ab0395c5a7e43972696da932a71292e2bf8812cb7f4eff4206f324279",
+    "tools/eval_sft_p1_arithmetic.py": "a732fbd02990bf77edd6ddf81b1e33dd7b17b46c51f7453d3f653701e441b5af",
+    "tools/eval_sft_p1_rank.py": "dd8a459e60ddcb554d57c12ffee60b0d6e41f23e770a0bde5aaf27af8ef679f2",
+    "tools/sft_14b_smoke.py": "822719f5727cb66383de0a968a8a7d850dabfcd6fb4340e3b7214fc3cd7e7d6d",
+    "tools/sft_p1_diversity.py": "385ccae4308d611ffc2abf086b79064e68d7fa789737ff4fa82d5cd7c7ee4607",
+    "tools/sft_p1_exposure.py": "324f3095560dbf5f3020e080238511a182e6b3e43a12993311440de975e93e1b",
+    "tools/sft_p1_final_reservation.py": "b7ec7a7cae4cd20eca532f860bd80f9f508f626d9c85c133ba5e8a944a72b913",
+    "tools/sft_p1_rank.py": "097526ac073a3d79c033853fda3b139ce8e066bb9028f15d102f730072469347",
+    "tools/sft_p1_thinking_budget.py": "1b7cc691076dcade0855ccc78f7cafe586bf900c2b9d94b94fa8945645a02477"
+  },
+  "failure_diagnostic": {
+    "base": {
+      "generated_tokens_median": 4096.0,
+      "matching_exact_fraction_literal_in_thinking": {
+        "capped_in_thinking_without_exact_repeat": 7,
+        "completed_exact_e2": 5
+      },
+      "outcome_counts": {
+        "capped_in_thinking_without_exact_repeat": 11,
+        "completed_exact_e2": 5
+      },
+      "per_stratum_outcome_counts": {
+        "p1_d2": {
+          "completed_exact_e2": 4
+        },
+        "p1_d3_extreme": {
+          "capped_in_thinking_without_exact_repeat": 4
+        },
+        "p1_d3_interior": {
+          "capped_in_thinking_without_exact_repeat": 3,
+          "completed_exact_e2": 1
+        },
+        "p1_d4_extreme": {
+          "capped_in_thinking_without_exact_repeat": 4
+        }
+      },
+      "truncated_with_finished_final_tag": 0
+    },
+    "sft": {
+      "generated_tokens_median": 4096.0,
+      "matching_exact_fraction_literal_in_thinking": {
+        "capped_in_thinking_without_exact_repeat": 4,
+        "completed_exact_e2": 6
+      },
+      "outcome_counts": {
+        "capped_in_thinking_without_exact_repeat": 10,
+        "completed_exact_e2": 6
+      },
+      "per_stratum_outcome_counts": {
+        "p1_d2": {
+          "completed_exact_e2": 4
+        },
+        "p1_d3_extreme": {
+          "capped_in_thinking_without_exact_repeat": 3,
+          "completed_exact_e2": 1
+        },
+        "p1_d3_interior": {
+          "capped_in_thinking_without_exact_repeat": 3,
+          "completed_exact_e2": 1
+        },
+        "p1_d4_extreme": {
+          "capped_in_thinking_without_exact_repeat": 4
+        }
+      },
+      "truncated_with_finished_final_tag": 0
+    }
+  },
+  "final_reservation": {
+    "base": {
+      "exact_e2": 10,
+      "exact_e2_by_stratum": {
+        "p1_d3_extreme": 3,
+        "p1_d3_interior": 3,
+        "p1_d4_extreme": 4
+      },
+      "grades": {
+        "correct": 10,
+        "incorrect": 1
+      },
+      "items": 11,
+      "retokenization_length_shift_range": [
+        0,
+        0
+      ],
+      "scope": "Post hoc continuation from retokenized text. Original token IDs unavailable.",
+      "truncated": 0
+    },
+    "sft": {
+      "exact_e2": 6,
+      "exact_e2_by_stratum": {
+        "p1_d3_extreme": 2,
+        "p1_d3_interior": 2,
+        "p1_d4_extreme": 2
+      },
+      "grades": {
+        "correct": 6,
+        "incorrect": 1,
+        "invalid": 3
+      },
+      "items": 10,
+      "retokenization_length_shift_range": [
+        0,
+        0
+      ],
+      "scope": "Post hoc continuation from retokenized text. Original token IDs unavailable.",
+      "truncated": 3
+    }
+  },
+  "fraction_mention_controls": {
+    "base": {
+      "counts": {
+        "capped": 11,
+        "control_eligible": 11,
+        "control_literal": 0,
+        "own_literal": 7
+      },
+      "own_first_literal_token_positions": [
+        2055,
+        2659,
+        3087,
+        3316,
+        3562,
+        3760,
+        4050
+      ]
+    },
+    "sft": {
+      "counts": {
+        "capped": 10,
+        "control_eligible": 10,
+        "control_literal": 0,
+        "own_literal": 4
+      },
+      "own_first_literal_token_positions": [
+        2257,
+        2603,
+        2789,
+        3249
+      ]
+    }
+  },
+  "interpretation": [
+    "Under the native thinking template the one-draw paired screen shows no established advantage to SFT.",
+    "All eleven non-truncated completions across both arms were correct; all eight four-level draws capped.",
+    "The post hoc reservation is a separately scored continuation on the selected subset of capped traces. It re-tokenizes their decoded text and injects the native thinking-close marker. The fixed-cap online policy has not been tested prospectively.",
+    "The study does not estimate per-group reward diversity or advance RLVR replay qualification."
+  ],
+  "primary": {
+    "base_correct": 5,
+    "endpoint": "exact second-order energy coefficient, all frozen items in denominator",
+    "exact_e2_difference": 0.0625,
+    "exact_mcnemar_two_sided_p": 1.0,
+    "items": 16,
+    "paired_gains": 1,
+    "paired_losses": 0,
+    "sft_correct": 6
+  },
+  "prior_2048_greedy_cap_diagnostic": {
+    "counts": {
+      "all_noninteger_channel_terms_match_some_literal": 7,
+      "at_least_one_matching_noninteger_channel_term": 9,
+      "capped": 11,
+      "final_opened": 0,
+      "matching_e2_rational_literal": 3,
+      "strict_repeat_detected": 0,
+      "think_closed": 0
+    },
+    "scope": "Descriptive re-tokenization of the saved 2048-token greedy continuations. Matching literals do not establish the model\u2019s intent or correct derivation.",
+    "source_rows_sha256": "322c254b0d7f44a4e4a710af29ee2fa35ed73a60e8e6274873bbdbf2ac43a3ff"
+  },
+  "results": {
+    "base": {
+      "completed": 5,
+      "exact_e2": 5,
+      "exact_e2_among_completed": 5,
+      "grades": {
+        "correct": 5,
+        "invalid": 11
+      },
+      "items": 16,
+      "median_generated_tokens": 4096.0,
+      "truncated": 11,
+      "validation_nll_delta": 0.0
+    },
+    "sft": {
+      "completed": 6,
+      "exact_e2": 6,
+      "exact_e2_among_completed": 6,
+      "grades": {
+        "correct": 6,
+        "invalid": 10
+      },
+      "items": 16,
+      "median_generated_tokens": 4096.0,
+      "truncated": 10,
+      "validation_nll_delta": 0.0
+    }
+  },
+  "scope": "16 fresh ordinary P1 groups; one matched sampled draw per model. This estimates neither within-group reward variation nor an isolated cap effect.",
+  "status": "completed_unassisted_p1_4096_token_sampled_screen"
+}
