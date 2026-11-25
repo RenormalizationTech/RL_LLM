@@ -2,6 +2,17 @@
 
 [Project overview](../README.md) · [Scientific plan](../cmt_rl_project_plan.md#12-current-plan) · [P1 inference policy](p1_reserved_inference.md)
 
+## SFT handoff
+
+| Question | Recorded outcome |
+|---|---|
+| Did we train on public data? | CMPhysBench supplied the 16-update pipeline smoke. Its 25 held-out cases and all 50 corrected CMT-Benchmark cases were reserved. |
+| How was rank selected? | Ranks 8 and 32 were compared on P1. The exact-accuracy difference was inconclusive. Rank 8 was fixed for the mixed pilot. |
+| What is the P1 inference policy? | Use the unadapted base with thinking enabled and reserve final-answer space within the 4,096-token cap. |
+| What does the shared adapter train on? | One pass over 32 SW and 32 normal-ordering worked solutions. The base and frozen adapter were evaluated in both thinking modes, with separate fresh groups per study. |
+
+The final two-family results, reproduction commands and hashed receipts are in the [mixed-study record](sft_multifamily.md). The [current plan](../cmt_rl_project_plan.md#12-current-plan) records the separate RLVR decision for a future conversation.
+
 ## 1. Audit public data and qualify the training pipeline
 
 The CMPhysBench audit screened all 520 prompts for related groups and identified 100 single-expression examples with worked solutions. A grouped split assigned 60 to training, 15 to validation, and 25 to test. Keep that test split and the 50 corrected CMT-Benchmark examples outside training and tuning. The lexical overlap check does not establish semantic independence. [Public audit tool](../tools/audit_sft_public.py) · [Split implementation](../src/cmt_rl/sft_split.py)
@@ -31,7 +42,7 @@ P1 tests nondegenerate second-order energy perturbation for finite matrices. Use
 | Parameter groups | 0/48 | 4/48 | 6/48 |
 | Structural groups | 0/40 | 4/40 | 5/40 |
 
-The small difference leaves the rank effect uncertain. The independently checked Schrieffer–Wolff and normal-ordering renderers passed CPU preflight and step audits. Those checks qualify data preparation for a future multi-family study. [Rank pilot](../results/reviews/student14b_SFT_P1_rank_pilot_result_v1.json) · [Renderer preflight](../results/reviews/student14b_SFT_multifamily_renderers_preflight_v1.json)
+The small difference leaves the rank effect uncertain. The independently checked Schrieffer–Wolff and normal-ordering renderers passed CPU preflight and step audits. Those checks qualified the worked solutions used in the two-family study in section 6. [Rank pilot](../results/reviews/student14b_SFT_P1_rank_pilot_result_v1.json) · [Renderer preflight](../results/reviews/student14b_SFT_multifamily_renderers_preflight_v1.json)
 
 ## 3. Test arithmetic supervision and data exposure
 
@@ -104,4 +115,4 @@ The raw prompts, exact references, and continuations remain in the ignored artif
 
 ## 6. Extend the shared recipe to two more families
 
-The [Schrieffer–Wolff and normal-ordering pilot](sft_multifamily.md) freezes an ordinary-problem screen, a mixed training split and a separate comparison set. It uses the same unassisted inference budget established for P1.
+One rank-8 adapter trained on both families. In the thinking-mode test, normal ordering improved from 0/8 to 5/8 exact and SW stayed at 0/8. On 16 fresh groups per family with thinking disabled, normal ordering improved from 0/16 to 3/16. SW stayed at 0/16, despite clear gains in the zeroth- and first-order matrices. This final diagnostic closes the scoped SFT work. [Paired tests and reproduction](sft_multifamily.md)

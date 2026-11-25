@@ -1,0 +1,94 @@
+{
+  "protocol": {
+    "adapter_files": {
+      "adapter_config.json": "28c0d2e1e49ce624fc5b402ad5f59fa95cc369f1ea5106f906fe9898bfdca7aa",
+      "adapter_model.safetensors": "ddceb54354e359b2683e38d44c335b937c0d9a64f165cfb92e7a039c7f26159c"
+    },
+    "arms": [
+      "base",
+      "sft"
+    ],
+    "batch": 4,
+    "cap": 4096,
+    "data_seed": 9281363,
+    "draw_seed": 325111,
+    "excluded_groups": 5369,
+    "groups_sha256": "ec3fa0e2880628652ff95a64f5afe4e6f53790c6c2b02db41535ec55e501dc6a",
+    "model_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+    "previous_receipt_sha256": "145799b065da9322ff5db1e5e44b23c7c501d757878473331f0bca611244876c",
+    "primary": "paired whole-final exact by family; SW exact matrices by order over all groups",
+    "sampler": {
+      "do_sample": true,
+      "temperature": 0.6,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "thinking": false
+  },
+  "protocol_sha256": "d942fbcbfb9b6c07fb2027af03b4e8b28879699dafa9273dc3f0939cbeabc83f",
+  "results": {
+    "normal_order": {
+      "base": {
+        "capped": 0,
+        "exact": 0,
+        "groups": 16,
+        "statuses": {
+          "invalid": 16
+        }
+      },
+      "paired_transitions": {
+        "invalid_to_correct": 3,
+        "invalid_to_incorrect": 9,
+        "invalid_to_invalid": 4
+      },
+      "sft": {
+        "capped": 0,
+        "exact": 3,
+        "groups": 16,
+        "statuses": {
+          "correct": 3,
+          "incorrect": 9,
+          "invalid": 4
+        }
+      }
+    },
+    "sw": {
+      "base": {
+        "capped": 1,
+        "exact": 0,
+        "fully_exact_matrix_by_order": [
+          2,
+          0,
+          0
+        ],
+        "groups": 16,
+        "statuses": {
+          "incorrect": 12,
+          "invalid": 4
+        }
+      },
+      "paired_transitions": {
+        "incorrect_to_incorrect": 12,
+        "invalid_to_incorrect": 4
+      },
+      "sft": {
+        "capped": 0,
+        "exact": 0,
+        "fully_exact_matrix_by_order": [
+          12,
+          14,
+          0
+        ],
+        "groups": 16,
+        "statuses": {
+          "incorrect": 16
+        }
+      }
+    }
+  },
+  "run_sha256": {
+    "base": "f19bbf67e09bb5e1c5d23aae19f88e513a2496a38765e562decf732c7d8a9857",
+    "sft": "4fea21f4521c924522733602c9e0b0d1cda86e6ed7a19fa831977ed36b776856"
+  },
+  "runner_sha256": "37bf6496068a0cf563193aa8fa20cbe80cdfa3b2868fccf6ec067a24daeaee56"
+}

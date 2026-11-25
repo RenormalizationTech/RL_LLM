@@ -46,6 +46,21 @@ The shared adapter completed all 64 updates, with 10,485,760 trainable parameter
 
 Each count comes from one sampled draw on each of eight ordinary problems per family. The fixed mixed recipe improved normal-ordering output in this pilot. SW second-order computation remains the open SFT question.
 
+## 6. Frozen-adapter diagnostic with thinking disabled
+
+The final diagnostic used 32 fresh groups, eight for each of the four ordinary strata. It excluded all 5,265 legacy groups and 104 groups from the mixed-adapter pilot. The base and the same 64-update adapter each sampled one answer per group with the native non-thinking template, temperature 0.6, top-p 0.95, top-k 20 and the same batch seeds. Each answer had a 4,096-token allowance. The exact grader read the generated final directly. The earlier thinking-mode comparison used different problems, so the two studies cannot isolate the causal effect of switching modes.
+
+| Family | Base exact | Adapter exact | Parseable finals, base → adapter | Capped, base → adapter |
+|---|---:|---:|---:|---:|
+| Schrieffer–Wolff | 0/16 | 0/16 | 12 → 16 | 1 → 0 |
+| Normal ordering | 0/16 | 3/16 | 0 → 12 | 0 → 0 |
+
+**SW.** Across all 16 groups, exact zeroth-order matrices rose from 2 to 12 and exact first-order matrices from 0 to 14. These two matrices require reading the input and preserving the requested basis order. The second-order matrix requires computing the correction. Both models scored 0/16 on that matrix, even though every adapter final parsed and finished within budget.
+
+**Normal ordering.** Of the 16 invalid base responses, the adapter converted three to exact and nine to parseable answers with incorrect coefficients. Four stayed invalid. The base supplied no parseable algebra baseline. With one sampled answer per group, the accuracy counts describe this diagnostic.
+
+**SFT disposition.** The shared rank-8 recipe improved answer formatting and lower-order SW matrices. Exact second-order SW remains unsolved in both evaluated modes. This completes the scoped SFT studies. The adopted P1 reserved-answer inference policy and separate RLVR decision are recorded in the project plan. [Diagnostic receipt](../results/reviews/student14b_SFT_nonthinking_closeout_v1.json) · [Current plan](../cmt_rl_project_plan.md#12-current-plan)
+
 ## Reproduce locally
 
 Use the pinned local snapshot at revision `40c069824f4251a91eefaf281ebe4c544efd3e18`, the project training environment and the legacy production content manifest. Set `SNAPSHOT` to the snapshot directory and `GPU` to the idle project GPU UUID. Choose a fresh private artifact directory. The builder writes a SHA-256 manifest before inference. The evaluator saves token evidence locally for exact grading replay.
@@ -87,4 +102,18 @@ Replay grades from saved token IDs and write the shareable aggregate receipt.
 ```bash
 "$py" -m tools.report_sft_multifamily --root "$root" --snapshot "$SNAPSHOT" \
   --protocol-sha256 "$protocol" --output "$root/aggregate.json"
+```
+
+### Reproduce the non-thinking diagnostic
+
+Restore the earlier private mixed-study manifests and the pinned adapter under `artifacts/sft-multifamily-v1/`. With the environment, GPU and snapshot configured as above, use a fresh directory. The original protocol digest was `d942fbcbfb9b6c07fb2027af03b4e8b28879699dafa9273dc3f0939cbeabc83f`. The report rebuilds the prompt tokens, checks evidence hashes and regrades both arms from their saved continuations. [Diagnostic runner](../tools/sft_multifamily_nonthinking.py)
+
+```bash
+root=artifacts/sft-nonthinking-reproduction
+"$py" -m tools.sft_multifamily_nonthinking freeze --root "$root"
+common=(--root "$root" --snapshot "$SNAPSHOT" --protocol-sha256 "$(sha "$root/protocol.json")")
+for arm in base sft; do
+  "$py" -m tools.sft_multifamily_nonthinking "$arm" "${common[@]}" --gpu "$GPU"
+done
+"$py" -m tools.sft_multifamily_nonthinking report "${common[@]}" --output "$root/aggregate.json"
 ```

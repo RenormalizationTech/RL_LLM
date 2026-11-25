@@ -11,6 +11,6 @@ This project studies condensed-matter calculations with Qwen3-14B and LoRA. Its 
 
 ## Next
 
-The scoped P1 SFT and inference closeout is complete. The two-family SFT pilot is complete. The open SFT question is how to improve exact second-order SW matrices within the adopted inference budget. Expanded RLVR retains its replay decision and qualification. [Current plan](cmt_rl_project_plan.md#12-current-plan)
+The scoped SFT work is complete. With thinking disabled on fresh groups, the shared adapter improved normal ordering from 0/16 to 3/16 and first-order SW matrices from 0/16 to 14/16. Both models scored 0/16 on second-order SW matrices. A new conversation can resume at the RLVR replay decision. [Final SFT diagnostic](docs/sft_multifamily.md#6-frozen-adapter-diagnostic-with-thinking-disabled) · [Current plan](cmt_rl_project_plan.md#12-current-plan)
 
 Raw experiment data, checkpoints, model caches, and private archives live under ignored local paths. Versioned receipts carry hashes for verifying restored evidence.

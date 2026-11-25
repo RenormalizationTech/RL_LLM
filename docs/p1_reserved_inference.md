@@ -9,7 +9,7 @@ Use the frozen Qwen3-14B base in thinking mode for this fixed-budget inference p
 
 ## Evidence and scope
 
-In one sampled draw per fresh group, reservation improved exact second-order accuracy from 2/8 to 6/8, with four paired gains and zero losses. Truncation fell from 6/8 to 1/8. Both arms used the same exact sampled prefixes and re-prefilled them at the split, so the native control approximates uninterrupted native decoding. The experiment used the base model and eight ordinary P1 groups, with two per stratum. Reliability across draws remains open. [Prospective result](../results/reviews/student14b_SFT_P1_reserved_policy_result_v1.json)
+In one sampled draw per fresh group, reservation improved exact second-order accuracy from 2/8 to 6/8, with four paired gains and zero losses. Truncation fell from 6/8 to 1/8. Both arms used the same exact sampled prefixes and re-prefilled them at the split, so the native control approximates uninterrupted native decoding. The experiment used the base model and eight ordinary P1 groups, with two per stratum. The subsequent two-draw check is summarized below. [Prospective result](../results/reviews/student14b_SFT_P1_reserved_policy_result_v1.json)
 
 An earlier 4,096-token screen scored 5/16 for the base and 6/16 for the SFT adapter. On the saved capped traces, the diagnostic reservation recovered 10/11 base answers and 6/10 adapter answers. That diagnostic used re-tokenized text and is separate from the prospective test. [Earlier screen and diagnostic](../results/reviews/student14b_SFT_P1_thinking_4096_result_v1.json)
 

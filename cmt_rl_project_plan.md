@@ -1,6 +1,6 @@
 # Condensed-matter reinforcement learning for LLM reasoning
 
-The [README](README.md) summarizes current results. Section 12 specifies the next experiment. Sections 1–11 record the physics, data, evaluation, and training requirements.
+The [README](README.md) summarizes current results. Section 12 records the SFT closeout and the next RLVR decision. Sections 1–11 record the physics, data, evaluation, and training requirements.
 
 ## 1. Objective and scope
 
@@ -306,7 +306,7 @@ On project-generated P1, exact accuracy for base, rank 8 and rank 32 was 0/48, 4
 
 The public-data split and scoring tools and the Schrieffer–Wolff and normal-ordering worked-solution renderers have CPU test coverage. The latter two passed renderer preflight. [Public scoring audit](results/reviews/student14b_SFT_rank_evaluation_feasibility_v1.json) · [Renderer preflight](results/reviews/student14b_SFT_multifamily_renderers_preflight_v1.json)
 
-The [two-family SFT pilot](docs/sft_multifamily.md) tests whether one shared rank-8 recipe improves full-answer exact correctness on ordinary Schrieffer–Wolff and normal-ordering problems. Its headroom screen, training, validation and independent comparison used disjoint groups. The completed 64-update mixed adapter improved exact normal ordering from 0/8 to 5/8. SW stayed at 0/8 with zero exact second-order matrices in both arms. Seven of eight adapter normal-ordering finals parsed versus zero for the base. Preserve full-answer exact accuracy as the primary outcome. The proposed next diagnostic would evaluate the frozen base and adapter with thinking disabled on fresh groups under the same 4,096-token cap. This would test transfer in the worked-answer training format before another training run. [Paired evidence](results/reviews/student14b_SFT_multifamily_pilot_v1.json)
+The [two-family SFT pilot](docs/sft_multifamily.md) tests whether one shared rank-8 recipe improves full-answer exact correctness on ordinary Schrieffer–Wolff and normal-ordering problems. Its headroom screen, training, validation and independent comparison used disjoint groups. The completed 64-update mixed adapter improved exact normal ordering from 0/8 to 5/8. SW stayed at 0/8 with zero exact second-order matrices in both arms. Seven of eight adapter normal-ordering finals parsed versus zero for the base. Preserve full-answer exact accuracy as the primary outcome. The final non-thinking diagnostic used 16 fresh groups per family. Normal ordering rose from 0/16 to 3/16 exact. SW stayed at 0/16 overall, with exact matrices by order moving from 2/0/0 to 12/14/0. This closes the scoped SFT work. Future SW studies can target the second-order calculation. [Diagnostic and reproduction](docs/sft_multifamily.md#6-frozen-adapter-diagnostic-with-thinking-disabled) · [Paired evidence](results/reviews/student14b_SFT_multifamily_pilot_v1.json)
 
 ### RLVR and RLAIF
 
