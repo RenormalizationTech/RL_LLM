@@ -1,0 +1,162 @@
+{
+  "arms": {
+    "native": {
+      "draws": 16,
+      "exact_e2": 3,
+      "invalid_completed": 1,
+      "truncated": 11
+    },
+    "reserved": {
+      "draws": 16,
+      "exact_e2": 13,
+      "invalid_completed": 1,
+      "truncated": 0
+    }
+  },
+  "descriptive_95_percent_stratified_group_bootstrap": [
+    0.5,
+    0.75
+  ],
+  "evidence_sha256": {
+    "artifacts/sft-p1-inference-reliability-v1/aggregate.json": "89fac4863b679338c48704173530e9577812c6a123232c1b443dcb71aaa6816f",
+    "artifacts/sft-p1-inference-reliability-v1/draw-0/native.json": "1c59fb45618b2b13c44e9c1d257a9f7176d63d4a3d8f1296e4496a49fe068dbd",
+    "artifacts/sft-p1-inference-reliability-v1/draw-0/prefixes.json": "9b841e47d713c041014c4dda562abc71fd10dfddf54f41d8e921e0ae73c866de",
+    "artifacts/sft-p1-inference-reliability-v1/draw-0/report.json": "001a8af8179b279b79479c2a5a34e7abb26a0e1b9af557cf800ee62a03c3e2b9",
+    "artifacts/sft-p1-inference-reliability-v1/draw-0/reserved.json": "ec2aa8cab69f42d2969d961ac91382624d0aecffe7e5867ed55ddd37ca966592",
+    "artifacts/sft-p1-inference-reliability-v1/draw-0/sequences.json": "8be51a905c1ab27dd2be7054bce18b3e51c204cbc02108f24d8eb99096e90fd8",
+    "artifacts/sft-p1-inference-reliability-v1/draw-1/native.json": "3cd313365a6d0005757572d4b5661c1c023159f35f9f6434d87d75665796eb5a",
+    "artifacts/sft-p1-inference-reliability-v1/draw-1/prefixes.json": "c6e51f2be36a4e0e8e2ce7db9744ba55928330cb79459407dfb9e0c2530ae471",
+    "artifacts/sft-p1-inference-reliability-v1/draw-1/report.json": "a32de96b11d88f1baf782c709120fe198ba0f03ef1656a659c37df1c43da6543",
+    "artifacts/sft-p1-inference-reliability-v1/draw-1/reserved.json": "1492fbd05967f7bac3b2ba456470297c2709cabb5e12a89ee04dd8cf80789714",
+    "artifacts/sft-p1-inference-reliability-v1/draw-1/sequences.json": "78d48b7a02a3f92265406522f420f4bfff2b4e603c03ef5f8346aed9b3f2db41",
+    "artifacts/sft-p1-inference-reliability-v1/prompts.json": "bb2dd7c1ce1e875ff957add989d1e114b89c8235e5a596f63c2e365bef4a71c3",
+    "artifacts/sft-p1-inference-reliability-v1/protocol.json": "982ad91d57ab0c4aa96eef63f74f32c4d835d443afbbba8e808a27ee875e70c2",
+    "artifacts/sft-p1-inference-reliability-v1/references.json": "5c35b8e4efe4b5886681ae8397be19f8ac0b8bc32608d8ccb300c9f529c34205",
+    "artifacts/sft-p1-inference-reliability-v1/verify-result.py": "7db5b80230816f6f55ea58c9fa60fc096fe7f6d709ecbdbc04bcfe8c39791b16",
+    "src/cmt_rl/dataset_keys.py": "f4914abc2e70281b4011b9f8bb60262669e542b3d2918c1e202c497af093ce51",
+    "src/cmt_rl/dataset_pool.py": "e85668f665815db7884a979f5b361ac38d8d42f428a368ee4a1b2e59e327101c",
+    "src/cmt_rl/p1_worked_solution.py": "1bb35760b583ca21067134ff107e4493e60db90cb052b3f3a9001b7987f45afa",
+    "src/cmt_verifier/rational.py": "3f0ab7e3666a191d185e0853b050de6e3fc3a475fe92a84ab551cc08f74e3dc0",
+    "src/cmt_verifier/worker.py": "1ce5242d750ed29d773bc76d8380e3a348cbcd68815d235ffc9aa0b8c2fa7f12",
+    "tools/build_sft_p1_rank.py": "4ce8cf9ab0395c5a7e43972696da932a71292e2bf8812cb7f4eff4206f324279",
+    "tools/eval_sft_p1_arithmetic.py": "a732fbd02990bf77edd6ddf81b1e33dd7b17b46c51f7453d3f653701e441b5af",
+    "tools/eval_sft_p1_rank.py": "dd8a459e60ddcb554d57c12ffee60b0d6e41f23e770a0bde5aaf27af8ef679f2",
+    "tools/sft_14b_smoke.py": "822719f5727cb66383de0a968a8a7d850dabfcd6fb4340e3b7214fc3cd7e7d6d",
+    "tools/sft_p1_diversity.py": "385ccae4308d611ffc2abf086b79064e68d7fa789737ff4fa82d5cd7c7ee4607",
+    "tools/sft_p1_exposure.py": "324f3095560dbf5f3020e080238511a182e6b3e43a12993311440de975e93e1b",
+    "tools/sft_p1_final_reservation.py": "b7ec7a7cae4cd20eca532f860bd80f9f508f626d9c85c133ba5e8a944a72b913",
+    "tools/sft_p1_inference_reliability.py": "574892f8852567ca90f8d7eea66d74466a022f1fa8085ea2610e4fabc064fa5d",
+    "tools/sft_p1_rank.py": "097526ac073a3d79c033853fda3b139ce8e066bb9028f15d102f730072469347",
+    "tools/sft_p1_reserved_policy.py": "40c32d00948fa05a4afbf933fafd3c91d6e8e6697bb64b1fda4697f32f72b5b8",
+    "tools/sft_p1_thinking_budget.py": "1b7cc691076dcade0855ccc78f7cafe586bf900c2b9d94b94fa8945645a02477"
+  },
+  "exact_e2_difference": 0.625,
+  "group_correct_draw_histogram": {
+    "native": {
+      "0": 6,
+      "1": 1,
+      "2": 1
+    },
+    "reserved": {
+      "1": 3,
+      "2": 5
+    }
+  },
+  "group_sign_test_two_sided_p": 0.03125,
+  "groups_improved": 6,
+  "groups_tied": 2,
+  "groups_worsened": 0,
+  "limitations": [
+    "Eight groups and two draws per group support a limited inference repeatability check.",
+    "Both branches re-prefill identical prefix IDs; the native control is branched.",
+    "The earlier adoption study is reported separately."
+  ],
+  "paired_draw_counts": {
+    "both_exact": 3,
+    "native_only_exact": 0,
+    "neither_exact": 3,
+    "reserved_only_exact": 10
+  },
+  "profile": {
+    "cap": 4096,
+    "draw_seeds_prefix_then_tail": [
+      [
+        12090713,
+        50305889
+      ],
+      [
+        35081693,
+        41043949
+      ]
+    ],
+    "model_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+    "reservation": 256,
+    "sampler": {
+      "do_sample": true,
+      "temperature": 0.6,
+      "top_k": 20,
+      "top_p": 0.95
+    }
+  },
+  "protocol_sha256": "982ad91d57ab0c4aa96eef63f74f32c4d835d443afbbba8e808a27ee875e70c2",
+  "scope": "Frozen Qwen3-14B base, eight fresh P1 groups, two draws per group per arm.",
+  "shared_prefix_states": {
+    "completed": 5,
+    "thinking_open": 11
+  },
+  "status": "complete_exploratory_inference_repeatability",
+  "strata": {
+    "native": {
+      "p1_d2": {
+        "draws": 4,
+        "exact_e2": 3,
+        "invalid_completed": 1,
+        "truncated": 0
+      },
+      "p1_d3_extreme": {
+        "draws": 4,
+        "exact_e2": 0,
+        "invalid_completed": 0,
+        "truncated": 4
+      },
+      "p1_d3_interior": {
+        "draws": 4,
+        "exact_e2": 0,
+        "invalid_completed": 0,
+        "truncated": 3
+      },
+      "p1_d4_extreme": {
+        "draws": 4,
+        "exact_e2": 0,
+        "invalid_completed": 0,
+        "truncated": 4
+      }
+    },
+    "reserved": {
+      "p1_d2": {
+        "draws": 4,
+        "exact_e2": 3,
+        "invalid_completed": 1,
+        "truncated": 0
+      },
+      "p1_d3_extreme": {
+        "draws": 4,
+        "exact_e2": 4,
+        "invalid_completed": 0,
+        "truncated": 0
+      },
+      "p1_d3_interior": {
+        "draws": 4,
+        "exact_e2": 3,
+        "invalid_completed": 0,
+        "truncated": 0
+      },
+      "p1_d4_extreme": {
+        "draws": 4,
+        "exact_e2": 3,
+        "invalid_completed": 0,
+        "truncated": 0
+      }
+    }
+  }
+}

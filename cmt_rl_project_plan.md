@@ -294,9 +294,11 @@ The user explicitly requested Hugging Face upload, following the tuneLLM project
 
 Use the frozen Qwen3-14B base in thinking mode with a 4,096-token cap. At token 3,840, insert the native two-token closing sequence only if the model is still thinking. The marker counts toward the cap. The model supplies its own final answer, and the existing verifier grades it. On eight paired fresh problems, this raised exact accuracy from 2/8 to 6/8 with four gains and zero losses. Truncation fell from 6/8 to 1/8. One draw per problem establishes feasibility. [Policy and reproduction](docs/p1_reserved_inference.md) · [Paired result](results/reviews/student14b_SFT_P1_reserved_policy_result_v1.json)
 
-Next, freeze fresh groups and multiple draws under the same cap. Compare native and reserved decoding using matched prefixes. Report exact accuracy over all draws, truncation, invalid finals, and uncertainty across independent groups, with results by problem stratum. This remains an inference evaluation.
+The repeatability check froze eight new P1 groups and two draws per group. Exact accuracy rose from 3/16 to 13/16, and truncation fell from 11/16 to 0/16. Six groups improved and two tied. The small paired evaluation supports the adopted inference policy within its tested scope. Use it as the P1 baseline for later work. [Grouped result](results/reviews/student14b_SFT_P1_inference_reliability_v1.json)
 
 ### SFT evidence and data
+
+The [SFT experiment history](docs/sft_experiments.md) records each study, result, and reproduction path.
 
 CMPhysBench supplied 100 labeled examples for an exploratory 60/15/25 split. The 16-update real-model smoke used training-only cases and reproduced adapter output on fresh reload. Keep the CMPhysBench holdout and the 50 corrected CMT-Benchmark problems outside training and tuning. Exact-answer scorer coverage motivated using independently certified project-generated data for the rank study. [Smoke receipt](results/reviews/student14b_SFT_smoke_acceptance_v1.json)
 

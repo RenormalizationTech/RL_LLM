@@ -13,7 +13,9 @@ In one sampled draw per fresh group, reservation improved exact second-order acc
 
 An earlier 4,096-token screen scored 5/16 for the base and 6/16 for the SFT adapter. On the saved capped traces, the diagnostic reservation recovered 10/11 base answers and 6/10 adapter answers. That diagnostic used re-tokenized text and is separate from the prospective test. [Earlier screen and diagnostic](../results/reviews/student14b_SFT_P1_thinking_4096_result_v1.json)
 
-The project adopted reservation for **P1 inference**. Existing RLVR rollout and replay protocols are outside this adoption. The next inference study is a paired reliability check on fresh P1 groups with multiple draws per group. Report exact accuracy, completion and truncation by stratum, along with uncertainty across groups.
+The project adopted reservation for **P1 inference**. A separate check on eight new groups with two draws each found 13/16 exact answers with reservation and 3/16 with native decoding. Truncation was 0/16 and 11/16, respectively. Six groups improved and two tied. [Repeatability check](sft_experiments.md#5-check-repeatability-across-draws) · [Grouped result](../results/reviews/student14b_SFT_P1_inference_reliability_v1.json)
+
+Existing RLVR rollout and replay protocols are outside this adoption.
 
 ## Reproduce the prospective comparison
 
