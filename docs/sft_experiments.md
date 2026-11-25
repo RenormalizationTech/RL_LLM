@@ -101,3 +101,7 @@ done
 ```
 
 The raw prompts, exact references, and continuations remain in the ignored artifact directory. The result receipt carries their hashes so that the local experiment can be verified after a restore.
+
+## 6. Extend the shared recipe to two more families
+
+The [Schrieffer–Wolff and normal-ordering pilot](sft_multifamily.md) freezes an ordinary-problem screen, a mixed training split and a separate comparison set. It uses the same unassisted inference budget established for P1.
