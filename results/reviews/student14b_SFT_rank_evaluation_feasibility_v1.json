@@ -1,0 +1,48 @@
+{
+  "broader_upstream_dependency": {
+    "counts": {
+      "parse_error": 40,
+      "parsed_other_structure": 29,
+      "parsed_scalar_sympy_expression": 31
+    },
+    "limitation": "Parser acceptance is not a correctness result. Other parsed structures need distinct grading semantics.",
+    "version": {
+      "antlr4-python3-runtime": "4.13.2",
+      "latex2sympy2-extended": "1.11.0",
+      "sympy": "1.14.0"
+    }
+  },
+  "evidence_sha256": {
+    "artifacts/sft-public-sources-nxus5gh8/rank-reference-triage-v1.json": "d639cd363376aeaac139e964671ef43d747a927c07d39c59eecdc471b1835166",
+    "artifacts/sft-public-sources-nxus5gh8/rank-upstream-parser-feasibility-v1.json": "dd14f55bd6e6cb0e5d7bd7707ba2313a6a88b3e2bdc32f74a900f45f2f4d164e",
+    "src/cmt_rl/cmphysbench_symbolic.py": "c9931c74620cb054958669aa58ad3d1b1a7cd4432fe38f74e50a272de0ec320b",
+    "src/cmt_rl/sft_eval.py": "65873259e525ba7d2ade8fe11b23638cae4011d6be41a73c0b0d33a990ff4d55",
+    "tools/audit_sft_rank.py": "6db9e4e0ea53dac91d2147ebbdf9ab3409302f45da3c61f89474b722cd66701f"
+  },
+  "formal_exact_scorer": {
+    "coverage_by_issue": {
+      "ambiguous": 3,
+      "supported": 3,
+      "syntax": 6,
+      "unsupported": 88
+    },
+    "reference_self_comparison": {
+      "correct": 3,
+      "unresolved": 97
+    },
+    "version": "cmphysbench-formal-rational-v1"
+  },
+  "labeled_count": 100,
+  "reference_triage": {
+    "flagged_context_rows": 20,
+    "worked_answer_pair_candidates": 17
+  },
+  "scope": "Aggregate reference feasibility only; no rank training, model generation, validation score or test score.",
+  "source_sha256": "84104d21c93769d8f7af152874d31439ce2c7ce427349edcd8c811970d7ed526",
+  "status": "public_rank_correctness_scope_decision_pending",
+  "upstream_seed": {
+    "inspection": "Score 100 short circuit on identical text, integrals and sums exempted from grading, later symbolic and edit-distance score paths. No empirical SEED qualification.",
+    "repository": "https://github.com/CMPhysBench/CMPhysBench/tree/b2cd8571279450f0861759f47d98e9fc577aa993/SEED",
+    "revision": "b2cd8571279450f0861759f47d98e9fc577aa993"
+  }
+}

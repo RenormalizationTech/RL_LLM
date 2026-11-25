@@ -302,6 +302,8 @@ CMPhysBench supplied 100 labeled examples for an exploratory 60/15/25 split. The
 
 On project-generated P1, exact accuracy for base, rank 8 and rank 32 was 0/48, 4/48 and 6/48 on parameter groups, and 0/40, 4/40 and 5/40 on structural groups. These results leave the effect of rank uncertain. Later format, exposure and diversity pilots showed limited gains in unassisted accuracy. Preserve the legacy project partitions and prior test groups when drawing new data. [Rank receipt](results/reviews/student14b_SFT_P1_rank_pilot_result_v1.json)
 
+The public-data split and scoring tools and the Schrieffer–Wolff and normal-ordering worked-solution renderers have CPU test coverage. The latter two passed renderer preflight. [Public scoring audit](results/reviews/student14b_SFT_rank_evaluation_feasibility_v1.json) · [Renderer preflight](results/reviews/student14b_SFT_multifamily_renderers_preflight_v1.json)
+
 ### RLVR and RLAIF
 
 The completed four-update RLVR pilot scored 7/32 both before and after. Expanded RLVR requires an objective-appropriate project-data bridge, within-group reward variation under the intended rollout policy, and separate optimizer replay qualification. The replay-limit choice remains open. The reserved-answer policy applies to inference. [Pilot result](results/reviews/student14b_RL_RLVR_dev8_eval_operational_acceptance_v1.json) · [Replay decision](results/reviews/student14b_RLVR16_replay_gate_decision_brief_v1.json)
@@ -313,3 +315,5 @@ The two bounded local judge campaigns closed without a qualified judge. RLAIF re
 The accepted [production dataset](results/reviews/t6_acceptance.json) and [public-task format validation](results/reviews/t8_format_acceptance.json) record the verifier and data foundations. Experiment receipts link to the local artifacts by hash. Keep private prompts, references, generations, checkpoints, and restart archives outside Git. Earlier plans and review history remain available in Git and the private restart archive.
 
 The superseded numbered status reports and archived review copies are available in the private review history at `artifacts/review-history-pre-minimal-2026-11-24/`. The latest operational roadmap remains available for the local restart state.
+
+The [P1 arithmetic](results/reviews/student14b_SFT_P1_arithmetic_pilot_result_v1.json) and [exposure](results/reviews/student14b_SFT_P1_exposure_pilot_result_v1.json) receipts pin historical copies of the trainer and evaluator. Verify those source hashes against the matching filenames under `artifacts/sft-p1-arithmetic-source-v1/` and `artifacts/sft-p1-exposure-source-v1/`, respectively.

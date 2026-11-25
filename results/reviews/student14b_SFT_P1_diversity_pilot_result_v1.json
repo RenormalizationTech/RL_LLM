@@ -1,0 +1,240 @@
+{
+  "evidence_sha256": {
+    "artifacts/sft-p1-diversity-v1/analyze-fit.py": "99d6cadb65fb59dd499ca7251358ee1d2b600523e0ab6c2124da85baded1c818",
+    "artifacts/sft-p1-diversity-v1/distinct/report.json": "b93fdf88782ebdeda8510cbc639609ecac88159d9e0f66587580deaf570fda49",
+    "artifacts/sft-p1-diversity-v1/distinct/rows.json": "0de8f4380df51f59927eeb7b042d7f63350c061ce9c8dd12398af9ea8a06a93a",
+    "artifacts/sft-p1-diversity-v1/fit-probe/arithmetic-stages.json": "39cce78f3410e900c9c5ec9c44d979e6ec14bb5408964f413976b1b9ec0f1b2b",
+    "artifacts/sft-p1-diversity-v1/fit-probe/cases.json": "fcd4f12491583c043b4f6b6dd2ee60a5b510c838e249b68790d1e5a159f704e2",
+    "artifacts/sft-p1-diversity-v1/fit-probe/distinct/report.json": "f8da5cb51449382ea8418557bc412faccb61b19b6a04f3cefea309f3bc587345",
+    "artifacts/sft-p1-diversity-v1/fit-probe/distinct/rows.json": "50482e02b914621a8ba1b1037e7d79ade5712c8132c3e1323867312c340f9fc1",
+    "artifacts/sft-p1-diversity-v1/fit-probe/repeated/report.json": "ca4d2cbf12748be257cf66e81b6597c792f3ba1c55dbabf0f05e2e6de7a9407a",
+    "artifacts/sft-p1-diversity-v1/fit-probe/repeated/rows.json": "21b2e5665dda7fb510f94f0145fd024b6decaa378aa97cb0238da1428270fd89",
+    "artifacts/sft-p1-diversity-v1/fit-probe/summary.json": "2ca75308f156150ee7ad8a865ce332e93f9a046e16901cb12dc74e8937424fab",
+    "artifacts/sft-p1-diversity-v1/paired.json": "887f77d72e404de8fcf1f5b8ebc6c885e25766fd87912e02b32218af4a60eaf6",
+    "artifacts/sft-p1-diversity-v1/probe-fit.py": "8ea20b5c615e79e4de8abb0a5cf37b83b6c5f04aaff34425ac5d440c3b82ae1d",
+    "artifacts/sft-p1-diversity-v1/protocol.json": "c68d1fed409664ca5c623461e4af06cc4e504d59b729c98d8568adc99fc24137",
+    "artifacts/sft-p1-diversity-v1/repeated/report.json": "950e97cf398381c64fd3fc254c67405b2dd0e6f74fe481efc99e0a8b43a91f6c",
+    "artifacts/sft-p1-diversity-v1/repeated/rows.json": "95b0b20ed5f2c8f585482905e180c467cc98c8c055e8c1d8e5271b31951dbccc",
+    "artifacts/sft-p1-diversity-v1/review-plan.md": "81d0198b37074d33aaf1d18af00c31c3c31743f25fb52e2f979adfcff4be120a",
+    "artifacts/sft-p1-diversity-v1/selection.json": "8f347e733d30e30c095e4c045d02a85b079b8abe0e401ed9151d6dbd2cb3c29d",
+    "artifacts/sft-p1-diversity-v1/test-prompts.json": "4a22101741d755389a9aac01db74eb650b52e9687d0598ad946e845e7e8d04c5",
+    "artifacts/sft-p1-diversity-v1/test-references.json": "cece9d12d4145728a40a2b5bb21e1aee85324da3f89e6307c56ad60b75a929cd",
+    "artifacts/sft-p1-diversity-v1/train-tokens.json": "8fb9d6a155d1661cd25ab98db27ae1867e0357cb51a3e7413d6f856aae998d86",
+    "artifacts/sft-p1-diversity-v1/training/adapter/adapter_config.json": "28c0d2e1e49ce624fc5b402ad5f59fa95cc369f1ea5106f906fe9898bfdca7aa",
+    "artifacts/sft-p1-diversity-v1/training/adapter/adapter_model.safetensors": "ded11264ad399f67a935a58ab7c253faa07d2f4fdde2853b262f3e7a27d1faf3",
+    "artifacts/sft-p1-diversity-v1/training/report.json": "31858f624177a25cd9b23d3664854d4b14ccd05271b7858996c7a005679fc336",
+    "artifacts/sft-p1-exposure-v1/protocol.json": "70fb53508ff5eee9d17df213817e59a0c36caadc293cb371de334d24a438166d",
+    "artifacts/sft-p1-exposure-v1/training/adapter/adapter_config.json": "28c0d2e1e49ce624fc5b402ad5f59fa95cc369f1ea5106f906fe9898bfdca7aa",
+    "artifacts/sft-p1-exposure-v1/training/adapter/adapter_model.safetensors": "8918d939b7171705fd31c03e03c1def2443dc9683c31cfc6a5c9863213101c69",
+    "artifacts/sft-p1-exposure-v1/training/report.json": "738d9666aecb727e687a880500cd2fe98f9307e6fe907683cee4bf630afd3b5c",
+    "src/cmt_rl/dataset_keys.py": "f4914abc2e70281b4011b9f8bb60262669e542b3d2918c1e202c497af093ce51",
+    "src/cmt_rl/dataset_pool.py": "e85668f665815db7884a979f5b361ac38d8d42f428a368ee4a1b2e59e327101c",
+    "src/cmt_rl/p1_worked_solution.py": "1bb35760b583ca21067134ff107e4493e60db90cb052b3f3a9001b7987f45afa",
+    "src/cmt_rl/sft_tokens.py": "b545fd6eb8d9e066237d283001f556b1ea6b2300bfefaed1123b06c43606404f",
+    "tools/build_sft_p1_rank.py": "4ce8cf9ab0395c5a7e43972696da932a71292e2bf8812cb7f4eff4206f324279",
+    "tools/check_sft_p1_arithmetic.py": "95c641b8fcf4abd8e356ed8f2ecafe171cff92b63c6b7a02a084ecaab02480cd",
+    "tools/eval_sft_p1_arithmetic.py": "a732fbd02990bf77edd6ddf81b1e33dd7b17b46c51f7453d3f653701e441b5af",
+    "tools/eval_sft_p1_rank.py": "dd8a459e60ddcb554d57c12ffee60b0d6e41f23e770a0bde5aaf27af8ef679f2",
+    "tools/sft_14b_smoke.py": "822719f5727cb66383de0a968a8a7d850dabfcd6fb4340e3b7214fc3cd7e7d6d",
+    "tools/sft_p1_diversity.py": "385ccae4308d611ffc2abf086b79064e68d7fa789737ff4fa82d5cd7c7ee4607",
+    "tools/sft_p1_exposure.py": "324f3095560dbf5f3020e080238511a182e6b3e43a12993311440de975e93e1b",
+    "tools/sft_p1_rank.py": "097526ac073a3d79c033853fda3b139ce8e066bb9028f15d102f730072469347"
+  },
+  "fit_probe": {
+    "arithmetic_stages": {
+      "distinct": {
+        "shared_train": {
+          "exact_e2_model": 2,
+          "expected_channels": 24,
+          "items": 12,
+          "recognized_channels": 24,
+          "recompute_from_printed_gaps_and_norms_complete": 12,
+          "recompute_from_printed_gaps_and_norms_exact": 4,
+          "recompute_from_printed_operands_complete": 12,
+          "recompute_from_printed_operands_exact": 12,
+          "sum_printed_terms_complete": 12,
+          "sum_printed_terms_exact": 4
+        },
+        "validation": {
+          "exact_e2_model": 2,
+          "expected_channels": 24,
+          "items": 12,
+          "recognized_channels": 24,
+          "recompute_from_printed_gaps_and_norms_complete": 12,
+          "recompute_from_printed_gaps_and_norms_exact": 5,
+          "recompute_from_printed_operands_complete": 12,
+          "recompute_from_printed_operands_exact": 12,
+          "sum_printed_terms_complete": 12,
+          "sum_printed_terms_exact": 5
+        }
+      },
+      "repeated": {
+        "shared_train": {
+          "exact_e2_model": 4,
+          "expected_channels": 24,
+          "items": 12,
+          "recognized_channels": 24,
+          "recompute_from_printed_gaps_and_norms_complete": 12,
+          "recompute_from_printed_gaps_and_norms_exact": 10,
+          "recompute_from_printed_operands_complete": 12,
+          "recompute_from_printed_operands_exact": 12,
+          "sum_printed_terms_complete": 12,
+          "sum_printed_terms_exact": 9
+        },
+        "validation": {
+          "exact_e2_model": 2,
+          "expected_channels": 24,
+          "items": 12,
+          "recognized_channels": 24,
+          "recompute_from_printed_gaps_and_norms_complete": 12,
+          "recompute_from_printed_gaps_and_norms_exact": 4,
+          "recompute_from_printed_operands_complete": 12,
+          "recompute_from_printed_operands_exact": 12,
+          "sum_printed_terms_complete": 12,
+          "sum_printed_terms_exact": 4
+        }
+      }
+    },
+    "interpretation": "Complete exact arithmetic from model-printed operands recovers all cases in both splits. Recomputation is diagnostic only. The low unassisted training-probe scores show that the issue also occurs on familiar examples.",
+    "paired": {
+      "shared_train": {
+        "distinct_correct": 2,
+        "endpoint": "exact second-order energy coefficient, all frozen items in denominator",
+        "exact_e2_difference": -0.16666666666666666,
+        "exact_mcnemar_two_sided_p": 0.5,
+        "items": 12,
+        "paired_gains": 0,
+        "paired_losses": 2,
+        "repeated_correct": 4
+      },
+      "validation": {
+        "distinct_correct": 2,
+        "endpoint": "exact second-order energy coefficient, all frozen items in denominator",
+        "exact_e2_difference": 0.0,
+        "exact_mcnemar_two_sided_p": 1.0,
+        "items": 12,
+        "paired_gains": 0,
+        "paired_losses": 0,
+        "repeated_correct": 2
+      }
+    },
+    "scope": "12 shared training groups and 12 validation groups, three per ordinary stratum in each split."
+  },
+  "interpretation": [
+    "A net gain of one item across 64 paired queries gives no clear advantage to diversity at this scale.",
+    "All finals were valid, and the three- and four-level strata remained difficult.",
+    "Both arms frequently fail on examples seen during training despite reproducing their validation loss on reload."
+  ],
+  "paired_exact_e2": {
+    "distinct_correct": 12,
+    "endpoint": "exact second-order energy coefficient, all frozen items in denominator",
+    "exact_e2_difference": 0.015625,
+    "exact_mcnemar_two_sided_p": 1.0,
+    "items": 64,
+    "paired_gains": 3,
+    "paired_losses": 2,
+    "repeated_correct": 11
+  },
+  "results": {
+    "distinct": {
+      "channels": {
+        "contribution": 88,
+        "e0": 127,
+        "em": 127,
+        "expected": 128,
+        "gap": 104,
+        "im_v": 126,
+        "norm_squared": 105,
+        "re_v": 127,
+        "recognized": 127
+      },
+      "coefficients_exact": {
+        "e0": 64,
+        "e1": 64,
+        "e2": 12
+      },
+      "distinct_training_groups": 192,
+      "grades": {
+        "correct": 12,
+        "incorrect": 52
+      },
+      "median_generated_tokens": 408.5,
+      "ordinary_strata": {
+        "p1_d2": {
+          "exact_e2": 10,
+          "items": 16
+        },
+        "p1_d3_extreme": {
+          "exact_e2": 1,
+          "items": 16
+        },
+        "p1_d3_interior": {
+          "exact_e2": 1,
+          "items": 16
+        },
+        "p1_d4_extreme": {
+          "exact_e2": 0,
+          "items": 16
+        }
+      },
+      "passes": 1,
+      "reload_nll_delta": 0.0,
+      "supervised_token_exposures": 78888,
+      "truncated": 0,
+      "updates": 192,
+      "valid_finals": 64,
+      "validation_nll": 0.03313670487680228
+    },
+    "repeated": {
+      "channels": {
+        "contribution": 76,
+        "e0": 127,
+        "em": 123,
+        "expected": 128,
+        "gap": 92,
+        "im_v": 126,
+        "norm_squared": 104,
+        "re_v": 127,
+        "recognized": 127
+      },
+      "coefficients_exact": {
+        "e0": 64,
+        "e1": 64,
+        "e2": 11
+      },
+      "distinct_training_groups": 64,
+      "grades": {
+        "correct": 11,
+        "incorrect": 53
+      },
+      "median_generated_tokens": 407.5,
+      "ordinary_strata": {
+        "p1_d2": {
+          "exact_e2": 10,
+          "items": 16
+        },
+        "p1_d3_extreme": {
+          "exact_e2": 0,
+          "items": 16
+        },
+        "p1_d3_interior": {
+          "exact_e2": 1,
+          "items": 16
+        },
+        "p1_d4_extreme": {
+          "exact_e2": 0,
+          "items": 16
+        }
+      },
+      "passes": 3,
+      "reload_nll_delta": 0.0,
+      "supervised_token_exposures": 79515,
+      "truncated": 0,
+      "updates": 192,
+      "valid_finals": 64,
+      "validation_nll": 0.03486211023469017
+    }
+  },
+  "scope": "Same first 64 standard worked solutions, then 128 additional or repeated examples at the same stratum positions. Single seed, 192 updates, rank 8, greedy non-thinking decoding and fresh ordinary parameter groups.",
+  "status": "completed_single_seed_unassisted_p1_diversity_pilot"
+}

@@ -1,0 +1,30 @@
+{
+  "blocked_sources": [
+    "four-update RLVR train",
+    "16-update RLVR train",
+    "paired RLVR development"
+  ],
+  "counts": {
+    "available_before_additional_screening": {
+      "normal_order": 180,
+      "p1": 360,
+      "sw": 380
+    },
+    "original_train": {
+      "normal_order": 200,
+      "p1": 400,
+      "sw": 400
+    },
+    "reserved_train": {
+      "normal_order": 20,
+      "p1": 40,
+      "sw": 20
+    }
+  },
+  "inputs_sha256": {
+    "artifacts/student14b-rl/train-public-preflight-v2/selection.json": "aad191a6589f64b5cdc223b79e38487f91e7785927045d2c924841cc41aa963e",
+    "artifacts/student14b-rlvr16/selection-v1/selection.json": "ddc3fe58700d362821e07fe660979d8c4731f022113a3e094e33d26b0dd5f76f",
+    "artifacts/t6b/production-v1/content_manifest.json": "bd58dc2e2a271e0c793062cd0f585700eeed3032a3b7f7b24ec6ebe4f89cd7ab"
+  },
+  "scope": "Metadata-only planning counts by existing canonical leakage_group_id. No pool selection, prompt/ref reads, training, or held-out access."
+}

@@ -1,0 +1,87 @@
+{
+  "evidence_sha256": {
+    "artifacts/sft-p1-diversity-v1/protocol.json": "c68d1fed409664ca5c623461e4af06cc4e504d59b729c98d8568adc99fc24137",
+    "artifacts/sft-p1-diversity-v1/selection.json": "8f347e733d30e30c095e4c045d02a85b079b8abe0e401ed9151d6dbd2cb3c29d",
+    "artifacts/sft-p1-diversity-v1/training/adapter/adapter_config.json": "28c0d2e1e49ce624fc5b402ad5f59fa95cc369f1ea5106f906fe9898bfdca7aa",
+    "artifacts/sft-p1-diversity-v1/training/adapter/adapter_model.safetensors": "ded11264ad399f67a935a58ab7c253faa07d2f4fdde2853b262f3e7a27d1faf3",
+    "artifacts/sft-p1-diversity-v1/training/report.json": "31858f624177a25cd9b23d3664854d4b14ccd05271b7858996c7a005679fc336",
+    "artifacts/sft-p1-thinking-v1/nonthinking-prompts.json": "47a922dd9a81a586950d8fb3101dd445fa2b24c01b0ba8a5f5f6defce0f1ab43",
+    "artifacts/sft-p1-thinking-v1/nonthinking/report.json": "2513e051ada846d8292bf0b258fc35eace29da9b0c91aaf0c2c6a9e36579fedd",
+    "artifacts/sft-p1-thinking-v1/nonthinking/rows.json": "1c6d9e09fe8478a92f6d6dd5f437b902b44d1907946e322d550b20b81ebfb8e6",
+    "artifacts/sft-p1-thinking-v1/paired.json": "5de30921e9ebb2ac5d41e2e2eff436917737985fd5f2b6abfd4c7bb430d2cd85",
+    "artifacts/sft-p1-thinking-v1/protocol.json": "28a46700da6d689deb72bfb37fbc96660c869af4c814f89a3f25111e0caeff69",
+    "artifacts/sft-p1-thinking-v1/references.json": "e77be395385f1530f491305eef67ac367511e5142d4916aecbf548c91aec4a22",
+    "artifacts/sft-p1-thinking-v1/run.py": "5e2a240d959bf6b12f220073ee7b1151109f59c1dffd559cc519bc2e60d5bb39",
+    "artifacts/sft-p1-thinking-v1/thinking-prompts.json": "ea4ec7f1693d87d890cfd6dc44f1e1bb27feb8a1520f789caf7ffc83c3716bff",
+    "artifacts/sft-p1-thinking-v1/thinking/report.json": "f0f7391545fe2d005ceb7fc83135cd67be33fa60485f239c86b6e3d06483eac5",
+    "artifacts/sft-p1-thinking-v1/thinking/rows.json": "322c254b0d7f44a4e4a710af29ee2fa35ed73a60e8e6274873bbdbf2ac43a3ff",
+    "tools/eval_sft_p1_arithmetic.py": "a732fbd02990bf77edd6ddf81b1e33dd7b17b46c51f7453d3f653701e441b5af",
+    "tools/sft_p1_diversity.py": "385ccae4308d611ffc2abf086b79064e68d7fa789737ff4fa82d5cd7c7ee4607",
+    "tools/sft_p1_rank.py": "097526ac073a3d79c033853fda3b139ce8e066bb9028f15d102f730072469347"
+  },
+  "interpretation": [
+    "Thinking mode gained five paired items and lost one. All five complete thinking outputs were correct.",
+    "Eleven thinking outputs hit the common budget. The completion-only score is subject to selection and is not an estimate of higher-budget accuracy.",
+    "A future longer-budget comparison should include the frozen base in thinking mode. The current screen uses one adapter trained on non-thinking targets."
+  ],
+  "paired_exact_e2": {
+    "endpoint": "exact second-order energy coefficient, all frozen items in denominator",
+    "exact_e2_difference": 0.25,
+    "exact_mcnemar_two_sided_p": 0.21875,
+    "items": 16,
+    "nonthinking_correct": 1,
+    "paired_gains": 5,
+    "paired_losses": 1,
+    "thinking_correct": 5
+  },
+  "results": {
+    "nonthinking": {
+      "exact_e2": 1,
+      "generation_tokens": {
+        "maximum": 526,
+        "median": 410.0
+      },
+      "grades": {
+        "correct": 1,
+        "incorrect": 15
+      },
+      "per_stratum_exact_e2": {
+        "p1_d2": 0,
+        "p1_d3_extreme": 1,
+        "p1_d3_interior": 0,
+        "p1_d4_extreme": 0
+      },
+      "truncated": 0,
+      "valid_finals": 16
+    },
+    "thinking": {
+      "exact_e2": 5,
+      "generation_tokens": {
+        "maximum": 2048,
+        "median": 2048.0
+      },
+      "grades": {
+        "correct": 5,
+        "invalid": 11
+      },
+      "per_stratum_exact_e2": {
+        "p1_d2": 4,
+        "p1_d3_extreme": 0,
+        "p1_d3_interior": 1,
+        "p1_d4_extreme": 0
+      },
+      "truncated": 11,
+      "valid_finals": 5
+    }
+  },
+  "scope": "Same non-thinking-SFT checkpoint, 16 ordinary fresh groups and a matched 2048-token greedy limit. No base arm or structural test.",
+  "status": "completed_unassisted_p1_thinking_mode_feasibility_screen",
+  "thinking_truncation_diagnostic": {
+    "reasons": {
+      "truncated": 11
+    },
+    "truncated_with_closing_final_tag": 0,
+    "truncated_with_closing_thinking_tag": 0,
+    "truncated_with_opening_final_tag": 0
+  }
+}

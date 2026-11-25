@@ -1,0 +1,27 @@
+{
+  "facts": {
+    "normal_order": {
+      "exhaustive_bounded_word_crosschecks": 31,
+      "independent_final": "exact ladder oracle",
+      "observed_max_sequence_tokens": 995,
+      "observed_max_supervised_tokens": 599,
+      "rendered_step_audits": 24
+    },
+    "sw": {
+      "independent_final": "BCH oracle",
+      "observed_max_sequence_tokens": 1661,
+      "observed_max_supervised_tokens": 1025,
+      "rendered_step_audits": 24
+    }
+  },
+  "scope": "New local generated examples, no multi-family corpus, GPU training or held-out model access.",
+  "source_sha256": {
+    "src/cmt_rl/normal_order_worked_solution.py": "66061173d9a604e2224ea2104c425b335aae5bec7a2f9f2c70a559efa02a0e0f",
+    "src/cmt_rl/sw_worked_solution.py": "1a277a1143954e26a2bbdc26f5f5171e2daffd790aca0ea3d1e2c3cb5044dcf4",
+    "tests/test_normal_order_worked_solution.py": "31efa7af2b0f581876e70b0384752c50b4d2e44a8208bc78fc193851e85e2973",
+    "tests/test_sw_worked_solution.py": "05d33cd6452260b5d7d41e58b39fb191d4814b3866cc2208f0d189a15e69858c",
+    "tools/audit_sft_physics_steps.py": "ff3e8caa3ace7845d159de77cdd09ea602da4d697f04e8fe2c87211738dfcac4"
+  },
+  "status": "CPU_synthetic_preflight",
+  "tokenizer_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18"
+}

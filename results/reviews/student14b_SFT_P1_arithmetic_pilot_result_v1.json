@@ -1,0 +1,228 @@
+{
+  "base_sha256": "5007b6ad88591f93b58bdfa0652c129e6a1969ef90300194b2badbd7316ecc7a",
+  "counts": {
+    "test": 32,
+    "train": 64,
+    "validation": 12
+  },
+  "evaluation": {
+    "batch_size": 8,
+    "greedy": true,
+    "max_new_tokens": 768,
+    "primary": "paired exact e2, with malformed or truncated responses counted incorrect",
+    "secondary": [
+      "exact full series",
+      "recognized and exact channel field counts"
+    ]
+  },
+  "evidence_sha256": {
+    "artifacts/sft-p1-arithmetic-arithmetic-train-v1/adapter/adapter_config.json": "28c0d2e1e49ce624fc5b402ad5f59fa95cc369f1ea5106f906fe9898bfdca7aa",
+    "artifacts/sft-p1-arithmetic-arithmetic-train-v1/adapter/adapter_model.safetensors": "d669e75746da1530f728254d78807edb3caa17ed327f3ada310ff037fb36488b",
+    "artifacts/sft-p1-arithmetic-arithmetic-train-v1/report.json": "ccc2414b59c324ca91581f2986795e0dd8601923888503a4619940320ca2d6f0",
+    "artifacts/sft-p1-arithmetic-control-train-v1/adapter/adapter_config.json": "28c0d2e1e49ce624fc5b402ad5f59fa95cc369f1ea5106f906fe9898bfdca7aa",
+    "artifacts/sft-p1-arithmetic-control-train-v1/adapter/adapter_model.safetensors": "c20838d5be8ddd019211acbc8731d9916fa742058052bec57fc76f57359a9bb3",
+    "artifacts/sft-p1-arithmetic-control-train-v1/report.json": "0b5fe6ca865792375b63548bf0bc5a015aafd946c8ca3d50d7d618c3b99b3b87",
+    "artifacts/sft-p1-arithmetic-data-v1/COMPLETE.json": "d4b66b744f5285fa2ae4c7ddcca5a2f15cb7c5d8af01ca44331a6cb063e31341",
+    "artifacts/sft-p1-arithmetic-data-v1/allocation.json": "e1241f7e35cdc4a75bfd073ff790e0c2626628c218bf9b2f7940b1be57796081",
+    "artifacts/sft-p1-arithmetic-data-v1/arithmetic-train-tokens.json": "cf1159796bf4ffd5320589330e5819505d2503aeb24aa2f10f349c8e0658d2f6",
+    "artifacts/sft-p1-arithmetic-data-v1/arithmetic-validation-tokens.json": "bda33a391a36056da03dc0d43377866643d90148e7aa325113d925277558a15a",
+    "artifacts/sft-p1-arithmetic-data-v1/control-train-tokens.json": "e3a0f9ad1e1df518310e0f9ca7b13cc092c66f18193de0d17f44fafc58fa4d45",
+    "artifacts/sft-p1-arithmetic-data-v1/control-validation-tokens.json": "059c4807b5342e1443c2f425f4d92f8fa13c1a000fbb763321c8f73275f99f69",
+    "artifacts/sft-p1-arithmetic-data-v1/test-prompts.json": "c938e1da9f06eb5e5d5a44cf16e915f69bb8f63791a788896f1d2e493efbf2f7",
+    "artifacts/sft-p1-arithmetic-data-v1/test-references.json": "b7ca7ca671bfb3b677120f6a56fbdf1afe9840d397ade50edc9a022de7a852e7",
+    "artifacts/sft-p1-arithmetic-heldout-v1/arithmetic/report.json": "4f55528f0621cd8fd96f85a3e81630960244176602d18ad67642b7991531dd05",
+    "artifacts/sft-p1-arithmetic-heldout-v1/arithmetic/rows.json": "2012f4f3195f5ec9c46ee9bcd66133b2f2b49c2c44b6bdeb61ff787ee7104767",
+    "artifacts/sft-p1-arithmetic-heldout-v1/control/report.json": "130ec3d6643be497f628fdd62e881c33dd6437e8f111d4f3b686c1f138754af4",
+    "artifacts/sft-p1-arithmetic-heldout-v1/control/rows.json": "393524e7b0f281573db6e0aa49100a5fab6d59f34cf8bcccde4179d93caed172",
+    "artifacts/sft-p1-arithmetic-heldout-v1/counterfactual.json": "094e2d8f66d1fc0d285f80ff29cc70ca4ed9c874716ccc15315dbb898f6c1d68",
+    "artifacts/sft-p1-arithmetic-heldout-v1/counterfactual.py": "38e956935c0b1cde4beb208b22f762df56f3c5504a18f9b8aa386ba32772f6f1",
+    "artifacts/sft-p1-arithmetic-heldout-v1/paired.json": "4b25d68df279a885a9ef6dae11baaa879ef794d31ea76f5a6d566e2d5559c1c8",
+    "artifacts/sft-p1-arithmetic-protocol-v1.json": "07097fe5ca222547f58deb8244b8d03f839099c2211c1cbd30d54dbb26a05cf1",
+    "artifacts/sft-p1-arithmetic-run-v1.py": "5464d2914d7bdfd3aff34c4f033eb8dd625f3774c1f09e785347e8c841d76079",
+    "artifacts/sft-p1-arithmetic-selection-v1.json": "2cd47b5c0beb30b0425ba09f076bcaf6e57569e1f5b97c7e26a57a49c4b9a33a",
+    "src/cmt_rl/p1_arithmetic_worked_solution.py": "fd04c9be4b5f0cc9a951e280849e203b0b3143b970802b034a7f90114d4d5e47",
+    "src/cmt_rl/p1_worked_solution.py": "1bb35760b583ca21067134ff107e4493e60db90cb052b3f3a9001b7987f45afa",
+    "src/cmt_rl/sft_tokens.py": "b545fd6eb8d9e066237d283001f556b1ea6b2300bfefaed1123b06c43606404f",
+    "tools/build_sft_p1_arithmetic.py": "067f10d6fc5f35ecebd28d3d94bee282bb9648606ceeef89daf32340f1abb8c3",
+    "tools/build_sft_p1_rank.py": "4ce8cf9ab0395c5a7e43972696da932a71292e2bf8812cb7f4eff4206f324279",
+    "tools/check_sft_p1_arithmetic.py": "95c641b8fcf4abd8e356ed8f2ecafe171cff92b63c6b7a02a084ecaab02480cd",
+    "tools/eval_sft_p1_arithmetic.py": "ad2d2b5b7cc8282ea373e0533895adea43c1f32736452bfb2635b8b4d7cca0d9",
+    "tools/sft_14b_smoke.py": "822719f5727cb66383de0a968a8a7d850dabfcd6fb4340e3b7214fc3cd7e7d6d",
+    "tools/sft_p1_rank.py": "b147e4d963a5a166cc87d92b227b1ccbfe50e54e6466d15945546479b7919c0b"
+  },
+  "exact_e2_paired_comparison": {
+    "arithmetic_correct": 0,
+    "control_correct": 2,
+    "endpoint": "exact second-order energy coefficient, all frozen items in denominator",
+    "exact_e2_difference": -0.0625,
+    "exact_mcnemar_two_sided_p": 0.5,
+    "items": 32,
+    "paired_gains": 0,
+    "paired_losses": 2
+  },
+  "followup_scope_decision": "Choose whether to evaluate a model plus exact arithmetic executor on fresh data, or retain unassisted correctness as the target. The CPU diagnostic alone does not qualify an assisted model or provide a structural-generalization score.",
+  "interpretation": [
+    "The changed format included the JSON fields, explicit running sums, and shorter targets.",
+    "Validation loss measures teacher-forced fitting within each format.",
+    "Validation uses math SDPA. Generation overrides it with the common fused flash/efficient SDPA context.",
+    "Channel scores require parseable lines in the trained format. Unrecognized lines count as incorrect.",
+    "There is no structural, external-public, or broader-family result in this comparison."
+  ],
+  "operation_note": "Both GPU evaluations wrote complete reports. The temporary launcher could not import the CPU reducer from its working module path. After correcting PYTHONPATH, CPU reduction completed from the unchanged GPU reports and rows.",
+  "post_hoc_arithmetic_recomputation": {
+    "results": {
+      "arithmetic": {
+        "channels": {
+          "channels_with_exact_contribution": 17,
+          "channels_with_exact_operands": 48,
+          "expected_channels": 64,
+          "items": 32,
+          "readable_channels": 64
+        },
+        "stages": {
+          "recompute_from_printed_operands": {
+            "complete": 32,
+            "exact_e2": 30,
+            "lost_vs_model": 0,
+            "recovered_vs_model": 30
+          },
+          "recompute_terms_from_printed_gap_and_norm": {
+            "complete": 32,
+            "exact_e2": 2,
+            "lost_vs_model": 0,
+            "recovered_vs_model": 2
+          },
+          "sum_printed_contributions": {
+            "complete": 31,
+            "exact_e2": 1,
+            "lost_vs_model": 0,
+            "recovered_vs_model": 1
+          }
+        }
+      },
+      "control": {
+        "channels": {
+          "channels_with_exact_contribution": 28,
+          "channels_with_exact_operands": 42,
+          "expected_channels": 64,
+          "items": 32,
+          "readable_channels": 64
+        },
+        "stages": {
+          "recompute_from_printed_operands": {
+            "complete": 32,
+            "exact_e2": 25,
+            "lost_vs_model": 0,
+            "recovered_vs_model": 23
+          },
+          "recompute_terms_from_printed_gap_and_norm": {
+            "complete": 32,
+            "exact_e2": 5,
+            "lost_vs_model": 0,
+            "recovered_vs_model": 3
+          },
+          "sum_printed_contributions": {
+            "complete": 32,
+            "exact_e2": 5,
+            "lost_vs_model": 0,
+            "recovered_vs_model": 3
+          }
+        }
+      }
+    },
+    "scope": "Exploratory CPU reanalysis of frozen generations, allowing unreduced fractions and ignoring the JSON running-sum field. No prompts, training, primary grades, or held-out rows were changed. Missing rows or fields stay unavailable. Recomputations use model-printed fields only."
+  },
+  "results": {
+    "arithmetic": {
+      "channels": {
+        "contribution": 8,
+        "e0": 41,
+        "em": 41,
+        "expected": 64,
+        "gap": 22,
+        "im_v": 33,
+        "norm_squared": 15,
+        "re_v": 39,
+        "recognized": 41
+      },
+      "exact_coefficients": {
+        "e0": 30,
+        "e1": 30,
+        "e2": 0
+      },
+      "exploratory_printed_term_sum": {
+        "all_channels_with_valid_final": 15,
+        "e2_equals_sum_of_printed_terms": 8
+      },
+      "fresh_reload_nll_delta": 0.0,
+      "grades": {
+        "incorrect": 30,
+        "invalid": 2
+      },
+      "items": 32,
+      "median_generated_tokens": 257.0,
+      "training_supervised_tokens": 16510,
+      "truncated": 0,
+      "validation_nll_on_this_style": {
+        "after": 0.11072507205054812,
+        "before": 1.8616001692879232
+      }
+    },
+    "control": {
+      "channels": {
+        "contribution": 25,
+        "e0": 56,
+        "em": 55,
+        "expected": 64,
+        "gap": 43,
+        "im_v": 42,
+        "norm_squared": 36,
+        "re_v": 54,
+        "recognized": 58
+      },
+      "exact_coefficients": {
+        "e0": 31,
+        "e1": 32,
+        "e2": 2
+      },
+      "exploratory_printed_term_sum": {
+        "all_channels_with_valid_final": 28,
+        "e2_equals_sum_of_printed_terms": 7
+      },
+      "fresh_reload_nll_delta": 0.0,
+      "grades": {
+        "correct": 2,
+        "incorrect": 30
+      },
+      "items": 32,
+      "median_generated_tokens": 407.5,
+      "training_supervised_tokens": 26505,
+      "truncated": 0,
+      "validation_nll_on_this_style": {
+        "after": 0.04227503730601928,
+        "before": 1.0446048525261946
+      }
+    }
+  },
+  "scope": "Single seed and ordinary fresh P1 parameter groups. Matched updates and prompts. Targets differ in both the presentation and number of supervised tokens.",
+  "status": "completed_single_seed_targeted_p1_sft_pilot",
+  "training": {
+    "alpha": 16,
+    "batch_size": 1,
+    "learning_rate": 0.0001,
+    "loss": "per-example mean over shifted supervised tokens",
+    "optimizer": "AdamW",
+    "passes": 1,
+    "rank": 8,
+    "seed": 20261122,
+    "selection": "fixed_final_step",
+    "targets": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ],
+    "updates": 64,
+    "weight_decay": 0
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "evidence_sha256": {
+    "artifacts/sft-p1-arithmetic-control-train-v1/adapter/adapter_config.json": "28c0d2e1e49ce624fc5b402ad5f59fa95cc369f1ea5106f906fe9898bfdca7aa",
+    "artifacts/sft-p1-arithmetic-control-train-v1/adapter/adapter_model.safetensors": "c20838d5be8ddd019211acbc8731d9916fa742058052bec57fc76f57359a9bb3",
+    "artifacts/sft-p1-arithmetic-control-train-v1/report.json": "0b5fe6ca865792375b63548bf0bc5a015aafd946c8ca3d50d7d618c3b99b3b87",
+    "artifacts/sft-p1-arithmetic-data-v1/control-train-tokens.json": "e3a0f9ad1e1df518310e0f9ca7b13cc092c66f18193de0d17f44fafc58fa4d45",
+    "artifacts/sft-p1-arithmetic-data-v1/control-validation-tokens.json": "059c4807b5342e1443c2f425f4d92f8fa13c1a000fbb763321c8f73275f99f69",
+    "artifacts/sft-p1-exposure-v1/one_pass/report.json": "ce178a410406318149be64b3f6a700328bbadd041c6c48462fd496077fadb9bc",
+    "artifacts/sft-p1-exposure-v1/one_pass/rows.json": "82031f6ac043c9cc7b07f3598e6e3ef379885a0c87fc7f9570c24dad614479d8",
+    "artifacts/sft-p1-exposure-v1/paired.json": "4a78afcc8c0e79c1e4db0fc5e3cb80c1ea1ba65acd7dc1fe290200488f0f236a",
+    "artifacts/sft-p1-exposure-v1/protocol.json": "70fb53508ff5eee9d17df213817e59a0c36caadc293cb371de334d24a438166d",
+    "artifacts/sft-p1-exposure-v1/selection.json": "da1c287cdf126c4eb67ed2735a9ed4481e5f607a10feaa5d65deaccb73a42650",
+    "artifacts/sft-p1-exposure-v1/test-prompts.json": "7b32da7fbafcd5e2ac7e7bf3ee24f51ce536e872e31dcd77955ad9568000ffdc",
+    "artifacts/sft-p1-exposure-v1/test-references.json": "35f1638e04ee8ee768331412ee6e0f3853ef5ab8fc8f024186803e935873a92b",
+    "artifacts/sft-p1-exposure-v1/three_passes/report.json": "cf5e00aca22a3c4f404f345e2df8b1aff8d25049a59f5386046cb275f18b2448",
+    "artifacts/sft-p1-exposure-v1/three_passes/rows.json": "70672eeaca0d30a27979c2739d4b71c9df6b6d4cf33e3429d56d2667c4ad484d",
+    "artifacts/sft-p1-exposure-v1/training/adapter/adapter_config.json": "28c0d2e1e49ce624fc5b402ad5f59fa95cc369f1ea5106f906fe9898bfdca7aa",
+    "artifacts/sft-p1-exposure-v1/training/adapter/adapter_model.safetensors": "8918d939b7171705fd31c03e03c1def2443dc9683c31cfc6a5c9863213101c69",
+    "artifacts/sft-p1-exposure-v1/training/report.json": "738d9666aecb727e687a880500cd2fe98f9307e6fe907683cee4bf630afd3b5c",
+    "src/cmt_rl/dataset_keys.py": "f4914abc2e70281b4011b9f8bb60262669e542b3d2918c1e202c497af093ce51",
+    "src/cmt_rl/dataset_pool.py": "e85668f665815db7884a979f5b361ac38d8d42f428a368ee4a1b2e59e327101c",
+    "src/cmt_rl/p1_worked_solution.py": "1bb35760b583ca21067134ff107e4493e60db90cb052b3f3a9001b7987f45afa",
+    "src/cmt_rl/sft_tokens.py": "b545fd6eb8d9e066237d283001f556b1ea6b2300bfefaed1123b06c43606404f",
+    "tools/build_sft_p1_rank.py": "4ce8cf9ab0395c5a7e43972696da932a71292e2bf8812cb7f4eff4206f324279",
+    "tools/check_sft_p1_arithmetic.py": "95c641b8fcf4abd8e356ed8f2ecafe171cff92b63c6b7a02a084ecaab02480cd",
+    "tools/eval_sft_p1_arithmetic.py": "a732fbd02990bf77edd6ddf81b1e33dd7b17b46c51f7453d3f653701e441b5af",
+    "tools/eval_sft_p1_rank.py": "dd8a459e60ddcb554d57c12ffee60b0d6e41f23e770a0bde5aaf27af8ef679f2",
+    "tools/sft_14b_smoke.py": "822719f5727cb66383de0a968a8a7d850dabfcd6fb4340e3b7214fc3cd7e7d6d",
+    "tools/sft_p1_exposure.py": "324f3095560dbf5f3020e080238511a182e6b3e43a12993311440de975e93e1b",
+    "tools/sft_p1_rank.py": "8c3ec9aeae57f6b058df680ae19c058f60777e97e5af9e861745ab0a85a3c274"
+  },
+  "interpretation": [
+    "Three passes gained three exact E2 answers and lost none in this sample. The single-seed result is inconclusive.",
+    "Both arms produced 48 valid final answers and reproduced their validation loss on fresh reload.",
+    "The three-pass adapter produced more recognized and exact channel fields. Channel counts use the same strict recognition rules in both arms and count unrecognized fields as misses.",
+    "No structural or external benchmark evaluation was part of this study."
+  ],
+  "paired_exact_e2": {
+    "endpoint": "exact second-order energy coefficient, all frozen items in denominator",
+    "exact_e2_difference": 0.0625,
+    "exact_mcnemar_two_sided_p": 0.25,
+    "items": 48,
+    "one_pass_correct": 8,
+    "paired_gains": 3,
+    "paired_losses": 0,
+    "three_passes_correct": 11
+  },
+  "results": {
+    "one_pass": {
+      "channels": {
+        "contribution": 38,
+        "e0": 86,
+        "em": 86,
+        "expected": 96,
+        "gap": 68,
+        "im_v": 65,
+        "norm_squared": 48,
+        "re_v": 86,
+        "recognized": 86
+      },
+      "coefficients_exact": {
+        "e0": 48,
+        "e1": 48,
+        "e2": 8
+      },
+      "grades": {
+        "correct": 8,
+        "incorrect": 40
+      },
+      "median_generated_tokens": 419.0,
+      "ordinary_strata": {
+        "p1_d2": {
+          "exact_e2": 7,
+          "items": 12
+        },
+        "p1_d3_extreme": {
+          "exact_e2": 0,
+          "items": 12
+        },
+        "p1_d3_interior": {
+          "exact_e2": 1,
+          "items": 12
+        },
+        "p1_d4_extreme": {
+          "exact_e2": 0,
+          "items": 12
+        }
+      },
+      "passes": 1,
+      "reload_nll_delta": 0.0,
+      "supervised_token_exposures": 26505,
+      "truncated": 0,
+      "updates": 64,
+      "valid_finals": 48,
+      "validation_nll": 0.04227503730601928
+    },
+    "three_passes": {
+      "channels": {
+        "contribution": 55,
+        "e0": 93,
+        "em": 93,
+        "expected": 96,
+        "gap": 78,
+        "im_v": 93,
+        "norm_squared": 71,
+        "re_v": 93,
+        "recognized": 93
+      },
+      "coefficients_exact": {
+        "e0": 48,
+        "e1": 48,
+        "e2": 11
+      },
+      "grades": {
+        "correct": 11,
+        "incorrect": 37
+      },
+      "median_generated_tokens": 416.5,
+      "ordinary_strata": {
+        "p1_d2": {
+          "exact_e2": 8,
+          "items": 12
+        },
+        "p1_d3_extreme": {
+          "exact_e2": 1,
+          "items": 12
+        },
+        "p1_d3_interior": {
+          "exact_e2": 2,
+          "items": 12
+        },
+        "p1_d4_extreme": {
+          "exact_e2": 0,
+          "items": 12
+        }
+      },
+      "passes": 3,
+      "reload_nll_delta": 0.0,
+      "supervised_token_exposures": 79515,
+      "truncated": 0,
+      "updates": 192,
+      "valid_finals": 48,
+      "validation_nll": 0.03486211023469017
+    }
+  },
+  "scope": "Repeat exposure on the same 64 examples with the original worked-solution format. Single seed, rank 8, greedy non-thinking decoding and fresh ordinary parameter groups.",
+  "status": "completed_single_seed_unassisted_p1_exposure_pilot",
+  "validation_groups": 12
+}
