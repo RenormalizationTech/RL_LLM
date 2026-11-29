@@ -314,7 +314,7 @@ The scoped Qwen3-14B RLVR experiments are complete. Across the thinking-mode pil
 
 The matched direct normal-ordering study ran 120 updates at each rank over the same 96 training problems. The zero-update baseline, rank 8, and rank 32 scored 8/256, 21/256, and 31/256 on 32 fresh holdout problems. Rank 32 led rank 8 on four problems, with a Holm-adjusted paired p-value of 0.25. These are results from one training run per rank. Preserve both internal holdout exclusion inventories. The frozen bundles remain the source of truth for reproduction. [Audited rank comparison](results/reviews/student14b_RLVR_direct_normal_rank_result_v1.json) · [Source and evidence](docs/rlvr_experiments.md#source-and-evidence)
 
-The two bounded local judge campaigns closed without a qualified judge. RLAIF remains deferred. Keep acceptance and test partitions sealed until their applicable protocol is frozen. [Latest closed judge review](results/reviews/judge_quality_tuning_JQ2_operational_acceptance_v1.json)
+The two bounded local judge campaigns closed without a qualified judge. The next RLAIF work is a prospective judge qualification study that tests a reserved final-score budget on fresh development groups. Student training with judge rewards depends on independent acceptance. [RLAIF study plan](docs/rlaif.md) · [Latest closed judge review](results/reviews/judge_quality_tuning_JQ2_operational_acceptance_v1.json)
 
 ## 13. Evidence and history
 

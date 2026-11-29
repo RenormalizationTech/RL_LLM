@@ -1,0 +1,31 @@
+{
+  "version": "rl-science-quality-review-v1",
+  "author_role": "rl-science independent advisor (w9:p8)",
+  "date": "2026-11-21",
+  "subject": "JQ2 closed reduction (artifacts/judge-quality-tuning-JQ2-reduced)",
+  "audit_limit": "AGGREGATE-ONLY. I read only the released report.json plus source/hash bindings. I did not open ph3_report.json, calibration_input.json, labels or per-case outcomes and did not recompute anything. The gate verdicts rest on trusting the frozen, independently reviewed reducer and the unchanged PH3 metric code; no accuracy-among-valid statement is possible or made.",
+  "verification": {
+    "completion": "reduce_v1 rc 0, automatic_retry false.",
+    "bindings": "report.json ph3_report_sha256 / calibration_input_sha256 / closed_sha256 (cfe92781) / prepared_manifest_sha256 (675dd485) equal the actual files; reduction_freeze grant b743ad4f, plan 72d645ae.",
+    "source": "All 2941 reduce-grant file pins and the package pins re-hashed after the run, 0 mismatch; reducer tools/judge_tuning_jq2_reduce.py 744f4b6a (reviewed b9d4b27f) delegates to the unchanged PH3 calibration_report; cmt_rl calibration_metrics 9eb73020 / calibration_contracts 6f0f6180 unchanged.",
+    "denominators": "scheduled 260, valid 152, unavailable 108, missing 0; usage known 260/260, 0 integrity violations; truncation 108/260 = 41.5% over scheduled; output tokens mean 2571, bins <=768: 27, 769-4096: 233, >4096: 0."
+  },
+  "outcome": "tuning_failed_gates: all 8 PH3 gates false (response_validity, primary_binary, critical_exact_zero, graded_panel, all_case_grades, equivalence, repeatability, severity_order). JQ2 is CLOSED NEGATIVE as frozen. Unavailable outcomes stayed in every denominator; no valid-only rescoring.",
+  "cumulative_evidence_descriptive": {
+    "JQ1": "768 output budget: valid 28/260, all gates false.",
+    "JQ2": "4096 output budget: valid 152/260, all gates false.",
+    "length_shape": "In JQ2 the valid responses end by 3681 tokens with an empty 3682-4096 band, while 108 run to the cap with empty visible content (operational review 2ba8185d). That pattern indicates a separate non-terminating-reasoning mass rather than a budget that is just slightly short.",
+    "prior_small_probes": "Qwen think-off (3-case software probe, local_qwen_no_thinking_results): all 3 scored '1' including expected 0 and 0.75 cases, i.e. lenient collapse. Gemma4 31B (local_multi_judge_m1_results): all 3 truncated at its 512 budget; earlier v1 failed the partial-credit screen. These are n=3 software probes, not calibrations, but neither is positive."
+  },
+  "next_choice_advice_for_genuine_user_decision": {
+    "option_STOP_recommended_default": "Close RLAIF for this programme. Rationale: two disclosed tuning passes failed every gate; the tuning split has now been used twice (a third pass adds selection pressure, though the acceptance split stays clean); the RLVR pilot was a descriptive null, so there is no evidence that judged rewards would beat verifier rewards here; and the remaining verifier-rewarded RLVR route needs no judge. This preserves all records and makes no further GPU or source commitment.",
+    "option_ONE_new_candidate_if_user_wants_to_continue": {
+      "preferred": "Same Qwen3.8-27B model and prompts with a FORCED-ANSWER thinking cap: stop thinking at a fixed token cap (e.g. 3584, chosen from the observed valid range before seeing any new data) and force the final JSON answer within a small answer budget, under a new prospective protocol (JQ3), one arm, fresh grants, unchanged PH3 gates, third disclosed tuning pass. This targets the identified failure mechanism (non-terminating reasoning) while keeping the reasoning that think-off loses. Caveats: it needs new source work (Ollama 0.34 chat may not support a forced '</think>' continuation natively, so a raw-template/generate path and new renderer review would be required) and feasibility is unproven; answers forced after cut-off reasoning may be lower quality, and PH3 will measure that.",
+      "not_preferred_further_budget": "8192+ output: the empty 3682-4096 band suggests few of the 108 would convert; context would need >= 1773 + 2*8192 + 128 = 18,285, i.e. a 32k context, with roughly double the time and memory per call. Low expected value.",
+      "not_preferred_think_off": "Removes truncation, but the only evidence (n=3) shows lenient collapse to score 1, and physics checking plausibly needs reasoning. Moderate cost (spec change only) but a low prior of passing primary_binary/critical gates.",
+      "not_preferred_gemma4": "A different model family needs a full new admission chain (renderer compatibility, software probe, transport/profile, tuning). Its only evidence is truncation at 512 and a failed partial-credit screen, and its thinking-length behaviour is unmeasured under this rubric. Highest cost, no positive signal."
+    },
+    "what_must_not_happen": "No automatic JQ3, no configuration search, no reuse of acceptance data for tuning, no valid-only rescoring, and no RLAIF on an unqualified judge."
+  },
+  "decision": "AUDIT_PASS_reduction_bindings; JQ2 CLOSED NEGATIVE (aggregate-only audit limit stated). Next direction requires a genuine user decision: STOP (recommended default) or exactly ONE new prospective candidate (forced-answer thinking cap preferred over budget/think-off/Gemma4)."
+}
