@@ -6,6 +6,15 @@ __pycache__/
 /dist/
 /artifacts/
 /.hf/
+# Machine-bound RLVR inputs and frozen selections restored from private run bundles.
+/results/reviews/model_cache_audit_qwen3_14b_v1.json
+/results/reviews/student14b_RLVR16_select_grant_v1.json
+/results/reviews/student14b_RLVR16_tokenize_grant_v1.json
+/results/reviews/student14b_RL_runtime_profile_adoption_v1.json
+/results/reviews/t7_14b_S1_operational_acceptance_v3.json
+/results/reviews/t7_14b_selection_v1.json
+/results/reviews/t7_14b_tokenizer_preflight_v1.json
+/results/reviews/t7_pilot_selection_v2.json
 .pytest_cache/
 .hypothesis/
 .mypy_cache/

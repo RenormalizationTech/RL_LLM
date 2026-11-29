@@ -1,0 +1,17 @@
+{
+  "version": "student14b-RL-pilot-protocol-v1-clarification-v1",
+  "author_role": "root project manager",
+  "status": "ADOPTED_nonsemantic_source_requirements",
+  "amends": {
+    "results/reviews/student14b_RL_pilot_protocol_v1.json": "5173d78cc10056afb22bf50cbc6d4c357a09c51a763e1e2f1f50f49f644cf39d"
+  },
+  "science_review_sha256": "e85eba4a08b0bbee01025ad54e4510579514baa7ae39e0acdfdcda52abf0ebda",
+  "requirements": {
+    "N1": "Reviewedmetadata-selector+TRAINpublicprompt-tokenizerpreflightsource andseparatedatastagegrant BEFOREL1optimizerGPU, becauseactualtrainpromptmaxdefinesgeometry. No trainreferencecontent untilproperRLVRgrant.",
+    "N2": "Oldlogps no_grad inIDENTICALtrain/checkpoint/headgeometryaspolicy atfixedpre-stepweights. Retainnativecheck_consistency(zero_b=False) thresholds as infrastructurehaltgate; refKLnotforcedzeroafterupdates.",
+    "N3": "TrainingcompletionmaskincludesfirstterminatingEOS. Budgettruncatedcompletionincludesall4096generatedtokensandreward0. VerifierdecodeEOSstrippingunchanged; CPUmask/causalalignmenttestrequired.",
+    "N4": "Loss/KLloggingusesSAME1/Kgroupmean asoptimizedobjective. Recordpreclipandpostclipgradientnorm.",
+    "N5": "CachedS2adapter-disabledbaseequalszero-Binitialadapter-enabledpolicy; bindsameinitialadapter/profile/prompt/seeds whenreusingbaseoutputs. Thisdoesnotpromiseidenticalpost-updatecompletions."
+  },
+  "execution_authority": "NoGPU/dataexecutiongrant here; concreteCPUimplementationrequired androutineuserauthorizationpersists."
+}

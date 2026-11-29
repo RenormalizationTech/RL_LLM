@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "version": 2,
+  "status": "cpu_proof_complete_independent_review_requested_not_gpu_authorized",
+  "files_sha256": {
+    "tools/student_feasibility/native_chunked_grpo.py": "fc9155b262ed487c0487b8982de0b48b094a562cf1471727dce81955d96a3098",
+    "tools/student_feasibility/integration_proof_v2.py": "e6263028c300d1bd799c98765f8699c16cad19cb9fd875683da85210dc744745",
+    "tools/student_feasibility/test_integration_v2.py": "11a4df5005234e361699b505211c5d75ec07fe05ddc346fc5c929b49b4674b49"
+  },
+  "inputs_sha256": {
+    "tools/student_feasibility/__init__.py": "c3b6ee4403da3b68291f2b1e94876516d66ecb9365551fa9fa9424f20eaae1eb",
+    "tools/student_feasibility/chunked_grpo.py": "dd160276d87b01355ec8bcf7a71a36597c900907dfe585a63011ede7eb78756d",
+    "tools/student_feasibility/proof.py": "12eb18a517823aabf7e5e6c9e5c050fd980710ee57f5100d8fd1d76eac0dca68",
+    "tools/student_feasibility/test_arithmetic.py": "b1bce4315441b13492725b982aeae2214f9c11a7f4d7c2bbb7dde267ea0443e9",
+    "results/reviews/student14b_cpu_proof_implementation_v1.json": "985b39cec7c4db514d133cbd916687dffdc590f9d5c74b7749e7fe2fd0589d24",
+    "results/reviews/student14b_cpu_proof_source_science_review_v1.json": "2c85f9852fdef150859f1896ac6ed59839d132dcfb1d2080fe856a5bb2813bf0"
+  },
+  "design": {
+    "native_path": "CPU-only new helper; accepted v1 _validate reused unchanged. Frozen ordinary nn.Linear, no head weight float32 copy. Detached aligned hidden leaf per active-token chunk; native head; FP32 log_softmax(raw.float()/T), retaining FP64 in FP64 proof; accepted token ratio/clipping/reverse KL objective; per-sequence completion mean / logical G4 exactly once.",
+    "backward": "autograd.grad(chunk_loss, hidden_leaf); detached native-dtype dL/dhidden written into B*T*H buffer; detached loss accumulation; chunk function scope releases raw/promoted/logsoftmax/leaf weak references before next chunk. One backbone backward per microbatch; four per sequential logical G4; no optimizer or updates.",
+    "proposed_production_constants": {
+      "temperature": 0.6,
+      "epsilon": 0.2,
+      "beta": 0.04,
+      "token_chunk": 512
+    },
+    "diagnostic_overrides": "beta=0 and smaller chunks are CPU test cases, not a production configuration search.",
+    "memory": "O(token_chunk*V) transient native autograd plus B*T*H detached hidden-gradient buffer and backbone graph. No accumulated head graphs or full-sequence logits. A 512*151936 FP32 tensor is 311164928 bytes; multiple forward/backward buffers may approach ~1.2 GiB, not a measured GPU peak.",
+    "manual_streaming": "Unchanged v1 manual VJP is a CPU comparison, not the proposed BF16 production implementation. Its BF16 logprob arithmetic is not promoted; BF16 comparison is diagnostic.",
+    "reference": "New independent full-vocabulary expression uses promoted logprobs, preserving FP64; full and sequential paths compared against unchanged manual streaming and native chunking for loss and both trainable adapter gradients."
+  },
+  "verification": {
+    "new_tests": 8,
+    "combined_v1_v2_tests": 16,
+    "combined_seconds": 1.173,
+    "ruff": "passed",
+    "mypy": "passed, 3 new files",
+    "torch": "2.9.1+cpu",
+    "artifacts_sha256": {
+      "artifacts/student14b-cpu/integration-v2/report.json": "e393729ff5accef4aad350260e40738da1db4a69d67f891339eaee0c8d4e2f48",
+      "artifacts/student14b-cpu/integration-v2/unittest.txt": "34d942f34e510cb360c61bd9b829d7eff7e182335f8c5b5b6458a20beecaabbd",
+      "artifacts/student14b-cpu/integration-v2/combined-unittest.txt": "01e9689878baefac5769c4a81aa3904406dd3a9290a47439fb02c8a1840e76aa",
+      "artifacts/student14b-cpu/integration-v2/ruff.txt": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "artifacts/student14b-cpu/integration-v2/mypy.txt": "8228fcc5ce46d42d01caf3cd941f4e9c5f2bcc372bb5b147a2f0572d2dd675a8"
+    },
+    "cases": [
+      "variable-length completion masks, causal alignment, clipping and KL, nonzero adapter A/B gradients and unchanged frozen parameters",
+      "identical trajectories with varied advantages, beta=0 and beta=.04 with ref=policy",
+      "zero advantages, beta=0; beta=.04 with same and distinct reference",
+      "distinct trajectories with mean-zero advantages retain nonzero policy gradient",
+      "inactive NaN metadata and empty sequence mask",
+      "512/512/7 chunks, weakref graph release and single backbone backward",
+      "bad chunks/trainable head/non-CPU meta device rejected without CUDA calls"
+    ],
+    "relative_cancellation": "Gradient residual norm divided by sum of individual microbatch nonzero-advantage gradient norms; same nonzero sensitivity scale used for zero-advantage cases. Loss uses sum of absolute individual losses. Floating cancellation is not bit-exact.",
+    "relative_cancellation_tolerance": {
+      "FP64": 5e-12,
+      "FP32": 5e-06,
+      "BF16": 0.03125
+    },
+    "observed_max_relative_gradient_residual": {
+      "torch.float64": 1.0387163266727174e-16,
+      "torch.float32": 7.681540445779312e-08,
+      "torch.bfloat16": 0.0032553673018278426
+    },
+    "parity_tolerances": {
+      "FP64": {
+        "atol": 2e-12,
+        "rtol": 2e-10
+      },
+      "FP32": {
+        "atol": 3e-07,
+        "rtol": 3e-05
+      },
+      "BF16_diagnostic": {
+        "atol": 0.003,
+        "rtol": 0.08
+      }
+    },
+    "bf16": "CPU BF16 supported and exercised, not skipped; loose diagnostic tolerance is not a CUDA precision or scientific acceptance gate."
+  },
+  "preservation": {
+    "v1_four_files_and_record_sha256": {
+      "tools/student_feasibility/__init__.py": "c3b6ee4403da3b68291f2b1e94876516d66ecb9365551fa9fa9424f20eaae1eb",
+      "tools/student_feasibility/chunked_grpo.py": "dd160276d87b01355ec8bcf7a71a36597c900907dfe585a63011ede7eb78756d",
+      "tools/student_feasibility/proof.py": "12eb18a517823aabf7e5e6c9e5c050fd980710ee57f5100d8fd1d76eac0dca68",
+      "tools/student_feasibility/test_arithmetic.py": "b1bce4315441b13492725b982aeae2214f9c11a7f4d7c2bbb7dde267ea0443e9",
+      "results/reviews/student14b_cpu_proof_implementation_v1.json": "985b39cec7c4db514d133cbd916687dffdc590f9d5c74b7749e7fe2fd0589d24"
+    },
+    "PH2_101_pins_unchanged": true,
+    "accepted_T7_v1_v2_source_and_records_unchanged": true
+  },
+  "limitations": [
+    "Random CPU toy tensors/model only, not 14B forward, attention, activation-memory, CUDA/BF16 kernel or trainer integration proof.",
+    "Future tiny CUDA precision probe and reviewed integration wrapper required before full 14B smoke; no new behavior gates.",
+    "Existing CPU validator scans head finiteness; actual integration must review validation placement and memory as well as native chunking.",
+    "Logical G4 scaling is already included: do not divide by four again in a trainer."
+  ],
+  "activity": {
+    "GPU_queries_or_calls": false,
+    "model_tokenizer_or_dataset_loads": false,
+    "downloads_environment_changes": false,
+    "optimizer_updates": 0
+  },
+  "review_request": {
+    "recipient": "rl-science",
+    "status": "ready_for_independent_CPU_source_review",
+    "focus": "Native graph lifetime/promotion, relative cancellation, full/sequential/manual/native loss and all-adapter-gradient parity; BF16 remains provisional.",
+    "delivery": "HERDR_ENV is unset in this worker session; direct Herdr notification unavailable. Root managed relay requested; exact readiness record published for root notifier."
+  }
+}

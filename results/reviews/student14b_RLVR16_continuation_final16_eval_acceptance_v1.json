@@ -1,0 +1,77 @@
+{
+  "version": "student14b-RLVR16-continuation-final16-eval-acceptance-v1",
+  "decision": "ACCEPTED_fixed_dev8_descriptive_complete",
+  "finished_local": "2026-11-27T03:01:10-05:00",
+  "elapsed_seconds": 6552.538171194,
+  "memory_peak_reserved_gib": 28.509765625,
+  "final_adapter_sha256": "33182c408d7c43c92d74aa1daf32016e9f272e8b891cf418ae084ac0ed088405",
+  "baseline_regenerated": false,
+  "optimizer_steps": 0,
+  "backwards": 0,
+  "evidence_sha256": {
+    "artifacts/student14b-rlvr16/final16-continuation-eval.JNNXDzGi/approved-eval-grant.json": "6ea555ff64cdd453aa51f8cb8a6e2912879ac2424b21ae01df0f2d6966cf0d01",
+    "artifacts/student14b-rlvr16/final16-continuation-eval.JNNXDzGi/eval-source.accepted.json": "89bbac3937644b9b9462a6e64d2b13b0aee868588310a22cd1f676c3a5e99adf",
+    "artifacts/student14b-rlvr16/final16-continuation-eval.JNNXDzGi/eval-launch/launch.json": "318eca084b11eea798236439509c5dfcfb10987e504065c383296a4b6887199c",
+    "artifacts/student14b-rlvr16/final16-continuation-eval.JNNXDzGi/eval-launch/completion.json": "b3837552d0b5173db9a0e6097975cd9cbc18ec3470d5fc1ee1c99763c313ee64",
+    "artifacts/student14b-rlvr16/final16-continuation-eval.JNNXDzGi/dev8-run/report.json": "28d7c5a689e53a6a1ac79c4990c17bf70d3323b1d0d506c73d826f77be531a83",
+    "artifacts/student14b-rlvr16/final16-continuation-eval.JNNXDzGi/dev8-run/pairs.json": "e41d838552f6d6e4e762473c2413fe4df69117e142b307a2686f40b51a466bbc",
+    "artifacts/student14b-rlvr16/final16-continuation-eval.JNNXDzGi/dev8-run/paired-lengths.json": "d4782d3a3603d3da35256f7f2da22bcea0da7eaf185acc79ab712d76098c37fc",
+    "artifacts/student14b-rlvr16/final16-continuation-eval.JNNXDzGi/dev8-run/freeze.json": "08a11501a3b3d3d4666bd5cfc187a8be0e1cc82efca7c8fec99d514d978dafcc"
+  },
+  "family_results": {
+    "all": {
+      "pairs": 32,
+      "baseline_exact": 7,
+      "adapter_exact": 5,
+      "baseline_truncated": 20,
+      "adapter_truncated": 19,
+      "correct_gains": 1,
+      "correct_losses": 3
+    },
+    "normal_order": {
+      "pairs": 8,
+      "baseline_exact": 1,
+      "adapter_exact": 1,
+      "baseline_truncated": 3,
+      "adapter_truncated": 3,
+      "correct_gains": 1,
+      "correct_losses": 1
+    },
+    "p1": {
+      "pairs": 12,
+      "baseline_exact": 6,
+      "adapter_exact": 4,
+      "baseline_truncated": 5,
+      "adapter_truncated": 7,
+      "correct_gains": 0,
+      "correct_losses": 2
+    },
+    "sw": {
+      "pairs": 12,
+      "baseline_exact": 0,
+      "adapter_exact": 0,
+      "baseline_truncated": 12,
+      "adapter_truncated": 9,
+      "correct_gains": 0,
+      "correct_losses": 0
+    }
+  },
+  "paired_group_net_correctness_changes": [
+    -2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "both_p1_correctness_losses_truncated": true,
+  "paired_mean_generated_tokens": {
+    "baseline": 3288.125,
+    "adapter": 3312.875
+  },
+  "independent_review": "The Herdr worker, Claude scientific advisor and PM independently checked the completed run, fixed pair counts and digests. No general improvement or degradation is established by this small development comparison.",
+  "interpretation": "Exact correctness changed from 7/32 to 5/32 on eight fixed development groups. Both net losses were in one P1 group and hit the token cap. Three additional Schrieffer\u2013Wolff outputs finished but remained incorrect.",
+  "execution_authority": false
+}

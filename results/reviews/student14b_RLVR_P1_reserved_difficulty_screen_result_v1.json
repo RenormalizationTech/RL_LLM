@@ -1,0 +1,70 @@
+{
+  "version": "student14b-RLVR-P1-reserved-difficulty-screen-result-v1",
+  "decision": "ACCEPTED_complete_TRAIN_P1_descriptive_screen",
+  "arm": "reserved",
+  "groups": 8,
+  "draws_per_group": 4,
+  "draws": 32,
+  "prefix_limit": 3840,
+  "cap": 4096,
+  "gpu_count": 2,
+  "generation_wall_minutes_approx": 65,
+  "statistics": {
+    "all": {
+      "groups": 8,
+      "draws": 32,
+      "correct": 25,
+      "parsed": 32,
+      "completed": 32,
+      "truncated": 0,
+      "mixed_groups": 5
+    },
+    "by_stratum": {
+      "p1_d3_extreme": {
+        "completed": 16,
+        "correct": 15,
+        "draws": 16,
+        "groups": 4,
+        "groups_by_successes": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 1,
+          "4": 3
+        },
+        "mixed_groups": 1,
+        "parsed": 16,
+        "truncated": 0
+      },
+      "p1_d4_extreme": {
+        "completed": 16,
+        "correct": 10,
+        "draws": 16,
+        "groups": 4,
+        "groups_by_successes": {
+          "0": 0,
+          "1": 1,
+          "2": 0,
+          "3": 3,
+          "4": 0
+        },
+        "mixed_groups": 4,
+        "parsed": 16,
+        "truncated": 0
+      }
+    }
+  },
+  "optimizer_steps": 0,
+  "evidence_sha256": {
+    "artifacts/student14b-rlvr16/p1-difficulty-cpu.HPZOlDIf/frozen/protocol.json": "f6f92f4487aca60b9531601fa28c92e6798ddb365b846ce8f36b7e03e901a16e",
+    "artifacts/student14b-rlvr16/p1-difficulty-cpu.HPZOlDIf/frozen/protocol.accepted.json": "9295f8e1aec48f205152414df42f052940be1b1f22c444e0d7501f039837e9ba",
+    "artifacts/student14b-rlvr16/p1-difficulty-cpu.HPZOlDIf/frozen/generate.approved.json": "f46b95df2e71f0c41815e932c2086645cbfffaba0143b099d8c998cdde052186",
+    "artifacts/student14b-rlvr16/p1-difficulty-cpu.HPZOlDIf/frozen/score.approved.json": "f7f36ea5f80266e228a97fbaf6485fb8ec5f35798cb05b14729603e89e5d20e9",
+    "artifacts/student14b-rlvr16/p1-difficulty-cpu.HPZOlDIf/frozen/run/launcher-exit.json": "33422c9cc183e5db7d76927eeacdd530a82830b2a1db02ec4e80cab31f552632",
+    "artifacts/student14b-rlvr16/p1-difficulty-cpu.HPZOlDIf/frozen/run/gpu0/complete.json": "edde1e31df88b70e9e19161e0d7a23f5e90464fd39bfe728c763086b487df5cd",
+    "artifacts/student14b-rlvr16/p1-difficulty-cpu.HPZOlDIf/frozen/run/gpu1/complete.json": "fc3b300e75892ed5a391fde0f8c4d9e805ccb1c0ef75d56a9879f41a660dd0d8",
+    "artifacts/student14b-rlvr16/p1-difficulty-cpu.HPZOlDIf/frozen/run/aggregate.json": "4477bd34f6abd2416321333c2776fab326ff0a201a66a505adaf9c0412c0573d"
+  },
+  "interpretation": "Every sampled d4 extreme group had both correct and incorrect draws, versus one of four d3 extreme groups. This makes d4 extreme a candidate for further rollout qualification. The estimates are descriptive for eight TRAIN groups under the reserved policy.",
+  "execution_authority": false
+}

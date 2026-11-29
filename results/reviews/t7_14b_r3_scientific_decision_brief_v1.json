@@ -1,0 +1,27 @@
+{
+  "version": "t7-14b-r3-scientific-decision-brief-v1",
+  "status": "awaiting_user_scientific_choice_no_r3_adoption",
+  "recommendation": "U2: adopt the concrete r3 probe proposal, then implement/test/review and separately grant exactly one S1 attempt.",
+  "basis": "CPU FP64 fixture parity <=1.70e-16; current CUDA native-vs-full comparison failed1% gradient gate before14B load. Probe design compares different execution geometries; CUDA cause still unproven.",
+  "options": {
+    "U1": "Stop14B testing and report both S1 attempts infrastructure-incomplete; no14B capability/memory conclusion.",
+    "U2": "New r3: BF16 method parity at identical backbone/head chunk geometry; FP32 cross-geometry structural checks; all numeric limits retained; one attempt; any tiny-probe failure stops for user decision."
+  },
+  "proposal": {
+    "path": "results/reviews/t7_14b_feasibility_protocol_v1r3_draft.json",
+    "sha256": "456c533e8ccb97ef81fdd17081ce5f8c38b5f146dc963ce6bf57b6151fa95b94"
+  },
+  "unchanged": "Qwen3-14B revision40c06982, BF16 learner/FP32freshLoRA, T14 thinking4096, fixed adaptive32groups,128slots, all memory/behavior gates, verifier/decode, Qwen3.8/Gemma4 as judges.",
+  "why_user_decision": "Existing corrected-attempt allowance exhausted. U2 changes the scientific comparison design/precision and is explicitly a new protocol choice, not routine worker approval. No automatic adoption or rerun.",
+  "implementation_review_notes": [
+    "Any approved r3 needs explicit new probe-protocol hash/revision binding in grants, runtime freeze and reports; minimal metadata/binding wiring may change alongside probe/reference implementation, while all learner/scalar/gate behavior remains fixed. Never let r2 evidence satisfy r3.",
+    "CPU sanity checks for the new independent full-autograd reference must cover matched head-active positions/chunks and exactly one end-to-end backward per row. Use dtype-aware diagnostic collection forFP64 without weakening productionFP32LoRA checks.",
+    "Only after new source/tests, independent advisor review and root acceptance: fresh exact grant, new output S1-smoke-v3 and immediate GPU1occupancy. S2 remains separately gated on independently accepted S1pass."
+  ],
+  "evidence_sha256": {
+    "results/reviews/student14b_CPU_K3b_completion_acceptance_v2.json": "ae2523f013fcab0124abe206bc918ebac3c6f3974f4b26df9688863c8e948295",
+    "results/reviews/student14b_CPU_K3b_decomposition_completion_review_v2.json": "1ed5bccc52f3eef6e5d12beb6aa8dec64b4df2550410ce8706092576a7e0d0f4",
+    "results/reviews/student14b_CPU_K3b_decomposition_completion_review_v2_addendum.json": "8e26a229914f905288e21746e803918e1d88df8495ef034b3809492d936e65b3"
+  },
+  "GPU_or_source_changes_authorized_now": false
+}

@@ -1,6 +1,6 @@
 # Condensed-matter reinforcement learning for LLM reasoning
 
-The [README](README.md) summarizes current results. Section 12 records the SFT closeout and the next RLVR decision. Sections 1–11 record the physics, data, evaluation, and training requirements.
+The [README](README.md) summarizes current results and repository layout. Section 12 records the SFT and RLVR closeouts. Sections 1–11 record the physics, data, evaluation, and training requirements.
 
 ## 1. Objective and scope
 
@@ -247,15 +247,15 @@ Use pyproject.toml, versioned configs/, tests/ with exact/mutation/property/inte
 
 Use artifacts/<run_id>/ with resolved config, environment/data/run manifests, events, rollouts, reward ledger, checkpoints and evaluation. Strict configs reject unknown fields, resolve defaults and exclude secrets. Schema-version/hash all artifacts; retain dirty source diff. Keep large binaries outside Git with hashes/retrieval instructions. Shared judge cache lives outside individual runs.
 
-Atomic checkpoints need completion markers and contain adapter/optimizer/scheduler/scaler, RNG/sampler/global-step, reference identity, and rollout policy version. Initially checkpoint only at optimizer boundaries; persist pending rewards/rollouts and required old-policy statistics separately. Resume validates hashes and reuses that batch. Distinguish tested replay guarantees from statistical reproducibility; inference nondeterminism/GPU kernels can prevent bitwise replay.
+Atomic checkpoints need completion markers and contain adapter/optimizer/scheduler/scaler, RNG/sampler/global-step, reference identity, and rollout policy version. Initially checkpoint only at optimizer boundaries. Persist pending rewards/rollouts and required old-policy statistics separately. Resume validates hashes and reuses that batch. Checkpoint verification checks restored state before the next update.
 
-Initially commit a checkpoint after every optimizer update, retaining the previous committed checkpoint until its successor is durable. Journal each rollout batch against its parent checkpoint hash and expected next step; save pre/post-generation RNG states and the trainer inputs/statistics needed to bypass regeneration. Atomically publish the successor checkpoint plus batch association before advancing a durable run pointer. Restart restores the last committed checkpoint and its pending batch, discarding uncommitted in-memory changes. A crash after optimizer.step but before commit may require physical replay; there must be only one committed successor in the recovered lineage. Test crashes at each publication boundary. Standard trainer resume alone is not assumed to provide this protocol.
+Initially commit a checkpoint after every optimizer update, retaining the previous committed checkpoint until its successor is durable. Journal each rollout batch against its parent checkpoint hash and expected next step. Save pre/post-generation RNG states and the trainer inputs/statistics needed to bypass regeneration. Atomically publish the successor checkpoint plus batch association before advancing a durable run pointer. Restart restores the last committed checkpoint and its pending batch, discarding uncommitted in-memory changes. A crash after optimizer.step but before commit may require recomputing the update from the pending batch. Recovery must produce only one committed successor. Test crashes at each publication boundary. Standard trainer resume alone is not assumed to provide this protocol.
 
 ## 11. Dependency roadmap
 
 The table records the original RL dependencies. The approved SFT sequence in section 12 has its own gates.
 
-T0 specifications, T1–T6, T8a format validation, and G1–G4 reward interfaces have accepted records. The S1–S2d software fixtures have separate acceptance records. The table lists the original gates. See the [README](README.md) and section 12 for the current model, replay, and judge status.
+T0 specifications, T1–T6, T8a format validation, and G1–G4 reward interfaces have accepted records. The S1–S2d software fixtures have separate acceptance records. The table lists the original gates. See the [README](README.md) and section 12 for the current model, RLVR, and judge status.
 
 | ID / owner | Depends on | Deliverable and acceptance gate |
 |---|---|---|
@@ -310,7 +310,9 @@ The [two-family SFT pilot](docs/sft_multifamily.md) tests whether one shared ran
 
 ### RLVR and RLAIF
 
-The completed four-update RLVR pilot scored 7/32 both before and after. Expanded RLVR requires an objective-appropriate project-data bridge, within-group reward variation under the intended rollout policy, and separate optimizer replay qualification. The replay-limit choice remains open. The reserved-answer policy applies to inference. [Pilot result](results/reviews/student14b_RL_RLVR_dev8_eval_operational_acceptance_v1.json) · [Replay decision](results/reviews/student14b_RLVR16_replay_gate_decision_brief_v1.json)
+The scoped Qwen3-14B RLVR experiments are complete. Across the thinking-mode pilots, the held-out gains varied by task and sample. Reserving final-answer space reduced truncation, and the direct-answer check showed a large drop in P1 accuracy. The closeout records the unassisted exact scores and limits for each experiment. [RLVR experiment history](docs/rlvr_experiments.md)
+
+The matched direct normal-ordering study ran 120 updates at each rank over the same 96 training problems. The zero-update baseline, rank 8, and rank 32 scored 8/256, 21/256, and 31/256 on 32 fresh holdout problems. Rank 32 led rank 8 on four problems, with a Holm-adjusted paired p-value of 0.25. These are results from one training run per rank. Preserve both internal holdout exclusion inventories. The frozen bundles remain the source of truth for reproduction. [Audited rank comparison](results/reviews/student14b_RLVR_direct_normal_rank_result_v1.json) · [Source and evidence](docs/rlvr_experiments.md#source-and-evidence)
 
 The two bounded local judge campaigns closed without a qualified judge. RLAIF remains deferred. Keep acceptance and test partitions sealed until their applicable protocol is frozen. [Latest closed judge review](results/reviews/judge_quality_tuning_JQ2_operational_acceptance_v1.json)
 

@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "decision": "accepted_14B_selection_and_offline_tokenizer_preflight",
+  "science_review": "results/reviews/t7_14b_selection_preflight_science_review_v1.json",
+  "science_review_sha256": "dbd693d42f2207047c8469943ec8b2ff52da303629ba0badef7a1582ddff3811",
+  "files_sha256": {
+    "results/reviews/select_t7_14b_pilot_v1.py": "1222b55b52b94e7ed60355e9868579b737b8d05720fd4929b4cda2d06cb9d2ec",
+    "results/reviews/audit_t7_14b_tokenizer_v1.py": "970fe2e3ace64fde17a73330b7f4d3ceddc775a0dcc9f48ecaed0953ddb985c7",
+    "results/reviews/t7_14b_selection_v1.json": "94e962d5dd77067a9cf87d9d8910607421a5828d836f94faabd12e527f528374",
+    "results/reviews/t7_14b_tokenizer_preflight_v1.json": "05fa7942a01d958226294955b700ac65d8b09bfb6a298cb95100de8b5e201b85",
+    "artifacts/t7-14b/public.jsonl": "a8a5ddc9686187dd89358c5408b8261b9cfb80ccdd0779b75b44fd3192fd4b59",
+    "artifacts/t7-14b/tokens.jsonl": "a55194b8f08121699e2f9baae2a4bf89cc0df3170ff45eb60656bdb61ef4016c",
+    "artifacts/t7-14b/tokenizer_preflight_initial.py": "328c92f105a1c97b402ab37abf0a6638e841d5fc172f5831f516eee6a81cc916",
+    "artifacts/t7-14b/tokenizer_preflight_initial.log": "dd4c154f96552c636fa30f50a5b917ac114455c260c06f1c253d71577b785f87",
+    "results/reviews/t7_14b_feasibility_protocol_v1r2.json": "460c76e3ce7b13b54e0feafec3ec02f4749a358d5295eea76fe7b469fdc120aa",
+    "results/reviews/t7_14b_protocol_acceptance_v1.json": "722daa9dd1146be7d2bd44d037c060bc36a624082b7dae0b00c84f32457c2c53",
+    "results/reviews/model_cache_audit_qwen3_14b_v1.json": "5c48bcdaba1f6fef2a761bbc52ddc096a2e54d3ea8ed45b5e4a38c07ed1480f9",
+    "results/reviews/t7_pilot_selection.json": "f4c3fdac7ff82443a356196862ccbc73ec26938db6afe34e795f8496b7764d7b",
+    "results/reviews/t7_pilot_selection_v2.json": "b4dceca60fb76d2aab4be1ae29834f282a300157ed757949d2df1365b268ead7",
+    "artifacts/t7-review/audit_14b_s0.py": "c61631a8326807262ea970427b12b0bead40d96b15146fe998b0889e5a94dc2e"
+  },
+  "result": {
+    "eligible_groups": 64,
+    "selected_groups": 32,
+    "scheduled_slots": 128,
+    "source_groups_v1": 22,
+    "source_groups_v2": 10,
+    "prompt_token_range": [
+      573,
+      1012
+    ],
+    "smoke_sequence_length": 5108,
+    "thinking": true,
+    "EOS": [
+      151645,
+      151643
+    ],
+    "pad": 151643,
+    "non_special_synthetic_ids": [
+      42,
+      43,
+      44,
+      45
+    ],
+    "exact_hash_ranking_recomputed": true,
+    "adaptive_nonconfirmatory": true
+  },
+  "new_model_GPU_or_reference_calls": 0,
+  "remaining_before_GPU": "Accepted CUDAintegration/tinyprobe/runner source and exactgrant; occupancy immediately beforejob."
+}

@@ -1,0 +1,258 @@
+{
+ "schema_version": 1,
+ "version": "t7-14b-feasibility-v1",
+ "status": "DRAFT r2 by advisor for root acceptance; r0 and r1 preserved unadopted; no GPU/model/data use authorized by this record",
+ "scope": "Development-only operational feasibility screen of Qwen3-14B as the single shared learner (student) for future RLVR and RLAIF branches. Not a physics-improvement claim or a model comparison. Adaptively informed by the T7 v1/v2 Qwen3-4B negatives (disclosed).",
+ "author_role": "scientific advisor",
+ "created_date": "2026-11-19",
+ "provenance_sha256": {
+  "results/reviews/t7_feasibility_protocol.json": "0289efb5685be2c1e7a93c47adf095a83a700c24dce0d19c5e19a8d2524256f5",
+  "results/reviews/t7_feasibility_protocol_v2.json": "68ed9bee658adfd4edb972db4dabda678ddab9bfa8ffe91b8c8028a09d9c31be",
+  "results/reviews/t7_pilot_selection.json": "f4c3fdac7ff82443a356196862ccbc73ec26938db6afe34e795f8496b7764d7b",
+  "results/reviews/t7_pilot_selection_v2.json": "b4dceca60fb76d2aab4be1ae29834f282a300157ed757949d2df1365b268ead7",
+  "results/reviews/t7_v2_A_behavior_acceptance_v1.json": "6d03c7718918cee0599598230889b83e83b8c932712e42b9a6bd48c1a3810629",
+  "results/reviews/student_candidate_plan_v1.json": "219910d6fa470dbb6d9a1372d50753fecb901fb82eef2a87c65d99b047bcc65e",
+  "results/reviews/student_candidate_plan_addendum_v1.json": "c359dd1b232e0aecf6b8858af4665692e800cf43c785d9f0e5c604da2eba9308",
+  "results/reviews/t7_decode_semantics_addendum_v3.json": "aa7b5b87f09819d7ad155ebee9efd50ace082eb429021c322932d468e7b0cc01"
+ },
+ "model": {
+  "id": "Qwen/Qwen3-14B",
+  "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+  "location": "project .hf/hub (root download), every index-listed shard hash-verified against official LFS SHA256 before use",
+  "offline_only": true,
+  "bf16_weight_bytes": 29536614400,
+  "base_dtype": "bfloat16",
+  "quantization": false,
+  "sharding_or_offload": false,
+  "cache_audit": "NEW 14B cache audit record (config, tokenizer, chat template, generation_config, all shards) required; tokenizer/template/EOS/pad/thinking-toggle facts re-verified from files, not assumed equal to 4B"
+ },
+ "learner_role": "Qwen3-14B is the student only. Qwen3.8-27B and Gemma4 remain AIF judges and are never the policy, never trained, never used to select the learner. The same initial policy (base + one frozen zero-B initial LoRA adapter) serves both future branches and the base evaluation.",
+ "prompting": {
+  "messages": "[system: exact v2 format-clarity message, user: public prompt byte-for-byte unchanged]",
+  "system_message": {
+   "text": "Answer-format requirements. They do not change the task, which is stated in full in the user message.\n1. After any reasoning, end your reply with exactly one answer block that begins with the literal tag <final> and ends with the literal closing tag </final>. Both tags must appear exactly as written. Put only the JSON object between them.\n2. Each coefficient string must be your own computed exact value, written as a rational expression in the allowed syntax. Symbols used in the problem statement to name positions (for example e0, e1, e2) are labels for the order, not values; never write them as coefficients.\n3. Return exactly the shape the problem requests. When the problem asks for matrices on a retained pair of states, each matrix is the 2x2 block for that retained pair, with rows and columns in the given retained order, not a matrix over all basis states.",
+   "utf8_sha256": "993dc3dccab4c5a8669f6e3327c3def32caa5a357e4c218489fabedb63b149c7",
+   "chars": 870,
+   "utf8_bytes": 870,
+   "source": "t7_contingent_format_revision_recommendation_v1.json proposed_system_message (verbatim)"
+  },
+  "change_from_v2": "none to the text; it is rendered with the native template in thinking mode (enable_thinking True)"
+ },
+ "configuration": {
+  "id": "T14",
+  "enable_thinking": true,
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "top_k": 20,
+  "min_p": 0.0,
+  "max_new_tokens": 4096,
+  "do_sample": true,
+  "num_beams": 1,
+  "rationale": "The Qwen3 thinking-mode sampling settings, identical to T7 v1 B. The budget is fixed at 4096 in advance: v1 B (4B) left 126/128 thinking blocks unclosed at 2048. Single configuration; no fallback configuration, budget or prompt search."
+ },
+ "decoding": {
+  "decode_rule": "decode v3 unchanged (EOS set and pad re-verified from the 14B files; if they differ from {151645,151643}/151643, a decode addendum must be reviewed BEFORE generation)",
+  "native_generation": "HF generate per completion (batch 1), adapter disabled, per-slot seed applied immediately before each call",
+  "max_prompt_tokens": 4096,
+  "max_raw_utf8_bytes": 32768,
+  "preserve_thinking_in_raw": true,
+  "budget_termination": "truncated and invalid even if an earlier final is present",
+  "no_correctness_resampling": true
+ },
+ "selection": {
+  "partition": "ml_development",
+  "role": "model_selection",
+  "eligible_pool": "exactly the 64 leakage groups already in t7_pilot_selection.json (v1) and t7_pilot_selection_v2.json (v2), declared ADAPTIVE and NON-CONFIRMATORY",
+  "pool_strata_counts": {
+   "normal_order": 16,
+   "sw_d3": 12,
+   "p1_d3_extreme": 6,
+   "sw_d4": 12,
+   "p1_d2": 6,
+   "p1_d4_extreme": 6,
+   "p1_d3_interior": 6
+  },
+  "quotas": {
+   "p1_d2": 3,
+   "p1_d3_interior": 3,
+   "p1_d3_extreme": 3,
+   "p1_d4_extreme": 3,
+   "sw_d3": 6,
+   "sw_d4": 6,
+   "normal_order": 8
+  },
+  "selected_groups": 32,
+  "samples_per_group": 4,
+  "slots": 128,
+  "selection_version": "t7-14b-selection-v1",
+  "seed": 20261121,
+  "ordering": "within each stratum, ascending SHA256 of canonical JSON [selection_version, seed, family, leakage_group_id] over the eligible pool",
+  "sampling_namespace": "t7-14b-sampling-v1",
+  "seed_derivation": "SHA256 canonical JSON [t7-14b-sampling-v1, T14, 20261121, leakage_group_id, sample_index]; first 4 bytes big-endian uint32",
+  "public_only_freeze": "IDs, groups, strata, prompt SHA256s and seeds frozen before tokenization/generation; prior v1/v2 OUTCOMES are not inputs to selection",
+  "preserved_untouched": [
+   "the 36 model_selection groups without pilot outputs",
+   "the PH2 50-group acceptance set and 101 pins",
+   "sealed final tests",
+   "train/test/judge views"
+  ]
+ },
+ "stages": [
+  {
+   "id": "S0_cpu",
+   "items": [
+    "Root download + per-shard hash verification; NEW 14B cache audit.",
+    "CPU tokenizer/template preflight (system+user, enable_thinking True): rendered/token hashes, prompt token range, tokenized payload; resolved T14 settings.",
+    "Accepted CPU proof (worker, isolated new source): sequential logical-G=4 rollout bookkeeping, microbatch-1 forward/backward with accumulation behind a complete original-slot barrier, chunked completion-only log-prob GRPO loss, loss AND gradient parity versus the matched batched full-logit objective within prespecified tolerance on meaningful cases, no retained graphs across microbatches (verified, e.g. via autograd-graph/ref checks).",
+    "Runner source (new, isolated; v1/v2 source immutable) reviewed by the advisor and accepted by root."
+   ],
+   "cpu_proof_required_cases": [
+    "Parity of loss and gradients: sequential microbatch-1 + accumulation + chunked completion-only log-probs versus the matched batched full-logit objective, on distinct completions with nonzero centered advantages (nonzero expected gradients).",
+    "Zero-advantage case (all rewards equal): policy gradient exactly zero in both implementations.",
+    "Exact-cancellation case (4 identical trajectories, centered advantages): accumulated gradient zero in both implementations while per-microbatch gradients are nonzero. This documents why the GPU smoke must use distinct completions.",
+    "Chunk-boundary cases (completion length not divisible by the chunk; chunk of 1; a single chunk covering everything), prompt-token masking, and no graph retained across microbatches."
+   ]
+  },
+  {
+   "id": "S1_memory_smoke",
+   "gpu": "GPU1 only (UUID aa216da4), occupancy check immediately before submission, never touch other jobs, no GPU0",
+   "geometry": "full new geometry: (max frozen prompt tokens) + 4096 per sequence; logical G=4 = 4 sequences",
+   "method": [
+    "Load the bf16 base and create the fresh zero-B adapter as above; save and hash it before any rollout.",
+    "Rollout (KV/memory path only): 4 native generations, one per completion, from a synthetic prompt of P = max frozen prompt tokens of token 42, min_new_tokens = max_new_tokens = 4096, with the frozen T14 sampling settings and fixed per-sample smoke seeds. The generated tokens are not used for training.",
+    "Training inputs (prespecified, data-free, non-degenerate): sequence i (i = 0..3) = P x token 42 followed by 4096 x token (42+i). Tokens 42-45 must be validated as non-special in the 14B tokenizer by the CPU preflight before the grant. Fixed centered advantages [+1.5, +0.5, -0.5, -1.5] (sum 0, no reward or output dependence).",
+    "Reference/old-policy path: a no-grad chunked completion-only log-prob pass per sequence with the adapter disabled and with it enabled.",
+    "Training pass: microbatch 1, 4 accumulated forward/backward steps through the CPU-proven chunked GRPO loss (at init ratio = 1 and KL = 0, so the gradient is the advantage-weighted log-prob gradient), gradient checkpointing, use_cache False; a memory checkpoint after each backward before freeing; 0 optimizer updates."
+   ],
+   "gates": {
+    "memory": {
+     "peak_reserved_fraction_max": 0.85,
+     "intrinsic_headroom_gib_min": 6,
+     "observed_free_headroom_gib_min": 6,
+     "memory_ooms": 0
+    },
+    "finite": "all logits, losses and per-microbatch and accumulated gradients finite (separate gate)",
+    "zero_B_structure": "accumulated and per-microbatch lora_A gradients exactly zero (B = 0 at init)",
+    "activity": "each per-microbatch lora_B gradient norm > 0 AND accumulated lora_B norm >= 1e-3 x sum of the 4 per-microbatch lora_B norms (relative; round-off cannot satisfy it). Note: per-microbatch norms are measured as the accumulated-gradient increments (grad after step k minus after step k-1), with no zeroing between steps.",
+    "adapter_integrity": "adapter state hash and saved bytes unchanged after the pass",
+    "recorded": "per-microbatch and accumulated lora_B norm summaries (min/max/total), the loss per microbatch, and the actual LoRA structure"
+   },
+   "adapter": {
+    "policy": "A NEW 14B initial adapter created by the S1 smoke: torch.manual_seed(20261121) immediately before get_peft_model, LoRA r8 / alpha16 / dropout 0 / bias none / q,k,v,o, saved (safetensors) to its OWN new path under the S1 output directory, hashed, and frozen. The 4B adapter is never loaded or reused (incompatible shapes and identity).",
+    "expected_structure_TO_VERIFY": {
+     "lora_tensors": 320,
+     "lora_A": 160,
+     "lora_B": 160,
+     "derivation": "40 layers x 4 modules x (A,B)",
+     "expected_trainable_params_if_config_is_40_q_heads_8_kv_heads_head_dim_128_hidden_5120": "per layer q 81920 + k 49152 + v 49152 + o 81920 = 262144; x40 = 10,485,760",
+     "rule": "The runner records the ACTUAL tensor count, shapes, dtypes and trainable count. The gate is that the actual structure equals the structure derived from the audited config.json (num_hidden_layers, num_attention_heads, num_key_value_heads, head_dim, hidden_size); the numbers above are expectations only."
+    }
+   },
+   "pre_load_tiny_gpu_probe": {
+    "placement": "Inside the first source-reviewed S1 job on GPU1, after the GPU preflight and BEFORE loading any 14B weights. Failure stops the job as infrastructure-incomplete (no model outcome).",
+    "model": "A tiny randomly initialized Qwen3ForCausalLM built from a prespecified config (same model class and the 14B vocab size 151936, 2 layers, hidden 256, 4 heads / 2 KV heads, fixed seed) in bf16; no download, no pretrained weights; plus a zero-B LoRA adapter on q/k/v/o with B re-initialized to fixed small nonzero values so that both A and B gradients are exercised (probe only).",
+    "inputs": "Fixed synthetic token sequences with left-padded prompts and unequal completion lengths; fixed old/ref offsets producing clipped and unclipped tokens; synthetic rewards [3,2,1,0]; T 0.6, eps 0.2, beta 0.04.",
+    "checks_and_predeclared_tolerances": {
+     "causal_alignment": "the chunked path's selected log-probs equal the HF full-logit log-probs from logits[:, :-1] aligned to completion targets: max abs diff <= 1e-6 when both use the same BF16 logits and FP32 log-softmax",
+     "bf16_chunked_vs_bf16_full_autograd": "loss |diff| <= 1e-3 x max(1, |loss|); adapter gradient relative L2 error <= 1e-2 and cosine >= 0.9999",
+     "bf16_chunked_vs_fp32_reference": "the same tiny model cast to FP32 with the full-vocab autograd reference: loss |diff| <= 2e-2 x max(1, |loss|); adapter gradient relative L2 error <= 5e-2 and cosine >= 0.999",
+     "sequential_accumulation_vs_batched": "relative L2 error <= 1e-2 (bf16)",
+     "checkpointing_on_vs_off": "gradient relative L2 error <= 1e-2 and cosine >= 0.9999 with non-reentrant checkpointing and the external grad_tensors backward",
+     "graph_hygiene": "head weight .grad is None; exactly 1 backbone backward per microbatch; all finite"
+    },
+    "recorded": "all errors, the tiny config hash, seeds and device facts; the probe tensors are discarded."
+   },
+   "fit_statement": "This protocol does not promise that Qwen3-14B fits. The S1 outcome under the fixed gates (0.85 peak fraction; 6 GiB intrinsic and observed headroom) is the only evidence."
+  },
+  {
+   "id": "S2_behavior",
+   "precondition": "S1 passed and accepted; separate exact grant bound to the S1 report",
+   "slots": 128,
+   "verifier": "cmt_verifier unchanged",
+   "adapter": "disabled"
+  }
+ ],
+ "behavior_gates_provisional_unchanged": {
+  "accounted_slots": 128,
+  "unresolved_infrastructure_or_verifier_failures": 0,
+  "valid_finals_min_total": 116,
+  "valid_finals_min_by_family": {
+   "p1": 41,
+   "sw": 41,
+   "normal_order": 28
+  },
+  "budget_truncated_max_total": 6,
+  "mixed_physics_groups_min_total": 8,
+  "mixed_physics_groups_min_per_family": 2,
+  "note": "The original T7 thresholds are retained. They are NOT relaxed because of the 4B failure. Any scientific gate change requires a separate justified record accepted BEFORE any 14B output."
+ },
+ "descriptive_only_not_gates": [
+  "per-family groups with nonconstant binary verifier reward",
+  "all-correct and all-invalid group counts (ceiling/saturation)",
+  "thinking-closure structural counts (</think> present / position)",
+  "termination causes, token and raw-byte distributions",
+  "memory per checkpoint",
+  "wall time per slot"
+ ],
+ "decision": {
+  "infrastructure_incomplete": "defer; no outcome inference",
+  "S1_memory_fail": "stop. An 8B resource proposal MAY be drafted as a new protocol (not auto-run). No QLoRA, sharding or budget change inside this protocol.",
+  "S2_pass_all_gates": "Qwen3-14B qualifies as the shared learner; future RLVR/RLAIF branch protocols are separate and need review. No judge live grant until the learner passes AND a separate judge review.",
+  "S2_fail_infrastructure_complete": "retain the negative and stop. No 8B fallback for capability failure, no B/config/budget/prompt search, no rerun.",
+  "never": "select by highest accuracy"
+ },
+ "memory_risk_disclosure": "Not guaranteed: 27.51 GiB of weights leave about 12.8 GiB under the 40.29 GiB limit. Unchunked full-vocabulary logits at about 5.1k tokens would take about 7.2-11.6 GiB (addendum c359dd1b), so the chunked path is essential and its fit is unproven until S1.",
+ "limitations": [
+  "Single-seed 32-group operational screen; no statistical power or learnability guarantee.",
+  "Groups are adaptively reused (non-confirmatory).",
+  "The 4096 budget is below the Qwen3 model card's general reasoning recommendation."
+ ],
+ "preservation": "All T7 v1/v2 evidence, source, freezes, the 101 PH2 pins and the judge bundles remain immutable. Only the 4B weight copies downloaded under this project may be deleted (root ownership audit); all results remain.",
+ "supersedes_draft": {
+  "path": "results/reviews/t7_14b_feasibility_protocol_v1r1.json",
+  "sha256": "3db28e683f72955fa10a4af925f48a6f6f327d4f12f41974ad0a8f24ca23aa9d",
+  "changes": [
+   "explicit S1 GRPO scalars",
+   "native-autograd token-chunked frozen-head production path (chunk 512) proposed; the manual streamed kernel is retained as CPU reference only",
+   "relative activity gate",
+   "tiny-model GPU precision/alignment/checkpointing probe inside the first S1 job before the 14B load",
+   "no-fit wording strengthened"
+  ]
+ },
+ "no_adaptation": "No hyperparameter, budget, prompt, gate or synthetic-input change may be made in response to any S1/S2 output. Any change requires a new versioned protocol before the affected stage.",
+ "acquisition_note": "Root acquisition (official 17-file identities pinned before download; size and LFS SHA256 or git blob SHA1 verification; no model load) feeds the S0 cache audit; this record does not authorize model loading.",
+ "inputs_sha256": {
+  "results/reviews/student14b_cpu_proof_source_science_review_v1.json": "2c85f9852fdef150859f1896ac6ed59839d132dcfb1d2080fe856a5bb2813bf0",
+  "results/reviews/student14b_cpu_proof_implementation_v1.json": "985b39cec7c4db514d133cbd916687dffdc590f9d5c74b7749e7fe2fd0589d24",
+  "results/reviews/cpu_grpo_loss_acceptance.json": "897256e3463b2aa4b9e2c26b90b482e22addd258f76739f77bc21d2121c4d0d5",
+  "results/reviews/student_candidate_plan_addendum_v1.json": "c359dd1b232e0aecf6b8858af4665692e800cf43c785d9f0e5c604da2eba9308"
+ },
+ "grpo_objective_S1": {
+  "temperature": 0.6,
+  "epsilon": 0.2,
+  "beta": 0.04,
+  "logical_group": 4,
+  "advantages": "accepted formula (r - mean)/(std(correction=1) + 1e-4) applied once to prespecified synthetic rewards [3, 2, 1, 0] (centered [1.5, 0.5, -0.5, -1.5]); shared by all 4 microbatches",
+  "loss": "accepted token-ratio clipping + reverse KL; per-sequence completion mean, then /4 applied once; no trainer gradient-accumulation rescaling",
+  "old_and_ref": "computed by the IDENTICAL chunked log-prob function under no_grad: old with the adapter enabled, ref with the adapter disabled. At zero-B init policy = old = ref, so ratio = 1 and KL = 0 with zero KL gradient; the smoke gradient is the advantage-weighted log-prob gradient. Old/ref through a different code path is forbidden (it would inject ratio noise).",
+  "temperature_note": "T = 0.6 matches the T14 sampling temperature. The log-probs are of the temperature-scaled full softmax (no top-k/top-p truncation), per the accepted contract."
+ },
+ "production_logprob_path_proposal": {
+  "name": "native-autograd token-chunked frozen-head",
+  "algorithm": [
+   "Backbone forward (gradient checkpointing, use_cache False) gives the final normalized hidden states (the lm_head input), causally aligned to completion targets.",
+   "Detach them into one leaf; for each token chunk of C = 512 active completion positions: h_c = leaf[chunk] (requires_grad), logits = lm_head(h_c) in bf16 (whole frozen bf16 W, never cast), lp = log_softmax(logits.float() / T) in FP32, gather the targets, chunk loss with the accepted scalar formula, torch.autograd.grad(chunk_loss, h_c), write it into the hidden-gradient buffer, free the chunk graph.",
+   "After all chunks of a microbatch: exactly one torch.autograd.backward(hidden, grad_tensors=buffer) through the backbone (the ephemeral chunk graphs have already been released). Return only a detached loss."
+  ],
+  "memory_nonbinding": "Per chunk transient about 16 B x V x C = 16 x 151936 x 512 B = 1.16 GiB (bf16 logits, FP32 copy, FP32 log-softmax saved, and backward grads), released before the backbone backward. The hidden-gradient buffer is about L x 5120 x 2 B (about 50 MiB at L about 5k). NO FIT IS PROMISED; only S1 decides.",
+  "rationale": "Uses native autograd for the head VJP (BF16 matmul with the kernel's FP32 accumulation) instead of a manual BF16 expected-weight accumulation, and keeps the lm_head in bf16 without a full FP32 weight copy.",
+  "proof_requirements_before_acceptance": [
+   "NEW module, tests and implementation record v2; the old manual streamed kernel and its 4 files are retained unchanged as an independent CPU reference.",
+   "CPU FP64 and FP32 parity (loss AND gradients) of the native token-chunked path against (a) batched full-vocab autograd and (b) the retained manual kernel, across chunk edges (C=1, non-divisible, C >= total), masks, padding, clipping both directions, beta 0/0.04 and T 0.6/1.0. FP64 runs keep FP64 log_softmax.",
+   "Constant-reward (zero advantage) case; identical-trajectory cancellation case: per-microbatch nonzero, accumulated <= 1e-9 (FP64) / 1e-5 (FP32) relative to the sum of per-microbatch norms.",
+   "Graph hygiene: no chunk graph survives into the next chunk or the backbone backward (saved-tensor/weakref audit); exactly one backbone backward per microbatch; the head receives no gradient."
+  ]
+ },
+ "manual_kernel_status": "tools/student_feasibility (dd160276 et al.) remains an accepted-in-scope CPU arithmetic reference only; it is not the production path.",
+ "acceptance_split": "Root may accept the old CPU math scope conditionally now. The new native-chunk source, its GPU integration and the S1 runner each require separate advisor review and root acceptance before any GPU job."
+}

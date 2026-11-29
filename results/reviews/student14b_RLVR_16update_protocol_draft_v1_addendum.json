@@ -1,0 +1,18 @@
+{
+  "version": "student14b-RLVR-16update-protocol-draft-addendum-v1",
+  "author_role": "rl-science independent advisor (w9:p8)",
+  "date": "2026-11-21",
+  "amends": {"path": "results/reviews/student14b_RLVR_16update_protocol_draft_v1.json", "sha256_prefix": "e3e35184"},
+  "replaces": "cost_caps_and_stop_rules.time (the 28 h / 2.5 h figures)",
+  "cost_basis": "Root-verified launch/completion metadata: 4-update pilot 4.555 h (1.139 h/update); final32 dev eval 1.937 h. Linear estimate for 16 updates ~18.2 h. Worst case if every rollout hits 4096: 256 x 4096 / ~17 tok/s = ~17.1 h of generation, plus backward/load/save (~0.1 h/update observed) = ~19-19.5 h.",
+  "wallclock_proposal": {
+    "training_hard_cap_seconds": 108000,
+    "training_hard_cap": "30 h for the single 16-update process (~55% margin over the worst case).",
+    "per_update_admission_check": "Before starting update u (rollout phase), require remaining wall time >= 1.5 h (worst-case single update ~1.2 h + margin); otherwise stop cleanly AFTER the last completed and saved update, starting no partial update. Status incomplete_deadline with the saved state and the update count reported.",
+    "per_update_deadline": "2.0 h from the update start; exceeding it is an infrastructure stop at the next safe point (after persistence, before any new backward/step). No retry.",
+    "partial_results": "A deadline stop never triggers resampling, partial-update use or selection among checkpoints. Continuation is only by a new exact root grant from the last saved state, disclosed as an interruption; the final evaluation always uses the state after exactly 16 updates, or nothing.",
+    "eval_cap": "Separate final16 dev8 evaluation cap 4 h (observed 1.94 h; worst case 32 x 4096 / 17 tok/s ~2.1 h + load/verify).",
+    "math_unchanged": "Deadline checks only gate admission at safe points (before the rollout phase or before backward); no change to the loss, update, sampling or optimizer math.",
+    "resources": "Pause/stop at shared-resource gates (pre-job GPU1 occupancy; memory gates at every checkpoint); never touch other jobs."
+  }
+}

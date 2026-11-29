@@ -1,0 +1,21 @@
+{
+  "version": "student14b-RLVR-16update-protocol-draft-clarification-v1",
+  "author_role": "rl-science independent advisor (w9:p8)",
+  "date": "2026-11-21",
+  "amends": {"draft": "e3e35184", "addendum": "c86edf01"},
+  "C1_deadlines": {
+    "admission": "Before starting each update's rollout phase, require remaining campaign time >= 2.0 h (the full per-update deadline); otherwise stop at that safe point without starting the update.",
+    "safe_phase_deadline": "The per-update deadline (2.0 h) and the 30 h cap are checked only at safe points (before rollout, between slot generations, and before backward/step). Exceeding one stops at the next safe point.",
+    "hard_os_timeout": "Separately, a literal hard process timeout (e.g. 30 h + 1 h grace) may kill an overrunning job. Then an in-flight generation or backward may be lost mid-way; no promise of 'no partial update' is made for that case.",
+    "partial_evidence": "All partial evidence (originals, actions, memory, logs) is preserved. Only complete updates (all 16 slots persisted, rewards complete, step applied and state saved) are accepted; no partial reward vector, partial backward set or optimizer step is ever used. The final evaluation uses only an exact step-16 state.",
+    "supersedes": "The addendum's 1.5 h admission rule and its 'no partial update' wording."
+  },
+  "C2_rank_trigger": {
+    "trigger_metric": "Count of groups with non-constant binary reward (any 0/1 mixture, which includes format-validity mixtures and is NOT the frozen T7 mixed-physics gate) in updates 9-16: >= 8 of the 32 groups.",
+    "movement": "Measurable adapter movement is a diagnostic only, not proof of a capacity limit; a capacity explanation must be stated prospectively and remains a hypothesis.",
+    "r16_requirements": "An r16/a32 arm (alpha/r = 2 preserved) needs its own zero-B initial adapter and hash, source review and a fresh memory smoke at its geometry; same 64 groups/seeds/order/updates/eval; one arm cap; no auto-run; both arms reported."
+  },
+  "C3_disclosure": "The prior per-predicate aggregate in the draft was computed by joining the old selection metadata with the per-G4 binary reward vectors in the released pilot report.json (16 group-level vectors). That use is disclosed here; I will make no further per-group or per-case reads before a new saved-metadata grant.",
+  "C4_freeze_dependency": "The definitive 16-update freeze waits for completion and review of the worker CPU audits (verifier equivalence + saved-scalar diagnosis). A reproduced verifier defect blocks new training until a separately reviewed versioned fix; old source is never silently changed.",
+  "C5_scope": "The optional sw-reallocation is withdrawn from this protocol; the primary quota p1, p1, sw, normal_order is the only design."
+}

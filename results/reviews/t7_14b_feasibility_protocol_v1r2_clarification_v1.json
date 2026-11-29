@@ -1,0 +1,44 @@
+{
+ "schema_version": 1,
+ "task": "T7 14B feasibility protocol",
+ "title": "Precision clarification to draft r2 (alignment check and init log-prob consistency)",
+ "status": "clarification_only_no_criteria_loosened",
+ "author_role": "scientific advisor",
+ "created_date": "2026-11-19",
+ "amends": {
+  "path": "results/reviews/t7_14b_feasibility_protocol_v1r2.json",
+  "sha256": "460c76e3ce7b13b54e0feafec3ec02f4749a358d5295eea76fe7b469fdc120aa",
+  "note": "r2 preserved unchanged; this record supersedes only the two items below and is read together with r2."
+ },
+ "K1_causal_alignment_check": {
+  "replaces": "r2 tiny-probe 'causal_alignment: ... max abs diff <= 1e-6 when both use the same BF16 logits and FP32 log-softmax'",
+  "clarified": "This is an INDEX/SLICING alignment check on ONE tensor. From a single forward, take the HF full-logit tensor logits[:, :-1] and the chunk path's position/target index map. Gather the chunk-path positions from that SAME logit tensor (FP32 log_softmax of logits.float()/T) and compare them with the full-path gather. They must be identical: the same positions, targets and masked set, with values equal to <= 1e-6 because they are the same numbers. It does NOT require separately recomputed BF16 head matmuls with different batch or chunk shapes to bit-match.",
+  "numerical_comparisons": "All recomputed full-vs-chunk comparisons (loss, gradients, sequential vs batched, checkpointing on/off, vs FP32) keep EXACTLY the r2 thresholds: bf16 chunked vs bf16 full loss <= 1e-3 rel, gradient relL2 <= 1e-2 and cos >= 0.9999; vs FP32 2e-2 / 5e-2 / cos >= 0.999; sequential vs batched relL2 <= 1e-2; checkpointing on/off relL2 <= 1e-2 and cos >= 0.9999. Not loosened."
+ },
+ "K2_init_policy_old_ref_consistency": {
+  "replaces": "r2 wording implying ratio = 1 and KL = 0 exactly at init",
+  "clarified": "Policy, old and ref log-probs MUST all come from the identical chunked log-prob function (old: adapter enabled, no_grad; ref: adapter disabled, no_grad; policy: adapter enabled, grad and checkpointing). Bitwise equality is NOT promised across grad/no-grad or checkpointed backbone contexts, because kernel selection may differ. Mathematically at zero-B init they are equal, so differences are numerical only.",
+  "recorded_per_sequence_and_overall": [
+   "max and mean |logp_policy - old| over active tokens",
+   "max and mean |old - ref|",
+   "ratio min/max",
+   "per-token KL mean and max",
+   "count of tokens where the ratio lies outside [1-eps, 1+eps] (clipped)"
+  ],
+  "predeclared_tolerances_S1": {
+   "max_abs_logp_policy_minus_old": 0.02,
+   "mean_abs_logp_policy_minus_old": 0.002,
+   "max_abs_old_minus_ref": 0.02,
+   "ratio_range": [
+    0.98,
+    1.02
+   ],
+   "clipped_tokens": 0,
+   "mean_token_KL_max": 0.0001
+  },
+  "tiny_probe_same_record": "The tiny GPU probe records the same quantities. Its B is nonzero by design, so old vs ref differ legitimately there and only the policy vs old consistency tolerances apply to the probe.",
+  "failure_semantics": "Exceeding any consistency tolerance means an inconsistent log-prob path: S1 stops as infrastructure-incomplete (no model outcome, no adaptation, no tolerance change after observation)."
+ },
+ "unchanged": "All r2 gates (memory 0.85/6/6, finite, zero-B, relative activity, adapter integrity), the GRPO scalars (T 0.6, eps 0.2, beta 0.04), C=512, and the no-fit statement.",
+ "constraints_respected": "Text clarification only; no CPU/GPU experiment, no outputs."
+}

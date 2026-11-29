@@ -1,0 +1,41 @@
+{
+ "schema_version": 1,
+ "task": "T7 14B feasibility protocol",
+ "title": "Clarification K3 (tiny-probe fixture split) and S1 normalized-advantage note",
+ "status": "clarification_only_no_criteria_loosened",
+ "author_role": "scientific advisor",
+ "created_date": "2026-11-19",
+ "reads_with": {
+  "results/reviews/t7_14b_feasibility_protocol_v1r2.json": "460c76e3ce7b13b54e0feafec3ec02f4749a358d5295eea76fe7b469fdc120aa",
+  "results/reviews/t7_14b_feasibility_protocol_v1r2_clarification_v1.json": "4470857ad526536ba115265498c626ac766cee3cc210d4705e972e3512e800b7",
+  "results/reviews/t7_14b_protocol_acceptance_v1.json": "722daa9dd1146be7d2bd44d037c060bc36a624082b7dae0b00c84f32457c2c53"
+ },
+ "N1_S1_advantages": {
+  "rule": "S1 advantages = advantages_g4([3, 2, 1, 0]) = (r - mean)/(std(correction=1) + 1e-4), per grpo_objective_S1 and root acceptance. The raw centered values [1.5, 0.5, -0.5, -1.5] in the r1/r2 S1 method list are SUPERSEDED and are not passed directly.",
+  "expected_values": [
+   1.1618050108,
+   0.3872683369,
+   -0.3872683369,
+   -1.1618050108
+  ],
+  "note": "Sum 0, so the activity-gate logic is unchanged; magnitudes are about 1.16/0.39 instead of 1.5/0.5."
+ },
+ "K3_tiny_probe_fixture_split": {
+  "reason": "r2 gives the tiny-probe parity inputs intentional old/ref offsets to produce clipping, so the K2 near-unit-ratio and zero-clipping limits cannot apply to that fixture. The two purposes are separated before any GPU use.",
+  "a_identity_subcase": {
+   "purpose": "log-prob path consistency (K2) on the probe",
+   "inputs": "same tiny model and nonzero-B adapter; old computed by the identical chunked function (adapter enabled, no_grad) with NO offset; policy recomputed with grad and checkpointing",
+   "limits": "K2 policy-vs-old: max|policy-old| <= 0.02, mean <= 0.002, ratio in [0.98, 1.02], 0 clipped tokens",
+   "ref": "ref (adapter disabled) legitimately differs because B is nonzero. The |old-ref| limit does NOT apply here (it applies only in S1 at zero-B init); KL is recorded descriptively."
+  },
+  "b_fixed_offset_parity_subcase": {
+   "purpose": "derivative, parity and clipping-branch coverage",
+   "inputs": "prespecified fixed old/ref offsets (as in r2) producing both clipped and unclipped tokens in both advantage signs, plus nonzero KL; rewards [3,2,1,0]; T 0.6, eps 0.2, beta 0.04",
+   "limits": "ALL original r2 BF16 parity thresholds unchanged (bf16 chunked vs bf16 full: loss <= 1e-3 rel, gradient relL2 <= 1e-2, cos >= 0.9999; vs FP32: 2e-2 / 5e-2 / cos >= 0.999; sequential vs batched relL2 <= 1e-2; checkpointing on/off relL2 <= 1e-2, cos >= 0.9999) plus K1 index alignment",
+   "required_coverage": "at least one clipped and one unclipped active token for positive and for negative advantages (asserted); ratio deliberately non-unit; NOT an identity gate"
+  },
+  "S1_unchanged": "K2 limits including |old-ref| <= 0.02 and 0 clipped apply in S1 (zero-B 14B init) as in clarification v1."
+ },
+ "failure_semantics": "Any failed limit in (a), (b) or S1 means stop as infrastructure-incomplete; no tolerance, fixture or offset change after observation.",
+ "constraints_respected": "Text clarification only; the expected advantage values were computed arithmetically from the formula (no model or data); no experiments."
+}

@@ -1,0 +1,27 @@
+{
+ "schema_version": 1,
+ "task": "T7 execution",
+ "title": "Addendum v3: exact decode/termination and raw-limit semantics (supersedes R7 of addendum v2)",
+ "status": "final_decode_rule_before_code_handoff",
+ "author_role": "scientific advisor",
+ "created_date": "2026-11-18",
+ "builds_on": {
+  "results/reviews/t7_execution_requirements_addendum_v2.json": "99f34c6f19d17287cbc4ba6e1150ef2053931c38adb861bc5e1e9a30797d8a13",
+  "results/reviews/t7_tokenizer_preflight.json": "20b7fea7df1de86001e9266c5d18e5e925066ca3183c6808e1c66ff00986f0b2",
+  "results/reviews/t7_feasibility_protocol.json": "0289efb5685be2c1e7a93c47adf095a83a700c24dce0d19c5e19a8d2524256f5",
+  "src/cmt_verifier/worker.py": "1ce5242d750ed29d773bc76d8380e3a348cbcd68815d235ffc9aa0b8c2fa7f12"
+ },
+ "facts": "The frozen resolved generation settings give eos_token_id [151645, 151643] and pad_token_id 151643 for both A and B. The accepted verifier returns invalid/raw_limit when len(raw) > 32768 bytes, BEFORE it considers the truncated flag.",
+ "rule": {
+  "EOS_SET": "Exactly the frozen resolved eos_token_id list {151645, 151643}, read from the preflight record (not hard-coded separately). STRIP_SET = EOS_SET plus pad 151643.",
+  "generated_ids": "Assistant token IDs after the prompt, from a batch-1 generate call.",
+  "terminated": "terminated_by_eos = any(id in EOS_SET for id in generated_ids). With batch 1, generation stops at the first EOS, so any EOS id is the last id; otherwise flag an infrastructure inconsistency.",
+  "truncated": "truncated = not terminated_by_eos. Sanity: then len(generated_ids) == max_new_tokens, else infrastructure inconsistency. An EOS id (including 151643) emitted exactly at the cap is a real EOS, so the slot is NOT truncated.",
+  "strip": "Remove only the maximal terminal run of ids in STRIP_SET. Every special/added token inside the body (e.g. thinking markers) remains.",
+  "decode": "tokenizer.decode(stripped_ids, skip_special_tokens=False, clean_up_tokenization_spaces=False), then UTF-8 encode to raw bytes. Record the rule and the counts of stripped ids.",
+  "verify": "Pass CompletionInput(raw=raw_bytes, truncated=truncated) to the accepted verifier unchanged."
+ },
+ "raw_limit": "A raw completion over 32768 UTF-8 bytes is passed uncropped. The verifier's invalid/raw_limit is an honest format-invalid outcome of that slot: never cropped, resampled or retried, and not infrastructure. It counts against the valid-final gates like any invalid result.",
+ "gate_accounting": "The budget_truncated_max_total gate counts the runner's truncated flag (generation-side), regardless of the verifier reason, because raw_limit can mask truncated. Report per slot: terminated_by_eos, truncated, token count, raw bytes, verifier status/reason.",
+ "unchanged": "All other T7 conditions and addenda."
+}

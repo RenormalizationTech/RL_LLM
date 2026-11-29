@@ -1,0 +1,46 @@
+{
+  "version": "student14b-RLVR16-L1-acceptance-v2",
+  "decision": "ACCEPTED_L1_optimizer_smoke_exact_new_geometry",
+  "report_sha256": "ab8df3083755cb675a995717c930acbe7a8f4e2287544bc04d7b0fc8e1cd823d",
+  "freeze_sha256": "e8345c2c2ab49c71e933bd7e1d504415ccf57702e924e5e5ac4ce59635dc8f14",
+  "actions": {
+    "path": "artifacts/student14b-rlvr16/l1-v2-cpu-prep.wZusY9dy/run-unrestricted/actions.json",
+    "sha256": "a572a4ca46a9e3ed21fb2532babdc1fcbb403e38bb1024ff74afdb2d573620a0"
+  },
+  "execution_grant": {
+    "path": "artifacts/student14b-rlvr16/l1-v2-cpu-prep.wZusY9dy/approved-l1-v2-unrestricted-grant.json",
+    "sha256": "37aa8de6e2bb329b621c07e9200b48575a2a8a392137bbc0663e342c85449eeb"
+  },
+  "command": [
+    ".venv-train/bin/python",
+    "-B",
+    "-u",
+    "-m",
+    "tools.student_rlvr16.l1",
+    "--grant",
+    "artifacts/student14b-rlvr16/l1-v2-cpu-prep.wZusY9dy/approved-l1-v2-unrestricted-grant.json",
+    "--output",
+    "artifacts/student14b-rlvr16/l1-v2-cpu-prep.wZusY9dy/run-unrestricted",
+    "--snapshot",
+    ".hf/hub/models--Qwen--Qwen3-14B/snapshots/40c069824f4251a91eefaf281ebe4c544efd3e18",
+    "--adapter",
+    "artifacts/t7-14b/S1-smoke-v3/initial_adapter"
+  ],
+  "launch_environment": {
+    "PYTHONPATH": "src",
+    "CUDA_VISIBLE_DEVICES": "GPU-aa216da4-ec97-3a00-c0e0-1d658433b27e",
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "TOKENIZERS_PARALLELISM": "false",
+    "PYTHONOPTIMIZE": "unset"
+  },
+  "process_returncode": 0,
+  "memory": {
+    "points": 37,
+    "peak_reserved_gib": 32.03125,
+    "minimum_intrinsic_headroom_gib": 15.36761474609375
+  },
+  "independent_review": "Claude scientific advisor recomputed memory qualification, audited finite updates and base integrity, rehashed pins and checkpoint files, and verified both exact restores. Verdict: pass.",
+  "previous_launch": "Sandbox blocked NVIDIA device access before model load and before any optimizer step. Its failure artifacts are preserved.",
+  "execution_authority": false
+}

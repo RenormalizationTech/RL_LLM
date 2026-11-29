@@ -1,0 +1,23 @@
+{
+  "version": "student14b-RLVR16-L1-disposition-v2",
+  "decision": "ACCEPTED_fresh_exact_geometry_L1",
+  "initial_adapter_sha256": "a56e78ecdd48273d099fc767789e6670fdd3802a7e02ae5debbfae42f4605ab0",
+  "new_selection": {
+    "path": "artifacts/student14b-rlvr16/selection-v1/selection.json",
+    "sha256": "ddc3fe58700d362821e07fe660979d8c4731f022113a3e094e33d26b0dd5f76f"
+  },
+  "new_preflight": {
+    "path": "artifacts/student14b-rlvr16/tokenizer-preflight-v1/report.json",
+    "sha256": "21bb22580c0f660344057fd898a99dc8b0a0fce89af8a21ac982b0432b7afa18"
+  },
+  "l1_report": {
+    "path": "artifacts/student14b-rlvr16/l1-v2-cpu-prep.wZusY9dy/run-unrestricted/report.json",
+    "sha256": "ab8df3083755cb675a995717c930acbe7a8f4e2287544bc04d7b0fc8e1cd823d"
+  },
+  "l1_freeze": {
+    "path": "artifacts/student14b-rlvr16/l1-v2-cpu-prep.wZusY9dy/run-unrestricted/freeze.json",
+    "sha256": "e8345c2c2ab49c71e933bd7e1d504415ccf57702e924e5e5ac4ce59635dc8f14"
+  },
+  "synthetic_checkpoint_eligible_for_training_initialization": false,
+  "execution_authority": false
+}

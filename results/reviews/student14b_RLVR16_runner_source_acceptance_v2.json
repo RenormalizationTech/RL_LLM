@@ -1,0 +1,22 @@
+{
+  "version": "student14b-RLVR16-runner-source-acceptance-v2",
+  "decision": "ACCEPTED_RLVR16_runner_source_only",
+  "source_sha256": {
+    "tools/student_rlvr16/batch.py": "46e5021e47111582e9bc4bb62bb901e9cd6322969ad35b7ef05f075300f9f47e",
+    "tools/student_rlvr16/contracts.py": "4bac53ab6dd6df71324cdb457f0c127a3d7a364e042ce158696d3f0a762543a0",
+    "tools/student_rlvr16/deadlines.py": "bde2aeda70d014005ad64c1e261b5409222d1a9a11ebf0fe50cd9822a0ee340b",
+    "tools/student_rlvr16/eval_contracts.py": "3d13720602e2c7287228b34fe6f183a8efe7aaeb7e30231a16f0385afc1d1c7b",
+    "tools/student_rlvr16/evaluate.py": "d85d2652d285e886b20b650a7329e7c3d846613aa0ccf534cd09766e895d4761",
+    "tools/student_rlvr16/l1.py": "ba893459add61f9707be03c59f90beb81e878ee2a41bcd908cc8af7bc7647f32",
+    "tools/student_rlvr16/l1_contracts.py": "1a3808b786462def3f9f70ac3a63e2df1832d35f5d4c9997db879076f4c3c595",
+    "tools/student_rlvr16/rollouts.py": "a0c40acf1898b8d8689d65512c708bf56e7a0327a5dcccd0ab4c0d704baccbed",
+    "tools/student_rlvr16/student.py": "eda02789d9de0166142a0fd54f7deec29086a4996ebdd746b76d9fd15db5d2fd",
+    "tools/student_rlvr16/train.py": "62a20c4e68a4fe63d1d04581672dd3a63b9bfcc3f2794be68678a4444cad932a"
+  },
+  "changes": "The current L1 uses two synthetic optimizer updates and verifies exact saved-state reload. Numerical agreement of a subsequent optimizer update is retired.",
+  "independent_review": "Claude scientific advisor audited the production source, training and evaluation admission, regression coverage, and archived evidence. Follow-up verdict: pass.",
+  "cpu_verification": "65 focused pytest cases and 5 subtests passed. The smoke regression exercises the actual updater and checkpoint save/load with the GPU backend stubbed.",
+  "historical_source_archive": "artifacts/student14b-rlvr16/legacy-replay-source-v1",
+  "execution_authority": false,
+  "pending": "Fresh machine-specific optimizer smoke and rollout reward-variation check before expanded training."
+}

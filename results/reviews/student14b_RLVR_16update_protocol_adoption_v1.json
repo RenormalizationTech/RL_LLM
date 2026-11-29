@@ -1,0 +1,57 @@
+{
+  "version": "student14b-RLVR-16update-protocol-adoption-v1",
+  "decision": "ADOPTED_fixed_rank8_16update_RLVR",
+  "input_sha256": {
+    "results/reviews/student14b_RLVR_16update_protocol_draft_v1.json": "e3e351842816e14e9739d2504dd43e1ad28825c0624440c8b3b67634a09242fe",
+    "results/reviews/student14b_RLVR_16update_protocol_draft_v1_addendum.json": "c86edf0108b9477d89feaf71e4453cafc04d17b3ddedbc3d11057a1fc8936c81",
+    "results/reviews/student14b_RLVR_16update_protocol_draft_v1_clarification.json": "843d596b3ddc311684c2e4bc870140b466eec91c652485d51ffb806fcac1bc8b",
+    "results/reviews/student14b_RLVR_saved64_aggregate_science_review_v1.json": "a473ea748857ad417ef1ba300339b4ece3cdf0d75c9c5452971d19e9d1e649c2",
+    "artifacts/student14b-rlvr-next-cpu/saved64-diagnostic-v1/aggregate.json": "cdb64ab4c9932d774401d0d16c79c8d1a46781eb86e83f20340a71e93cafceb7",
+    "results/reviews/student14b_RLVR_CPU_audit_source_acceptance_v1.json": "925f74ae55b8c09dbb3261a85c1c878d441f6b4ff2e0fa3a2025ab8292853c5a",
+    "results/reviews/student14b_RLVR_next_direction_adoption_v1.json": "975b5dc86b0ee58037e03ccb82b9683fcebbf07ff68293b4ca091859da9dd3ec"
+  },
+  "precedence": "Adopt the primary design of the draft, with the time addendum and clarification applied in that order. These explicit resolutions take precedence.",
+  "updates": 16,
+  "rollouts": 256,
+  "groups_per_update": 4,
+  "samples_per_group": 4,
+  "family_order": [
+    "p1",
+    "p1",
+    "sw",
+    "normal_order"
+  ],
+  "p1_curriculum": [
+    [
+      "p1_d2",
+      "p1_d3_interior"
+    ],
+    [
+      "p1_d3_interior",
+      "p1_d3_extreme"
+    ],
+    [
+      "p1_d3_extreme",
+      "p1_d3_extreme"
+    ],
+    [
+      "p1_d3_extreme",
+      "p1_d4_extreme"
+    ]
+  ],
+  "updates_per_curriculum_block": 4,
+  "train_namespace": "student14b-rlvr16-train-v1",
+  "seed_namespace": "student14b-rlvr16-seed-v1",
+  "initialization": "Original a56 adapter and fresh empty AdamW. Fixed Qwen3-14B/T14/4096/r8/a16 and accepted updater, verifier, memory criteria and kernel.",
+  "deadline": {
+    "training_safe_phase_seconds": 108000,
+    "update_seconds": 7200,
+    "minimum_remaining_at_update_start_seconds": 7200,
+    "outer_training_process_timeout_seconds": 111600,
+    "eval_safe_phase_seconds": 14400
+  },
+  "stop_rules": "Check before rollout, between slots and before backward, and at safe phase boundaries. Preserve any interrupted work, count only fully saved complete updates, and require a separate disposition for any continuation. No replay or partial checkpoint evaluation under this protocol.",
+  "evaluation": "Final step 16 only, fixed consumed dev8, same 32 cached baseline pairings and exact selected8 bundle with separate evaluator grant.",
+  "rank16": "Future design only, eligible for consideration after >=8 nonconstant binary groups in updates 9\u201316, measurable movement and a descriptive null on the fixed evaluation. A rank 16 arm would need its own fresh initial state, memory smoke and reviewed protocol.",
+  "staging": "Isolated source and synthetic checks, independent review, metadata selection freeze, scoped TRAIN public tokenizer preflight, L1 geometry disposition, exact training and evaluation grants. No live execution authority from this record."
+}

@@ -1,0 +1,42 @@
+{
+  "decision": "ACCEPTED_exact_state10_and_update11_pending_batch",
+  "execution_authority": false,
+  "recovery_sha256": "d49e07d8bad83eb5a917aeb8b66df173370f3abe54923ef67f951c9518fbcb02",
+  "source_sha256": {
+    "tools/student_rlvr16_continue/__init__.py": "0dae16fc74ea16a0cf42289febb14138d3cf9335198f7fc836d2d38dff56db2a",
+    "tools/student_rlvr16_continue/evidence.py": "9a4295ae7da3ad925989227f8020888df83059c78cc5cf7aa60f0f062e2ff269",
+    "tools/student_rlvr16_continue/lineage.py": "f306e8a1bd8a7e977c7eb1f4234559748bf10fae974c430fc39b8b9c8253b61f",
+    "tools/student_rlvr16_continue/runner.py": "04eff0d8971ec4f75e7be52ebf149212a97353031260e0c7dcaa1f97302684ad"
+  },
+  "stopped_disposition": {
+    "path": "results/reviews/student14b_RLVR16_training_disposition_v1.json",
+    "sha256": "746ac42ede95ea6455425827ba4c10c66c64689a712e3fd3af698f5482716f52"
+  },
+  "version": "student14b-RLVR16-state10-continuation-review-v1",
+  "scope": "CPU preparation and independent source review only.",
+  "user_approval": "User approved preparing the bounded continuation for review. GPU execution remains separately gated.",
+  "independent_review": "Claude verified that the source fixes the commit-ordering and telemetry findings, binds the stopped run and exact checkpoint to the pending batch, and validates the two training segments. Verdict: pass for continuation readiness.",
+  "cpu_verification": {
+    "focused_tests_passed": 41,
+    "package_lint_and_format": "pass",
+    "actual_checkpoint_commits_verified": 10,
+    "actual_pending_batch_files_verified": 35,
+    "actual_pending_batch_reward_receipts_verified": 16,
+    "gpu_executed": false
+  },
+  "preparation": {
+    "inert_grant": {
+      "path": "artifacts/student14b-rlvr16/state10-continuation-cpu.CJZObfey/continuation-grant.template.json",
+      "sha256": "0277baea568ba226f9d6cff80c36073bf0949140f752b110f92be626d50361c6"
+    },
+    "handoff": {
+      "path": "artifacts/student14b-rlvr16/state10-continuation-cpu.CJZObfey/handoff.md",
+      "sha256": "669c2c798efb35f998e894a7bc55784e037692b021e665e8d345c60afa0916d8"
+    },
+    "cpu_check": {
+      "path": "artifacts/student14b-rlvr16/state10-continuation-cpu.CJZObfey/cli-check.txt",
+      "sha256": "1d6328ea978ec77d156083b7ebb8c6d97e47a71c22804fe8215e1127888a9aa8"
+    }
+  },
+  "future_evaluation": "A separate evaluation admission entry point must accept precisely the two-segment lineage and retain the fixed dev8 policy. The prior single-process evaluator stays frozen."
+}

@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "decision": "accepted_pre_generation_fixture_and_advantage_clarifications",
+  "base_protocol_acceptance": "results/reviews/t7_14b_protocol_acceptance_v1.json",
+  "base_acceptance_sha256": "722daa9dd1146be7d2bd44d037c060bc36a624082b7dae0b00c84f32457c2c53",
+  "clarification": "results/reviews/t7_14b_feasibility_protocol_v1r2_clarification_v2.json",
+  "clarification_sha256": "114d83c49e79fde01ba0d80d3b73dd5dc057941710e8a09e1c8c9807f45ab6e2",
+  "scope": "S1 uses normalized advantages_g4([3,2,1,0]); tiny-probe identity and deliberately offset/clipped parity fixtures are separate. All original numerical parity and memory/behavior gates retained.",
+  "GPU_authority": false
+}

@@ -1,0 +1,11 @@
+{
+  "version": "student14b-RLVR-reserved-rollout-screen-protocol-v1",
+  "purpose": "Compare fixed-budget rollout rules before considering another RLVR training run.",
+  "policy": "Pinned Qwen3-14B T14 with original a56 adapter and accepted sampling settings.",
+  "selection": "Metadata-only hash selection of six fresh TRAIN groups disjoint from the previous RLVR training groups. Use one P1 d3 interior, one P1 d3 extreme, two ordinary Schrieffer–Wolff, and two ordinary normal-ordering groups. Four paired seeds per group. Assign one group per family to each A6000.",
+  "arms": "Generate a shared prefix up to 3840 tokens. The control re-prefills that prefix and continues to the 4096-token cap. For an open thinking block only, insert the two native closing tokens and allow up to 254 more tokens, using the same tail seed. Share early completed or unmodified answers across arms.",
+  "grading": "Use the exact existing typed verifier and binary reward after both shards save every paired output. Access only the TRAIN role for this screen. No optimizer steps or backward passes.",
+  "readout": "Report paired exact gains and losses, completion and truncation, format validity, and mixed binary-reward groups overall and by family. Treat the six groups as descriptive feasibility evidence.",
+  "budget": {"active_seconds_per_gpu": 10800, "hard_seconds_per_gpu": 14400},
+  "execution_authority": false
+}

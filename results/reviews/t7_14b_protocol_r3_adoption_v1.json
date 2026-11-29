@@ -1,0 +1,23 @@
+{
+  "version": "t7-14b-protocol-r3-adoption-v1",
+  "author_role": "root project manager",
+  "status": "ADOPTED_after_explicit_user_U2_approval_CPU_implementation_authorized_no_GPU_grant_yet",
+  "user_authorization": "Sounds good! Please move forward",
+  "adopted_protocol": {
+    "path": "results/reviews/t7_14b_feasibility_protocol_v1r3_draft.json",
+    "sha256": "456c533e8ccb97ef81fdd17081ce5f8c38b5f146dc963ce6bf57b6151fa95b94"
+  },
+  "normative_scope": "Adopt r3draft scientific contents as fixed, together with its explicitly inherited r2/clarifications and root implementation notes in t7_14b_r3_scientific_decision_brief_v1.json. Draft artifact retained unchanged; this record supplies adopted status.",
+  "probe_revision": "t7-14b-probe-r3",
+  "learner_experiment": "Unchanged14B/T14/LoRA/selection/preflight/verifier/decode/memory/behavior gates. FrozenS0 artifacts remain pinned as learner inputs; no new group/prompt/token rendering.",
+  "implementation_binding": "New source must explicitly bind r3protocol+thisadoption in grant, runtimefreeze/reports and S1->S2 admission. Minimal prospective identity/metadata wiring is authorized alongside probe/reference changes; no unversioned r2evidence reuse. Prefer isolated r3modules preserving all acceptedv2source bytes.",
+  "process": [
+    "CPUimplementation and requiredtests; no GPU calls.",
+    "Independent rl-science source review then rootacceptance.",
+    "Separate exact S1grant and newoutput S1-smoke-v3, immediateGPU1occupancy, exactlyONEattempt.",
+    "Anytinyprobefailure STOPforuserscientificdecision; no threshold/fixture/seed/offsetchange, repair/rerun/fallback under r3.",
+    "S1pass must be independently audited/accepted before separateS2grant/occupancy;128fixedslots without partialselection."
+  ],
+  "preservation": "All101PH2files,36unpilotedgroups,acceptance/test/traincontentboundary,allv1/v2results/sourcearchives/CPUdiagnostics preserved.",
+  "current_GPU_authority": false
+}

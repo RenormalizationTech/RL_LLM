@@ -1,0 +1,107 @@
+{
+  "version": "student14b-RLVR-reserved-rollout-screen-result-v1",
+  "decision": "ACCEPTED_complete_TRAIN_paired_descriptive_screen",
+  "groups": 6,
+  "pairs": 24,
+  "cap": 4096,
+  "intervened_pairs": 13,
+  "identical_pairs": 11,
+  "statistics": {
+    "all": {
+      "losses": 0,
+      "pairs": 24,
+      "reserved": {
+        "completed": 24,
+        "correct": 12,
+        "mean_tokens": 3153.875,
+        "mixed_groups": 2,
+        "parsed": 22,
+        "truncated": 0
+      },
+      "split_control": {
+        "completed": 13,
+        "correct": 9,
+        "mean_tokens": 3231.4583333333335,
+        "mixed_groups": 3,
+        "parsed": 11,
+        "truncated": 11
+      },
+      "wins": 3
+    },
+    "normal_order": {
+      "losses": 0,
+      "pairs": 8,
+      "reserved": {
+        "completed": 8,
+        "correct": 4,
+        "mean_tokens": 1994.5,
+        "mixed_groups": 2,
+        "parsed": 6,
+        "truncated": 0
+      },
+      "split_control": {
+        "completed": 8,
+        "correct": 4,
+        "mean_tokens": 1994.5,
+        "mixed_groups": 2,
+        "parsed": 6,
+        "truncated": 0
+      },
+      "wins": 0
+    },
+    "p1": {
+      "losses": 0,
+      "pairs": 8,
+      "reserved": {
+        "completed": 8,
+        "correct": 8,
+        "mean_tokens": 3514.75,
+        "mixed_groups": 0,
+        "parsed": 8,
+        "truncated": 0
+      },
+      "split_control": {
+        "completed": 5,
+        "correct": 5,
+        "mean_tokens": 3603.875,
+        "mixed_groups": 1,
+        "parsed": 5,
+        "truncated": 3
+      },
+      "wins": 3
+    },
+    "sw": {
+      "losses": 0,
+      "pairs": 8,
+      "reserved": {
+        "completed": 8,
+        "correct": 0,
+        "mean_tokens": 3952.375,
+        "mixed_groups": 0,
+        "parsed": 8,
+        "truncated": 0
+      },
+      "split_control": {
+        "completed": 0,
+        "correct": 0,
+        "mean_tokens": 4096.0,
+        "mixed_groups": 0,
+        "parsed": 0,
+        "truncated": 8
+      },
+      "wins": 0
+    }
+  },
+  "evidence_sha256": {
+    "artifacts/student14b-rlvr16/train-rollout-screen-cpu.fr5qbZPk/frozen/protocol.json": "3f5913f31a1d84baf09dfc6ed13166bbece15785eba8d2adfae1d0b8e1e91d5f",
+    "artifacts/student14b-rlvr16/train-rollout-screen-cpu.fr5qbZPk/frozen/protocol.accepted.json": "a6ed9550310a92f1489bf27f6fcb0fa990fd73521ba8574755961d5e50b93b1d",
+    "artifacts/student14b-rlvr16/train-rollout-screen-cpu.fr5qbZPk/frozen/generate.approved.json": "3b2d940acbe1a13b163c53f276db42428a9b6857ac7630c3da77653586bbf012",
+    "artifacts/student14b-rlvr16/train-rollout-screen-cpu.fr5qbZPk/frozen/score.approved.json": "d23dbc6d6b2003e7dda16977dcc0d2c27f0e1101fb71f16fa1ef032801627488",
+    "artifacts/student14b-rlvr16/train-rollout-screen-cpu.fr5qbZPk/frozen/run/launcher-exit.json": "7587fce09d886cd9942338c769eec26546719c4d5942a71cf712e61b6fa5c73e",
+    "artifacts/student14b-rlvr16/train-rollout-screen-cpu.fr5qbZPk/frozen/run/gpu0/complete.json": "b3a734041432f6fbb35e2f6d1d6c1819ee293b76acffc8caee026e4aec66d4bb",
+    "artifacts/student14b-rlvr16/train-rollout-screen-cpu.fr5qbZPk/frozen/run/gpu1/complete.json": "3a89f5ab2e0748375bedaee5e5120b672e88a235377f9b2b380da05414770fe7",
+    "artifacts/student14b-rlvr16/train-rollout-screen-cpu.fr5qbZPk/frozen/run/aggregate.json": "31ea5981dfb928718feb7114c14fd88024f4f84e7fcf2da3d1386e4cd46b2ebb"
+  },
+  "interpretation": "Reservation improved completion and exact correctness in this small paired TRAIN screen. The gains were all in P1, whose two groups reached all-correct reward and had no within-group spread. All SW answers finished and parsed, and none was correct. Normal ordering pairs were unchanged.",
+  "execution_authority": false
+}

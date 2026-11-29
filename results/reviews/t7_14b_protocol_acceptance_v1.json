@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-19",
+  "decision": "accepted_prospective_14B_protocol_and_CPU_input_preparation_only",
+  "protocol": "results/reviews/t7_14b_feasibility_protocol_v1r2.json",
+  "protocol_sha256": "460c76e3ce7b13b54e0feafec3ec02f4749a358d5295eea76fe7b469fdc120aa",
+  "clarification": "results/reviews/t7_14b_feasibility_protocol_v1r2_clarification_v1.json",
+  "clarification_sha256": "4470857ad526536ba115265498c626ac766cee3cc210d4705e972e3512e800b7",
+  "authoritative_S1_advantages": "Apply accepted advantages_g4 once to rewards[3,2,1,0]. The method-list raw centred[1.5,.5,-.5,-1.5] text is explanatory, not the final normalized advantages. grpo_objective_S1 is authoritative.",
+  "memory_gates": "Unchanged .85peak fraction,6GiB intrinsic and observed headroom,zeroOOM.",
+  "behavior_gates": "Original thresholds retained unchanged; no relaxation adopted.",
+  "artifact_paths": {
+    "selection": "results/reviews/t7_14b_selection_v1.json",
+    "public_packet": "artifacts/t7-14b/public.jsonl",
+    "tokenized_packet": "artifacts/t7-14b/tokens.jsonl",
+    "preflight": "results/reviews/t7_14b_tokenizer_preflight_v1.json",
+    "cache_audit": "results/reviews/model_cache_audit_qwen3_14b_v1.json"
+  },
+  "CPU_selection_scope": "Fixed hash chooses32groups from64prior public artifacts, no new dataset/reference views or prior outcomes.",
+  "GPU_authority": false,
+  "remaining_before_GPU": [
+    "Close cancellation test and accept new native-chunk CPU source/proof.",
+    "Review tinyGPUprobe,14B integration andS1runner source; noGPUjob until exactgrant.",
+    "TinyGPUprobe mustpass beforeloading14Bweights; native pre-joboccupancyGPU1only."
+  ],
+  "evidence_sha256": {
+    "results/reviews/student14b_acquisition_acceptance_v1.json": "a0768e153e613c647af040cfe78dbeb7f88dd141ba1e18a3556f80cc582aec66",
+    "results/reviews/student14b_cpu_proof_source_science_review_v1.json": "2c85f9852fdef150859f1896ac6ed59839d132dcfb1d2080fe856a5bb2813bf0",
+    "results/reviews/student14b_cpu_proof_implementation_v1.json": "985b39cec7c4db514d133cbd916687dffdc590f9d5c74b7749e7fe2fd0589d24"
+  }
+}

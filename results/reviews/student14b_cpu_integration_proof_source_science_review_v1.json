@@ -1,0 +1,57 @@
+{
+ "schema_version": 1,
+ "task": "Student 14B native-chunk CPU integration proof",
+ "title": "Science review of the native-autograd token-chunked GRPO CPU proof (v2)",
+ "status": "source_science_signoff_no_blocker_cancellation_gap_closed_with_FP32_adapter_condition",
+ "author_role": "scientific advisor",
+ "created_date": "2026-11-19",
+ "inputs_sha256": {
+  "results/reviews/student14b_cpu_integration_proof_v2.json": "c90e93d8ac14ee4254fea35f07b3f09bb877136a80e6aa12da4c3b3bfba28547",
+  "tools/student_feasibility/native_chunked_grpo.py": "fc9155b262ed487c0487b8982de0b48b094a562cf1471727dce81955d96a3098",
+  "tools/student_feasibility/integration_proof_v2.py": "e6263028c300d1bd799c98765f8699c16cad19cb9fd875683da85210dc744745",
+  "tools/student_feasibility/test_integration_v2.py": "11a4df5005234e361699b505211c5d75ec07fe05ddc346fc5c929b49b4674b49",
+  "tools/student_feasibility/chunked_grpo.py": "dd160276d87b01355ec8bcf7a71a36597c900907dfe585a63011ede7eb78756d",
+  "tools/student_feasibility/proof.py": "12eb18a517823aabf7e5e6c9e5c050fd980710ee57f5100d8fd1d76eac0dca68",
+  "artifacts/student14b-cpu/integration-v2/report.json": "e393729ff5accef4aad350260e40738da1db4a69d67f891339eaee0c8d4e2f48",
+  "artifacts/t7-review/student14b_bf16_fp32adapter_cancellation_check.py": "1b79b1582f103a34614bdb8fcef666002361564bf6d7abe0cb696cede8432682",
+  "results/reviews/t7_14b_feasibility_protocol_v1r2.json": "460c76e3ce7b13b54e0feafec3ec02f4749a358d5295eea76fe7b469fdc120aa",
+  "results/reviews/t7_14b_feasibility_protocol_v1r2_clarification_v1.json": "4470857ad526536ba115265498c626ac766cee3cc210d4705e972e3512e800b7",
+  "results/reviews/t7_14b_feasibility_protocol_v1r2_clarification_v2.json": "114d83c49e79fde01ba0d80d3b73dd5dc057941710e8a09e1c8c9807f45ab6e2",
+  "artifacts/t7-v2/A-smoke-v1/report.json": "0e90b87e8e7ead9907e220b5d2c047cb1d5101a9f90137b7a149083d791bf6ec"
+ },
+ "method": "Read native_chunked_grpo.py, integration_proof_v2.py and the tests; reran the combined v1+v2 suite (16 tests, OK); ran an independent CPU toy check of BF16 base/head with FP32 versus BF16 adapter parameters. No GPU, model, tokenizer or dataset.",
+ "native_path_review": {
+  "formula": "Reuses the accepted v1 _validate and token_objective unchanged; logp = log_softmax(head(leaf).float()/T) (FP64 kept for the FP64 proof); per-token objective / (4 x completion length) summed, so /4 is applied exactly once; constants T 0.6, eps 0.2, beta 0.04, chunk 512 as in r2.",
+  "graph_lifetime": "Per chunk: a detached leaf, native head, promoted log-softmax, autograd.grad to the leaf, and only detached loss/gradient returned. Weak references to raw/work/logps/leaf are asserted dead before the next chunk. The head weight is frozen, so it gets no gradient. There is one backbone backward per microbatch via grad_tensors. Correct.",
+  "memory": "The FP32 512 x 151936 tensor is 311,164,928 B; with the bf16 logits, the saved log-softmax and the backward buffers, a transient around 1.2 GiB is plausible, but it is not a GPU measurement. No full-sequence logits; the hidden-gradient buffer is B x T x H in the native dtype.",
+  "parity": "Full, sequential, manual (v1) and native modes agree on loss and both adapter gradients within the FP64/FP32 tolerances; BF16 CPU is diagnostic only."
+ },
+ "cancellation_gap": {
+  "status": "CLOSED for FP64/FP32",
+  "worker_evidence": "identical trajectories with varied advantages (beta 0 and beta 0.04 with ref = policy) and zero advantages: relative residual (accumulated norm / sum of per-microbatch norms) FP64 1.0e-16, FP32 7.7e-8; distinct trajectories keep a nonzero gradient.",
+  "bf16_diagnostic": "Worker BF16 toy residual 3.26e-3 (all-BF16 parameters, so gradients accumulate in BF16) exceeds the S1 relative activity threshold of 1e-3.",
+  "advisor_independent_check": {
+   "setup": "BF16 frozen base and head; adapter as FP32 parameters with PEFT-style input casting and the result cast back; identical trajectories; rewards [3,2,1,0]; beta 0.04 with ref = old; native chunk 512; per-microbatch norms measured as accumulated-gradient increments",
+   "results": {
+    "bf16_adapter": {
+     "grad_dtype": "bfloat16",
+     "relative_residual": 0.000818
+    },
+    "fp32_adapter": {
+     "grad_dtype": "float32",
+     "relative_residual": 1.01e-08
+    }
+   },
+   "interpretation": "With FP32 adapter parameters (and therefore FP32 gradient accumulation), the round-off residual sits about 5 orders of magnitude below 1e-3, so the relative gate separates round-off from real activity. With BF16 adapter gradients the residual is about 1e-3 (8e-4 to 3e-3), so the gate would be unreliable. The 1e-3 threshold is NOT claimed to reject cancellation under BF16 accumulation."
+  }
+ },
+ "required_conditions_before_GPU": [
+  "ADAPTER DTYPE GATE (S1 and tiny probe): all LoRA A/B parameters and their .grad are float32, recorded (dtype per tensor) and asserted before the first backward. The precedent is the actual 4B v2 smoke, which recorded grad dtypes = ['torch.float32'] with a bf16 base. The PEFT setting that produces this (for example autocast_adapter_dtype) must be fixed explicitly in source, not left to library defaults, and recorded.",
+  "TINY PROBE CANCELLATION SUBCASE (new, added to the r2 tiny probe; no S1 gate change): real BF16 Qwen3-class tiny base with FP32 LoRA on CUDA; 4 identical trajectories with advantages_g4([3,2,1,0]); beta 0.04 with ref = old. Predeclared: relative residual <= 1e-4 (an order of magnitude below the 1e-3 activity threshold), each per-microbatch increment norm > 0. Plus the distinct-trajectory case, which must give a relative accumulated norm >= 1e-3. Failure means infrastructure-incomplete before the 14B load.",
+  "S1 activity gate unchanged: per-microbatch lora_B increment > 0 and accumulated >= 1e-3 x sum of increments, valid only together with the FP32 adapter gate.",
+  "Integration wrapper (still unreviewed): final-norm hidden states into the chunk path, LoRA not on lm_head, validation placement (no full-head finiteness scan per chunk on GPU), and no trainer rescaling."
+ ],
+ "template_note": "Root/worker finding acknowledged: with enable_thinking True the Qwen3 template ends at the assistant role prefix and the MODEL generates <think>; only enable_thinking False appends the empty think block. This is consistent with the T7 v1 B structural audit (all 128 B completions contained a generated <think> token). The 14B preflight must assert the actual rendered suffix per mode from the 14B template. Decode v3 and raw preservation already keep generated thinking.",
+ "verdict": "NO BLOCKER for the native-chunk CPU source: formula, single /4, graph lifetime, single backbone backward and parity are correct, and the cancellation gap is closed for FP64/FP32. GPU readiness requires the FP32-adapter gate, the tiny-probe cancellation subcase with its predeclared <= 1e-4 residual, and a separate review of the integration wrapper.",
+ "constraints_respected": "CPU toy arithmetic only; no GPU, model, tokenizer or dataset; no source edits."
+}

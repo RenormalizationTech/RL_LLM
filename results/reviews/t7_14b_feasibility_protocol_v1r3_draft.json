@@ -1,0 +1,97 @@
+{
+ "schema_version": 1,
+ "version": "t7-14b-feasibility-v1r3-DRAFT",
+ "status": "DRAFT for root/user scientific decision (option U2). NOT adopted, granted or run. Requires user decision, new source, advisor review, root acceptance and a new grant.",
+ "author_role": "scientific advisor",
+ "created_date": "2026-11-19",
+ "basis_sha256": {
+  "results/reviews/t7_14b_feasibility_protocol_v1r2.json": "460c76e3ce7b13b54e0feafec3ec02f4749a358d5295eea76fe7b469fdc120aa",
+  "results/reviews/t7_14b_feasibility_protocol_v1r2_clarification_v1.json": "4470857ad526536ba115265498c626ac766cee3cc210d4705e972e3512e800b7",
+  "results/reviews/t7_14b_feasibility_protocol_v1r2_clarification_v2.json": "114d83c49e79fde01ba0d80d3b73dd5dc057941710e8a09e1c8c9807f45ab6e2",
+  "results/reviews/t7_14b_protocol_acceptance_v1.json": "722daa9dd1146be7d2bd44d037c060bc36a624082b7dae0b00c84f32457c2c53",
+  "results/reviews/student14b_runner_source_acceptance_v2.json": "c4361ed3644d84744272c7d80658515f9ba845970b3065bfb1e88d791591e5d0",
+  "results/reviews/t7_14b_S1_operational_review_v1.json": "f6015a06e327f85b9f3f76a72663f54139394305bd922dfa7d683d03b6415dc0",
+  "results/reviews/t7_14b_S1_operational_review_v2.json": "2fa197031a42dc8ce21b34190691794da6064438c939c7fe49f7063f12b74d60",
+  "results/reviews/student14b_CPU_K3b_decomposition_review_v1.json": "14b21820485b17c0f0bfd4d7f050855c6d3ca313c957907fdd00682ed13724ed",
+  "results/reviews/student14b_CPU_K3b_decomposition_review_addendum_v1.json": "089947279ee878111b2f5c05c89179b058f86348c7ae494aadfb7b6787f2858d",
+  "results/reviews/student14b_CPU_K3b_decomposition_completion_review_v2.json": "1ed5bccc52f3eef6e5d12beb6aa8dec64b4df2550410ce8706092576a7e0d0f4",
+  "results/reviews/student14b_CPU_K3b_decomposition_completion_v2.json": "6f820142cf2b17ba72af2ab3c3f829ed6357b3639d3377c6ebd6954bb368e324",
+  "tools/student_feasibility/gpu_probe_14b.py": "f30a7f9f551d447ab14109237294b4ecebfeb0d0e3073abc128c81f3e5b5363f",
+  "tools/student_feasibility/gpu_kernel_14b.py": "bb2a766519716f0bbdfc8d8264da3839b726641017c182d8824e0657ad07ca74"
+ },
+ "base_protocol": "r2 (460c76e3) with clarifications v1 (4470857a) and v2 (114d83c4), and the accepted v2 runner source (identity B1 correction). Everything in r2 and the clarifications applies unless this draft explicitly replaces it.",
+ "disclosure": {
+  "A_probe_precision_geometry_changes_observation_informed": [
+   "S1-v1: K3a failed (mean 0.0031 > 0.002) with B4-vs-B1 identity geometry; the v2 B1 correction gave EXACT 0.",
+   "S1-v2: K3b native-vs-bf16-full gradient relL2 0.011659 > 0.01 (loss 9.5e-4, cos 0.99993), comparing B1 native vs a B4 full reference.",
+   "CPU decomposition (completion v2): FP64 native/full_B1/full_B4 identical (relL2 <= 1.7e-16), exonerating the CPU-fixture arithmetic; FP32 4.26e-6 is roundoff; the strict original FP32-AND criterion FAILED AS WRITTEN (advisor miscalibration disclosed). The cause of the CUDA BF16 gap is not proven; the evidence supports a BF16 execution-numerics hypothesis.",
+   "This r3 changes ONLY the comparison design of the pre-load tiny probe, on a principle stated here before any code: BF16 comparisons only between execution-matched paths; cross-geometry equivalence in FP32 on GPU. No numeric threshold changes."
+  ],
+  "B_unchanged_learner_experiment": "Qwen3-14B revision 40c06982, BF16 base, fresh FP32 LoRA r8 q/k/v/o, T14 (T 0.6, top_p 0.95, top_k 20, min_p 0, 4096), the exact v2 system message, the frozen 32-group selection and preflight, the S1 14B smoke geometry and every S1 gate (memory 0.85/6/6, K2 zero-B consistency, finite, zero-B A, relative activity >= 1e-3, R1 disposition), S2 behavior gates (116 / 41/41/28 / <=6 / >=8, >=2 per family), decode v3 and the verifier: ALL UNCHANGED."
+ },
+ "tiny_probe_r3": {
+  "unchanged_blocks": {
+   "config_seeds_fixture": "TINY_CONFIG, seeds 20261121/20261122, B ~ N(0, 0.01), fixture(), prompt 3, rewards [3,2,1,0] via the accepted advantage formula, T 0.6, eps 0.2, beta 0.04: byte-identical",
+   "K1": "same-tensor index alignment <= 1e-6 (unchanged)",
+   "K3a": "v2 B1 identity (train, checkpoint on, no_grad, matching chunks); policy-old limits 0.02 / 0.002 / [0.98,1.02] / 0 clipped (unchanged)",
+   "K3b_constants": "offset_old = B4-eval old - log([1.4,0.6,1.0,1.1]); offset_ref = B4-eval ref + 0.03; constructed AND actual clipped/unclipped coverage for both advantage signs (unchanged). These constants are SHARED inputs to both sides of every comparison, so their geometry does not affect parity.",
+   "distinct_activity": ">= 1e-3 with increments > 0 (unchanged)",
+   "cancellation": "v2 B1 same_lp; residual <= 1e-4, increments > 0 (unchanged)",
+   "recording": "v2 evidence persistence, extended to write every comparison's metrics before its gate"
+  },
+  "C1_bf16_matched_geometry_method_parity": {
+   "replaces": "r2 'native_vs_bf16_full' (BF16 native B1 vs BF16 batched full B4)",
+   "native_side": "Unchanged production path: per row (B=1), model.train(), gradient checkpointing OFF (as the r2 K3b comparison), kernel.aligned_hidden then kernel.backward_microbatch: final-norm hidden [1,T,H] sliced [:, prompt-1:-1]; active positions = mask.nonzero(); chunks of <= 512 active positions (on this fixture one chunk per row of 4/3/2/4 tokens); per chunk a detached leaf, head, FP32 log_softmax(raw.float()/0.6), gather, autograd.grad to the leaf; one external backbone backward per row.",
+   "reference_side": "NEW independent 'matched full-autograd' reference with IDENTICAL execution geometry: per row (B=1), model.train(), checkpointing OFF, the SAME backbone call (get_base_model().model, use_cache False) giving final-norm last_hidden_state sliced [:, prompt-1:-1]; the SAME active positions in the SAME order (mask.nonzero()); the SAME chunk partition (<= 512, here 4/3/2/4). For each chunk: gather h[b,t] WITHOUT detaching (the graph is kept back to the backbone), raw = lm_head(h_chunk) in BF16 (identical head row count), lp = log_softmax(raw.float()/0.6).gather(target), per-token objective spelled independently (ratio = exp(lp - old); -min(ratio*A, clamp(ratio,0.8,1.2)*A) + 0.04*(exp(ref-lp) - (ref-lp) - 1)) divided by (4 x row length). The chunk losses are summed into ONE scalar per row with the graph kept through every head chunk, then ONE ordinary loss.backward() per row. It must NOT call kernel._chunk, backward_microbatch, objective or selected_logps (to avoid sharing the gradient implementation); it is written so its forward operations match the native forward operation for operation.",
+   "what_differs": "Only the gradient route: native ephemeral detached-leaf VJPs plus an external grad_tensors backward, versus one end-to-end autograd graph through the same head chunks. Batch geometry, head row counts, chunk partition, precision path, mode and checkpointing are matched.",
+   "thresholds_verbatim": {
+    "loss_rel": 0.001,
+    "gradient_relL2": 0.01,
+    "gradient_cosine_min": 0.9999
+   }
+  },
+  "C2_fp32_cross_geometry_on_GPU": {
+   "model": "deep copy of the probe model cast entirely to FP32 (as in r2), on CUDA",
+   "checks": {
+    "fp32_native_B1_vs_fp32_full_B4": {
+     "purpose": "the original native-vs-full intent across geometry, in FP32",
+     "native": "the production kernel path in FP32 (dtype path preserved; FP32 LoRA gradient checks satisfied)",
+     "reference": "the ORIGINAL unchanged batched full-vocab B4 (evaluate mode batched_full)",
+     "thresholds_verbatim": {
+      "loss_rel": 0.001,
+      "gradient_relL2": 0.01,
+      "gradient_cosine_min": 0.9999
+     }
+    },
+    "fp32_sequential_full_B1_vs_fp32_batched_full_B4": {
+     "purpose": "replaces the r2 BF16 sequential_vs_batched (cross-geometry by construction)",
+     "thresholds_verbatim": {
+      "gradient_relL2": 0.01
+     }
+    }
+   }
+  },
+  "C3_retained_as_in_r2": {
+   "bf16_native_vs_fp32_full_B4": "BF16 native B1 vs the FP32 batched full B4 reference: loss 2e-2, relL2 5e-2, cos >= 0.999 (unchanged; the precision check)",
+   "checkpoint_on_vs_off": "BF16 native B1 with checkpointing on vs off (matched geometry): relL2 1e-2, cos 0.9999 (unchanged)"
+  },
+  "removed_bf16_cross_geometry_comparisons": [
+   "BF16 native B1 vs BF16 full B4 (moved to C1 matched and C2 FP32)",
+   "BF16 sequential_full B1 vs BF16 batched_full B4 (moved to C2 FP32)"
+  ],
+  "order": "K1, then K3a, then the K3b coverage asserts, then C1, then C3 checkpoint, then C3 precision, then C2 checks, then distinct, then cancellation. Evidence is written before each gate. Any failure means infrastructure-incomplete before the 14B load.",
+  "threshold_inventory_verbatim": "Every numeric threshold in r2 and its clarifications appears unchanged; no new threshold is introduced and none is loosened."
+ },
+ "required_before_any_GPU": [
+  "User scientific decision selecting U2 (this draft) over U1.",
+  "Root adoption of r3 as a new version (r0-r2 and all S1-v1/v2 and CPU evidence preserved).",
+  "New source (probe only, plus the reference function), with CPU tests: (a) on the K3b fixture in FP64 on CPU, C1 matched reference vs native and C2 checks agree to <= 1e-12 relL2 (implementation sanity; no threshold use); (b) the matched reference keeps the graph across chunks and performs exactly one backward per row; (c) its geometry (rows, positions, chunk partition, mode, checkpoint) equals native's; (d) all thresholds and unchanged blocks are byte-identical to v2.",
+  "Advisor source review, root acceptance, a NEW S1 grant and output artifacts/t7-14b/S1-smoke-v3."
+ ],
+ "attempts_and_stop": "Exactly ONE r3 S1 attempt. ANY tiny-probe failure (C1, C2, C3, K1, K3a, distinct, cancellation) means STOP for a root/user scientific decision: no further repair, tolerance, fixture, seed or offset change, retry, or fallback under r3. A failure in the 14B portion follows the r2 decisions (memory fail means stop; R1 disposition for activity).",
+ "preservation": "All r0-r2 drafts and clarifications, S1-v1/v2 artifacts, CPU decomposition v1 (FP32 failed-as-written) and completion v2, the accepted v1/v2 runner source, S0 selection/preflight, the 101 PH2 pins and all T7 4B evidence stay immutable.",
+ "limitations": [
+  "The probe still cannot prove the cause of the S1-v2 BF16 gap; C1 tests the method at matched geometry, and the gap may recur for reasons not yet understood.",
+  "Observation-informed redesign (a forking-paths risk) is mitigated by unchanged thresholds, a pre-stated principle, one attempt and a user stop rule."
+ ]
+}

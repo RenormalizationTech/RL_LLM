@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "decision": "accepted_CPU_arithmetic_and_native_chunk_proofs_only",
+  "source_sha256": {
+    "tools/student_feasibility/__init__.py": "c3b6ee4403da3b68291f2b1e94876516d66ecb9365551fa9fa9424f20eaae1eb",
+    "tools/student_feasibility/chunked_grpo.py": "dd160276d87b01355ec8bcf7a71a36597c900907dfe585a63011ede7eb78756d",
+    "tools/student_feasibility/proof.py": "12eb18a517823aabf7e5e6c9e5c050fd980710ee57f5100d8fd1d76eac0dca68",
+    "tools/student_feasibility/test_arithmetic.py": "b1bce4315441b13492725b982aeae2214f9c11a7f4d7c2bbb7dde267ea0443e9",
+    "tools/student_feasibility/native_chunked_grpo.py": "fc9155b262ed487c0487b8982de0b48b094a562cf1471727dce81955d96a3098",
+    "tools/student_feasibility/integration_proof_v2.py": "e6263028c300d1bd799c98765f8699c16cad19cb9fd875683da85210dc744745",
+    "tools/student_feasibility/test_integration_v2.py": "11a4df5005234e361699b505211c5d75ec07fe05ddc346fc5c929b49b4674b49"
+  },
+  "evidence_sha256": {
+    "results/reviews/student14b_cpu_integration_proof_v2.json": "c90e93d8ac14ee4254fea35f07b3f09bb877136a80e6aa12da4c3b3bfba28547",
+    "results/reviews/student14b_cpu_integration_proof_source_science_review_v1.json": "3d84c52ad136d56166c08e340834de5946f92c0dd2a6fc0543229ce4d31478e2",
+    "results/reviews/student14b_cpu_proof_implementation_v1.json": "985b39cec7c4db514d133cbd916687dffdc590f9d5c74b7749e7fe2fd0589d24",
+    "results/reviews/student14b_cpu_proof_source_science_review_v1.json": "2c85f9852fdef150859f1896ac6ed59839d132dcfb1d2080fe856a5bb2813bf0",
+    "results/reviews/cpu_grpo_loss_acceptance.json": "897256e3463b2aa4b9e2c26b90b482e22addd258f76739f77bc21d2121c4d0d5"
+  },
+  "verification": "16combinedCPUtests independentlyrerun;FP64/FP32loss/gradient parity; cancellation gapclosed; nativechunkgraphsreleased beforebackbonebackward.",
+  "scope": "CPUarithmetic reference and nativechunk algorithm. No CUDA/HF14B/trainer or memory-fit authority.",
+  "GPU_integration_conditions": {
+    "base_and_head_dtype": "BF16; ordinary frozen head; LoRA only q/k/v/o",
+    "adapter_dtype": "Explicit PEFT autocast_adapter_dtype=True; everyLoRAparameterFP32beforefirstbackward. InitialgradNoneorFP32allowed; allgrads present/FP32aftereachbackward.",
+    "tiny_precision_and_checkpointing": "Allr2+clarificationv1/v2 gates on tinyCUDAmodel before14Bload.",
+    "tiny_cancellation": "BF16base/head plus FP32LoRA, identical trajectories residual<=1e-4 with nonzeroincrements; distinctcase>=1e-3.",
+    "S1_activity": "FP32LoRAgradaccumulation AND accumulatedBnorm>=1e-3*sumincrementnorms; no claimforBF16parameteraccumulation.",
+    "normalization": "Per-sequencecompletionmean and/4once; no secondtraineraccumulationscaling.",
+    "source_review": "NewCUDAwrapper,tinyprobe,S1/S2runners eachrequire independentreviewandrootacceptance."
+  },
+  "CPU_BF16_diagnostic": "Not a CUDA gate; BF16adapteraccumulation round-offcanexceed1e-3. ProductionFP32adapterdtype is mandatory."
+}

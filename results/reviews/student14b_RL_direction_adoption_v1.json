@@ -1,0 +1,42 @@
+{
+  "version": "student14b-RL-direction-adoption-v1",
+  "author_role": "root project manager",
+  "status": "USER_AUTHORIZED_weak_base_RL_learnability_direction_CPU_plan_and_prerequisites_active",
+  "user_instruction": "Yes we shoud revise that failure for opportunities for RL. Please go ahead and work on 14B and let me know if you need my response.",
+  "interpretation": "Retain Qwen3-14B aslearner. Weakphysicsperformance is a learning opportunity, not a disqualifier. Existinghighbasevalidity/mixed-per-familyreadinessgates are not a prerequisite for boundedlearnability research. This is a newprospective admission decision; allfrozenS2failuresremainunchanged.",
+  "retained_baseline": {
+    "model": "Qwen/Qwen3-14B",
+    "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+    "configuration": "OriginalT14thinking4096,original870charsystemmessage,samplingT.6/top_p.95/top_k20/min_p0,decodev3,existingverifier,baseBF16/freshFP32LoRAr8alpha16q/k/v/o",
+    "S1_acceptance": {
+      "path": "results/reviews/t7_14b_S1_operational_acceptance_v3.json",
+      "sha256": "e98defaa6419fc2f74f0dee350ae2ab267eacb5f23299b08a3fa4be1071b7ea7"
+    },
+    "S2_failed_as_written": {
+      "path": "results/reviews/t7_14b_S2_operational_acceptance_v1.json",
+      "sha256": "62ffba812da7e3309ca293042a2ad16943f73ad306722325938654253310f064"
+    },
+    "binary_signal": "9/32groupsvary(6P1,3normal),23constant; allSWbinaryzero,AIFr ewardunmeasured. Correct-vs-formatinvalidvariationsmayteachformat, notnecessarilyphysics."
+  },
+  "supersedes": [
+    "UnadoptedT14F/E1format-onlyproposal is withdrawn for now, not run. No prompt/budgetrepair,SFT,basechange or newbase-readinessscreen.",
+    "LegacyT7pass prerequisite for judgeSOFTWAREqualification/learnability planning is replaced by this explicit resource-qualified weak-base admission, under a NEW honest source/grant identity. Never assert upstream_t7_passed=true."
+  ],
+  "new_program": [
+    "CPUfinitelearnabilityplan and readinessinventory; readacceptedPH1-4 source andmetadataonly.",
+    "Version/review honestjudgeadmission and exactpreparedbundle; softwareprobe undernewrootgrant/freshoccupancy, followed byindependent audit. This is notjudgequalityqualification.",
+    "Preservejudgecalibration/qualification/tuning/acceptancequalitygates. No unqualifiedRLAIFtraining.",
+    "Review actualoptimizer-step/infrastructure/memoryprotocol then separategranted14Bstep-smoke; nocheckpointinfraexpansion.",
+    "SmallcappedexploratorypairedRLVR/RLAIFpilot afterprerequisites, identicalinitialadapter/traininventory/order/update/tokenbudget/dev-evalprotocol; frozenproperTRAINloaders andG4barrier, nozero-variancegroupreplacement.",
+    "Separateformatcompliancelearningfromphysicscorrectness; exploratoryoutcomesnotconfirmatoryimprovementclaims."
+  ],
+  "data_boundaries": [
+    "No trainingonmodelselectiongroups; consumed64aredevelopmentdiagnostics only,36unpilotedgroupspreserved.",
+    "ProperTRAIN-onlyprogrammaticcontentaccess may occur ONLY after newpilotprotocol/source/grant isfrozen and reviewed; no manualcontentinspection. Noacceptance/testhumancontentaccess.",
+    "ExistingPH2judgeacceptancecustody/methodfreeze rules remain; finaltests staysealed."
+  ],
+  "execution_control": "Userauthorizescontinued14BRLwork androutineworkersubmissions/resources. Rootmayadoptboundedconcreteplans withinthisdirection withoutrepeatuserconfirmation, but eachmodel/GPU/data-stage needs exactprospectiveprotocol/sourceacceptance/grant and immediateoccupancy. No livejobauthority inthisrecordalone.",
+  "resource_policy": "Shared2xRTXA6000; nootherjobtouching, occupancyonlyimmediatelybeforeeachnewjob. Do notassume co-residency; plan availablededicatedGPU orreviewedstagedexecution.",
+  "preservation": "Allpriorprotocols/sources/reports includingS2negative andFP32failed-as-written remainimmutable; all101PH2pins preserved.",
+  "decisions_requiring_user": "Only genuinechanges beyond thisdirection (e.g.SFT/basechange or materialscientific/compute tradeoff notresolvablewithinboundedplan), notroutineworker/source/GPUapprovals."
+}

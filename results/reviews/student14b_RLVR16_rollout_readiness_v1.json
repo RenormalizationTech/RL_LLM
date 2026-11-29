@@ -1,0 +1,29 @@
+{
+  "version": "student14b-RLVR16-rollout-readiness-v1",
+  "decision": "ACCEPT_existing_native_T14_reward_variation_evidence",
+  "adopted_protocol": "results/reviews/student14b_RLVR_16update_protocol_adoption_v1.json",
+  "evidence": {
+    "four_update_train_pilot": {
+      "review": "results/reviews/student14b_RLVR_saved64_aggregate_science_review_v1.json",
+      "prompt_groups": 16,
+      "mixed_binary_reward_groups": 4,
+      "correct_rollouts": 20,
+      "truncated_rollouts": 29,
+      "rollouts": 64
+    },
+    "initial_model_screen": {
+      "review": "results/reviews/t7_14b_S2_operational_acceptance_v1.json",
+      "reward_group_audit": "results/reviews/t7_14b_S2_binary_reward_group_audit_v1.json",
+      "prompt_groups": 32,
+      "mixed_binary_reward_groups": 9,
+      "rollouts": 128
+    },
+    "frozen_train_selection_and_tokenizer_preflight": "results/reviews/student14b_RLVR16_preflight_outputs_review_v1.json"
+  },
+  "transfer": "The model revision, starting adapter, native thinking profile, sampling settings, token budget, group size and exact verifier carry forward. The 64 training groups are fresh and their stratum mix differs. The prior mixed-group rate of about one quarter is descriptive, and truncation and format failures can suppress reward. The prior runs showed no mixed verifier rewards for Schrieffer–Wolff.",
+  "pilot_readout": "Use the existing per-update reports to measure mixed reward groups and truncation by family or stratum. Constant-reward groups contribute zero reward advantage and stay in the objective with the KL term. Compare exact accuracy on the frozen paired development evaluation after update 16.",
+  "independent_review": "The Claude scientific advisor verified the evidence and recommended using the existing counts for readiness and measuring the new training groups during the reviewed pilot.",
+  "protocol_amendment": false,
+  "additional_rollout_screen": false,
+  "execution_authority": false
+}

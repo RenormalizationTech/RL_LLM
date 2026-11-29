@@ -15,7 +15,7 @@ An earlier 4,096-token screen scored 5/16 for the base and 6/16 for the SFT adap
 
 The project adopted reservation for **P1 inference**. A separate check on eight new groups with two draws each found 13/16 exact answers with reservation and 3/16 with native decoding. Truncation was 0/16 and 11/16, respectively. Six groups improved and two tied. [Repeatability check](sft_experiments.md#5-check-repeatability-across-draws) · [Grouped result](../results/reviews/student14b_SFT_P1_inference_reliability_v1.json)
 
-Existing RLVR rollout and replay protocols are outside this adoption.
+RLVR rollout policies require their own qualification.
 
 ## Reproduce the prospective comparison
 

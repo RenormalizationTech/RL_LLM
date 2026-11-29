@@ -1,0 +1,870 @@
+{
+  "version": "student14b-RLVR16-direct-answer-comparison-v1",
+  "decision": "ACCEPTED_complete_descriptive_matched_direct_comparison",
+  "design": {
+    "problems": 32,
+    "groups_per_family": 16,
+    "draws_per_problem_per_adapter": 2,
+    "rank": 8,
+    "adapters": [
+      "a56",
+      "final16"
+    ],
+    "cap": 4096,
+    "reserve": 256,
+    "optimizer_steps": 0,
+    "intervention": "same prompts with the native closed empty thinking block appended"
+  },
+  "generation": {
+    "gpu_count": 2,
+    "matched_draw_pairs": 128,
+    "direct_wall_seconds": 2480.162698909,
+    "archived_thinking_main_wall_seconds": 16481.331124697,
+    "direct_new_tokens": 50189,
+    "thinking_matched_tokens": 389555
+  },
+  "scoring": {
+    "draws_per_mode": 128,
+    "families": {
+      "all": {
+        "arms": {
+          "direct": {
+            "a56": {
+              "completed": 60,
+              "correct": 4,
+              "draws": 64,
+              "draws_with_generated_close_think": 0,
+              "draws_with_generated_open_think": 0,
+              "forced_close": 0,
+              "generated_close_think_tokens": 0,
+              "generated_open_think_tokens": 0,
+              "generated_tokens": {
+                "max": 4096,
+                "mean": 328.84375,
+                "min": 39,
+                "total": 21046
+              },
+              "generation_seconds": {
+                "max": 348.90902609890327,
+                "mean": 26.980290649997187,
+                "min": 3.2172163631767035,
+                "total": 1726.73860159982
+              },
+              "parsed": 36,
+              "sampled_tokens": {
+                "max": 4096,
+                "mean": 328.84375,
+                "min": 39,
+                "total": 21046
+              },
+              "truncated": 4
+            },
+            "final16": {
+              "completed": 58,
+              "correct": 5,
+              "draws": 64,
+              "draws_with_generated_close_think": 0,
+              "draws_with_generated_open_think": 0,
+              "forced_close": 0,
+              "generated_close_think_tokens": 0,
+              "generated_open_think_tokens": 0,
+              "generated_tokens": {
+                "max": 4096,
+                "mean": 455.359375,
+                "min": 40,
+                "total": 29143
+              },
+              "generation_seconds": {
+                "max": 379.44983500801027,
+                "mean": 38.79937163917202,
+                "min": 3.419203544035554,
+                "total": 2483.1597849070095
+              },
+              "parsed": 36,
+              "sampled_tokens": {
+                "max": 4096,
+                "mean": 455.359375,
+                "min": 40,
+                "total": 29143
+              },
+              "truncated": 6
+            }
+          },
+          "thinking_on": {
+            "a56": {
+              "completed": 64,
+              "correct": 30,
+              "draws": 64,
+              "draws_with_generated_close_think": 29,
+              "draws_with_generated_open_think": 64,
+              "forced_close": 35,
+              "generated_close_think_tokens": 29,
+              "generated_open_think_tokens": 64,
+              "generated_tokens": {
+                "max": 4042,
+                "mean": 3027.84375,
+                "min": 779,
+                "total": 193782
+              },
+              "generation_seconds": null,
+              "parsed": 45,
+              "sampled_tokens": {
+                "max": 4040,
+                "mean": 3026.75,
+                "min": 779,
+                "total": 193712
+              },
+              "truncated": 0
+            },
+            "final16": {
+              "completed": 64,
+              "correct": 26,
+              "draws": 64,
+              "draws_with_generated_close_think": 27,
+              "draws_with_generated_open_think": 64,
+              "forced_close": 37,
+              "generated_close_think_tokens": 27,
+              "generated_open_think_tokens": 64,
+              "generated_tokens": {
+                "max": 4009,
+                "mean": 3061.203125,
+                "min": 654,
+                "total": 195917
+              },
+              "generation_seconds": null,
+              "parsed": 44,
+              "sampled_tokens": {
+                "max": 4007,
+                "mean": 3060.046875,
+                "min": 654,
+                "total": 195843
+              },
+              "truncated": 0
+            }
+          }
+        },
+        "direct_minus_thinking_on": {
+          "a56": {
+            "gains": 2,
+            "group_deltas": [
+              -2,
+              -1,
+              -1,
+              0,
+              -2,
+              0,
+              0,
+              -1,
+              -2,
+              -2,
+              -1,
+              -1,
+              -2,
+              -2,
+              -2,
+              -2,
+              -1,
+              -1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              -1,
+              0,
+              -1,
+              0,
+              -1,
+              0,
+              0
+            ],
+            "groups": 32,
+            "losses": 28,
+            "net": -26,
+            "pairs": 64
+          },
+          "final16": {
+            "gains": 4,
+            "group_deltas": [
+              -2,
+              0,
+              -2,
+              0,
+              -2,
+              0,
+              -2,
+              -1,
+              -2,
+              -2,
+              -1,
+              0,
+              -2,
+              -2,
+              -1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              -1,
+              1,
+              -1,
+              -2,
+              1,
+              -1,
+              0,
+              0,
+              0,
+              0,
+              2,
+              -1
+            ],
+            "groups": 32,
+            "losses": 25,
+            "net": -21,
+            "pairs": 64
+          }
+        },
+        "direct_minus_thinking_on_uplift": {
+          "group_deltas": [
+            0,
+            1,
+            -1,
+            0,
+            0,
+            0,
+            -2,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            2,
+            1,
+            1,
+            0,
+            0,
+            -1,
+            1,
+            -1,
+            -2,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            2,
+            -1
+          ],
+          "net": 5
+        },
+        "final16_minus_a56": {
+          "direct": {
+            "gains": 1,
+            "group_deltas": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "groups": 32,
+            "losses": 0,
+            "net": 1,
+            "pairs": 64
+          },
+          "thinking_on": {
+            "gains": 9,
+            "group_deltas": [
+              0,
+              -1,
+              1,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              -1,
+              0,
+              0,
+              -1,
+              -2,
+              -1,
+              -1,
+              0,
+              0,
+              1,
+              -1,
+              1,
+              2,
+              -1,
+              0,
+              0,
+              -1,
+              0,
+              -1,
+              -1,
+              1
+            ],
+            "groups": 32,
+            "losses": 13,
+            "net": -4,
+            "pairs": 64
+          }
+        }
+      },
+      "normal_order": {
+        "arms": {
+          "direct": {
+            "a56": {
+              "completed": 32,
+              "correct": 4,
+              "draws": 32,
+              "draws_with_generated_close_think": 0,
+              "draws_with_generated_open_think": 0,
+              "forced_close": 0,
+              "generated_close_think_tokens": 0,
+              "generated_open_think_tokens": 0,
+              "generated_tokens": {
+                "max": 241,
+                "mean": 72.4375,
+                "min": 39,
+                "total": 2318
+              },
+              "generation_seconds": {
+                "max": 19.097317168023437,
+                "mean": 6.02596462063957,
+                "min": 3.2172163631767035,
+                "total": 192.83086786046624
+              },
+              "parsed": 17,
+              "sampled_tokens": {
+                "max": 241,
+                "mean": 72.4375,
+                "min": 39,
+                "total": 2318
+              },
+              "truncated": 0
+            },
+            "final16": {
+              "completed": 32,
+              "correct": 5,
+              "draws": 32,
+              "draws_with_generated_close_think": 0,
+              "draws_with_generated_open_think": 0,
+              "forced_close": 0,
+              "generated_close_think_tokens": 0,
+              "generated_open_think_tokens": 0,
+              "generated_tokens": {
+                "max": 241,
+                "mean": 76.0,
+                "min": 51,
+                "total": 2432
+              },
+              "generation_seconds": {
+                "max": 19.034137499984354,
+                "mean": 6.192186542524723,
+                "min": 4.1516157919541,
+                "total": 198.14996936079115
+              },
+              "parsed": 17,
+              "sampled_tokens": {
+                "max": 241,
+                "mean": 76.0,
+                "min": 51,
+                "total": 2432
+              },
+              "truncated": 0
+            }
+          },
+          "thinking_on": {
+            "a56": {
+              "completed": 32,
+              "correct": 9,
+              "draws": 32,
+              "draws_with_generated_close_think": 29,
+              "draws_with_generated_open_think": 32,
+              "forced_close": 3,
+              "generated_close_think_tokens": 29,
+              "generated_open_think_tokens": 32,
+              "generated_tokens": {
+                "max": 4042,
+                "mean": 2156.4375,
+                "min": 779,
+                "total": 69006
+              },
+              "generation_seconds": null,
+              "parsed": 14,
+              "sampled_tokens": {
+                "max": 4040,
+                "mean": 2156.25,
+                "min": 779,
+                "total": 69000
+              },
+              "truncated": 0
+            },
+            "final16": {
+              "completed": 32,
+              "correct": 7,
+              "draws": 32,
+              "draws_with_generated_close_think": 27,
+              "draws_with_generated_open_think": 32,
+              "forced_close": 5,
+              "generated_close_think_tokens": 27,
+              "generated_open_think_tokens": 32,
+              "generated_tokens": {
+                "max": 4009,
+                "mean": 2221.21875,
+                "min": 654,
+                "total": 71079
+              },
+              "generation_seconds": null,
+              "parsed": 13,
+              "sampled_tokens": {
+                "max": 4007,
+                "mean": 2220.90625,
+                "min": 654,
+                "total": 71069
+              },
+              "truncated": 0
+            }
+          }
+        },
+        "direct_minus_thinking_on": {
+          "a56": {
+            "gains": 2,
+            "group_deltas": [
+              -1,
+              -1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              -1,
+              0,
+              -1,
+              0,
+              -1,
+              0,
+              0
+            ],
+            "groups": 16,
+            "losses": 7,
+            "net": -5,
+            "pairs": 32
+          },
+          "final16": {
+            "gains": 4,
+            "group_deltas": [
+              0,
+              0,
+              0,
+              0,
+              -1,
+              1,
+              -1,
+              -2,
+              1,
+              -1,
+              0,
+              0,
+              0,
+              0,
+              2,
+              -1
+            ],
+            "groups": 16,
+            "losses": 6,
+            "net": -2,
+            "pairs": 32
+          }
+        },
+        "direct_minus_thinking_on_uplift": {
+          "group_deltas": [
+            1,
+            1,
+            0,
+            0,
+            -1,
+            1,
+            -1,
+            -2,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            2,
+            -1
+          ],
+          "net": 3
+        },
+        "final16_minus_a56": {
+          "direct": {
+            "gains": 1,
+            "group_deltas": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "groups": 16,
+            "losses": 0,
+            "net": 1,
+            "pairs": 32
+          },
+          "thinking_on": {
+            "gains": 5,
+            "group_deltas": [
+              -1,
+              -1,
+              0,
+              0,
+              1,
+              -1,
+              1,
+              2,
+              -1,
+              0,
+              0,
+              -1,
+              0,
+              -1,
+              -1,
+              1
+            ],
+            "groups": 16,
+            "losses": 7,
+            "net": -2,
+            "pairs": 32
+          }
+        }
+      },
+      "p1": {
+        "arms": {
+          "direct": {
+            "a56": {
+              "completed": 28,
+              "correct": 0,
+              "draws": 32,
+              "draws_with_generated_close_think": 0,
+              "draws_with_generated_open_think": 0,
+              "forced_close": 0,
+              "generated_close_think_tokens": 0,
+              "generated_open_think_tokens": 0,
+              "generated_tokens": {
+                "max": 4096,
+                "mean": 585.25,
+                "min": 40,
+                "total": 18728
+              },
+              "generation_seconds": {
+                "max": 348.90902609890327,
+                "mean": 47.934616679354804,
+                "min": 3.4660709179006517,
+                "total": 1533.9077337393537
+              },
+              "parsed": 19,
+              "sampled_tokens": {
+                "max": 4096,
+                "mean": 585.25,
+                "min": 40,
+                "total": 18728
+              },
+              "truncated": 4
+            },
+            "final16": {
+              "completed": 26,
+              "correct": 0,
+              "draws": 32,
+              "draws_with_generated_close_think": 0,
+              "draws_with_generated_open_think": 0,
+              "forced_close": 0,
+              "generated_close_think_tokens": 0,
+              "generated_open_think_tokens": 0,
+              "generated_tokens": {
+                "max": 4096,
+                "mean": 834.71875,
+                "min": 40,
+                "total": 26711
+              },
+              "generation_seconds": {
+                "max": 379.44983500801027,
+                "mean": 71.40655673581932,
+                "min": 3.419203544035554,
+                "total": 2285.0098155462183
+              },
+              "parsed": 19,
+              "sampled_tokens": {
+                "max": 4096,
+                "mean": 834.71875,
+                "min": 40,
+                "total": 26711
+              },
+              "truncated": 6
+            }
+          },
+          "thinking_on": {
+            "a56": {
+              "completed": 32,
+              "correct": 21,
+              "draws": 32,
+              "draws_with_generated_close_think": 0,
+              "draws_with_generated_open_think": 32,
+              "forced_close": 32,
+              "generated_close_think_tokens": 0,
+              "generated_open_think_tokens": 32,
+              "generated_tokens": {
+                "max": 3960,
+                "mean": 3899.25,
+                "min": 3883,
+                "total": 124776
+              },
+              "generation_seconds": null,
+              "parsed": 31,
+              "sampled_tokens": {
+                "max": 3958,
+                "mean": 3897.25,
+                "min": 3881,
+                "total": 124712
+              },
+              "truncated": 0
+            },
+            "final16": {
+              "completed": 32,
+              "correct": 19,
+              "draws": 32,
+              "draws_with_generated_close_think": 0,
+              "draws_with_generated_open_think": 32,
+              "forced_close": 32,
+              "generated_close_think_tokens": 0,
+              "generated_open_think_tokens": 32,
+              "generated_tokens": {
+                "max": 3949,
+                "mean": 3901.1875,
+                "min": 3879,
+                "total": 124838
+              },
+              "generation_seconds": null,
+              "parsed": 31,
+              "sampled_tokens": {
+                "max": 3947,
+                "mean": 3899.1875,
+                "min": 3877,
+                "total": 124774
+              },
+              "truncated": 0
+            }
+          }
+        },
+        "direct_minus_thinking_on": {
+          "a56": {
+            "gains": 0,
+            "group_deltas": [
+              -2,
+              -1,
+              -1,
+              0,
+              -2,
+              0,
+              0,
+              -1,
+              -2,
+              -2,
+              -1,
+              -1,
+              -2,
+              -2,
+              -2,
+              -2
+            ],
+            "groups": 16,
+            "losses": 21,
+            "net": -21,
+            "pairs": 32
+          },
+          "final16": {
+            "gains": 0,
+            "group_deltas": [
+              -2,
+              0,
+              -2,
+              0,
+              -2,
+              0,
+              -2,
+              -1,
+              -2,
+              -2,
+              -1,
+              0,
+              -2,
+              -2,
+              -1,
+              0
+            ],
+            "groups": 16,
+            "losses": 19,
+            "net": -19,
+            "pairs": 32
+          }
+        },
+        "direct_minus_thinking_on_uplift": {
+          "group_deltas": [
+            0,
+            1,
+            -1,
+            0,
+            0,
+            0,
+            -2,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            2
+          ],
+          "net": 2
+        },
+        "final16_minus_a56": {
+          "direct": {
+            "gains": 0,
+            "group_deltas": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "groups": 16,
+            "losses": 0,
+            "net": 0,
+            "pairs": 32
+          },
+          "thinking_on": {
+            "gains": 4,
+            "group_deltas": [
+              0,
+              -1,
+              1,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              -1,
+              0,
+              0,
+              -1,
+              -2
+            ],
+            "groups": 16,
+            "losses": 6,
+            "net": -2,
+            "pairs": 32
+          }
+        }
+      }
+    },
+    "status": "complete_descriptive_only",
+    "wall_seconds": {
+      "direct": 2480.162698909,
+      "thinking_on_main_including_format": 16481.331124697
+    }
+  },
+  "interpretation": "Direct answering generated about 7.8 times fewer sampled tokens. Both adapters scored zero exact on direct P1. Normal-ordering direct scores were 4/32 and 5/32, one paired gain in one group, with lower absolute accuracy than thinking mode. The experiment evaluates a checkpoint trained in thinking mode.",
+  "evidence_sha256": {
+    "artifacts/student14b-rlvr16/direct-answer-cpu.vcn4B4yw/frozen-v3/protocol.json": "fd698d0de23428b3b8bb2f25a9dcf4e30c23e515036eb7c23af9196813b45438",
+    "artifacts/student14b-rlvr16/direct-answer-cpu.vcn4B4yw/frozen-v3/source.accepted.json": "7d03d81d3f628e125610740384b500debdba505825cf50f9eb8111c00c28894c",
+    "artifacts/student14b-rlvr16/direct-answer-cpu.vcn4B4yw/frozen-v3/public-packets.json": "3de53b8957c8aa2c9fe08ca598223f2925f4f4ec7a3c12290d1cfed1b3de433d",
+    "artifacts/student14b-rlvr16/direct-answer-cpu.vcn4B4yw/frozen-v3/direct.approved.json": "6ec58a70b3b8703ba84d934b97da7a1bb613fd1d29d34a49d875dec46555be7d",
+    "artifacts/student14b-rlvr16/direct-answer-cpu.vcn4B4yw/frozen-v3/direct/launch.json": "522b64b3e0b764a10bf7ba6ca46a0ff031967739e45b95cd431878f78eae400b",
+    "artifacts/student14b-rlvr16/direct-answer-cpu.vcn4B4yw/frozen-v3/direct/launcher-exit.json": "5051ff3bb83bee972f36f9741ba68b6546c605e3462ddaef217d270fe2d41f20",
+    "artifacts/student14b-rlvr16/direct-answer-cpu.vcn4B4yw/frozen-v3/direct/gpu0/complete.json": "d8796229ed76c012816a14f21eaeb9a4b46c2c6882c6e463815c01cc394fb286",
+    "artifacts/student14b-rlvr16/direct-answer-cpu.vcn4B4yw/frozen-v3/direct/gpu1/complete.json": "88ad981ce12edb18e835063c21b356bf8a14091e1f8ee3ff0c78b7c113b6c4a5",
+    "artifacts/student14b-rlvr16/direct-answer-cpu.vcn4B4yw/frozen-v3/score.approved.json": "5e4ff4c14f87aa144f6adc658d9327330336bff598a7561a5929d73219232f10",
+    "artifacts/student14b-rlvr16/direct-answer-cpu.vcn4B4yw/frozen-v3/score/exit.json": "08c8ad1a2d3157b08a313e33abc1f92a4cfacf8cf6443e1eac65dcbdcd212210",
+    "artifacts/student14b-rlvr16/direct-answer-cpu.vcn4B4yw/frozen-v3/score/aggregate.json": "a467a64f659ef2e37adfd39263d0a9611bd2e66437d8d459d8abd97011ca8467",
+    "artifacts/student14b-rlvr16/reserved-holdout-cpu.1Fz5R4Qd/frozen/protocol.json": "498ce3c5d78fb470b33bbb77c693cd57ba827eb3667c4840e6068ab5bf890a54",
+    "artifacts/student14b-rlvr16/reserved-holdout-cpu.1Fz5R4Qd/frozen/main.approved.json": "d6358cf0cce22d922154aac2f50f097d8e29716a6b2f3c8630d95de8e36ae214",
+    "artifacts/student14b-rlvr16/reserved-holdout-cpu.1Fz5R4Qd/frozen/main/launcher-exit.json": "b9ddf09b38b0fd7643fd92fb6f9c27d5764f0b7c1abf9ffec58e858b107a8c24",
+    "artifacts/student14b-rlvr16/reserved-holdout-cpu.1Fz5R4Qd/frozen/main/launch.json": "b10e47e847b742cad4d297292f64e8321d70b6532a6a1e5f6f75dfeb787bfed1",
+    "artifacts/student14b-rlvr16/reserved-holdout-cpu.1Fz5R4Qd/frozen/main/gpu0/complete.json": "ef8c33c9a8cf0db0635ecde435f74aeae0c1609498235288a8f93544a7c236a7",
+    "artifacts/student14b-rlvr16/reserved-holdout-cpu.1Fz5R4Qd/frozen/main/gpu1/complete.json": "6354b934ae11769995eb37ea6cb1757f590f13cffdb734b6d101d7d1f1b20373",
+    "artifacts/student14b-rlvr16/reserved-holdout-cpu.1Fz5R4Qd/frozen/score/aggregate.json": "1da032517bdcc1df883c8518180e47a88d187ded0665c7176867d62e8fbd9af5",
+    "artifacts/student14b-rlvr16/reserved-holdout-cpu.1Fz5R4Qd/frozen/score/exit.json": "df61495734008ea6aff5b6b44e986e55075e9c8f3c559083c06f584e31a4df8f",
+    "artifacts/student14b-rlvr16/reserved-holdout-cpu.1Fz5R4Qd/frozen/score.approved.json": "e0323a8b5cb36211902ed3119d6378598fed75cf5e31b57a2cfad14c1d8a3eec",
+    "results/reviews/student14b_RLVR16_internal_holdout_result_v1.json": "e1b82575d4f80fdb4c0416b8f81c6bcc188c4601f950e1c4325dc59dc3553681"
+  },
+  "execution_authority": false
+}

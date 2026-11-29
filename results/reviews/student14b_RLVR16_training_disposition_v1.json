@@ -1,0 +1,37 @@
+{
+  "version": "student14b-RLVR16-training-disposition-v1",
+  "decision": "CLOSED_incomplete_after_ten_saved_updates",
+  "finished_local": "2026-11-26T00:48:16-05:00",
+  "elapsed_hours": 12.823,
+  "launcher_returncode": 1,
+  "launcher_hard_timeout": false,
+  "training_updates_target": 16,
+  "fully_saved_updates": 10,
+  "optimizer_steps": 10,
+  "partial_updates_accepted": 0,
+  "stop": {
+    "update_one_based": 11,
+    "boundary": "before-backward",
+    "per_update_limit_seconds": 7200,
+    "rollouts_persisted_minutes_after_prior_completion": 119.11,
+    "reward_bundle_persisted_minutes_after_prior_completion": 119.35,
+    "failure_record_minutes_after_prior_completion": 120.06
+  },
+  "saved_update_aggregates": {
+    "mixed_binary_reward_groups": 17,
+    "total_groups": 40,
+    "p1_mixed_of_total": [13, 20],
+    "sw_mixed_of_total": [0, 10],
+    "normal_order_mixed_of_total": [4, 10]
+  },
+  "verification": "The code worker and PM verified all ten completion markers against the corresponding state manifests. The PM also rehashed every saved file in state-10. Phase timing is taken from persisted file timestamps. No final16 training report or state-16 exists.",
+  "evidence_sha256": {
+    "artifacts/student14b-rlvr16-cpu/training-launch-53f9b6699f8c/completion.json": "10e9b39fcfca743806678cbb5e84374eefcbfd49d91b8e5c63673d153a184c58",
+    "artifacts/student14b-rlvr16/rlvr16-cpu-prep.b7l8nPJW/train-run/FAILED.json": "ee5f2c7804115c7bceee1a4a701ba9934fcc8ba67b551d59f47a1533dbfa81fd",
+    "artifacts/student14b-rlvr16/rlvr16-cpu-prep.b7l8nPJW/train-run/complete-update-09.json": "b10a8fde6ffac2e5f18050e1ab6478fc538d7fd91d14d1b1b0010541937bba71",
+    "artifacts/student14b-rlvr16/rlvr16-cpu-prep.b7l8nPJW/train-run/state-10/manifest.json": "e976f8d6a5666c1121f5837ede8816dc0096576df831f0654e6dbd9ca1c0cc93"
+  },
+  "final16_evaluation_eligible": false,
+  "continuation_requires_separate_disposition": true,
+  "execution_authority": false
+}

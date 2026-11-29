@@ -1,0 +1,314 @@
+{
+  "version": "student14b-RLVR16-internal-holdout-result-v1",
+  "decision": "ACCEPTED_complete_descriptive_internal_holdout",
+  "design": {
+    "internal_holdout_groups": 32,
+    "groups_per_family": 16,
+    "paired_draws_per_group": 2,
+    "p1_diagnostic_groups": 8,
+    "optimizer_steps": 0,
+    "thinking_enabled": true,
+    "caps": {
+      "diagnostic": 8192,
+      "main": 4096
+    },
+    "reserved_tokens": 256,
+    "training_exclusion": "artifacts/student14b-rlvr16/reserved-holdout-cpu.1Fz5R4Qd/frozen/training-exclusion.json",
+    "format_suffix": "Finish your response with the final answer in exactly one complete <final> block, using the JSON format requested above."
+  },
+  "generation": {
+    "gpu_count": 2,
+    "wall_minutes": {
+      "main": 274.69,
+      "diagnostic": 142.1
+    },
+    "verified_draws": 192,
+    "diagnostic_prefix_matches": 32,
+    "raw_over_byte_limit": {
+      "main": 0,
+      "diagnostic": 0
+    },
+    "sampled_tokens": {
+      "main": 453407,
+      "diagnostic": 235464
+    }
+  },
+  "scoring": {
+    "arms": {
+      "diagnostic": {
+        "p1": {
+          "a56": {
+            "completed": 16,
+            "correct": 9,
+            "draws": 16,
+            "forced_close": 11,
+            "parsed": 16,
+            "truncated": 0
+          },
+          "final16": {
+            "completed": 16,
+            "correct": 9,
+            "draws": 16,
+            "forced_close": 8,
+            "parsed": 16,
+            "truncated": 0
+          }
+        }
+      },
+      "main": {
+        "normal_order": {
+          "a56": {
+            "completed": 32,
+            "correct": 9,
+            "draws": 32,
+            "forced_close": 3,
+            "parsed": 14,
+            "truncated": 0
+          },
+          "final16": {
+            "completed": 32,
+            "correct": 7,
+            "draws": 32,
+            "forced_close": 5,
+            "parsed": 13,
+            "truncated": 0
+          },
+          "format": {
+            "completed": 32,
+            "correct": 7,
+            "draws": 32,
+            "forced_close": 2,
+            "parsed": 10,
+            "truncated": 0
+          }
+        },
+        "p1": {
+          "a56": {
+            "completed": 32,
+            "correct": 21,
+            "draws": 32,
+            "forced_close": 32,
+            "parsed": 31,
+            "truncated": 0
+          },
+          "final16": {
+            "completed": 32,
+            "correct": 19,
+            "draws": 32,
+            "forced_close": 32,
+            "parsed": 31,
+            "truncated": 0
+          }
+        }
+      }
+    },
+    "diagnostic": {
+      "a56_8192_minus_4096": {
+        "gains": 2,
+        "group_deltas": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "groups": 8,
+        "losses": 0,
+        "net": 2,
+        "pairs": 16
+      },
+      "adapter_gap_4096": {
+        "gains": 3,
+        "group_deltas": [
+          0,
+          -1,
+          1,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        "groups": 8,
+        "losses": 1,
+        "net": 2,
+        "pairs": 16
+      },
+      "adapter_gap_8192": {
+        "gains": 2,
+        "group_deltas": [
+          0,
+          -1,
+          0,
+          -1,
+          0,
+          0,
+          2,
+          0
+        ],
+        "groups": 8,
+        "losses": 2,
+        "net": 0,
+        "pairs": 16
+      },
+      "final16_8192_minus_4096": {
+        "gains": 0,
+        "group_deltas": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "groups": 8,
+        "losses": 0,
+        "net": 0,
+        "pairs": 16
+      }
+    },
+    "main": {
+      "normal_final16_minus_a56": {
+        "gains": 5,
+        "group_deltas": [
+          -1,
+          -1,
+          0,
+          0,
+          1,
+          -1,
+          1,
+          2,
+          -1,
+          0,
+          0,
+          -1,
+          0,
+          -1,
+          -1,
+          1
+        ],
+        "groups": 16,
+        "losses": 7,
+        "net": -2,
+        "pairs": 32
+      },
+      "normal_final16_minus_format": {
+        "gains": 6,
+        "group_deltas": [
+          0,
+          -2,
+          0,
+          0,
+          1,
+          0,
+          1,
+          2,
+          -1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          -2,
+          0
+        ],
+        "groups": 16,
+        "losses": 6,
+        "net": 0,
+        "pairs": 32
+      },
+      "normal_format_minus_a56": {
+        "gains": 3,
+        "group_deltas": [
+          -1,
+          1,
+          0,
+          0,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          -1,
+          0,
+          -1,
+          0,
+          -1,
+          1,
+          1
+        ],
+        "groups": 16,
+        "losses": 5,
+        "net": -2,
+        "pairs": 32
+      },
+      "p1_final16_minus_a56": {
+        "gains": 4,
+        "group_deltas": [
+          0,
+          -1,
+          1,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          -1,
+          0,
+          0,
+          -1,
+          -2
+        ],
+        "groups": 16,
+        "losses": 6,
+        "net": -2,
+        "pairs": 32
+      }
+    },
+    "status": "complete_descriptive_only"
+  },
+  "same_eight_p1_exact_at_both_caps": {
+    "a56": {
+      "draws": 16,
+      "exact_at_4096": 7,
+      "exact_at_8192": 9,
+      "forced_close_at_8192": 11
+    },
+    "final16": {
+      "draws": 16,
+      "exact_at_4096": 9,
+      "exact_at_8192": 9,
+      "forced_close_at_8192": 8
+    }
+  },
+  "interpretation": "The starting adapter had two more exact answers per family at 4096. The format reminder and trained adapter tied on normal ordering exact count. On the same eight P1 groups, the longer budget added two exact answers for the starting adapter, and the trained adapter retained its 9/16 score with every paired correctness label unchanged.",
+  "evidence_sha256": {
+    "artifacts/student14b-rlvr16/reserved-holdout-cpu.1Fz5R4Qd/frozen/protocol.json": "498ce3c5d78fb470b33bbb77c693cd57ba827eb3667c4840e6068ab5bf890a54",
+    "artifacts/student14b-rlvr16/reserved-holdout-cpu.1Fz5R4Qd/frozen/source.accepted.json": "6d6aea4fc8c4220cd03f635a989cf0a89d2e542f4fcb0183bf5d6e7f896c8e16",
+    "artifacts/student14b-rlvr16/reserved-holdout-cpu.1Fz5R4Qd/frozen/training-exclusion.json": "aa7da4a216b46e01a8165bb276500a07cf068e18df0c1e57bc458d8ad620459f",
+    "artifacts/student14b-rlvr16/reserved-holdout-cpu.1Fz5R4Qd/frozen/public-packets.json": "e35181d7da71835f7e3df5dd2172acf8d93bc6dfc10730253719c45bad12b558",
+    "artifacts/student14b-rlvr16/reserved-holdout-cpu.1Fz5R4Qd/frozen/score.approved.json": "e0323a8b5cb36211902ed3119d6378598fed75cf5e31b57a2cfad14c1d8a3eec",
+    "artifacts/student14b-rlvr16/reserved-holdout-cpu.1Fz5R4Qd/frozen/score/aggregate.json": "1da032517bdcc1df883c8518180e47a88d187ded0665c7176867d62e8fbd9af5",
+    "artifacts/student14b-rlvr16/reserved-holdout-cpu.1Fz5R4Qd/frozen/score/exit.json": "df61495734008ea6aff5b6b44e986e55075e9c8f3c559083c06f584e31a4df8f",
+    "artifacts/student14b-rlvr16/reserved-holdout-cpu.1Fz5R4Qd/frozen/main.approved.json": "d6358cf0cce22d922154aac2f50f097d8e29716a6b2f3c8630d95de8e36ae214",
+    "artifacts/student14b-rlvr16/reserved-holdout-cpu.1Fz5R4Qd/frozen/main/launch.json": "b10e47e847b742cad4d297292f64e8321d70b6532a6a1e5f6f75dfeb787bfed1",
+    "artifacts/student14b-rlvr16/reserved-holdout-cpu.1Fz5R4Qd/frozen/main/launcher-exit.json": "b9ddf09b38b0fd7643fd92fb6f9c27d5764f0b7c1abf9ffec58e858b107a8c24",
+    "artifacts/student14b-rlvr16/reserved-holdout-cpu.1Fz5R4Qd/frozen/main/gpu0/complete.json": "ef8c33c9a8cf0db0635ecde435f74aeae0c1609498235288a8f93544a7c236a7",
+    "artifacts/student14b-rlvr16/reserved-holdout-cpu.1Fz5R4Qd/frozen/main/gpu1/complete.json": "6354b934ae11769995eb37ea6cb1757f590f13cffdb734b6d101d7d1f1b20373",
+    "artifacts/student14b-rlvr16/reserved-holdout-cpu.1Fz5R4Qd/frozen/diagnostic.approved.json": "9631e8e8c14cd7b11ebe5a61262b9ebed0731d8218601fb4b6d105dad7ca5af5",
+    "artifacts/student14b-rlvr16/reserved-holdout-cpu.1Fz5R4Qd/frozen/diagnostic/launch.json": "b7a606eaef4e960758ff9fe61e9824ea66ca6b989770a2241223bd2e573340bb",
+    "artifacts/student14b-rlvr16/reserved-holdout-cpu.1Fz5R4Qd/frozen/diagnostic/launcher-exit.json": "3f5e7cec190fbab2708c190ec34bb47aba46e3ff4c2b5af1dab84312ec0be99f",
+    "artifacts/student14b-rlvr16/reserved-holdout-cpu.1Fz5R4Qd/frozen/diagnostic/gpu0/complete.json": "78425b9031f426e3604f4ef749150795c272504e4ef45bb2698929ae4b3b7601",
+    "artifacts/student14b-rlvr16/reserved-holdout-cpu.1Fz5R4Qd/frozen/diagnostic/gpu1/complete.json": "67b934a574d189057bb0816dbf3e9f87c95cd34d093091775a862bbe1ffece38"
+  },
+  "execution_authority": false
+}

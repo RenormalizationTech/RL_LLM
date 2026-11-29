@@ -1,0 +1,25 @@
+{
+  "version": "t7-14b-S2-operational-acceptance-v1",
+  "author_role": "root project manager",
+  "status": "accepted_infrastructure_complete_negative_T14_revision_CLOSED",
+  "report_sha256": "e39ea74a1471b17dae020306c1f1894ffa0595da4049748183c74b87b63dcd7b",
+  "science_review_sha256": "8602a66006bd04fbf35ab63803ffb02d43ae853007e15581b3618ab8d57ae240",
+  "root_recomputation": "results/reviews/t7_14b_S2_root_recomputation_v1.json",
+  "binary_reward_audit": "results/reviews/t7_14b_S2_binary_reward_group_audit_v1.json",
+  "outcome": {
+    "accounted_slots": 128,
+    "valid": 43,
+    "required_valid": 116,
+    "correct": 31,
+    "truncated": 65,
+    "allowed_truncated": 6,
+    "normally_terminated_invalid": 20,
+    "frozen_mixed_correct_incorrect_groups": 4,
+    "required_mixed": 8,
+    "varying_descriptive_binary_reward_groups": 9,
+    "constant_descriptive_binary_reward_groups": 23
+  },
+  "decision": "Frozenfailure rule applies: stop bounded14B/T14revision. No rerun, configuration/prompt/budgetsearch,8Bfallback,judgegrant ortrain underthisprotocol. Memorypass and realP1capability retained; not a globalmodelincapability claim.",
+  "next": "CPUaggregate-onlyformatdiagnosis maycompleteinterpretation. Anyfuturemodelexperiment requires a new scientificprotocol decision, source review and separategrant.",
+  "preservation": "Allv1/v2/r3/CPU evidence,101frozenfiles and36unpilotedgroups unchanged."
+}

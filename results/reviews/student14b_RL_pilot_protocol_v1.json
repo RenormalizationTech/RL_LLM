@@ -1,0 +1,60 @@
+{
+  "version": "student14b-RL-pilot-protocol-v1",
+  "status": "ADOPTED_for_CPU_implementation_and_review_separate_execution_grants_required",
+  "author_role": "root project manager",
+  "user_direction": "results/reviews/student14b_RL_direction_adoption_v1.json",
+  "user_direction_sha256": "1326955baf8c7c3fa660552134b47d10d0afe09b0ab161541c91ab44b9cc672b",
+  "normative_plan_sha256": {
+    "results/reviews/student14b_RL_learnability_plan_v1.json": "468c11afd46d2f85c4eedaf5cfa7c9e8491f1a4a7adc118321741c61c2b8327f",
+    "results/reviews/student14b_RL_learnability_plan_v1_addendum.json": "52a27fe658f59c001d1f6d8970ff730a5a9b338169f408b52f9450158d9e8e43",
+    "results/reviews/student14b_RL_learnability_plan_v1_addendum_v2.json": "ac86dac07ae4f8ab2c0c772fae3d61e49f83e09cc3e29394d0556676e2fe9ad7"
+  },
+  "precedence": "Apply planv1, thenaddendumv1, thenaddendumv2, thenexplicitrootclarificationsinthisrecord. Historicaldraftsretained; thisrecordadoptstheconcreteprotocol.",
+  "fixed_caps": {
+    "updates_per_branch": 4,
+    "groups_per_update": 4,
+    "samples_per_group": 4,
+    "groups_family_quota_per_update": {
+      "p1": 2,
+      "sw": 1,
+      "normal_order": 1
+    },
+    "rollout_slots_per_update": 16,
+    "total_training_slots_per_branch": 64,
+    "dev_groups": 8,
+    "dev_groups_by_family": {
+      "p1": 3,
+      "sw": 3,
+      "normal_order": 2
+    },
+    "dev_slots_per_adapter": 32,
+    "optional_8_update_extension": false
+  },
+  "optimizer": {
+    "kind": "torch.optim.AdamW",
+    "lr": 1e-05,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0,
+    "scheduler": null,
+    "global_gradient_norm_clip": 1.0,
+    "parameter_and_state_dtype": "float32_LoRA_only"
+  },
+  "learner": "Unchangedoriginal14B40c06982/T14thinking4096/system993dc3dc,sampling.6/.95/20/0,EOS151645+151643,pad151643,baseBF16,FP32LoRAr8alpha16d0q/k/v/o,seed20261121,nativechunk512,G4,mb1,eps.2,beta.04,adapterdisabledfixedreference. NoSFT/base/prompt/budgetchange.",
+  "initial_state": "BothbranchesstartindependentlyfromEXACTsavedinitial14Badaptera56e78ec...inartifacts/t7-14b/S1-smoke-v3/initial_adapter, withfreshidenticalemptyAdamWstate. L1updatedsyntheticadapterNEVERbecomespilotinitialstate; RLAIFneverstartsfromRLVR.",
+  "K4_aggregation": "Nativeper-sequence/G4lossunchanged. AccumulateallK*Gbackwards, thenmultiplyeachLoRAp.gradby1/K ONCE(0.25), thenclipglobalnorm1.0, thenAdamWstep. MeanappliestobothpolicyandKL,includingconstantrewardgroups. Noadvantage-onlyscaling/doublescaling, no dropping/replacement/clipbeforemean.",
+  "data_and_selection": "TRAIN-onlymetadatahashselectorfreezes16distinctgroups/order,2P1/1SW/1normalperupdatebeforepublicpromptpreflight/rollouts. Nooutcomeselector/resampling. Sharedslotseedsbyupdate/group/sampleindependentofbranchname. ProgrammaticTRAINpublic/privateaccessONLYunderreviewedseparatestagegrants; RLAIFrewardneverusesprivatereferences. No train-on-modelselection. 36unpilotedgroupsandacceptance/testhumancontentremainsealed.",
+  "dev_evaluation": "8groupsfrom32consumedS2groups,perfamily3/3/2bysha256(UTF8namespace student14b-pilot-deveval-v1 concatenatedwith leakage_group_id); freezeIDs BEFOREtraining. CachedbaseS2outputs+originalsamplingseeds reusedexactly; all128baselineoutputsretained. Finalstep4adapteronly, nooutcomecheckpointselection. Paired32slots/adapterdescriptiveonly, noc onfirmatoryorstatisticalimprovementclaim.",
+  "L0_required": "CPUtestsindependentFP64 K4xG4 fullobjective+AdamWparity<=1e-12 andmutants, KL-onlyconstantgroups, originalslotbarrierunavailablehaltsnostep/dataadvance, save/reload/replayCPUbitexact, metadataonlyselector, correctcompletionmaskcausalalignment/EOS/truncation, clearreference-freeRLAIFrewardboundary. Sourcefreeze+independentscience+rootacceptance.",
+  "L1_required": "Synthetic14Boptimizer-smokeatactualfrozentrainpromptmax+4096, 2realAdamWsteps+exactlyONEexplicitreplayaction; allactionsaccounted. FiniteFP32LoRAgrads/states/updates; Bchangesstep1, AandBstep2; optimizerparamidentitiesexactly320LoRAtensors/non-LoRArequires_gradfalse+gradNone; originalbase/headremainfrozen. Adapter-disabledreferenceprobeabsdelta<=1e-4, bitexactflagrecorded; four-tensorsum/normfingerprint(notfull29GBhashperupdate). CPUreloadbitexact, GPUreloadstateidentity/finite+replayrelL2<=.01/cos>=.999 aspredeclared; no recovery-infraexpansion. Memory.85/6/6and0OOM. Independentfinalauditbeforepilot.",
+  "judge_track": "Newhonestadmissionstudent14b_weak_base_admission_v1.json -> reviewedCPUcontroller/preparedbundle -> exactGPUsoftwareprobegrant/occupancy -> independentsoftwareaudit -> tuning/freeze/acceptancequalitygates. SoftwareprobeisNOTqualification. NOunqualifiedRLAIFtraining orweak-judgealternative.",
+  "stage_execution": "StageGPU1whenneeded: studentpersistsALLrolloutslotsbeforejudge; exitstudentbeforejudgejob; judgeresolvesvalidfinalsusingreference-freepayload; stopownedjudge; reloadsamepolicy/optimizerstate; completebarrierbeforeadvantages/step. Zeroformat/truncationsarepolicyrewards; unavailablehaltsupdatewithno silentzero/fallback/drop/retry. GPU0onlyifseparatelygrantedandprejobidle; nootherjobtouching/co-residencyassumption.",
+  "stage_gates": "Bindings,finitevalues,memory,completeoriginalslotaccounting,correctoptimizer/gradientactivity,evidenceintegrity; NOTbaseaccuracy/format/mixed-per-familythresholds. Mostlyconstantreward/zeroreward-signalpilotisvalidreportableoutcome; KL-onlymovementnotphysicslearning.",
+  "budget": "Atobserved17tok/s~3.4h/branchgeneration(knownaveragescaling,notstrictbound),~1.7h/adapterdev-eval,plusjudgequality/scoring/swapcostunmeasured. Exactly4updatesand32devslots/branch; noautomaticextension/search.",
+  "execution_authority_now": "CPUimplementation/planningonly. Eachselector/preflight/trainroledata,optimizerGPU,judgeGPU,branchtrain,devevalstage needsnewexactreviewedsource/rootgrant; immediateoccupancybeforeeachnewGPUjob. Userdirectionalreadyapproved, do notaskrepeatroutinepermissions.",
+  "preservation": "AlloldS2failures/protocols/source/CPUfailed-as-written/101PH2pinsretained; T14Fproposalwithdrawnnotrun.",
+  "reporting": "Formatingvalidityandcorrect-given-all/valid,truncation,rewardspread/constantgroups,adapterdelta/KL,updatemechanicsandeffectivelearningdistinct. RLAIFexacttrain-gradingonlyretrospectiveafterrewards/termination/selectionlocked perPH4."
+}
