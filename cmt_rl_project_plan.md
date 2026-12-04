@@ -1,6 +1,6 @@
 # Condensed-matter reinforcement learning for LLM reasoning
 
-The [README](README.md) summarizes current results and repository layout. Section 12 records the SFT and RLVR closeouts. Sections 1–11 record the physics, data, evaluation, and training requirements.
+The [README](README.md) summarizes current results and repository layout. Section 12 records the SFT, RLVR, and current RLAIF closeout and snapshot status. Sections 1–11 record the physics, data, evaluation, and training requirements.
 
 ## 1. Objective and scope
 
@@ -314,7 +314,11 @@ The scoped Qwen3-14B RLVR experiments are complete. Across the thinking-mode pil
 
 The matched direct normal-ordering study ran 120 updates at each rank over the same 96 training problems. The zero-update baseline, rank 8, and rank 32 scored 8/256, 21/256, and 31/256 on 32 fresh holdout problems. Rank 32 led rank 8 on four problems, with a Holm-adjusted paired p-value of 0.25. These are results from one training run per rank. Preserve both internal holdout exclusion inventories. The frozen bundles remain the source of truth for reproduction. [Audited rank comparison](results/reviews/student14b_RLVR_direct_normal_rank_result_v1.json) · [Source and evidence](docs/rlvr_experiments.md#source-and-evidence)
 
-The two bounded local judge campaigns closed without a qualified judge. The next RLAIF work is a prospective judge qualification study that tests a reserved final-score budget on fresh development groups. Student training with judge rewards depends on independent acceptance. [RLAIF study plan](docs/rlaif.md) · [Latest closed judge review](results/reviews/judge_quality_tuning_JQ2_operational_acceptance_v1.json)
+The two reference-free local judge tuning campaigns missed their qualification gates. The reserved-score development screen also missed its grading gates, and the acceptance partition stayed sealed. [Latest closed judge review](results/reviews/judge_quality_tuning_JQ2_operational_acceptance_v1.json)
+
+The answer-key studies audited frozen local teacher outputs against the exact verifier. Ninety-six bosonic keys reproduced all 3,840 archived RLVR rewards across ranks 8 and 32. A separate 86-key pool covers one scalar coefficient of a length-four fermionic expression. At 4,096 tokens, the four-update fermionic GRPO adapter scored 34/96 exact versus 35/96 for the base on its paired holdout. At 8,192 tokens, a base-model diagnostic on eight training problems improved from 11/32 to 23/32 exact.
+
+The subsequent 8,192-token rank-8 GRPO run paused for reboot after 10 committed updates in 10 completed attempts. It retained three rollout groups from attempt 11 before the optimizer claim, and the 48-problem paired holdout remains unopened. The checkpoint and frozen protocols remain in the local run archive. [RLAIF studies and reproduction](docs/rlaif.md) · [Snapshot receipt](results/reviews/rlaif_closeout_v1.json)
 
 ## 13. Evidence and history
 

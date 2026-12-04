@@ -64,6 +64,43 @@ def _deadline(end: float) -> Iterator[None]:
         signal.signal(signal.SIGALRM, old_handler)
 
 
+def _exchange_loopback(
+    host: str, port: int, method: str, path: str, body: bytes | None, end: float
+) -> bytes:
+    submitted = False
+    captured = bytearray()
+    conn = http.client.HTTPConnection(host, port, timeout=max(0.001, end - time.monotonic()))
+    try:
+        with _deadline(end):
+            conn.connect()  # A connect failure cannot have submitted the chat body.
+            submitted = method == "POST"
+            conn.request(method, path, body=body, headers={"Content-Type": "application/json"})
+            response = conn.getresponse()
+            while True:
+                part = response.read1(min(4096, ENVELOPE_CAP + 1 - len(captured)))
+                captured.extend(part)
+                if len(captured) > ENVELOPE_CAP:
+                    raise _ExchangeFailure(
+                        "internal", submitted, bytes(captured[:ENVELOPE_CAP]), False
+                    )
+                if not part:
+                    break
+            raw = bytes(captured)
+            if response.length not in (None, 0):
+                raise _ExchangeFailure("internal", submitted, raw, False)
+            if response.status != 200:
+                raise _ExchangeFailure("internal", submitted, raw, True)
+            return raw
+    except _ExchangeFailure:
+        raise
+    except TimeoutError as exc:
+        raise _ExchangeFailure("timeout", submitted, bytes(captured)) from exc
+    except (OSError, http.client.HTTPException) as exc:
+        raise _ExchangeFailure("connection", submitted, bytes(captured)) from exc
+    finally:
+        conn.close()
+
+
 class OllamaLocalTransport:
     """Root owns service/placement/binary attestation; metadata is rechecked here.
 
@@ -109,40 +146,7 @@ class OllamaLocalTransport:
         return TransportCapabilities(transport_kind="ollama_local", reliable_idempotency=False)
 
     def _exchange(self, method: str, path: str, body: bytes | None, end: float) -> bytes:
-        submitted = False
-        captured = bytearray()
-        conn = http.client.HTTPConnection(
-            self.host, self.port, timeout=max(0.001, end - time.monotonic())
-        )
-        try:
-            with _deadline(end):
-                conn.connect()  # A connect failure cannot have submitted the chat body.
-                submitted = method == "POST"
-                conn.request(method, path, body=body, headers={"Content-Type": "application/json"})
-                response = conn.getresponse()
-                while True:
-                    part = response.read1(min(4096, ENVELOPE_CAP + 1 - len(captured)))
-                    captured.extend(part)
-                    if len(captured) > ENVELOPE_CAP:
-                        raise _ExchangeFailure(
-                            "internal", submitted, bytes(captured[:ENVELOPE_CAP]), False
-                        )
-                    if not part:
-                        break
-                raw = bytes(captured)
-                if response.length not in (None, 0):
-                    raise _ExchangeFailure("internal", submitted, raw, False)
-                if response.status != 200:
-                    raise _ExchangeFailure("internal", submitted, raw, True)
-                return raw
-        except _ExchangeFailure:
-            raise
-        except TimeoutError as exc:
-            raise _ExchangeFailure("timeout", submitted, bytes(captured)) from exc
-        except (OSError, http.client.HTTPException) as exc:
-            raise _ExchangeFailure("connection", submitted, bytes(captured)) from exc
-        finally:
-            conn.close()
+        return _exchange_loopback(self.host, self.port, method, path, body, end)
 
     def _attest(self, request: PreparedJudgeRequest, end: float) -> None:
         version = decode_json(self._exchange("GET", "/api/version", None, end))

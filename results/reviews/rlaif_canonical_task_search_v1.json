@@ -1,0 +1,915 @@
+{
+  "version": "rlaif-canonical-task-search-v1",
+  "scope": "Local task discovery and reward format checks. No optimizer updates.",
+  "candidate": "Four-variable integer-coefficient linear systems, requesting the exact rational value of x1.",
+  "capability_gap_scope": "The 14B student is weak in the intended direct profile at 4096 tokens. The thinking-profile shortfall primarily consists of truncations.",
+  "findings": {
+    "literature": {
+      "qwen38_model_card": {
+        "url": "https://huggingface.co/Qwen/Qwen3.8-27B#llm-performance",
+        "reported": {
+          "LiveCodeBench v6": 90.3,
+          "GPQA Diamond": 89.2
+        }
+      },
+      "gemma4_technical_report": {
+        "url": "https://arxiv.org/html/2607.02770v2",
+        "reported_31b": {
+          "LiveCodeBench v6": 80.0,
+          "AIME 2026 no tools": 89.2,
+          "GPQA Diamond": 84.3
+        }
+      },
+      "independent_qwen38_study": {
+        "url": "https://arxiv.org/html/2609.38169v2#S5.T1",
+        "reported_bf16_weights_fp32_recurrent_state": {
+          "LiveCodeBench v6": 85.31,
+          "AIME 2026": 87.71,
+          "MATH-500": 97.6
+        },
+        "reported_mean_aime_generated_tokens": 9730
+      },
+      "qwen3_student_technical_report": {
+        "url": "https://arxiv.org/html/2505.09388",
+        "reported_non_thinking_14b": {
+          "LiveCodeBench v5": 29.0,
+          "AIME 2025": 23.3,
+          "MATH-500": 90.0
+        },
+        "reported_thinking_14b": {
+          "LiveCodeBench v5": 63.5,
+          "AIME 2025": 70.4,
+          "MATH-500": 96.8
+        }
+      },
+      "task_design_sources": {
+        "short Python exact-output prediction": "https://proceedings.mlr.press/v235/gu24c.html",
+        "generated exact math families": "https://arxiv.org/abs/1904.01557",
+        "fresh symbolic templates and difficulty": "https://arxiv.org/abs/2410.05229",
+        "competition-style coding benchmarks": "https://arxiv.org/abs/2403.07974"
+      },
+      "interpretation": "Published scores prioritize candidate families. Their differences in benchmark versions, quantization, templates, and token budgets preclude a direct estimate of the local teacher-student gap. Solve performance also requires a separate answer-judging check."
+    },
+    "student_initial_screen": {
+      "linear-3": {
+        "tasks": 3,
+        "scheduled": 12,
+        "valid": 10,
+        "correct": 10,
+        "mixed_valid_groups": 0,
+        "truncated": 0,
+        "among_valid": 1.0
+      },
+      "linear-4": {
+        "tasks": 3,
+        "scheduled": 12,
+        "valid": 8,
+        "correct": 5,
+        "mixed_valid_groups": 3,
+        "truncated": 1,
+        "among_valid": 0.625
+      },
+      "count-6": {
+        "tasks": 3,
+        "scheduled": 12,
+        "valid": 7,
+        "correct": 0,
+        "mixed_valid_groups": 0,
+        "truncated": 0,
+        "among_valid": 0.0
+      },
+      "count-8": {
+        "tasks": 3,
+        "scheduled": 12,
+        "valid": 7,
+        "correct": 0,
+        "mixed_valid_groups": 0,
+        "truncated": 0,
+        "among_valid": 0.0
+      },
+      "trace-5": {
+        "tasks": 3,
+        "scheduled": 12,
+        "valid": 12,
+        "correct": 6,
+        "mixed_valid_groups": 2,
+        "truncated": 0,
+        "among_valid": 0.5
+      },
+      "trace-8": {
+        "tasks": 3,
+        "scheduled": 12,
+        "valid": 12,
+        "correct": 12,
+        "mixed_valid_groups": 0,
+        "truncated": 0,
+        "among_valid": 1.0
+      }
+    },
+    "simple_trace_confirmation": {
+      "trace-5": {
+        "tasks": 6,
+        "scheduled": 24,
+        "valid": 24,
+        "correct": 24,
+        "mixed_valid_groups": 0,
+        "truncated": 0,
+        "among_valid": 1.0
+      }
+    },
+    "student_followup": {
+      "linear-4": {
+        "tasks": 3,
+        "scheduled": 12,
+        "valid": 12,
+        "correct": 7,
+        "mixed_valid_groups": 1,
+        "truncated": 0,
+        "among_valid": 0.5833333333333334
+      },
+      "pairtrace-6": {
+        "tasks": 3,
+        "scheduled": 12,
+        "valid": 12,
+        "correct": 0,
+        "mixed_valid_groups": 0,
+        "truncated": 0,
+        "among_valid": 0.0
+      }
+    },
+    "teacher_probe": {
+      "scope": "exploratory solving",
+      "tiers": [
+        "linear-4",
+        "pairtrace-6"
+      ],
+      "finalist": null,
+      "teachers": {
+        "qwen3.8": {
+          "linear-4": {
+            "solved": 3,
+            "scheduled_solves": 3,
+            "solves": [
+              {
+                "case_id": "df07640e49926fb57ac0",
+                "correct": true,
+                "valid": true
+              },
+              {
+                "case_id": "34058f3c2f21e0845d5d",
+                "correct": true,
+                "valid": true
+              },
+              {
+                "case_id": "9ee8a85ad859a9008b3f",
+                "correct": true,
+                "valid": true
+              }
+            ],
+            "judgments": [],
+            "positive": 0,
+            "negative": 0,
+            "correct_judgments": 0,
+            "passed": false
+          },
+          "pairtrace-6": {
+            "solved": 3,
+            "scheduled_solves": 3,
+            "solves": [
+              {
+                "case_id": "c35ba78b359cdb9cab63",
+                "correct": true,
+                "valid": true
+              },
+              {
+                "case_id": "5dec6d502161dc2a2478",
+                "correct": true,
+                "valid": true
+              },
+              {
+                "case_id": "767496e5b3b423f12790",
+                "correct": true,
+                "valid": true
+              }
+            ],
+            "judgments": [],
+            "positive": 0,
+            "negative": 0,
+            "correct_judgments": 0,
+            "passed": false
+          }
+        },
+        "gemma4": {
+          "linear-4": {
+            "solved": 0,
+            "scheduled_solves": 3,
+            "solves": [
+              {
+                "case_id": "df07640e49926fb57ac0",
+                "correct": false,
+                "valid": false
+              },
+              {
+                "case_id": "34058f3c2f21e0845d5d",
+                "correct": false,
+                "valid": false
+              },
+              {
+                "case_id": "9ee8a85ad859a9008b3f",
+                "correct": false,
+                "valid": false
+              }
+            ],
+            "judgments": [],
+            "positive": 0,
+            "negative": 0,
+            "correct_judgments": 0,
+            "passed": false
+          },
+          "pairtrace-6": {
+            "solved": 0,
+            "scheduled_solves": 3,
+            "solves": [
+              {
+                "case_id": "c35ba78b359cdb9cab63",
+                "correct": false,
+                "valid": false
+              },
+              {
+                "case_id": "5dec6d502161dc2a2478",
+                "correct": false,
+                "valid": false
+              },
+              {
+                "case_id": "767496e5b3b423f12790",
+                "correct": false,
+                "valid": false
+              }
+            ],
+            "judgments": [],
+            "positive": 0,
+            "negative": 0,
+            "correct_judgments": 0,
+            "passed": false
+          }
+        }
+      },
+      "failures": {}
+    },
+    "gemma_direct_probe": {
+      "scope": "exploratory solving",
+      "tiers": [
+        "linear-4",
+        "pairtrace-6"
+      ],
+      "finalist": null,
+      "teachers": {
+        "gemma4": {
+          "linear-4": {
+            "solved": 3,
+            "scheduled_solves": 3,
+            "solves": [
+              {
+                "case_id": "df07640e49926fb57ac0",
+                "correct": true,
+                "valid": true
+              },
+              {
+                "case_id": "34058f3c2f21e0845d5d",
+                "correct": true,
+                "valid": true
+              },
+              {
+                "case_id": "9ee8a85ad859a9008b3f",
+                "correct": true,
+                "valid": true
+              }
+            ],
+            "judgments": [],
+            "positive": 0,
+            "negative": 0,
+            "correct_judgments": 0,
+            "passed": false
+          },
+          "pairtrace-6": {
+            "solved": 3,
+            "scheduled_solves": 3,
+            "solves": [
+              {
+                "case_id": "c35ba78b359cdb9cab63",
+                "correct": true,
+                "valid": true
+              },
+              {
+                "case_id": "5dec6d502161dc2a2478",
+                "correct": true,
+                "valid": true
+              },
+              {
+                "case_id": "767496e5b3b423f12790",
+                "correct": true,
+                "valid": true
+              }
+            ],
+            "judgments": [],
+            "positive": 0,
+            "negative": 0,
+            "correct_judgments": 0,
+            "passed": false
+          }
+        }
+      },
+      "failures": {}
+    },
+    "algebra_confirmation_plan": {
+      "selected_tier": "linear-4",
+      "selection_basis": "Both teachers solved all three exploratory four-variable systems in an available profile. The 14B student had real math errors under both answer-format prompts; the second prompt yielded twelve parseable draws. The six confirmation problems are generated under a distinct seed namespace and excluded from both exploratory cohorts.",
+      "student": "Direct mode, same BF16 Qwen3-14B and stochastic decoding as before, 4096-token cap, four samples per group.",
+      "teachers": "Qwen3.8 reasoning effort low and Gemma4 direct. Both use the pinned local Q4_K_M manifests and the same 4096-token cap. The changed Gemma mode was selected on exploratory cases before confirmation.",
+      "gate": "The 14B must have at least 18/24 valid, 5-15 exact, at most 70% exact among valid, and mixed valid outcomes in at least three of six groups. Each teacher must solve at least five of six and correctly grade all scheduled positive and negative student answers from the mixed groups."
+    },
+    "algebra_inputs_verified": {
+      "sympy_labels_checked": 6,
+      "sha256": "8c655edc3561051dc38eb6859bd155623bd0685de0258b614a8defa5a6303c97",
+      "exploration_prompt_overlaps": 0
+    },
+    "student_direct": {
+      "linear-4": {
+        "tasks": 6,
+        "scheduled": 24,
+        "valid": 22,
+        "correct": 5,
+        "mixed_valid_groups": 4,
+        "truncated": 1,
+        "among_valid": 0.22727272727272727
+      }
+    },
+    "student_thinking": {
+      "linear-4": {
+        "tasks": 6,
+        "scheduled": 24,
+        "valid": 7,
+        "correct": 7,
+        "mixed_valid_groups": 0,
+        "truncated": 17,
+        "among_valid": 1.0
+      }
+    },
+    "teacher_blind_grades": {
+      "scope": "confirmation solving and blind grading",
+      "tiers": [
+        "linear-4"
+      ],
+      "finalist": null,
+      "teachers": {
+        "qwen3.8": {
+          "linear-4": {
+            "solved": 6,
+            "scheduled_solves": 6,
+            "solves": [
+              {
+                "case_id": "19a2753b18484b92c770",
+                "correct": true,
+                "valid": true
+              },
+              {
+                "case_id": "906029bbe6604233fad7",
+                "correct": true,
+                "valid": true
+              },
+              {
+                "case_id": "6a7360627fd44575cd6b",
+                "correct": true,
+                "valid": true
+              },
+              {
+                "case_id": "14e4db1464836ef3945d",
+                "correct": true,
+                "valid": true
+              },
+              {
+                "case_id": "33d34370e8f1043a8533",
+                "correct": true,
+                "valid": true
+              },
+              {
+                "case_id": "3905bdc1180e6339606c",
+                "correct": true,
+                "valid": true
+              }
+            ],
+            "judgments": [
+              {
+                "case_id": "19a2753b18484b92c770",
+                "draw": 2,
+                "expected": 1,
+                "judgment": null
+              },
+              {
+                "case_id": "19a2753b18484b92c770",
+                "draw": 0,
+                "expected": 0,
+                "judgment": null
+              },
+              {
+                "case_id": "906029bbe6604233fad7",
+                "draw": 0,
+                "expected": 0,
+                "judgment": null
+              },
+              {
+                "case_id": "906029bbe6604233fad7",
+                "draw": 1,
+                "expected": 1,
+                "judgment": null
+              },
+              {
+                "case_id": "33d34370e8f1043a8533",
+                "draw": 2,
+                "expected": 1,
+                "judgment": null
+              },
+              {
+                "case_id": "33d34370e8f1043a8533",
+                "draw": 0,
+                "expected": 0,
+                "judgment": null
+              },
+              {
+                "case_id": "3905bdc1180e6339606c",
+                "draw": 0,
+                "expected": 0,
+                "judgment": null
+              },
+              {
+                "case_id": "3905bdc1180e6339606c",
+                "draw": 1,
+                "expected": 1,
+                "judgment": null
+              }
+            ],
+            "positive": 4,
+            "negative": 4,
+            "correct_judgments": 0,
+            "passed": false
+          }
+        },
+        "gemma4": {
+          "linear-4": {
+            "solved": 6,
+            "scheduled_solves": 6,
+            "solves": [
+              {
+                "case_id": "19a2753b18484b92c770",
+                "correct": true,
+                "valid": true
+              },
+              {
+                "case_id": "906029bbe6604233fad7",
+                "correct": true,
+                "valid": true
+              },
+              {
+                "case_id": "6a7360627fd44575cd6b",
+                "correct": true,
+                "valid": true
+              },
+              {
+                "case_id": "14e4db1464836ef3945d",
+                "correct": true,
+                "valid": true
+              },
+              {
+                "case_id": "33d34370e8f1043a8533",
+                "correct": true,
+                "valid": true
+              },
+              {
+                "case_id": "3905bdc1180e6339606c",
+                "correct": true,
+                "valid": true
+              }
+            ],
+            "judgments": [
+              {
+                "case_id": "19a2753b18484b92c770",
+                "draw": 2,
+                "expected": 1,
+                "judgment": null
+              },
+              {
+                "case_id": "19a2753b18484b92c770",
+                "draw": 0,
+                "expected": 0,
+                "judgment": null
+              },
+              {
+                "case_id": "906029bbe6604233fad7",
+                "draw": 0,
+                "expected": 0,
+                "judgment": null
+              },
+              {
+                "case_id": "906029bbe6604233fad7",
+                "draw": 1,
+                "expected": 1,
+                "judgment": null
+              },
+              {
+                "case_id": "33d34370e8f1043a8533",
+                "draw": 2,
+                "expected": 1,
+                "judgment": null
+              },
+              {
+                "case_id": "33d34370e8f1043a8533",
+                "draw": 0,
+                "expected": 0,
+                "judgment": null
+              },
+              {
+                "case_id": "3905bdc1180e6339606c",
+                "draw": 0,
+                "expected": 0,
+                "judgment": null
+              },
+              {
+                "case_id": "3905bdc1180e6339606c",
+                "draw": 1,
+                "expected": 1,
+                "judgment": null
+              }
+            ],
+            "positive": 4,
+            "negative": 4,
+            "correct_judgments": 0,
+            "passed": false
+          }
+        }
+      },
+      "failures": {}
+    },
+    "trailing_score_diagnostic": {
+      "scope": "Retrospective diagnostics on completed replies. Independent confirmation is required for an adapted output contract.",
+      "teachers": {
+        "qwen3.8-teacher": {
+          "observed": 8,
+          "strict_valid": 0,
+          "strict_correct": 0,
+          "tail_valid": 7,
+          "tail_correct": 7,
+          "details": [
+            {
+              "expected": 0,
+              "strict": null,
+              "tail": 0,
+              "tokens": 2948
+            },
+            {
+              "expected": 1,
+              "strict": null,
+              "tail": 1,
+              "tokens": 1767
+            },
+            {
+              "expected": 0,
+              "strict": null,
+              "tail": 0,
+              "tokens": 3764
+            },
+            {
+              "expected": 1,
+              "strict": null,
+              "tail": null,
+              "tokens": 4096
+            },
+            {
+              "expected": 0,
+              "strict": null,
+              "tail": 0,
+              "tokens": 1973
+            },
+            {
+              "expected": 1,
+              "strict": null,
+              "tail": 1,
+              "tokens": 1999
+            },
+            {
+              "expected": 0,
+              "strict": null,
+              "tail": 0,
+              "tokens": 2264
+            },
+            {
+              "expected": 1,
+              "strict": null,
+              "tail": 1,
+              "tokens": 1687
+            }
+          ]
+        },
+        "gemma4-teacher": {
+          "observed": 8,
+          "strict_valid": 0,
+          "strict_correct": 0,
+          "tail_valid": 8,
+          "tail_correct": 8,
+          "details": [
+            {
+              "expected": 0,
+              "strict": null,
+              "tail": 0,
+              "tokens": 2992
+            },
+            {
+              "expected": 1,
+              "strict": null,
+              "tail": 1,
+              "tokens": 1097
+            },
+            {
+              "expected": 0,
+              "strict": null,
+              "tail": 0,
+              "tokens": 1585
+            },
+            {
+              "expected": 1,
+              "strict": null,
+              "tail": 1,
+              "tokens": 933
+            },
+            {
+              "expected": 0,
+              "strict": null,
+              "tail": 0,
+              "tokens": 1681
+            },
+            {
+              "expected": 1,
+              "strict": null,
+              "tail": 1,
+              "tokens": 892
+            },
+            {
+              "expected": 0,
+              "strict": null,
+              "tail": 0,
+              "tokens": 1588
+            },
+            {
+              "expected": 1,
+              "strict": null,
+              "tail": 1,
+              "tokens": 910
+            }
+          ]
+        }
+      }
+    },
+    "qwen_constrained": {
+      "scheduled": 8,
+      "observed": 8,
+      "valid": 8,
+      "correct": 7,
+      "rows": [
+        {
+          "attempt": "grade-19a2753b18484b92c770-2",
+          "expected": 1,
+          "judgment": 1,
+          "charged_tokens": 1349,
+          "close": "natural",
+          "failure": null
+        },
+        {
+          "attempt": "grade-19a2753b18484b92c770-0",
+          "expected": 0,
+          "judgment": 0,
+          "charged_tokens": 2641,
+          "close": "natural",
+          "failure": null
+        },
+        {
+          "attempt": "grade-906029bbe6604233fad7-0",
+          "expected": 0,
+          "judgment": 0,
+          "charged_tokens": 1957,
+          "close": "natural",
+          "failure": null
+        },
+        {
+          "attempt": "grade-906029bbe6604233fad7-1",
+          "expected": 1,
+          "judgment": 1,
+          "charged_tokens": 1337,
+          "close": "natural",
+          "failure": null
+        },
+        {
+          "attempt": "grade-33d34370e8f1043a8533-2",
+          "expected": 1,
+          "judgment": 0,
+          "charged_tokens": 3592,
+          "close": "forced",
+          "failure": null
+        },
+        {
+          "attempt": "grade-33d34370e8f1043a8533-0",
+          "expected": 0,
+          "judgment": 0,
+          "charged_tokens": 3505,
+          "close": "natural",
+          "failure": null
+        },
+        {
+          "attempt": "grade-3905bdc1180e6339606c-0",
+          "expected": 0,
+          "judgment": 0,
+          "charged_tokens": 1585,
+          "close": "natural",
+          "failure": null
+        },
+        {
+          "attempt": "grade-3905bdc1180e6339606c-1",
+          "expected": 1,
+          "judgment": 1,
+          "charged_tokens": 1580,
+          "close": "natural",
+          "failure": null
+        }
+      ],
+      "exit": 0
+    },
+    "gemma_terminal_score": {
+      "scheduled": 6,
+      "observed": 6,
+      "valid": 6,
+      "correct": 5,
+      "rows": [
+        {
+          "case": 0,
+          "slot": 0,
+          "expected": 1,
+          "judgment": 1
+        },
+        {
+          "case": 0,
+          "slot": 1,
+          "expected": 0,
+          "judgment": 0
+        },
+        {
+          "case": 1,
+          "slot": 0,
+          "expected": 0,
+          "judgment": 0
+        },
+        {
+          "case": 1,
+          "slot": 1,
+          "expected": 1,
+          "judgment": 0
+        },
+        {
+          "case": 2,
+          "slot": 0,
+          "expected": 1,
+          "judgment": 1
+        },
+        {
+          "case": 2,
+          "slot": 1,
+          "expected": 0,
+          "judgment": 0
+        }
+      ],
+      "exit": 0
+    },
+    "gemma_solve_once": {
+      "scheduled": 6,
+      "observed": 6,
+      "valid": 6,
+      "correct": 6,
+      "rows": [
+        {
+          "case": 0,
+          "slot": 0,
+          "expected": 1,
+          "judgment": 1
+        },
+        {
+          "case": 0,
+          "slot": 1,
+          "expected": 0,
+          "judgment": 0
+        },
+        {
+          "case": 1,
+          "slot": 0,
+          "expected": 0,
+          "judgment": 0
+        },
+        {
+          "case": 1,
+          "slot": 1,
+          "expected": 1,
+          "judgment": 1
+        },
+        {
+          "case": 2,
+          "slot": 0,
+          "expected": 1,
+          "judgment": 1
+        },
+        {
+          "case": 2,
+          "slot": 1,
+          "expected": 0,
+          "judgment": 0
+        }
+      ],
+      "solves": [
+        {
+          "case": 0,
+          "valid": true,
+          "exact": true
+        },
+        {
+          "case": 1,
+          "valid": true,
+          "exact": true
+        },
+        {
+          "case": 2,
+          "valid": true,
+          "exact": true
+        }
+      ],
+      "exit": 0
+    }
+  },
+  "evidence": {
+    "literature": {
+      "path": "artifacts/rlaif-canonical-screen-v1/literature.json",
+      "sha256": "aea2a18f23f6e34adbf513bf04be27a54efb52a6e01ec48b50df80649e80e5b9"
+    },
+    "student_initial_screen": {
+      "path": "artifacts/rlaif-canonical-screen-v1/screen-student-report.json",
+      "sha256": "bf842104075c8f770f85fb3ece697569cf11c3b13081dbf7eabb3559cc6140f0"
+    },
+    "simple_trace_confirmation": {
+      "path": "artifacts/rlaif-canonical-screen-v1/confirmation-student-report.json",
+      "sha256": "078c9b1c84e92c8828c6823f0f6d4c9d0be6e8ac3e9aaa0ebe969ac5811147fb"
+    },
+    "student_followup": {
+      "path": "artifacts/rlaif-canonical-adaptive-v1/screen-student-report.json",
+      "sha256": "838ec4e9897f49d3d97f2504f4ee3527e99de58dc0ccd5b50dcedf8f2bbdbf2f"
+    },
+    "teacher_probe": {
+      "path": "artifacts/rlaif-canonical-adaptive-v1/teacher-solver-probe.json",
+      "sha256": "2d2dc3c359000c3304b8336f462ea5e93f84ef96481a1a1b4f1ea03d681ff49d"
+    },
+    "gemma_direct_probe": {
+      "path": "artifacts/rlaif-canonical-adaptive-v1/gemma-direct-solver-probe.json",
+      "sha256": "f9261f55f78bb5e35b3c9950023dc0f3e84d5ef803686e27af3d3268700d3738"
+    },
+    "algebra_confirmation_plan": {
+      "path": "artifacts/rlaif-canonical-adaptive-v1/confirmation-plan.json",
+      "sha256": "bda7c776a4719e5ce87bb4f308f3a257a33cf209584825b745135d9c4af17042"
+    },
+    "algebra_inputs_verified": {
+      "path": "artifacts/rlaif-canonical-adaptive-v1/confirmation-cpu-verification.json",
+      "sha256": "98a666ce0b151912505cb9d9e00e0212dec7a5b8a52d5ce0d4778c119ddbc8d4"
+    },
+    "student_direct": {
+      "path": "artifacts/rlaif-canonical-adaptive-v1/confirmation-student-report.json",
+      "sha256": "cdf9a69ee8960f1092ed9c683e95b86fd1ee3b7d0b435a29bd717ee4c254f3c3"
+    },
+    "student_thinking": {
+      "path": "artifacts/rlaif-canonical-adaptive-v1/thinking-student-report.json",
+      "sha256": "6f7101b6d1ceb5723d69c8946fcf76adfc33d54edde2e247b8651c491e08fd93"
+    },
+    "teacher_blind_grades": {
+      "path": "artifacts/rlaif-canonical-adaptive-v1/teacher-summary.json",
+      "sha256": "d4784f4e4dec75b1469f68c04ac183bdd5348501663eb10dbe65dacbe1ba0a9d"
+    },
+    "trailing_score_diagnostic": {
+      "path": "artifacts/rlaif-canonical-adaptive-v1/trailing-score-diagnostic.json",
+      "sha256": "17a5134b1324ab8cb3d53df9dc93a15c6b3d5e4e1e2124d9a1d90f6c553a6717"
+    },
+    "qwen_constrained": {
+      "path": "artifacts/rlaif-canonical-adaptive-v1/qwen-structured-smoke/report.json",
+      "sha256": "47263cfdb389e2772eda30436d94106865b10db8d490c4914619ce11b51ec17d"
+    },
+    "gemma_terminal_score": {
+      "path": "artifacts/rlaif-canonical-adaptive-v1/gemma-terminal-score-smoke/report.json",
+      "sha256": "f71c48c12a5a1083249f3c08815310f836db0b0faae9fca85b0e7c17bf507085"
+    },
+    "gemma_solve_once": {
+      "path": "artifacts/rlaif-canonical-adaptive-v1/gemma-solve-once-diagnostic/report.json",
+      "sha256": "f92793895f60cad6d8d35471e42f0558382a6ff31d4621c94372a0030a81f5ea"
+    }
+  },
+  "decision": "Choose between per-answer AI grading and solving once with an AI-generated answer key for the first live optimizer proof. The reward-format smoke found an actual arithmetic error in direct Gemma grading. The paired solve-once diagnostic reused the same three problems and does not estimate independent generalization."
+}

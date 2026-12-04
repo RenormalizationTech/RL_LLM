@@ -1,0 +1,277 @@
+{
+  "alpha": 16,
+  "answer_key_pool": 86,
+  "answer_reserve": 256,
+  "archived_development_files": {
+    "path": "artifacts/releases/rlaif-development-archive-v1/archive-manifest.json",
+    "sha256": "77ce68145594523afe546d566774e634952f615f259f906a7482e3afa1911937"
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "caps": 0,
+      "draws": 16,
+      "exact": 6,
+      "forced_closes": 3,
+      "optimizer_groups": 3,
+      "parsed_uncapped": 16,
+      "post_update_kl": 0.0007831429926833758,
+      "qualified_groups": 3,
+      "result_sha256": "11a1c47436a1a0605d9430c726ea534313d080eb234c1cb8ea44099152a9023b",
+      "status": "committed",
+      "tokens": 94124
+    },
+    {
+      "attempt": 2,
+      "caps": 1,
+      "draws": 16,
+      "exact": 13,
+      "forced_closes": 3,
+      "optimizer_groups": 2,
+      "parsed_uncapped": 15,
+      "post_update_kl": 0.0007276118703885004,
+      "qualified_groups": 2,
+      "result_sha256": "42342846dc05b3ed4aed29925ae79c29d2ad723c28aa50113431a762eb77f57a",
+      "status": "committed",
+      "tokens": 99430
+    },
+    {
+      "attempt": 3,
+      "caps": 0,
+      "draws": 16,
+      "exact": 10,
+      "forced_closes": 2,
+      "optimizer_groups": 4,
+      "parsed_uncapped": 16,
+      "post_update_kl": 0.0008028499796637334,
+      "qualified_groups": 4,
+      "result_sha256": "28303569f060bf80d82a61e5ac860f472f7359444d693002ffebf08b2bc75d69",
+      "status": "committed",
+      "tokens": 92990
+    },
+    {
+      "attempt": 4,
+      "caps": 5,
+      "draws": 16,
+      "exact": 8,
+      "forced_closes": 9,
+      "optimizer_groups": 2,
+      "parsed_uncapped": 11,
+      "post_update_kl": 0.0007012890055193566,
+      "qualified_groups": 2,
+      "result_sha256": "3601f780649c5e3d718479620debdb541cff7c2cbb5b356c9ff071e7e8b8ed96",
+      "status": "committed",
+      "tokens": 109472
+    },
+    {
+      "attempt": 5,
+      "caps": 0,
+      "draws": 16,
+      "exact": 9,
+      "forced_closes": 3,
+      "optimizer_groups": 4,
+      "parsed_uncapped": 16,
+      "post_update_kl": 0.0007141476453398354,
+      "qualified_groups": 4,
+      "result_sha256": "e53d37417ca0250c944e7fbdb7a7bc6daae12b3e01fa58f21cc992660993f10f",
+      "status": "committed",
+      "tokens": 94066
+    },
+    {
+      "attempt": 6,
+      "caps": 1,
+      "draws": 16,
+      "exact": 7,
+      "forced_closes": 6,
+      "optimizer_groups": 4,
+      "parsed_uncapped": 15,
+      "post_update_kl": 0.0007270062997122295,
+      "qualified_groups": 4,
+      "result_sha256": "f69ebcda8adedb19007375bb97c62cd17f57ab1320261628ee7405eeb0177ace",
+      "status": "committed",
+      "tokens": 104211
+    },
+    {
+      "attempt": 7,
+      "caps": 2,
+      "draws": 16,
+      "exact": 9,
+      "forced_closes": 4,
+      "optimizer_groups": 3,
+      "parsed_uncapped": 14,
+      "post_update_kl": 0.000759261631174013,
+      "qualified_groups": 3,
+      "result_sha256": "50958dee2fe9f4ac1157cd06471a8c48b432a02ab0f7978640a8c2e7dc46cb47",
+      "status": "committed",
+      "tokens": 89509
+    },
+    {
+      "attempt": 8,
+      "caps": 2,
+      "draws": 16,
+      "exact": 5,
+      "forced_closes": 4,
+      "optimizer_groups": 3,
+      "parsed_uncapped": 14,
+      "post_update_kl": 0.0007760152802802622,
+      "qualified_groups": 3,
+      "result_sha256": "94ff3d15eef1574a47c3028062ed121ee68f90c5a5bb0316e0d3775c37618f87",
+      "status": "committed",
+      "tokens": 96950
+    },
+    {
+      "attempt": 9,
+      "caps": 2,
+      "draws": 16,
+      "exact": 10,
+      "forced_closes": 3,
+      "optimizer_groups": 3,
+      "parsed_uncapped": 14,
+      "post_update_kl": 0.0007475073798559606,
+      "qualified_groups": 3,
+      "result_sha256": "33cd4b6cdca340cbc50ef040a84417f95feb632573c14e24a76f07e5a2f5bbb6",
+      "status": "committed",
+      "tokens": 91436
+    },
+    {
+      "attempt": 10,
+      "caps": 3,
+      "draws": 16,
+      "exact": 5,
+      "forced_closes": 6,
+      "optimizer_groups": 4,
+      "parsed_uncapped": 13,
+      "post_update_kl": 0.0006893392383062746,
+      "qualified_groups": 4,
+      "result_sha256": "1910be9ca6ac058ffb1b4c0148df5757debde626b68ff98eee6924d119a3b83c",
+      "status": "committed",
+      "tokens": 107510
+    }
+  ],
+  "checkpoint": {
+    "adapter_file_sha256": "a3be30aa50b2256257796f1148dda4377fc8ba248c200d41d1c44d2a0f598110",
+    "checkpoint_relative_path": "artifacts/rlaif-fermionic-reserved-grpo-long-v1/training/attempt-010/checkpoint",
+    "semantic_sha256": "c5bbef4598fe0781a3ee5686211e53bb13541b7d4e18479712f7e6725a512ea9",
+    "updates": 10
+  },
+  "evaluation": {
+    "case_count": 48,
+    "minimum_optimizer_updates": 12,
+    "status": "unopened_at_user_stop"
+  },
+  "experiment_elapsed_seconds": 27647,
+  "experiment_finish": "2026-12-04T18:36:24-05:00",
+  "first_update_telemetry": {
+    "attempt_elapsed_seconds": 2559.12314297352,
+    "cuda_peak_allocated_bytes": 36480840192,
+    "cuda_peak_reserved_bytes": 50400854016,
+    "update_kl_reload_elapsed_seconds": 204.88137374259531
+  },
+  "generation_cap": 8192,
+  "masked_kl": {
+    "maximum": 0.0008028499796637334,
+    "mean": 0.0007428171322923542,
+    "minimum": 0.0006893392383062746
+  },
+  "partial_attempt": {
+    "attempt": 11,
+    "optimizer_claim": false,
+    "retained_rollout_groups": 3
+  },
+  "provenance": [
+    {
+      "path": "artifacts/rlaif-rlvr-reproduction-word-v1/student-r8-score/report.json",
+      "sha256": "b4e1f7610a0cf30d110d36aec707e4d43ca499fa5ff91c1abf850acd47853870"
+    },
+    {
+      "path": "artifacts/rlaif-rlvr-reproduction-word-v1/reward-parity.json",
+      "sha256": "e2f6fb14dc89384daad2584f73bf8ad15cd6049a50bf81967e1a79c484fbf127"
+    },
+    {
+      "path": "artifacts/rlaif-rlvr-reproduction-word-v1/rank32-archived-reward-parity.json",
+      "sha256": "346298159bf17a2938855bd93f7a2a8a7e82af261dafda033a5a945bd0fae1cb"
+    },
+    {
+      "path": "artifacts/rlaif-fermionic-adapter-24-v1/evaluation/report.json",
+      "sha256": "d0f1f4ac6fef25b8c581294a91144c224d32967b554d25dff8a33ab993890041"
+    },
+    {
+      "path": "artifacts/rlaif-fermionic-warmstart-12h-v1/development/report.json",
+      "sha256": "3ca3136484af893e312b7fd5702819ef0eccf72e93bbabebef9d0a91dd54b856"
+    },
+    {
+      "path": "artifacts/rlaif-fermionic-method-12h-v1/reserved-thinking/report.json",
+      "sha256": "c37b17fb9cafab101cd692d96ad5b1eed0f741178342ddcc010cc64ceeb2a2cb"
+    },
+    {
+      "path": "artifacts/rlaif-fermionic-reserved-grpo-eval-v1/report.json",
+      "sha256": "1749c58b14211bd0c697d6280f01979c5294096c479b9bd313be82515054a3fd"
+    },
+    {
+      "path": "artifacts/rlaif-fermionic-reserved-grpo-18h-v1/training/final.json",
+      "sha256": "8047976b0fe937b997c656ff7df38a6b2b7f50d3d32d1c7d1057f423e1de263c"
+    },
+    {
+      "path": "artifacts/rlaif-fermionic-reserved-grpo-18h-v1/tail-diagnostic/report.json",
+      "sha256": "7c82eef258163ef4e65cea42fe018db6e28663a2c80d655c5a4a4c216b89cb8c"
+    },
+    {
+      "path": "artifacts/rlaif-fermionic-reserved-grpo-18h-v1/cap-resample/report.json",
+      "sha256": "bc0b368fcbb8fc285054a64ada2edd62f9d2e78a6a8a20fc502a7af7c92b8188"
+    },
+    {
+      "path": "artifacts/rlaif-fermionic-reserved-grpo-balanced-v1/training-audit.json",
+      "sha256": "1f4d0a6a35d72ac83f9fac9559d8743238b5983d561d553df5ace65dfc15f10b"
+    },
+    {
+      "path": "artifacts/rlaif-fermionic-reserved-grpo-balanced-v1/reasoning-diagnostic/report.json",
+      "sha256": "1fb4bbf3d28a0314a731554014fe4937a79f400011e80ec6bb913933375e252f"
+    },
+    {
+      "path": "artifacts/rlaif-fermionic-reserved-grpo-balanced-v1/reasoning-diagnostic/milestones.json",
+      "sha256": "7d1b016e8c0d164bee387ae1ee15d721e9fc654614fb8e75cdcb76d44fd72800"
+    },
+    {
+      "path": "artifacts/rlaif-fermionic-reserved-grpo-long-v1/launch.json",
+      "sha256": "2be1f8b2d9b3fc307ab7c0f55e5a30c3109556099ee38e5e78096a8a8302de1d"
+    },
+    {
+      "path": "artifacts/rlaif-fermionic-reserved-grpo-long-v1/training/plan.json",
+      "sha256": "54db12e53991434927e8c95b7048953be78ceda219c1df39592a9ea96ad7cd3b"
+    },
+    {
+      "path": "artifacts/rlaif-fermionic-reserved-grpo-long-v1/snapshot-stop.json",
+      "sha256": "1fe47ca8d3b95dd09e0ecedf3ee7603242a748c8f0a9da29309e4a18413c53ad"
+    },
+    {
+      "path": "artifacts/rlaif-fermionic-reserved-grpo-long-v1/evaluation/plan.json",
+      "sha256": "14dc4545600d5c1e80d9f52e7194ed5e25cce4cc627c9705c49372ececd5910a"
+    },
+    {
+      "path": "artifacts/rlaif-fermionic-reserved-grpo-long-v1/training/smoke.json",
+      "sha256": "e7b9653a1689ee68a9d0c3b86ee3304b0bbb56cf0db4c0eeeb5024471c485f25"
+    }
+  ],
+  "rank": 8,
+  "student": "Qwen3-14B",
+  "training": {
+    "attempts": 10,
+    "caps": 16,
+    "draws": 160,
+    "exact": 82,
+    "forced_closes": 43,
+    "optimizer_groups": 32,
+    "optimizer_updates": 10,
+    "parsed_uncapped": 144,
+    "qualified_groups": 32,
+    "sampled_groups": 40,
+    "tokens": 979698
+  },
+  "training_elapsed_seconds": 27647,
+  "training_finish": "2026-12-04T18:36:24-05:00",
+  "training_start": "2026-12-04T10:55:36.912377-05:00",
+  "training_stop": "interrupted_by_user",
+  "unique_cases_in_optimizer_batches": 32,
+  "unique_sampled_cases": 40,
+  "version": "rlaif_closeout_v1"
+}

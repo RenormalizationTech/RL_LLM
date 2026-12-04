@@ -1,0 +1,307 @@
+{
+  "version": "rlaif-capped-development-v1",
+  "date": "2026-11-29",
+  "decision": "development_failed_grading_gates",
+  "scope": "One paired development screen with two fresh canonical groups per family, early-stage judge qualification only.",
+  "qwen3_8_27b": {
+    "reasoning_tokens_reserved_arm": 3584,
+    "total_tokens_per_arm": 4096,
+    "sampling": "Matched local native runtime; temperature zero; denominator includes unavailable observations.",
+    "advance": false,
+    "control": {
+      "accounted": 30,
+      "by_family_originals": {
+        "normal_order": {
+          "binary_success": 7,
+          "valid": 7
+        },
+        "p1": {
+          "binary_success": 7,
+          "valid": 7
+        },
+        "sw": {
+          "binary_success": 0,
+          "valid": 0
+        }
+      },
+      "close": {
+        "None": 13,
+        "natural": 17
+      },
+      "failures": {
+        "truncated": 13
+      },
+      "metrics": {
+        "binary_correct": 8,
+        "binary_incorrect": 6,
+        "critical_zero": 3,
+        "equivalent_pairs_both_exact": 4,
+        "originals_valid": 14,
+        "partial_exact": 3,
+        "partial_repeat_matches": 3
+      },
+      "physical_generations": 47,
+      "sampled_tokens_known": 74768,
+      "scheduled": 30,
+      "unknown_token_observations": 0,
+      "valid": 17
+    },
+    "gates": {
+      "complete_candidate": true,
+      "control_comparison": true,
+      "correct_class": false,
+      "critical_zero": true,
+      "equivalent_pairs": false,
+      "graded_partial": false,
+      "incorrect_class": true,
+      "repeated_partial": true
+    },
+    "reserved": {
+      "accounted": 30,
+      "by_family_originals": {
+        "normal_order": {
+          "binary_success": 8,
+          "valid": 8
+        },
+        "p1": {
+          "binary_success": 8,
+          "valid": 8
+        },
+        "sw": {
+          "binary_success": 5,
+          "valid": 8
+        }
+      },
+      "close": {
+        "forced": 13,
+        "natural": 17
+      },
+      "failures": {},
+      "metrics": {
+        "binary_correct": 9,
+        "binary_incorrect": 12,
+        "critical_zero": 6,
+        "equivalent_pairs_both_exact": 4,
+        "originals_valid": 24,
+        "partial_exact": 3,
+        "partial_repeat_matches": 6
+      },
+      "physical_generations": 60,
+      "sampled_tokens_known": 68190,
+      "scheduled": 30,
+      "unknown_token_observations": 0,
+      "valid": 30
+    },
+    "scope": "six problem groups, descriptive development screen",
+    "stop_reason": null
+  },
+  "gemma4_31b": {
+    "available": 0,
+    "matches": 0,
+    "results": [
+      {
+        "case": 1,
+        "expected": 4,
+        "finish": "stop",
+        "latency_seconds": 96.46884897397831,
+        "reason": "json",
+        "sampled_tokens": 578,
+        "score_state": "unavailable",
+        "ticks": null
+      },
+      {
+        "case": 2,
+        "expected": 0,
+        "finish": "stop",
+        "latency_seconds": 32.362366741057485,
+        "reason": "json",
+        "sampled_tokens": 932,
+        "score_state": "unavailable",
+        "ticks": null
+      },
+      {
+        "case": 3,
+        "expected": 3,
+        "finish": "stop",
+        "latency_seconds": 89.09784675110132,
+        "reason": "json",
+        "sampled_tokens": 2550,
+        "score_state": "unavailable",
+        "ticks": null
+      }
+    ],
+    "scheduled": 3,
+    "scope": "excluded software challenger smoke only",
+    "server_exit": 0,
+    "responses_with_markdown_fences": 3
+  },
+  "archived_training": {
+    "protocol": "rank-study-graded-signal-v1",
+    "scope": "aggregate CPU-only retrospective on archived training outputs",
+    "rank_updates_per_arm": 120,
+    "rank_problem_rubric_reachability": {
+      "has_partial_anchors": 65,
+      "binary_only": 31
+    },
+    "selection_sha256": "99412d09387c1cc320bf04848ac9ab29deb15f7ef3c0fb54bb663d47d6fffd7f",
+    "ranks": {
+      "8": {
+        "slots": 1920,
+        "groups": 480,
+        "format_rejected": 557,
+        "critical_valid_finals": 979,
+        "all_zero_binary_groups": 384,
+        "all_zero_groups_with_graded_variation": 0,
+        "all_zero_groups_with_any_partial": 0,
+        "valid_final_ticks": {
+          "4": 298,
+          "0": 1065
+        },
+        "all_zero_group_ticks": {
+          "0": 1536
+        }
+      },
+      "32": {
+        "slots": 1920,
+        "groups": 480,
+        "format_rejected": 380,
+        "critical_valid_finals": 1050,
+        "all_zero_binary_groups": 365,
+        "all_zero_groups_with_graded_variation": 2,
+        "all_zero_groups_with_any_partial": 3,
+        "valid_final_ticks": {
+          "4": 394,
+          "0": 1138,
+          "2": 8
+        },
+        "all_zero_group_ticks": {
+          "0": 1452,
+          "2": 8
+        }
+      }
+    },
+    "reserved_pilot_p1": {
+      "selection_sha256": "5cd0c036721d8ee0f16ee9ad909f999ad903bb29ee12641dc1b473968697dfb2",
+      "slots": 128,
+      "groups": 32,
+      "format_rejected": 2,
+      "all_zero_binary_groups": 1,
+      "all_zero_groups_with_graded_variation": 0,
+      "all_zero_groups_with_any_partial": 0,
+      "critical_valid_finals": 3,
+      "valid_final_ticks": {
+        "4": 91,
+        "0": 35
+      },
+      "all_zero_group_ticks": {
+        "0": 4
+      }
+    }
+  },
+  "reference_noise_simulation": {
+    "scope": "Simulation on archived rank-32 training rollouts using a modal canonical wrong final as a synthetic reference. No judge was run.",
+    "updates": 120,
+    "rollout_groups": 480,
+    "slots": 1920,
+    "susceptible_problems": 84,
+    "trials_per_scenario": 200,
+    "scenarios": [
+      {
+        "fraction_of_susceptible_problems": 0.05,
+        "corrupted_problems_per_draw": 4,
+        "affected_updates": 11.71,
+        "affected_groups": 12.07,
+        "false_positive_rewards": 34.965,
+        "lost_exact_rewards": 10.37
+      },
+      {
+        "fraction_of_susceptible_problems": 0.1,
+        "corrupted_problems_per_draw": 8,
+        "affected_updates": 22.73,
+        "affected_groups": 24.37,
+        "false_positive_rewards": 69.57,
+        "lost_exact_rewards": 21.255
+      },
+      {
+        "fraction_of_susceptible_problems": 0.2,
+        "corrupted_problems_per_draw": 17,
+        "affected_updates": 44.105,
+        "affected_groups": 51.65,
+        "false_positive_rewards": 147.93,
+        "lost_exact_rewards": 44.085
+      }
+    ]
+  },
+  "verification": {
+    "rlaif_cpu_tests_passed": 226,
+    "ruff_passed": true,
+    "mypy_changed_sources_passed": true,
+    "fixture_rebuild_byte_identical": true,
+    "setup_corrections": [
+      "Qwen required the pinned CUDA backend to place the native runtime on the GPU.",
+      "The first Qwen software observations exposed a native response-field mismatch, corrected before the successful software smoke and sole development screen.",
+      "Gemma startup required the inherited login environment and CUDA-only backend discovery. Preflight attempts submitted zero judge observations."
+    ]
+  },
+  "acceptance_accessed": false,
+  "judge_qualified": false,
+  "student_training_started": false,
+  "rlvr_training_reopened": false,
+  "interpretation": [
+    "The reserved Qwen profile recovered 13 otherwise truncated scores. Exact anchor agreement was 14/14 with natural close and 4/10 with forced close, among original observations.",
+    "The three correct-class misses were Schrieffer-Wolff cases. P1 and normal ordering each had two groups, so their perfect binary counts generate hypotheses for fresh validation.",
+    "The five-anchor rubric added within-group variation to only 2 of 749 all-zero normal-ordering training group instances in the archived rank study.",
+    "Gemma completed each software response and emitted Markdown-wrapped scores that failed strict JSON parsing."
+  ],
+  "next_design_recommendation": "Preregister a narrow binary normal-ordering qualification study. Freeze the reserved Qwen profile with score 1 as the correctness threshold, test on new development groups, and measure class-specific agreement, exact zero for critical errors, equivalent-form stability, and both natural and forced closes. Keep the judge-written-reference design separate.",
+  "evidence": {
+    "fixture_receipt": {
+      "path": "artifacts/rlaif-development-20261129-v1/fixture-receipt.json",
+      "sha256": "8fdf03bd039900cd6e59c34819f38eebdaf99831af0c47b8d13b71fe1c456ba3"
+    },
+    "additional_exclusions": {
+      "path": "artifacts/rlaif-development-20261129-v1/additional-exclusion-audit.json",
+      "sha256": "eb9f249143b9782bcf01be354886fa294709295905cdc6e76df6e6f231f3b521"
+    },
+    "qwen_launch": {
+      "path": "artifacts/rlaif-development-20261129-v1/run-03/launch.json",
+      "sha256": "772d976abc0c6c3d50aeeb60742c96d9dd371dbfb2068d8989b9fd0c524746e3"
+    },
+    "qwen_placement": {
+      "path": "artifacts/rlaif-development-20261129-v1/run-03/placement.json",
+      "sha256": "08c4d3c807fff2e9d90c109239c43c5aec68b8e77f14e07cd2e7485230fd789d"
+    },
+    "qwen_smoke": {
+      "path": "artifacts/rlaif-development-20261129-v1/run-03/smoke.json",
+      "sha256": "3ca681be853507c861b60cdc9191b10c6b153129e1b95b8dffb54a229d8b0f41"
+    },
+    "qwen_development": {
+      "path": "artifacts/rlaif-development-20261129-v1/run-03/development-report.json",
+      "sha256": "8a2ab925799bceed6586db4e7006632a2923cc4937183cf8c9b11feb1ce6da0a"
+    },
+    "qwen_paired_diagnostics": {
+      "path": "artifacts/rlaif-development-20261129-v1/run-03/paired-diagnostics.json",
+      "sha256": "b6a2b540500225c11666a389ce18d148d9ccb8e29c0701954f4a8ad586abc022"
+    },
+    "qwen_cleanup": {
+      "path": "artifacts/rlaif-development-20261129-v1/run-03/cleanup.json",
+      "sha256": "36aa91a82871441884f5263b581c2c02d488cfede0bbecba267debadbbdd3ee8"
+    },
+    "gemma_placement": {
+      "path": "artifacts/rlaif-development-20261129-v1/gemma-software-smoke/placement.json",
+      "sha256": "6acee7eaec836c454a3ccab8b58e1f1ce25375a36ab366ef45727fe8c7a25398"
+    },
+    "gemma_smoke": {
+      "path": "artifacts/rlaif-development-20261129-v1/gemma-software-smoke/report.json",
+      "sha256": "4cac83d3691d83ccea981005851fbcca8d02563e1c3f10698648b5680aed8c56"
+    },
+    "archived_graded_signal": {
+      "path": "artifacts/rlaif-development-20261129-v1/archived-full-graded-signal.json",
+      "sha256": "8989a106753547c05dc6bb0300722d96f302f2f2af92e2a871225555d438efec"
+    },
+    "reference_noise_simulation": {
+      "path": "artifacts/rlaif-development-20261129-v1/reference-noise-sensitivity.json",
+      "sha256": "a7bb14704037ad880f58909710b8266445e47230b9a8460012ee3f1aa629d459"
+    }
+  }
+}
