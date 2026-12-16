@@ -3,7 +3,13 @@
 from dataclasses import replace
 
 import pytest
-import torch
+
+try:
+    import torch
+except ModuleNotFoundError as exc:
+    if exc.name != "torch":
+        raise
+    pytest.skip("Requires PyTorch", allow_module_level=True)
 
 from tools.student_feasibility import gpu_kernel_14b as kernel
 from tools.student_rlvr_reserved import selection

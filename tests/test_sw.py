@@ -19,7 +19,7 @@ from cmt_verifier.sw_contracts import SWProblem, validate_matrix_series, validat
 from cmt_verifier.sw_oracle import check_sw_series
 
 ADVISOR = json.loads(
-    (Path(__file__).resolve().parents[1] / "results/reviews/sw_reference_fixtures.json").read_text()
+    (Path(__file__).resolve().parents[1] / "data/fixtures/sw_reference_fixtures.json").read_text()
 )
 NAMES = [fixture["id"] for fixture in ADVISOR["fixtures"]]
 MUTATIONS = [

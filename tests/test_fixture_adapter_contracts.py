@@ -13,7 +13,7 @@ from cmt_rl.private_rubric_contracts import VerifiedTruth
 
 ROOT = Path(__file__).resolve().parents[1]
 REFERENCE = ROOT / "artifacts/judge-fixtures/s2d/actual-independent-reference-v3"
-SPEC_FILE = ROOT / "results/reviews/judge_fixture_s2d_exact_packet_addendum_v4.json"
+SPEC_FILE = ROOT / "data/fixtures/judge_fixture_s2d_exact_packet_addendum_v4.json"
 REFERENCE_SHA = "df79dc4786fe5917ee6614236fbac4c01f321e18b02a2e889ddf44c14e146661"
 
 

@@ -28,7 +28,7 @@ from cmt_verifier.p1_contracts import exact
 
 ADVISOR = json.loads(
     (
-        Path(__file__).resolve().parents[1] / "results/reviews/boson_reference_fixtures.json"
+        Path(__file__).resolve().parents[1] / "data/fixtures/boson_reference_fixtures.json"
     ).read_text()
 )
 NAMES = [fixture["id"] for fixture in ADVISOR["fixtures"]]

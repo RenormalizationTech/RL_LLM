@@ -9,17 +9,17 @@ Use the frozen Qwen3-14B base in thinking mode for this fixed-budget inference p
 
 ## Evidence and scope
 
-In one sampled draw per fresh group, reservation improved exact second-order accuracy from 2/8 to 6/8, with four paired gains and zero losses. Truncation fell from 6/8 to 1/8. Both arms used the same exact sampled prefixes and re-prefilled them at the split, so the native control approximates uninterrupted native decoding. The experiment used the base model and eight ordinary P1 groups, with two per stratum. The subsequent two-draw check is summarized below. [Prospective result](../results/reviews/student14b_SFT_P1_reserved_policy_result_v1.json)
+In one sampled draw per fresh group, reservation improved exact second-order accuracy from 2/8 to 6/8, with four paired gains and zero losses. Truncation fell from 6/8 to 1/8. Both arms used the same exact sampled prefixes and re-prefilled them at the split, so the native control approximates uninterrupted native decoding. The experiment used the base model and eight ordinary P1 groups, with two per stratum. The subsequent two-draw check is summarized below.
 
-An earlier 4,096-token screen scored 5/16 for the base and 6/16 for the SFT adapter. On the saved capped traces, the diagnostic reservation recovered 10/11 base answers and 6/10 adapter answers. That diagnostic used re-tokenized text and is separate from the prospective test. [Earlier screen and diagnostic](../results/reviews/student14b_SFT_P1_thinking_4096_result_v1.json)
+An earlier 4,096-token screen scored 5/16 for the base and 6/16 for the SFT adapter. On the saved capped traces, the diagnostic reservation recovered 10/11 base answers and 6/10 adapter answers. That diagnostic used re-tokenized text and is separate from the prospective test.
 
-The project adopted reservation for **P1 inference**. A separate check on eight new groups with two draws each found 13/16 exact answers with reservation and 3/16 with native decoding. Truncation was 0/16 and 11/16, respectively. Six groups improved and two tied. [Repeatability check](sft_experiments.md#5-check-repeatability-across-draws) · [Grouped result](../results/reviews/student14b_SFT_P1_inference_reliability_v1.json)
+The project adopted reservation for **P1 inference**. A separate check on eight new groups with two draws each found 13/16 exact answers with reservation and 3/16 with native decoding. Truncation was 0/16 and 11/16, respectively. Six groups improved and two tied. [Repeatability check](sft_experiments.md#5-check-repeatability-across-draws)
 
 RLVR rollout policies require their own qualification.
 
 ## Reproduce the prospective comparison
 
-The [runner](../tools/sft_p1_reserved_policy.py) has `freeze`, `run` and `compare` stages. It requires the local pinned Qwen3-14B snapshot, the project training environment, and the earlier pinned P1 manifests and checkpoint receipts. Obtain those private artifacts from the experiment workspace. The tracked result lists their evidence hashes and the exact protocol hash. Raw prompts, token IDs, continuations, model weights and adapter weights stay in the local experiment directories.
+The [runner](../tools/sft_p1_reserved_policy.py) has `freeze`, `run` and `compare` stages. It requires the local pinned Qwen3-14B snapshot, the project training environment, and the earlier pinned P1 manifests and checkpoint receipts. Obtain those private artifacts from the experiment workspace. The archived result lists their evidence hashes and the exact protocol hash. Raw prompts, token IDs, continuations, model weights and adapter weights stay in the local experiment directories.
 
 From the project root, use the following after setting `P1_SNAPSHOT` to the local snapshot, `P1_GPU` to the idle project GPU UUID and `P1_OUTPUT` to a fresh artifact directory. The pinned snapshot revision is `40c069824f4251a91eefaf281ebe4c544efd3e18`.
 

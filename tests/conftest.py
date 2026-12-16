@@ -49,7 +49,7 @@ def good_completion() -> CompletionInput:
 def p1_examples() -> dict[str, tuple[P1Problem, Series]]:
     fixtures = json.loads(
         (
-            Path(__file__).resolve().parents[1] / "results/reviews/p1_reference_fixtures.json"
+            Path(__file__).resolve().parents[1] / "data/fixtures/p1_reference_fixtures.json"
         ).read_text()
     )
 
@@ -83,7 +83,7 @@ def p1_examples() -> dict[str, tuple[P1Problem, Series]]:
 def sw_examples() -> dict[str, tuple[SWProblem, MatrixSeries]]:
     fixtures = json.loads(
         (
-            Path(__file__).resolve().parents[1] / "results/reviews/sw_reference_fixtures.json"
+            Path(__file__).resolve().parents[1] / "data/fixtures/sw_reference_fixtures.json"
         ).read_text()
     )
     examples = {}
@@ -111,7 +111,7 @@ def sw_examples() -> dict[str, tuple[SWProblem, MatrixSeries]]:
 def operator_examples() -> dict[str, tuple[OperatorProblem, OperatorPolynomial]]:
     data = json.loads(
         (
-            Path(__file__).resolve().parents[1] / "results/reviews/boson_reference_fixtures.json"
+            Path(__file__).resolve().parents[1] / "data/fixtures/boson_reference_fixtures.json"
         ).read_text()
     )
     result = {}

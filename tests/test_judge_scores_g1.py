@@ -9,7 +9,7 @@ from pydantic import ValidationError
 
 from cmt_rl.judge_scores import ScoreUnavailable, ScoreValidation, parse_score_response
 
-REQUIREMENTS = json.loads(Path("results/reviews/judge_score_parsing_requirements.json").read_text())
+REQUIREMENTS = json.loads(Path("data/fixtures/judge_score_parsing_requirements.json").read_text())
 
 
 @pytest.mark.parametrize(

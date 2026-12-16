@@ -17,7 +17,7 @@ from cmt_verifier.p1_contracts import P1Problem
 from cmt_verifier.sw_contracts import SWProblem
 
 ROOT = Path(__file__).resolve().parents[2]
-REVIEWS = ROOT / "results" / "reviews"
+FIXTURES = ROOT / "data" / "fixtures"
 SOURCE = ROOT / "src" / "cmt_rl" / "independent_annotation.py"
 FORBIDDEN_PREFIXES = (
     "cmt_rl.private_rubric",
@@ -116,7 +116,7 @@ def operator_final(terms: dict[tuple[int, int, int], str]) -> bytes:
 
 
 def load_bindings() -> dict[str, tuple[object, dict]]:
-    data = json.loads((REVIEWS / "judge_fixture_s2b_software_bindings.json").read_text())
+    data = json.loads((FIXTURES / "judge_fixture_s2b_software_bindings.json").read_text())
     out = {}
     for row in data["bindings"]:
         family = json.loads(row["problem_json"])["family"]
@@ -169,7 +169,7 @@ def test_truth_matches_accepted_manual_binding_finals():
 
 
 def test_truth_matches_excluded_p1_reference_fixtures():
-    data = json.loads((REVIEWS / "p1_reference_fixtures.json").read_text())
+    data = json.loads((FIXTURES / "p1_reference_fixtures.json").read_text())
     assert len(data["fixtures"]) == 8
     for fx in data["fixtures"]:
         problem = p1(fx["h0_diagonal"], fx["v"], fx["target"], pid="x-" + fx["id"])
@@ -182,7 +182,7 @@ def test_truth_matches_excluded_p1_reference_fixtures():
 
 
 def test_truth_matches_excluded_sw_reference_fixtures():
-    data = json.loads((REVIEWS / "sw_reference_fixtures.json").read_text())
+    data = json.loads((FIXTURES / "sw_reference_fixtures.json").read_text())
     assert len(data["fixtures"]) == 4
     for fx in data["fixtures"]:
         problem = sw(fx["h0_diagonal"], fx["v"], fx["retained"], pid="x-" + fx["id"])
@@ -197,7 +197,7 @@ def test_truth_matches_excluded_sw_reference_fixtures():
 
 
 def test_truth_matches_excluded_boson_reference_fixtures():
-    data = json.loads((REVIEWS / "boson_reference_fixtures.json").read_text())
+    data = json.loads((FIXTURES / "boson_reference_fixtures.json").read_text())
     assert data["points"] == list(ia.FIT_POINTS) and data["cutoff_dimensions"] == list(ia.CUTOFFS)
     for fx in data["fixtures"]:
         if fx["task"] == "normal_order":
@@ -245,7 +245,7 @@ def test_ladder_truncation_and_cutoff_agreement():
 
 def candidate_reference_rows():
     bindings = load_bindings()
-    data = json.loads((REVIEWS / "judge_fixture_s2b_candidate_reference.json").read_text())
+    data = json.loads((FIXTURES / "judge_fixture_s2b_candidate_reference.json").read_text())
     for case in data["cases"]:
         problem = bindings[case["case_id"]][0]
         for row in case["expected"]:

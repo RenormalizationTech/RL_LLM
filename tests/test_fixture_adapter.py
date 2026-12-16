@@ -32,6 +32,8 @@ from cmt_rl.private_truth_worker import certify_proposed_truth
 ROOT = Path(__file__).resolve().parents[1]
 REFERENCE = ROOT / "artifacts/judge-fixtures/s2d/actual-independent-reference-v3"
 FAILURES = ROOT / "artifacts/judge-fixtures/s2d/engineering-failure-vectors-v2"
+if not FAILURES.exists():
+    pytest.skip("Requires archived S2d engineering failure vectors", allow_module_level=True)
 VECTORS = json.loads((FAILURES / "manifest.json").read_bytes())
 Cases = tuple[c.SoftwareCaseInput, ...]
 

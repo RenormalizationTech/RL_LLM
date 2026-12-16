@@ -13,7 +13,7 @@ from cmt_rl.private_rubric_contracts import ComponentTrace, RubricSpec, TruthIde
 from cmt_rl.private_truth_worker import certify_proposed_truth, complete_map
 from cmt_verifier.contracts import ContractError
 
-RULES = json.loads(Path("results/reviews/judge_fixture_software_design.json").read_text())
+RULES = json.loads(Path("data/fixtures/judge_fixture_software_design.json").read_text())
 PLAN = RULES["software_anchor_check_plan"]
 
 

@@ -13,7 +13,7 @@ from cmt_verifier.p1_oracle import check_energy_series
 from cmt_verifier.perturbation import energy_reference, grading_request, public_prompt, series_final
 
 ADVISOR = json.loads(
-    (Path(__file__).resolve().parents[1] / "results/reviews/p1_reference_fixtures.json").read_text()
+    (Path(__file__).resolve().parents[1] / "data/fixtures/p1_reference_fixtures.json").read_text()
 )
 NAMES = [fixture["id"] for fixture in ADVISOR["fixtures"]]
 

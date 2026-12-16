@@ -437,7 +437,7 @@ def test_inspection_extension_and_advisor_inventory(
     from cmt_rl.dataset_exclusions import extend_inspection_exclusions
     from cmt_rl.dataset_protocol import Problem
 
-    advisor = json.loads((ROOT / "results/reviews/t6_advisor_inspected_groups.json").read_text())
+    advisor = json.loads((ROOT / "data/fixtures/t6_advisor_inspected_groups.json").read_text())
     adapter: TypeAdapter[Problem] = TypeAdapter(Problem)  # type: ignore[arg-type]
     for case in advisor["cases"]:
         problem = adapter.validate_json(json.dumps(case["problem"]))

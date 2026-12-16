@@ -10,7 +10,7 @@ from hypothesis import strategies as st
 from cmt_verifier.rational import CandidateInvalid, parse_completion, parse_scalar
 
 ADVISOR = json.loads(
-    (Path(__file__).resolve().parents[1] / "results/reviews/t2_adversarial_cases.json").read_text()
+    (Path(__file__).resolve().parents[1] / "data/fixtures/t2_adversarial_cases.json").read_text()
 )
 
 

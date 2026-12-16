@@ -33,7 +33,7 @@ The base scored 0/8 exact on SW and 2/8 on normal ordering. The verifier parsed 
 
 ## 5. Independent paired comparison
 
-The shared adapter completed all 64 updates, with 10,485,760 trainable parameters. Training checked the frozen base weights byte for byte. Both model arms used the same independent groups and generation settings. Every recorded grade was replayed from the saved tokens. [Aggregate receipt](../results/reviews/student14b_SFT_multifamily_pilot_v1.json)
+The shared adapter completed all 64 updates, with 10,485,760 trainable parameters. Training checked the frozen base weights byte for byte. Both model arms used the same independent groups and generation settings. Every recorded grade was replayed from the saved tokens.
 
 | Family | Base exact | SFT exact | Base → SFT parseable finals | Base → SFT capped | Mean paired worked-answer NLL change |
 |---|---:|---:|---:|---:|---:|
@@ -59,7 +59,7 @@ The final diagnostic used 32 fresh groups, eight for each of the four ordinary s
 
 **Normal ordering.** Of the 16 invalid base responses, the adapter converted three to exact and nine to parseable answers with incorrect coefficients. Four stayed invalid. The base supplied no parseable algebra baseline. With one sampled answer per group, the accuracy counts describe this diagnostic.
 
-**SFT disposition.** The shared rank-8 recipe improved answer formatting and lower-order SW matrices. Exact second-order SW remains unsolved in both evaluated modes. This completes the scoped SFT studies. The adopted P1 reserved-answer inference policy and separate RLVR decision are recorded in the project plan. [Diagnostic receipt](../results/reviews/student14b_SFT_nonthinking_closeout_v1.json) · [Current plan](../cmt_rl_project_plan.md#12-current-plan)
+**SFT disposition.** The shared rank-8 recipe improved answer formatting and lower-order SW matrices. Exact second-order SW remains unsolved in both evaluated modes. This completes the scoped SFT studies. The adopted P1 reserved-answer inference policy and separate RLVR decision are recorded in the project plan. [Current plan](../cmt_rl_project_plan.md#12-current-plan)
 
 ## Reproduce locally
 

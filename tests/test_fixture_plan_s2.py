@@ -17,7 +17,7 @@ from cmt_rl import fixture_plan_contracts as c
 RAW = Path("data/manifests/judge_role_inventory_v1.json").read_bytes()
 SOURCE = json.loads(RAW)
 REFERENCE = json.loads(
-    Path("results/reviews/judge_fixture_s2a_metadata_reference.json").read_bytes()
+    Path("data/fixtures/judge_fixture_s2a_metadata_reference.json").read_bytes()
 )
 EXPECTED = REFERENCE["expected_plan"]
 PIN = "5c308714dc7b78016df325e1db287988d10ce0538e9225396c44ca9d3efd43c7"

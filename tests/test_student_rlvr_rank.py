@@ -7,7 +7,13 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
-import torch
+
+try:
+    import torch
+except ModuleNotFoundError as exc:
+    if exc.name != "torch":
+        raise
+    pytest.skip("Requires PyTorch", allow_module_level=True)
 
 from cmt_verifier import worker as verifier
 from cmt_verifier.contracts import make_result

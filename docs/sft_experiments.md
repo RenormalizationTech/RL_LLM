@@ -2,7 +2,7 @@
 
 [Project overview](../README.md) · [Scientific plan](../cmt_rl_project_plan.md#12-current-plan) · [P1 inference policy](p1_reserved_inference.md)
 
-## SFT handoff
+## Study overview
 
 | Question | Recorded outcome |
 |---|---|
@@ -11,13 +11,13 @@
 | What is the P1 inference policy? | Use the unadapted base with thinking enabled and reserve final-answer space within the 4,096-token cap. |
 | What does the shared adapter train on? | One pass over 32 SW and 32 normal-ordering worked solutions. The base and frozen adapter were evaluated in both thinking modes, with separate fresh groups per study. |
 
-The final two-family results, reproduction commands and hashed receipts are in the [mixed-study record](sft_multifamily.md). The [current plan](../cmt_rl_project_plan.md#12-current-plan) records the separate RLVR decision for a future conversation.
+The [two-family study](sft_multifamily.md) reports final results and replay commands. The [RLVR study](rlvr_experiments.md) covers subsequent training with verifiable rewards.
 
 ## 1. Audit public data and qualify the training pipeline
 
 The CMPhysBench audit screened all 520 prompts for related groups and identified 100 single-expression examples with worked solutions. A grouped split assigned 60 to training, 15 to validation, and 25 to test. Keep that test split and the 50 corrected CMT-Benchmark examples outside training and tuning. The lexical overlap check does not establish semantic independence. [Public audit tool](../tools/audit_sft_public.py) · [Split implementation](../src/cmt_rl/sft_split.py)
 
-One synthetic CPU LoRA update verified assistant-only masking, the loss calculation, and exact adapter and logit reload. The subsequent Qwen3-14B rank-8 smoke took 16 updates on audited CMPhysBench training-only examples and reproduced adapter output on fresh reload. The public reference scorer's coverage led to project-generated examples for exact evaluation. [CPU preflight](../tools/sft_cpu_preflight.py) · [Real-model smoke](../results/reviews/student14b_SFT_smoke_acceptance_v1.json) · [Public scoring audit](../results/reviews/student14b_SFT_rank_evaluation_feasibility_v1.json)
+One synthetic CPU LoRA update verified assistant-only masking, the loss calculation, and exact adapter and logit reload. The subsequent Qwen3-14B rank-8 smoke took 16 updates on audited CMPhysBench training-only examples and reproduced adapter output on fresh reload. The public reference scorer's coverage led to project-generated examples for exact evaluation. [CPU preflight](../tools/sft_cpu_preflight.py)
 
 The closeout reran the source audit and seed-0 split from the pinned local files. Both matched their frozen reports byte-for-byte. To reproduce them, set `SFT_SOURCE` to the retained private directory with the publisher files and split metadata, and set `SFT_CHECK` to a fresh output directory.
 
@@ -42,23 +42,23 @@ P1 tests nondegenerate second-order energy perturbation for finite matrices. Use
 | Parameter groups | 0/48 | 4/48 | 6/48 |
 | Structural groups | 0/40 | 4/40 | 5/40 |
 
-The small difference leaves the rank effect uncertain. The independently checked Schrieffer–Wolff and normal-ordering renderers passed CPU preflight and step audits. Those checks qualified the worked solutions used in the two-family study in section 6. [Rank pilot](../results/reviews/student14b_SFT_P1_rank_pilot_result_v1.json) · [Renderer preflight](../results/reviews/student14b_SFT_multifamily_renderers_preflight_v1.json)
+The small difference leaves the rank effect uncertain. The independently checked Schrieffer–Wolff and normal-ordering renderers passed CPU preflight and step audits. Those checks qualified the worked solutions used in the two-family study in section 6.
 
 ## 3. Test arithmetic supervision and data exposure
 
-| Change | Exact unassisted second-order coefficient | Evidence |
-| --- | --- | --- |
-| Replace the original worked solution with an explicit arithmetic trace using 38% fewer supervised tokens | 2/32 original, 0/32 structured | [Arithmetic pilot](../results/reviews/student14b_SFT_P1_arithmetic_pilot_result_v1.json) |
-| Repeat the original 64 examples | 8/48 after one pass, 11/48 after three | [Exposure pilot](../results/reviews/student14b_SFT_P1_exposure_pilot_result_v1.json) |
-| Replace repetitions with new examples at 192 updates | 11/64 repeated, 12/64 distinct | [Diversity pilot](../results/reviews/student14b_SFT_P1_diversity_pilot_result_v1.json) |
+| Change | Exact unassisted second-order coefficient |
+| --- | --- |
+| Replace the original worked solution with an explicit arithmetic trace using 38% fewer supervised tokens | 2/32 original, 0/32 structured |
+| Repeat the original 64 examples | 8/48 after one pass, 11/48 after three |
+| Replace repetitions with new examples at 192 updates | 11/64 repeated, 12/64 distinct |
 
 Each comparison used its own paired test problems. Post hoc exact recomputation from the model's printed operands yielded 25/32 exact answers for the arithmetic pilot's original format and 30/32 for the explicit trace. The tested changes yielded limited gains in generated exact answers at these training budgets. The arithmetic and exposure receipts pin source copies under the historical directories recorded in the [plan](../cmt_rl_project_plan.md#13-evidence-and-history).
 
 ## 4. Evaluate thinking mode and reserve room for the final
 
-With a shared 2,048-token cap, the same adapter scored 1/16 with thinking disabled and 5/16 with thinking enabled. Eleven thinking responses hit the cap. At 4,096 tokens with sampled thinking, a fresh base-versus-adapter comparison scored 5/16 and 6/16. All completed responses were correct, and completions came from two- and three-level problems. All eight four-level responses hit the cap. The two screens used different decoding settings and test groups, so they cannot isolate the effect of increasing the cap. [2,048-token screen](../results/reviews/student14b_SFT_P1_thinking_screen_result_v1.json) · [4,096-token screen](../results/reviews/student14b_SFT_P1_thinking_4096_result_v1.json)
+With a shared 2,048-token cap, the same adapter scored 1/16 with thinking disabled and 5/16 with thinking enabled. Eleven thinking responses hit the cap. At 4,096 tokens with sampled thinking, a fresh base-versus-adapter comparison scored 5/16 and 6/16. All completed responses were correct, and completions came from two- and three-level problems. All eight four-level responses hit the cap. The two screens used different decoding settings and test groups, so they cannot isolate the effect of increasing the cap.
 
-A post hoc continuation from re-encoded saved text recovered 10/11 capped base responses and 6/10 capped adapter responses after inserting a thinking-close marker. A prospective paired test with exact shared prefixes and one draw per group improved from 2/8 to 6/8, with four gains and zero losses. The project adopted answer reservation for inference with the frozen base and a 4,096-token cap. [Prospective result](../results/reviews/student14b_SFT_P1_reserved_policy_result_v1.json) · [Policy and reproduction](p1_reserved_inference.md)
+A post hoc continuation from re-encoded saved text recovered 10/11 capped base responses and 6/10 capped adapter responses after inserting a thinking-close marker. A prospective paired test with exact shared prefixes and one draw per group improved from 2/8 to 6/8, with four gains and zero losses. The project adopted answer reservation for inference with the frozen base and a 4,096-token cap. [Policy and reproduction](p1_reserved_inference.md)
 
 ## 5. Check repeatability across draws
 
@@ -84,7 +84,7 @@ Reservation added ten exact draws with zero paired losses. Six problem groups im
 | Three levels, interior target | 0/4 | 3/4 |
 | Four levels, extreme target | 0/4 | 3/4 |
 
-Stratum counts are descriptive. Exact shared prefixes, injected control tokens, termination markers, and the full token budget were independently checked against the saved token sequences. [Grouped result and evidence hashes](../results/reviews/student14b_SFT_P1_inference_reliability_v1.json)
+Stratum counts are descriptive. Exact shared prefixes, injected control tokens, termination markers, and the full token budget were independently checked against the saved token sequences.
 
 ### Reproduce the repeatability check
 

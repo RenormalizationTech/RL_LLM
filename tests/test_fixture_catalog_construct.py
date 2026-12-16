@@ -23,11 +23,11 @@ from cmt_rl.fixture_catalog_spec import software_bindings
 
 ROOT = Path(__file__).resolve().parents[1]
 GOLDEN = json.loads(
-    (ROOT / "results/reviews/judge_fixture_s2b_candidate_reference.json").read_bytes()
+    (ROOT / "data/fixtures/judge_fixture_s2b_candidate_reference.json").read_bytes()
 )
 assert (
     hashlib.sha256(
-        (ROOT / "results/reviews/judge_fixture_s2b_candidate_reference.json").read_bytes()
+        (ROOT / "data/fixtures/judge_fixture_s2b_candidate_reference.json").read_bytes()
     ).hexdigest()
     == "03552e24d6c4cf41dfe4f49234b60cf0361a2097e1a4162557bc642513b39cba"
 )

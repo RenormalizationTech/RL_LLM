@@ -95,7 +95,7 @@ def fake_server() -> Iterator[dict[str, Any]]:
 def software_task() -> PublicTask:
     path = (
         Path(__file__).resolve().parents[2]
-        / "results/reviews/judge_fixture_s2b_software_bindings.json"
+        / "data/fixtures/judge_fixture_s2b_software_bindings.json"
     )
     binding = next(
         b

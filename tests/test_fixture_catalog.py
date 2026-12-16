@@ -38,7 +38,7 @@ Pools = dict[tuple[str, CatalogId], CatalogPool]
 
 ROOT = Path(__file__).resolve().parents[1]
 REFERENCE = json.loads(
-    (ROOT / "results/reviews/judge_fixture_s2b_candidate_reference.json").read_bytes()
+    (ROOT / "data/fixtures/judge_fixture_s2b_candidate_reference.json").read_bytes()
 )
 
 

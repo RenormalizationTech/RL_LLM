@@ -8,7 +8,7 @@ from cmt_verifier import CompletionInput, SeriesRequest, verify_series
 from cmt_verifier.rational import FINAL_BYTES, RAW_BYTES
 
 ADVISOR = json.loads(
-    (Path(__file__).resolve().parents[1] / "results/reviews/t2_adversarial_cases.json").read_text()
+    (Path(__file__).resolve().parents[1] / "data/fixtures/t2_adversarial_cases.json").read_text()
 )
 
 

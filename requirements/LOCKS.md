@@ -16,6 +16,8 @@ Create a fresh development environment from the repository root:
 python3.13 -m venv .venv
 .venv/bin/python -m pip install --index-url https://pypi.org/simple --require-hashes --only-binary=:all: -r requirements/dev.lock
 .venv/bin/python -m pip install --no-index --no-deps --no-build-isolation -e .
+# For checks that run without the private experiment archive, see the README.
+# The full suite below requires additional local inputs.
 .venv/bin/python -m pytest -q
 .venv/bin/python -m ruff check .
 .venv/bin/python -m mypy

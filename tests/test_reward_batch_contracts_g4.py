@@ -31,10 +31,10 @@ from cmt_rl.reward_ledger_contracts import (
     validate_group_conditioning,
 )
 from cmt_verifier.format_contracts import FormatRequest
-from tests.g1_helpers import candidate, spec, tasks
+from tests.g1_helpers import candidate, spec
 
 LIMITS = UpdateLimits(max_slots=256, max_slot_raw_bytes=65536, max_snapshot_bytes=67108864)
-REFERENCE = Path("results/reviews/g4_batch_digest_reference.json")
+REFERENCE = Path("data/fixtures/g4_batch_digest_reference.json")
 
 
 def literal_reference():  # type: ignore[no-untyped-def]
@@ -65,7 +65,7 @@ def reference_primitives():  # type: ignore[no-untyped-def]
 
 
 def primitives(n=4, *, task=None, raws=None, update_id="g4-update", group_size=2):  # type: ignore[no-untyped-def]
-    task = tasks()[0] if task is None else task
+    task = reference_primitives()[0].task if task is None else task
     result = []
     for i in range(n):
         identity = IdentityWithoutBatch(

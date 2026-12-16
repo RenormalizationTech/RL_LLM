@@ -29,7 +29,7 @@ def test_exact_reviewed_bytes() -> None:
     )
     assert (
         BINDING_BYTES
-        == (ROOT / "results/reviews/judge_fixture_s2b_software_bindings.json").read_bytes()
+        == (ROOT / "data/fixtures/judge_fixture_s2b_software_bindings.json").read_bytes()
     )
     assert hashlib.sha256(b"fixture-s2b-spec-v1\0" + NORMATIVE_BYTES).hexdigest() == SPEC_SHA256
     assert hashlib.sha256(BINDING_BYTES).hexdigest() == BINDINGS_SHA256
@@ -136,8 +136,10 @@ def test_closed_relaxation_and_escaped_duplicate_guard() -> None:
 
 def test_pinned_analytic_corpora_and_binding_bytes() -> None:
     for entry in software_bindings():
+        # Frozen bindings retain the original review path and content digest.
+        name = Path(entry["corpus_path"]).relative_to("results/reviews")
         assert (
-            hashlib.sha256((ROOT / entry["corpus_path"]).read_bytes()).hexdigest()
+            hashlib.sha256((ROOT / "data/fixtures" / name).read_bytes()).hexdigest()
             == entry["binding"]["corpus_file_sha256"]
         )
         assert (
@@ -154,7 +156,7 @@ def test_independent_literal_pool_and_execution_hashes() -> None:
     from cmt_rl.fixture_catalog_contracts import domain_hash
 
     reference = json.loads(
-        (ROOT / "results/reviews/judge_fixture_s2b_hash_reference.json").read_bytes()
+        (ROOT / "data/fixtures/judge_fixture_s2b_hash_reference.json").read_bytes()
     )
     assert (
         domain_hash("fixture-s2b-pool-v1", reference["semantic_pool_body"])
