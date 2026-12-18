@@ -1,6 +1,6 @@
 # Condensed-matter reinforcement learning for LLM reasoning
 
-The [README](README.md) summarizes current results and repository layout. Section 12 records the SFT, RLVR, and current RLAIF closeout and snapshot status. Sections 1–11 record the physics, data, evaluation, and training requirements.
+**Experiments complete.** The [project report](docs/index.md) gives the cross-study overview. Section 12 records the final SFT, RLVR and RLAIF outcomes. Sections 1–11 preserve the original physics, data, evaluation and training requirements as designed. Where the completed studies departed from that design, section 12 and the study pages take precedence.
 
 ## 1. Objective and scope
 
@@ -11,7 +11,7 @@ Measure how supervised LoRA capacity affects Qwen3-14B on condensed-matter calcu
 
 Under either study, evaluate the base and the corresponding adapters under a shared independent correctness protocol. An optional separate-model solver provides descriptive context with its own capacity and compute budget. No cloud API or paid service is required. The engineering goals are reproducible training, trustworthy scoring, and defensible evaluation.
 
-The original RL release milestone retains its requirement to upload both selected RL adapters to Hugging Face with tuneLLM's staged, manifest-verified publication and remote reload workflow. It depends on completing that comparison.
+The original design called for a matched RLVR-versus-RLAIF comparison under one frozen family mix. The project ended before that comparison. The two branches were studied separately on different tasks and reward sources, so their results cannot be compared head to head. The release milestone was therefore narrowed to two separately approved research adapters, published with the staged, manifest-verified workflow in [T13](#t13-hugging-face-adapter-publication).
 
 Initial project verifier families cover finite-matrix perturbation theory, finite-dimensional Schrieffer–Wolff (SW), and restricted single-mode bosonic algebra. Establish them separately before mixing. General condensed-matter verification, Kubo/response/diagram/topology extensions, hybrid rewards, multiple base/judge models, and exhaustive searches remain deferred. Any future reward comparison using an SFT initialization would need to freeze and evaluate the same starting checkpoint for both RL branches.
 
@@ -22,12 +22,12 @@ Terminology in the implementation and review records is local to this pipeline: 
 ## 2. Responsibilities and review
 
 - Project manager: scope, decisions, task ownership, integration, and reporting.
-- Scientific advisor (`rl-science`, Claude for the current CPU phase; historical reviews include Codex): physics, oracle independence, leakage, experimental design, and interpretation; audits worker outputs.
+- Scientific advisor (`rl-science`, Claude; historical reviews include Codex): physics, oracle independence, leakage, experimental design, and interpretation; audits worker outputs.
 - Code worker (`rl-worker`, Codex): assigned implementation, meaningful tests, reproducible artifacts, and audit fixes.
 
 The Codex advisor and worker reviewed this roadmap and its corrections. One agent owns each file during edits. Passing a plan review does not imply passing implementation gates.
 
-The user authorized continued work until their response is genuinely needed and standing approval for routine project-local dependency installations. Use isolated environments and recorded locks; the PM may approve those worker dialogs without repeatedly asking the user.
+The user made all scope, exception and release decisions. During the experimental phase the user also gave standing approval for routine project-local dependency installations in isolated, locked environments. Each exception to a prespecified gate was recorded as a separate decision receipt before further training.
 
 ## 3. Physics specifications
 
@@ -280,6 +280,8 @@ P1-only smoke runs establish integration. Final multi-family comparisons freeze 
 
 ### T13: Hugging Face adapter publication
 
+**Closeout scope.** The user approved two public research adapters: the RLVR normal-ordering rank-32 adapter and the RLAIF-labeled P1 GRPO seed 1 adapter, whose card must explain the teacher-key reward. The original "both branches after T10–T12" condition no longer applies. The numbered steps below still govern publication. T13 is complete only when both adapters pass remote verification, as recorded in the project report.
+
 The user explicitly requested Hugging Face upload, following the tuneLLM project. Reference implementations inspected locally: `../tuneLLM/scripts/publish_release.py` (explicit manifest, upload, pinned remote hash verification) and `../tuneLLM/scripts/qwen38_verify_public.py` (clean pinned download and runtime reload). Adapt the workflow to this project rather than assuming tuneLLM's model-specific code is directly reusable.
 
 1. Record target namespace, two distinct repository IDs, visibility, and selected checkpoint/run IDs before upload. Proposed namespace is `RenormalizationTech`, as used by tuneLLM; naming pattern `<base>-cmt-rlvr` and `<base>-cmt-rlaif`. Exact names/visibility remain release configuration, not existing repositories. Preserve the user's upload authorization; resolve only genuinely missing target/access details at release time.
@@ -289,6 +291,8 @@ The user explicitly requested Hugging Face upload, following the tuneLLM project
 5. Save publication/reload evidence and link both repositories plus pinned loading examples from the project README. T13 is complete only after both adapters pass remote verification. Null/negative accuracy results do not excuse missing publication; document them honestly in the cards. If model licensing or account access blocks upload, record the specific blocker rather than declaring a local package published.
 
 ## 12. Current plan
+
+The project is closed, and this section records final outcomes. The heading is kept for existing links.
 
 ### P1 inference
 
@@ -312,7 +316,7 @@ The [two-family SFT pilot](docs/sft_multifamily.md) tests whether one shared ran
 
 The scoped Qwen3-14B RLVR experiments are complete. Across the thinking-mode pilots, the held-out gains varied by task and sample. Reserving final-answer space reduced truncation, and the direct-answer check showed a large drop in P1 accuracy. The closeout records the unassisted exact scores and limits for each experiment. [RLVR experiment history](docs/rlvr_experiments.md)
 
-The matched direct normal-ordering study ran 120 updates at each rank over the same 96 training problems. The zero-update baseline, rank 8, and rank 32 scored 8/256, 21/256, and 31/256 on 32 fresh holdout problems. Rank 32 led rank 8 on four problems, with a Holm-adjusted paired p-value of 0.25. These are results from one training run per rank. Preserve both internal holdout exclusion inventories. The frozen bundles remain the source of truth for reproduction. [Source and evidence](docs/rlvr_experiments.md#source-and-evidence)
+The matched direct normal-ordering study ran 120 updates at each rank over the same 96 training problems. The zero-update baseline, rank 8, and rank 32 scored 8/256, 21/256, and 31/256 on 32 fresh holdout problems. Rank 32 led rank 8 on four problems, with a Holm-adjusted paired p-value of 0.25. Against the baseline, the Holm-adjusted p-values were 0.25 for rank 8 and 0.094 for rank 32, so neither gain is established. These are results from one training run per rank. The rank-32 adapter is released as a research artifact on that basis. Preserve both internal holdout exclusion inventories. The frozen bundles remain the source of truth for reproduction. [Source and evidence](docs/rlvr_experiments.md#source-and-evidence)
 
 The two reference-free local judge tuning campaigns missed their qualification gates. The reserved-score development screen also missed its grading gates, and the acceptance partition stayed sealed.
 
@@ -324,7 +328,11 @@ The ToTTo factual-correction pilot qualified a reference-free Gemma judge. GRPO 
 
 The two-seed linear-system DPO pilot scored 0/768 at both seeds under the vector-only response rule. A matched 1,024-token replay recovered 747/768 and 748/768 correct terminal vectors, against 179/768 for base, when a completed explanation could precede the vector. [Linear-system closeout](docs/rlaif.md#10-linear-system-dpo-closeout)
 
-The [P1 DPO study](docs/rlaif.md#final-answer-dpo-convergence-follow-up) found no reliable generation gain. The [fixed-budget GRPO pilot](docs/rlaif.md#fresh-p1-evaluation) gained 28.1 percentage points on development and 1.2 points on fresh problems (95% interval −10.9 to +12.5). The original GRPO holdout remains sealed. The [offline PPO value probe](docs/rlaif.md#13-p1-ppo-feasibility) is complete. Online training remains pending.
+The [P1 DPO study](docs/rlaif.md#final-answer-dpo-convergence-follow-up) found no reliable generation gain. The [fixed-budget GRPO pilot](docs/rlaif.md#fresh-p1-evaluation) gained 28.1 percentage points on development and 1.2 points on fresh problems (95% interval −10.9 to +12.5). The original GRPO holdout was never evaluated and remains sealed. After an [offline value probe](docs/rlaif.md#13-p1-ppo-feasibility), the online comparison at 3,072 tokens scored 47/64 exact for GRPO, 28/64 for PPO and 31/64 for base. On 128 fresh problems, GRPO led base by 7.81 percentage points (95% paired interval −0.78 to +16.02). The [P0 evaluation](docs/rlaif.md#p0-results) therefore missed its prespecified gate, and that decision stands.
+
+The user then authorized an [exploratory follow-up](docs/rlaif.md#exploratory-results) and [reward controls](docs/rlaif.md#format-and-shuffle-controls), each on its own fresh 128-problem panel. GRPO seed 1 led base by 13.67 and 8.98 points on those panels. Seed 2 led by 9.38 and 3.12 points. A format-only reward, which ignored correctness, matched seed 1's total on the controls panel (154 versus 156 exact out of 256). It did so mainly by reducing capped answers, while seed 1 gained mainly on parseable wrong answers. The same frozen within-usable shuffle checkpoint moved from 24 exact answers above base on one panel to 19 below on the next. In two [native decoding diagnostics](docs/rlaif.md#native-decoding-sensitivity) covering 768 and 128 draws, every response hit the 3,072-token cap without the reserved answer budget.
+
+The supported P1 conclusion is narrow. With the reserved decoder, teacher-key GRPO seed 1 modestly outscored base on three panels, but the contribution of correct labels beyond a format reward is not established. Gains varied by seed and panel, and they disappear without the reserved decoder. [P1 closeout](docs/rlaif.md#p1-closeout-findings-and-limits)
 
 ## 13. Evidence and history
 
