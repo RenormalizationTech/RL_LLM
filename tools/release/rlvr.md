@@ -12,50 +12,65 @@ tags:
 
 # Qwen3-14B-CMT-RLVR
 
-An FP32 PEFT LoRA adapter for bosonic operator-polynomial normal ordering. This is the rank-32, alpha-64 q/k/v/o checkpoint after 120 online verifier-reward updates. The training verifier used an exact binary correctness reward. The study used T14 sampling with the direct-answer chat template, a 4,096-token cap and a conditional 256-token answer reserve. The 3,072-token thinking example below uses a different decoding condition.
+This adapter learns to put bosonic operators in normal order using reinforcement learning with verifiable rewards (RLVR). On an internal holdout it produced **31/256 exact polynomials (12.1%)**, compared with **8/256 (3.1%)** for the base with a zero-initialized LoRA contribution.
 
-## Existing evaluation
+**Base model, tokenizer and chat template** · [Qwen/Qwen3-14B](https://huggingface.co/Qwen/Qwen3-14B/tree/40c069824f4251a91eefaf281ebe4c544efd3e18) at `40c069824f4251a91eefaf281ebe4c544efd3e18`. The download contains a PEFT LoRA adapter. The inference script loads the frozen BF16 base separately and applies FP32 LoRA weights to the attention query, key, value and output projections (rank 32, alpha 64, dropout 0).
 
-On 32 matched normal-ordering problems with eight draws per policy, exact counts were 31/256 for this rank-32 checkpoint, 21/256 for rank 8 and 8/256 for the zero-effect baseline. The two-sided problem-level sign-flip p-values after Holm adjustment were 0.09375 for rank 32 versus baseline and 0.25000 for rank 32 versus rank 8. Each rank uses one training seed. These results do not establish a rank effect across seeds or generalization to other operator tasks.
+## Run the adapter
 
-## Run the examples
+**Use direct answering for normal ordering.** The bundled example is a 128-token loading check. It reached the limit in our test. The benchmark used a 4,096-token ceiling and required structured JSON. Neither bundled mode reproduces that benchmark.
 
-Use CPython 3.13 and a CUDA GPU that can hold the 14B base in BF16. The fixture was verified with one RTX A6000 and CUDA 12.8. The base, tokenizer and chat template come from the same pinned upstream revision. See [the exact local runtime pins](requirements.txt), [the base file hashes and checkpoint lineage](provenance.json) and [the public test prompt and seeds](fixture.json).
-
-With Python and the Hugging Face Hub client installed, set `ADAPTER_REVISION` to the **full reviewed Hub commit SHA** from the publication receipt. The following downloads the bundle into the Hub cache and runs both examples without project code.
+Use Bash and Python 3.13 with a CUDA GPU large enough for the 14B base. We tested on one 48 GB RTX A6000. These commands pin the [original weight release](https://huggingface.co/RenormalizationTech/Qwen3-14B-CMT-RLVR/tree/3a1692bfbd5ecf4096ff17db498d6f7304dda814) and download the base automatically on first use. No project checkout is needed.
 
 ```bash
-export ADAPTER_REPO=RenormalizationTech/Qwen3-14B-CMT-RLVR
-export ADAPTER_REVISION='<full adapter commit SHA>'
-BUNDLE="$(python - <<'PYCODE'
-import os
-import re
-from huggingface_hub import snapshot_download
-
-revision = os.environ["ADAPTER_REVISION"]
-if not re.fullmatch(r"[0-9a-f]{40}", revision):
-    raise ValueError("Set ADAPTER_REVISION to a full commit SHA")
-print(snapshot_download(
-    os.environ["ADAPTER_REPO"], revision=revision, token=False,
-    allow_patterns=[
-        "adapter_model.safetensors", "adapter_config.json", "inference.py",
-        "fixture.json", "requirements.txt",
-    ],
-))
-PYCODE
-)"
+python3.13 -m venv .venv-rlvr
+source .venv-rlvr/bin/activate
+python -m pip install huggingface_hub==0.36.2
+BUNDLE="$(hf download RenormalizationTech/Qwen3-14B-CMT-RLVR \
+  --revision 3a1692bfbd5ecf4096ff17db498d6f7304dda814 --quiet)"
 python -m pip install 'torch==2.9.1+cu128' --index-url https://download.pytorch.org/whl/cu128
 python -m pip install -r "$BUNDLE/requirements.txt"
 python "$BUNDLE/inference.py" --mode direct
-python "$BUNDLE/inference.py" --mode reserved
 ```
 
-Direct uses the base chat template with thinking disabled and a 128-token limit. Reserved enables thinking and samples up to 2,816 tokens. At that boundary it inserts the two-token thinking close only if the last thinking marker is an opening tag. It then re-prefills and samples the remainder with a separate seed. The injected tokens count toward the 3,072-token cap. A natural EOS ends the sample early. Both commands report whether the budget was exhausted. Pass `--prompt` to use your own prompt.
+The example asks the model to rewrite `a a†` using `[a, a†] = 1`. The mathematical target is `a† a + 1`. Replace the prompt with `--prompt 'For [a, a†] = 1, normal order a a a†.'`. The 128-token limit still applies.
 
-For offline use, add `--base-snapshot /path/to/40c069824f4251a91eefaf281ebe4c544efd3e18` with the matching Qwen snapshot. The public examples are single-draw fixtures. Batched sampling and alternate devices can change the sampled tokens.
+For a longer direct answer, run this in the same shell. It uses the bundled PEFT loader and samples up to 4,096 tokens in one pass. This example uses a plain-language prompt and omits the study’s two-stage sampling and grading.
 
-## License and project
+```bash
+(
+  cd "$BUNDLE" || exit 1
+  python - <<'PYTHON'
+from pathlib import Path
+from inference import runtime, render, sample
 
-Apache License 2.0. The included license carries the upstream Alibaba Cloud attribution. The upstream model and tokenizer are fetched separately at the pinned revision. [Upstream license](https://huggingface.co/Qwen/Qwen3-14B/blob/40c069824f4251a91eefaf281ebe4c544efd3e18/LICENSE)
+model, tokenizer = runtime(Path.cwd())
+prompt = "For [a, a†] = 1, normal order a a a†. Show the commutator steps."
+context = render(tokenizer, prompt, thinking=False)
+tokens = sample(model, context, budget=4096, seed=42)
+print(tokenizer.decode(tokens, skip_special_tokens=True))
+PYTHON
+)
+```
 
-[Project and methods](https://renormalizationtech.github.io/RL_LLM/) · [Source repository](https://github.com/RenormalizationTech/RL_LLM)
+The short CLI example prints the generated text followed by JSON diagnostics. `"capped": true` means generation reached its token limit before an end token. For a local copy of the pinned base, add `--base-snapshot /path/to/snapshot`. See the [example prompt and seeds](https://huggingface.co/RenormalizationTech/Qwen3-14B-CMT-RLVR/blob/3a1692bfbd5ecf4096ff17db498d6f7304dda814/fixture.json), [inference code](https://huggingface.co/RenormalizationTech/Qwen3-14B-CMT-RLVR/blob/3a1692bfbd5ecf4096ff17db498d6f7304dda814/inference.py) and [runtime versions](https://huggingface.co/RenormalizationTech/Qwen3-14B-CMT-RLVR/blob/3a1692bfbd5ecf4096ff17db498d6f7304dda814/requirements.txt).
+
+## Internal benchmark · bosonic normal ordering
+
+Each policy answered the same 32 unseen problems with eight paired draws per problem. We used direct answering with a 4,096-token cap. A parseable final JSON block earned credit only when the complete normal-ordered polynomial was exact.
+
+| Policy | Exact answers | Parseable finals |
+|---|---:|---:|
+| Zero-update baseline (base behavior) | 8/256 (3.1%) | 105/256 |
+| Rank 8 | 21/256 (8.2%) | 202/256 |
+| **Rank 32 (this release)** | **31/256 (12.1%)** | **214/256** |
+
+Rank 32 gained ten exact answers over rank 8 across four problems. Two-sided paired sign-flip tests grouped draws by problem. Holm-adjusted p-values were 0.09375 for rank 32 versus baseline and 0.25 for each of the other two comparisons. Neither gain over baseline reached the 5% significance threshold. With one training run per rank, the evidence leaves the effect of rank uncertain.
+
+## How the adapter was trained
+
+We trained on 96 problems for five passes (120 AdamW updates at learning rate 0.00001). Each update sampled four answers for each of four problems. An exact verifier assigned 1 for a correct polynomial and 0 otherwise. We normalized rewards within each problem and used a KL penalty against the frozen base. Sampling used temperature 0.6, top-k 20 and top-p 0.95. The loss used temperature-scaled probabilities over the full vocabulary without importance correction.
+
+[Study and limitations](https://renormalizationtech.github.io/RL_LLM/rlvr_experiments.html#final-rank-comparison) · [Illustrated report](https://renormalizationtech.github.io/RL_LLM/) · [Source code](https://github.com/RenormalizationTech/RL_LLM) · [Checkpoint lineage and file hashes](https://huggingface.co/RenormalizationTech/Qwen3-14B-CMT-RLVR/blob/3a1692bfbd5ecf4096ff17db498d6f7304dda814/provenance.json)
+
+Released under [Apache 2.0](https://huggingface.co/RenormalizationTech/Qwen3-14B-CMT-RLVR/blob/3a1692bfbd5ecf4096ff17db498d6f7304dda814/LICENSE). The [upstream Qwen license](https://huggingface.co/Qwen/Qwen3-14B/blob/40c069824f4251a91eefaf281ebe4c544efd3e18/LICENSE) includes Alibaba Cloud attribution.
