@@ -51,7 +51,7 @@ The online P1 runners also depend on archived training modules and receipts. In 
 
 ## Build the research site
 
-From the repository root in a separate Python 3.13 environment, run the following commands and open `build/pages/index.html`. The build checks internal links. [Figure regeneration](docs/index.md#reproduce-the-figures) uses the public aggregate data.
+From the repository root in a separate Python 3.13 environment, run the following commands and open `build/pages/index.html`. The build checks internal links. [Figure regeneration](docs/benchmarks.md#reproduce-the-figures) uses the public aggregate data.
 
 ```bash
 python -m pip install Markdown==3.10 latex2mathml==3.78.1
@@ -59,6 +59,8 @@ python tools/report/build.py
 ```
 
 ## Research guide
+
+[Benchmark comparisons](docs/benchmarks.md) · [Project contributions and suggested citation](docs/references.md)
 
 - [Physics problems and data sources](docs/physics.md) · [Theoretical overview](docs/theory.md) · [Learning objectives and reward construction](docs/learning.md)
 - [Research design and benchmarks](cmt_rl_project_plan.md)

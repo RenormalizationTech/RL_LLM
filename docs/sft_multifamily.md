@@ -1,10 +1,12 @@
-# Schrieffer–Wolff and normal-ordering SFT pilot
+# Supervised learning across two physics tasks
 
-This study asks whether one Qwen3-14B LoRA adapter can improve unassisted exact answers across two additional physics problem families. The earlier P1 experiments established the training pipeline and the fixed-budget inference policy. This study starts from the original Qwen3-14B weights. Its training mixture contains SW and normal ordering.
+Can one adapter improve two different calculations? We trained a single rank-8 adapter on 32 worked Schrieffer–Wolff (SW) problems and 32 examples of bosonic normal ordering. Normal ordering improved from **0/8 to 5/8** exact answers. Neither model returned a complete correct SW solution.
+
+The training used supervised fine-tuning (SFT) starting from Qwen3-14B. In a separate test with reasoning disabled, the adapter improved the zeroth- and first-order SW matrices. The second-order calculation remained the obstacle.
 
 ## 1. Freeze the questions and decision rule
 
-The builder generated 104 distinct leakage groups and excluded 5,265 groups from the previous production assignments and exclusion registry. SW examples require a canonical second-order effective Hamiltonian in the specified retained basis. They have either three or four basis states with distinct eliminated-state energies. Normal-ordering examples use weighted single-mode bosonic words. The maximum inversion count among active words is either one or two, so each problem requires a commutation. Each split is balanced across these four strata. The study covers ordinary generated problems within these bounds. [Dataset builder](../tools/build_sft_multifamily.py)
+The builder generated 104 distinct `leakage groups` (equivalence classes of related Hamiltonians or operator expressions kept together across splits) and excluded 5,265 groups from the previous production assignments and exclusion registry. SW examples require a canonical second-order effective Hamiltonian in the specified retained basis. They have either three or four basis states with distinct eliminated-state energies. Normal-ordering examples use weighted single-mode bosonic words. The maximum `inversion count` (operator swaps needed to move creation operators to the left) among active words is either one or two, so each problem requires a commutation. Each split is balanced across these four strata. The study covers ordinary generated problems within these bounds. [Dataset builder](../tools/build_sft_multifamily.py)
 
 | Split | SW groups | Normal-ordering groups | Purpose |
 |---|---:|---:|---|
@@ -17,13 +19,13 @@ Before any model generations, the protocol fixed a decision rule. If either fami
 
 ## 2. Check the worked solutions
 
-Each SW example passed the BCH oracle and a check of every printed gap and second-order contribution. Each normal-ordering example passed the ladder-operator oracle and an independent rewrite of each printed prefix. Tokenization preserved the worked answers, masked the user prompt and supervised the answer and its end token. The 64 training examples contain 40,006 supervised tokens. The longest training sequence has 1,674 tokens.
+Each SW example passed the Baker–Campbell–Hausdorff (`BCH`) oracle and a check of every printed gap and second-order contribution. Each normal-ordering example passed the ladder-operator oracle and an independent rewrite of each printed prefix. Tokenization preserved the worked answers, masked the user prompt and supervised the answer and its end token. The 64 training examples contain 40,006 supervised tokens. The longest training sequence has 1,674 tokens.
 
-The independent manifest audit recomputed all 104 leakage keys and reproduced the split hashes. Gold final blocks including EOS ranged from 53 to 117 tokens, within the reserved 254-token tail. The earlier CPU-only renderer preflight preserved counts and source hashes without individual group IDs. Its examples were never exposed to a model.
+The independent manifest audit recomputed all 104 leakage keys and reproduced the split hashes. Gold final blocks including the end-of-sequence marker (`EOS`) ranged from 53 to 117 tokens, within the reserved 254-token tail. The earlier CPU-only renderer preflight preserved counts and source hashes without individual group IDs. Its examples were never exposed to a model.
 
 ## 3. Compare the models
 
-The primary measure is full-answer exact correctness per family, one sample per group. Both models use the same public prompts, sampling seeds, thinking template and 4,096-token limit. If thinking is still open after 3,840 generated tokens, the policy inserts the two-token closing sequence and leaves up to 254 tokens for the final answer. Capped or invalid answers score zero. The secondary measure is the paired change in teacher-forced worked-answer negative log likelihood, averaged over groups within family. Smaller values indicate better prediction of the reference solution.
+The primary measure is full-answer exact correctness per family, one sample per group. Both models use the same public prompts, sampling seeds, thinking template and **reserved-answer decoding** with a 4,096-token limit. If thinking is still open after 3,840 generated tokens, the policy inserts the two-token closing sequence and leaves up to 254 tokens for the final answer. Capped or invalid answers score zero. The secondary measure is the paired change in teacher-forced worked-answer negative log likelihood (`NLL`, the per-token prediction loss on reference solutions), averaged over groups within family. Smaller values indicate better prediction of the reference solution.
 
 The training recipe fixes rank 8, alpha 16, attention Q/K/V/O projections, AdamW at 0.0001, batch size one, one mixed pass and the final checkpoint. The evaluation uses the same recipe across both families. A change of one correct answer moves a family's test score by 12.5 percentage points.
 
@@ -63,59 +65,4 @@ The final diagnostic used 32 fresh groups, eight for each of the four ordinary s
 
 ## Reproduce locally
 
-These commands document the original workflow for readers with access to the private manifests and checkpoints. The local directories below are working paths. The public repository includes the dataset builder and evaluation code.
-
-Use the pinned local snapshot at revision `40c069824f4251a91eefaf281ebe4c544efd3e18`, the project training environment and the legacy production content manifest. Set `SNAPSHOT` to the snapshot directory and `GPU` to the idle project GPU UUID. Choose a fresh private artifact directory. The builder writes a SHA-256 manifest before inference. The evaluator saves token evidence locally for exact grading replay.
-
-```bash
-export PYTHONPATH=src HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
-export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0 CUDA_VISIBLE_DEVICES="$GPU"
-root=artifacts/sft-multifamily-reproduction
-py=.venv-train/bin/python
-sha() { sha256sum "$1" | cut -d ' ' -f 1; }
-
-"$py" -m tools.build_sft_multifamily --root "$root" --snapshot "$SNAPSHOT"
-protocol=$(sha "$root/protocol.json")
-evaluate() {
-  split=$1
-  run=$2
-  shift 2
-  "$py" -m tools.sft_multifamily_eval --snapshot "$SNAPSHOT" --gpu "$GPU" \
-    --manifest "$root/$split.json" --manifest-sha256 "$(sha "$root/$split.json")" \
-    --output "$root/$run" "$@"
-}
-evaluate screen screen-base
-```
-
-When the screen opens the training gate, run the fixed recipe and the independent comparison.
-
-```bash
-common=(--root "$root" --snapshot "$SNAPSHOT" --gpu "$GPU"
-        --protocol-sha256 "$protocol" --screen-sha256 "$(sha "$root/screen-base/rows.json")")
-"$py" -m tools.sft_multifamily_comparison train "${common[@]}"
-evaluate test test-base
-evaluate test test-sft --adapter "$root/training/adapter"
-"$py" -m tools.sft_multifamily_comparison loss "${common[@]}" \
-  --training-sha256 "$(sha "$root/training/report.json")"
-```
-
-Replay grades from saved token IDs and write the shareable aggregate receipt.
-
-```bash
-"$py" -m tools.report_sft_multifamily --root "$root" --snapshot "$SNAPSHOT" \
-  --protocol-sha256 "$protocol" --output "$root/aggregate.json"
-```
-
-### Reproduce the non-thinking diagnostic
-
-Restore the earlier private mixed-study manifests and the pinned adapter under `artifacts/sft-multifamily-v1/`. With the environment, GPU and snapshot configured as above, use a fresh directory. The original protocol digest was `d942fbcbfb9b6c07fb2027af03b4e8b28879699dafa9273dc3f0939cbeabc83f`. The report rebuilds the prompt tokens, checks evidence hashes and regrades both arms from their saved continuations. [Diagnostic runner](../tools/sft_multifamily_nonthinking.py)
-
-```bash
-root=artifacts/sft-nonthinking-reproduction
-"$py" -m tools.sft_multifamily_nonthinking freeze --root "$root"
-common=(--root "$root" --snapshot "$SNAPSHOT" --protocol-sha256 "$(sha "$root/protocol.json")")
-for arm in base sft; do
-  "$py" -m tools.sft_multifamily_nonthinking "$arm" "${common[@]}" --gpu "$GPU"
-done
-"$py" -m tools.sft_multifamily_nonthinking report "${common[@]}" --output "$root/aggregate.json"
-```
+The public repository includes the [dataset builder](../tools/build_sft_multifamily.py) and [non-thinking diagnostic runner](../tools/sft_multifamily_nonthinking.py). End-to-end replay requires the local Qwen3-14B snapshot (revision `40c069824f4251a91eefaf281ebe4c544efd3e18`), the project GPU environment, and the private manifests and checkpoints; the machine-specific commands are preserved in the archival replay appendix for the [two-family pilot](../tools/report/historical-replay.md#shared-adapter-two-family-sft-pilot) and [non-thinking diagnostic](../tools/report/historical-replay.md#shared-adapter-non-thinking-diagnostic).

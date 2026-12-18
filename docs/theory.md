@@ -1,6 +1,6 @@
-# Can reinforcement learning improve physics reasoning?
+# A variational picture of reward learning
 
-Every virtual excitation out of a nondegenerate ground state contributes a nonpositive second-order energy shift. A language model can state this rule and still predict a positive shift. Can reinforcement learning make its calculations more reliable when the Hamiltonian changes?
+Every virtual excitation out of a nondegenerate ground state contributes a nonpositive second-order energy shift. Stating this rule and applying it to a new Hamiltonian are distinct tasks. Can reinforcement learning make its calculations more reliable as the couplings change?
 
 We use small condensed-matter problems to study how a model applies domain knowledge. The spectrum and couplings vary while the governing law stays fixed. Exact arithmetic lets us test each result without judging the argument by its fluency.
 

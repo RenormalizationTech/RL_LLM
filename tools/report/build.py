@@ -12,17 +12,26 @@ from latex2mathml.converter import convert
 DOCS = Path("docs")
 OUT = Path("build/pages")
 REPO = "https://github.com/RenormalizationTech/RL_LLM"
-PAGES = {
-    "index": "Report",
-    "physics": "Physics and data",
-    "theory": "Theory",
-    "learning": "Learning and rewards",
-    "sft_experiments": "Supervised learning",
-    "sft_multifamily": "Shared adapter",
-    "rlvr_experiments": "Verifiable rewards",
-    "rlaif": "AI feedback",
-    "p1_reserved_inference": "Decoding",
+GROUPS = {
+    "Overview": {
+        "index": "Report",
+        "theory": "Theory",
+        "benchmarks": "Benchmarks and data",
+    },
+    "Methods": {
+        "physics": "Physics and data sources",
+        "learning": "Learning and rewards",
+    },
+    "Studies": {
+        "sft_experiments": "Supervised learning",
+        "sft_multifamily": "Multi-task fine-tuning",
+        "rlvr_experiments": "Verifiable rewards",
+        "rlaif": "AI feedback",
+        "p1_reserved_inference": "Answer budgets",
+    },
+    "Resources": {"references": "Citations and sources"},
 }
+PAGES = {key: name for group in GROUPS.values() for key, name in group.items()}
 ASSETS = Path(__file__).parent
 
 
@@ -68,24 +77,32 @@ def render(stem):
     body = body.replace("<table>", '<div class="scroll" tabindex="0"><table>').replace(
         "</table>", "</table></div>"
     )
+    body = re.sub(r'<img ([^>]+)src="([^"]+)"([^>]*)>', r'<a href="\2">\g<0></a>', body)
     title = converter.toc_tokens[0]["name"]
     contents = "".join(
         f'<a href="#{t["id"]}">{t["name"]}</a>'
         for t in converter.toc_tokens[0]["children"]
         if t["level"] == 2
     )
-    nav = "".join(
-        f'<a href="{key}.html" {"aria-current=page" if stem == key else ""}>{name}</a>'
-        for key, name in PAGES.items()
-    )
+    nav = ""
+    for group, pages in GROUPS.items():
+        links = "".join(
+            f'<a href="{key}.html" {"aria-current=page" if stem == key else ""}>{name}</a>'
+            for key, name in pages.items()
+        )
+        nav += f'<div><strong>{group}</strong>{links}</div>'
+    sidebar = f'<nav aria-label="Research pages">{nav}</nav>'
+    sidebar += f'<div class="toc"><strong>On this page</strong>{contents}</div>'
+    # Native disclosure keeps the compact menu accessible without JavaScript.
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.unescape(title)} · Physics RL</title><link rel="stylesheet" href="report.css"></head>
 <body><header><div><a class="brand" href="index.html"><span>ψ</span> Physics RL</a>
 <a href="{REPO}">GitHub ↗</a></div></header>
-<div class="layout"><aside><nav aria-label="Studies">{nav}</nav>
-<div class="toc"><strong>On this page</strong>{contents}</div></aside>
+<div class="layout">
+<aside>{sidebar}</aside>
+<details class="menu"><summary>Browse research · {PAGES[stem]}</summary>{sidebar}</details>
 <main><article>{body}</article>
 <footer><a href="{REPO}/blob/main/docs/{stem}.md">Markdown source ↗</a>
 <a href="#">Back to top ↑</a></footer></main></div>

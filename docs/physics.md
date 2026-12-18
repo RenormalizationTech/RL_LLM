@@ -27,7 +27,7 @@ $$
 E_0=\epsilon_n,\quad E_1=V_{nn},\quad E_2=\sum_{m\ne n}\frac{|V_{nm}|^2}{\epsilon_n-\epsilon_m}
 $$
 
-Here ε denotes an eigenvalue of the unperturbed Hamiltonian. A higher intermediate state lowers the energy. An interior target can receive shifts of either sign, so a small final answer can hide several large terms.
+Following the [standard perturbation expansion](references.md#physics-background), ε denotes an eigenvalue of the unperturbed Hamiltonian. A higher intermediate state lowers the energy. An interior target can receive shifts of either sign, so a small final answer can hide several large terms.
 
 ### A worked example with complex hopping
 
@@ -71,7 +71,7 @@ $$
 
 **Example.** Retain levels with energies 0 and 1. Couple each to a third level at 3 with unit matrix element. The induced off-diagonal element is the average of −⅓ and −½, or −5/12. The two diagonal shifts are −⅓ and −½. The check uses the specified convention, so matching only the eigenvalues is insufficient.
 
-The [reference](../src/cmt_verifier/schrieffer_wolff.py) sums over eliminated levels. The [independent check](../src/cmt_verifier/sw_oracle.py) solves for the off-block transformation and expands it using the Baker–Campbell–Hausdorff formula.
+The [Schrieffer–Wolff construction](https://arxiv.org/abs/1105.0675) separates the retained and eliminated sectors. Our [reference](../src/cmt_verifier/schrieffer_wolff.py) sums over eliminated levels. The [independent check](../src/cmt_verifier/sw_oracle.py) solves for the off-block transformation and expands it using the Baker–Campbell–Hausdorff formula.
 
 ## Bosonic normal ordering
 
@@ -83,7 +83,7 @@ $$
 
 **Example.** The first swap gives a product of three operators plus one copy of a. The second swap produces a second copy. A response containing just the reordered three-operator term misses both contractions.
 
-The [reference algorithm](../src/cmt_verifier/operators.py) recursively swaps adjacent operators, adds the contraction and combines equal monomials using rational coefficients. The [independent check](../src/cmt_verifier/operator_oracle.py) acts on unnormalized number states from right to left. For each occupation shift, the amplitude in this bounded problem class is a polynomial of degree at most four. Five exact evaluations at occupations 4 through 8 suffice to check equality.
+For background on the combinatorics, see [Blasiak’s treatment of normal ordering](https://arxiv.org/abs/quant-ph/0507206). The [reference algorithm](../src/cmt_verifier/operators.py) recursively swaps adjacent operators, adds the contraction and combines equal monomials using rational coefficients. The [independent check](../src/cmt_verifier/operator_oracle.py) acts on unnormalized number states from right to left. For each occupation shift, the amplitude in this bounded problem class is a polynomial of degree at most four. Five exact evaluations at occupations 4 through 8 suffice to check equality.
 
 ## What counted as a new problem
 

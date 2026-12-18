@@ -1,6 +1,6 @@
-# RLVR experiments
+# Verifiable rewards for normal ordering
 
-The Qwen3-14B RLVR study is complete. The final experiment compared two longer LoRA training runs on direct-answer normal ordering. The earlier screens establish how the decoding mode, available thinking budget, and task mix affected the results.
+Can the commutation relation of a single bosonic mode supply a training signal? We used reinforcement learning with verifiable rewards (RLVR) to train two Qwen3-14B adapters. The rank-32 adapter produced 31 exact polynomials in 256 attempts versus eight for the starting policy. With one run per rank, the effect of adapter rank remains uncertain.
 
 ## Final rank comparison
 

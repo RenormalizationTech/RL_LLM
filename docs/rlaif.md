@@ -1,12 +1,194 @@
-# RLAIF studies
+# Reinforcement learning from AI feedback
 
-How reliably can a model supply feedback for another model? These studies moved from direct judging to preparing answer keys. The [project report](index.md) summarizes results across tasks. The [methods guide](learning.md) explains the training objectives.
+In the energy perturbation study (P1), two AI teachers selected problems by agreeing on their solutions. Exact mathematical checks determined the student’s reward. This distinction matters when interpreting the released reinforcement learning from AI feedback (RLAIF) adapter.
 
-**How to interpret the released RLAIF adapter.** In the online P1 study, two frozen teachers solved each problem separately, exchanged worksheets and revised once. Their agreement admitted 96 of 106 candidates. All 96 keys matched the independently computed coefficients. The training code used these exact references to grade the student, with 48 problems in the released run. Teacher agreement selected the problems. No AI judge scored the student during this run. [Reward construction](learning.md#how-the-reward-was-constructed) · [P1 findings](#p1-closeout-findings-and-limits)
+We compared **group relative policy optimization (GRPO)**, which ranks performance relative to other attempts at the same problem, with **proximal policy optimization (PPO)**, which used a learned estimate of success. Each attempt had to finish and produce a parseable answer to count as usable. [Methods](learning.md) · [Benchmark tables](benchmarks.md) · [Historical studies](#historical-studies)
 
-For the released adapter, start with the [online comparison](#online-comparison-at-3072-tokens), [validation](#p0-results) and [reward controls](#format-and-shuffle-controls). Earlier experiments cover [operator algebra](#2-ai-generated-answer-keys), [ToTTo](#9-totto-factual-correction), [linear systems](#10-linear-system-dpo-closeout) and [perturbation theory with preference pairs](#11-p1-dpo-closeout).
+## Findings at a glance
 
-Held-out results use paired evaluation on problems disjoint from training, scored by the exact verifier. Development screens guide method selection. Within-training diagnostics measure rollout behavior on the training pool.
+- **Prespecified validation (P0) missed its criterion.** On 128 fresh P1 problems with two draws each, GRPO seed 1 scored 152/256 and the frozen base 132/256. The gain of 7.81 percentage points had a 95% paired interval of −0.78 to +16.02. The plan required a lower bound above zero. [Validation](#p0-results)
+- **Everything after P0 is exploratory.** A second GRPO seed led base by 9.38 points (+1.17 to +17.58) on another fresh panel and by 3.12 points on the controls panel. On the controls panel, seed 1 scored 156/256, rewarding any usable answer gave 154/256 and base 133/256. Seed 1 minus format-only was +0.78 points (−7.42 to +8.98), so the added value of correct labels is uncertain. [Reward controls](#format-and-shuffle-controls)
+- **The gains depend on the decoder.** With 256 of the 3,072 tokens reserved for the answer, most responses were usable. Without that reservation, all 896 attempts in the decoding check reached the cap. [Native decoding](#native-decoding-sensitivity)
+- **PPO trailed GRPO** by 10.55 points on the validation panel (−18.75 to −1.95). Its learned value estimate did no better than a running average. [Online comparison](#online-comparison-at-3072-tokens)
+
+**What "AI feedback" means for the released adapter.** Two frozen teachers solved each problem separately, exchanged worksheets and revised once. Their agreement admitted 96 of 106 candidate problems. All 96 keys matched the independently computed coefficients, and the training code graded the student against these exact references, using 48 problems in the released run. Teacher agreement therefore selected the problems. No AI judge scored the student. [Reward construction](learning.md#how-the-reward-was-constructed) · [P1 closeout](#p1-closeout-findings-and-limits)
+
+**Terms.** *Held-out* results use paired evaluation on problems disjoint from training, scored by the exact verifier. *Development screens* guided method choices and are not held out. *Within-training diagnostics* describe rollouts on the training pool. A *usable* answer parsed and finished within the token cap, whether or not it was correct. *Format-only* rewarded every usable answer. A *shuffle* control permuted rewards within each problem to remove their link to correctness.
+
+The study numbers below follow the original experimental sequence. We present the final comparison first. [Earlier studies](#historical-studies) cover direct judging, operator algebra, table correction and preference learning.
+
+## 13. P1 PPO feasibility
+
+The [offline value probe](../tools/rlaif/p1_ppo_value.py) uses 768 logged training draws from both evolving GRPO policies. A ridge regression predicts terminal reward from frozen base hidden states at the prompt and after 704, 1,408, 2,112 and 2,816 reasoning tokens. Six folds keep all eight draws for each problem together. We require both upper 95% bounds on the paired mean squared error differences to fall below zero before recommending a live smoke test.
+
+**The probe met the prespecified average error criteria.** Across 96 held-out problems (402 exact draws out of 768), mean squared error was 0.2427 versus 0.2497 for the training-fold mean (difference −0.0070, 95% interval −0.0107 to −0.0032) and 0.3171 for the other three draws (−0.0745, −0.0963 to −0.0525). Prediction error was lowest late in reasoning. At 704 and 1,408 tokens it exceeded the constant baseline. The reduction relative to the constant was only 2.8%. Averaging just three binary rewards gives a noisy comparison. This off-policy result supports a two-update test per arm. The probe measured prediction error only.
+
+### Online comparison at 3,072 tokens
+
+Both arms passed two smoke updates and restarted from base for 12 matched updates (48 problems, 192 rollouts each). The teachers supplied 96 agreed keys from 106 candidates. An exact full triple earned one, with zero for malformed or capped answers. The actor used the same clipped objective and filtered sampling probabilities in both arms. Injected closing tokens were masked. PPO subtracted a detached pre-action value estimate from terminal reward. GRPO standardized rewards within four draws per problem. PPO's pre-update mean squared error averaged 0.24915 versus 0.24884 for a running constant.
+
+On 32 fresh problems with two paired draws each, base scored 31/64 exact, PPO 28/64 and GRPO 47/64. The primary PPO minus GRPO contrast was −29.69 percentage points (95% paired problem bootstrap interval −46.88 to −12.50). GRPO led base by 25 points (+10.94 to +39.06). Parsed counts were 51, 47 and 59 respectively. These intervals condition on one training seed. The earlier 4,096-token shuffled controls used different reward eligibility and decoding. The earlier 3,072-token study used a different likelihood ratio.
+
+[Training](../tools/rlaif/p1_online_train.py) · [Evaluation](../tools/rlaif/p1_online_eval.py) · [Continuation](../tools/rlaif/p1_continue.py) · [Update statistics](figures/training.csv)
+
+<!-- Frozen study record. The P0 and follow-up readers hash the raw text between headings.
+### Replication protocol
+
+P0 and P1 below name study stages. Both use ordinary energy perturbation problems, the same 3,072-token decoder with 256 reserved for answering, and two paired draws per problem. Freeze exclusions, seeds and final checkpoint identities before evaluation. Keep the original holdout sealed. Resample whole problems 10,000 times with all draws and policies together for percentile 95% intervals. Score all scheduled draws, counting malformed and capped answers as failures.
+
+- **P0, checkpoint validation.** Exclude the 6,713 historical groups and the 32 online evaluation groups. Evaluate base, PPO and GRPO on 128 new groups. Advance only if the lower 95% bound for GRPO minus base full exact accuracy exceeds zero. PPO contrasts, exact e₂, parsing, truncation and correctness among mutually usable draws are secondary. Score once after all 768 draws.
+- **P1, conditional replication.** Start two fresh GRPO fits from base with the same 12-batch budget and safety checks. Use an independent order and sampling seed for seed 2. Reuse the original 12-update GRPO seed 1 checkpoint for evaluation. Match the shuffled arm to its archived prompt schedule and sampling seeds. Each policy generates its own on-policy draws. Uniformly permute binary rewards within each problem among parsed uncapped responses, keeping invalid rewards at zero and all four responses in the normalization. Record permutation seeds, changed labels, mixed groups, updates and tokens. This preserves the incentive to give usable answers. Uniform eligible labels provide no content contrast.
+- Evaluate base, both GRPO seeds and the shuffled adapter on a separate 128-group panel excluding P0 as well. Report seed 2 minus base for replication and seed 1 minus shuffled for content supervision, with pointwise paired intervals. For each contrast, a strictly positive lower bound supports the corresponding hypothesis. Treat the two intervals as separate exploratory results. Require both fits to complete and pass before evaluation. If grading audits disagree, withhold conclusions, report the discrepancy and reconcile against the saved draws before rescoring. Avoid checkpoint selection on either panel.
+
+### P0 results
+
+The frozen GRPO checkpoint scored 152/256 exact (59.4%), base 132/256 (51.6%) and PPO 125/256 (48.8%). GRPO minus base was +7.81 percentage points (95% paired interval −0.78 to +16.02). The lower bound fell below zero, so P1 training and evaluation did not start. The original holdout remains sealed.
+
+PPO minus base was −2.73 points [−11.72, +6.64] and PPO minus GRPO was −10.55 [−18.75, −1.95]. These secondary comparisons condition on the same single training seed. GRPO and base each capped 16 draws. They produced 215 and 221 usable answers respectively. Among the 182 draw positions usable for both, GRPO scored 134 exact and base 110. This subset depends on both models' outputs.
+
+An independent scoring audit reproduced the counts and intervals across all 768 draws. The local report and frozen receipts are under `artifacts/p1-replication-v1/`. [Runner](../tools/rlaif/p1_replication.py) · [Scoring](../tools/rlaif/p1_replication_eval.py) · [Conditional training](../tools/rlaif/p1_replication_train.py)
+
+### Exploratory follow-up
+
+On December 17, after seeing the P0 result, the user authorized both fits despite the missed advancement criterion. The P0 decision stands. The gain estimate warrants investigation, and the interval includes zero. Record the exception separately before training.
+
+Use the conditional replication design above, including a new 128-group panel disjoint from 6,873 prior groups. Draw the independent seed's 48 training problems from the 96-key pool and report overlap with the archived schedule. Compare seed 2 with base and archived seed 1 with the shuffled control. Also report seed 1 versus base on this panel as a secondary check. Keep panels separate. All contrasts are exploratory. A difference compatible with zero leaves the mechanism unresolved. Finish with an audit and report before deciding on further work.
+
+## End of frozen study record -->
+
+### Replication protocol
+
+We fixed the checkpoints, sampling seeds and excluded problems before evaluation. We drew two responses per problem with 256 of the 3,072 tokens reserved for answering. The paired bootstrap resampled whole problems 10,000 times, keeping all policies and draws together. Incorrect, capped and malformed answers all counted as failures. [Protocol and evaluation code](../tools/rlaif/p1_replication.py)
+
+### P0 results
+
+The prespecified validation stage (P0) tested the same checkpoints on 128 fresh problems after excluding 6,713 historical groups and the 32 initial evaluation groups. GRPO scored 152/256 (59.4%), base 132/256 (51.6%) and PPO 125/256 (48.8%). The GRPO gain over base was 7.81 percentage points (95% paired interval −0.78 to +16.02).
+
+**The validation criterion was missed.** The lower confidence bound had to exceed zero to proceed under the original plan. The conditional runs stopped at this decision. The original holdout was never scored.
+
+PPO minus base was −2.73 points [−11.72, +6.64] and PPO minus GRPO was −10.55 [−18.75, −1.95]. These secondary comparisons condition on one training seed. GRPO and base each reached the cap 16 times. They produced 215 and 221 usable answers respectively. Of the 182 paired attempts where both answers were usable, GRPO got 134 right and base 110. This subset depends on both models’ outputs.
+
+An independent scoring audit reproduced the counts and intervals across all 768 draws. [Validation counts](figures/results.csv) · [Paired differences](figures/contrasts.csv) · [Scoring](../tools/rlaif/p1_replication_eval.py)
+
+### Exploratory follow-up
+
+After seeing the validation result, we made a separate decision to run two exploratory fits. The original decision stands. We trained a second GRPO seed and a control that shuffled rewards among usable answers to each problem. The control retained zero reward for invalid answers and used the seed-1 prompt schedule. Each policy sampled its own responses.
+
+We tested both fits, the original seed and base on 128 further problems excluding 6,873 earlier groups. We compared the second seed with base and the original seed with the shuffle. The original seed versus base was a secondary contrast. No follow-up comparison changes the prespecified conclusion. [Follow-up design](../tools/rlaif/p1_exploratory.py)
+
+## Exploratory results
+
+Both new fits completed 12 updates. Seed 2 shared 29 of 48 training groups with seed 1. The shuffled run reproduced the archived first batch before training and changed 46 of 192 binary labels across the run. The control preserves incentives for parsed, uncapped answers.
+
+On 128 new problems with two paired draws each, base scored 124/256, seed 1 scored 159/256, seed 2 scored 148/256 and shuffled scored 148/256. Seed 2 led base by 9.38 percentage points (95% paired interval +1.17 to +17.58). The secondary seed 1 gain over base was 13.67 points (+5.47 to +21.88). The matched seed 1 gain over shuffled was 4.30 points (−3.52 to +12.11). The contribution of correct mathematical labels remains uncertain. The intervals condition on these checkpoints and reflect variation across problems. All 1,024 draws passed independent scoring audit. The original holdout remains sealed.
+
+[Exploratory runner](../tools/rlaif/p1_exploratory.py) · [Tests](../tests/rlaif/test_p1_exploratory.py) · [Paired differences](figures/contrasts.csv)
+
+The within-usable shuffle changed 46 reward labels, close to the 48.17 expected under independent uniform permutations of those groups. In the 31 groups with both correct and wrong usable answers, 42 of 65 positive rewards landed on correct draws, against 40.9 expected by chance. The permutation therefore removed the within-problem association between reward and correctness among usable answers. Unusable answers kept zero reward, so the control still rewarded completing a parseable answer. A later panel did not reproduce this control's apparent gain over base (see below).
+
+## Format and shuffle controls
+
+After the exploratory follow-up we added two reward controls. Both replayed archived seed 1's 12 scheduled batches, prompts and sampling seeds from the frozen base, with the same 3,072-token decoder and optimizer gates. Each fit reproduced the full archived first batch before its first update.
+
+- **Format-only** rewarded any parsed, uncapped answer regardless of correctness. It changed 51 labels relative to exact rewards. Attempt 13 had all 16 rewards equal to one, so AdamW skipped that batch and the fit made 11 updates.
+- **Fully shuffled** permuted the exact binary rewards uniformly across all four responses of each problem, including unusable ones. It moved 72 labels, placing 12 positive rewards on malformed responses and four on capped responses. It made 12 updates.
+
+Peak post-update reference KL was 0.00145 for format-only and 0.00130 for fully shuffled. An endpoint audit checked every reward vector, permutation, action mask and checkpoint lineage.
+
+### Six-policy evaluation
+
+A new panel of 128 ordinary problems excluded all 7,001 earlier groups. All six policies were paired on the same prompts, sampling seeds and GPU blocks with two draws per problem. All 1,536 draws were scored, with malformed and capped answers counted as failures. An independent audit reproduced every count and interval. The two primary exploratory contrasts were format-only minus base and fully shuffled minus base.
+
+| Policy | Full exact / 256 | Exact e₂ / 256 | Parsed uncapped / 256 | Capped |
+|---|---:|---:|---:|---:|
+| Frozen base | 133 | 135 | 213 | 27 |
+| Format-only | 154 | 156 | 227 | 7 |
+| Fully shuffled | 123 | 129 | 212 | 18 |
+| GRPO seed 1 | 156 | 159 | 216 | 24 |
+| GRPO seed 2 | 141 | 143 | 211 | 23 |
+| Within-usable shuffle | 114 | 117 | 207 | 24 |
+
+| Contrast | Role | Full exact, pp [95% interval] | Exact on mutually usable draws, pp [95% interval] |
+|---|---|---:|---:|
+| Format-only − base | Primary | +8.20 [+0.78, +15.62] | +2.63 [−5.52, +10.94] (190 draws) |
+| Fully shuffled − base | Primary | −3.91 [−12.50, +4.30] | −3.39 [−12.99, +6.11] (177) |
+| Seed 1 − base | Secondary | +8.98 [+0.39, +17.58] | +10.06 [+0.60, +19.30] (179) |
+| Seed 2 − base | Secondary | +3.12 [−4.69, +11.33] | +3.31 [−5.91, +12.37] (181) |
+| Seed 1 − format-only | Secondary | +0.78 [−7.42, +8.98] | +4.71 [−4.30, +13.71] (191) |
+| Seed 1 − within-usable shuffle | Secondary | +16.41 [+8.20, +24.61] | +20.44 [+11.17, +29.67] (181) |
+| Within-usable − format-only | Secondary | −15.62 [−23.83, −7.42] | −12.97 [−21.83, −3.85] (185) |
+| Within-usable − fully shuffled | Secondary | −3.52 [−11.72, +4.69] | −0.58 [−9.88, +8.77] (172) |
+
+Intervals use 10,000 paired whole-problem bootstrap resamples and are pointwise, conditional on the fixed checkpoints. The mutually usable subset depends on both policies' outputs, so it describes where gains occur rather than isolating a mechanism.
+
+### Paired response transitions
+
+For each draw position, a post-hoc breakdown compared each policy's outcome with base's. The table gives exact answers gained from each base failure type minus exact answers lost to it, so each row sums to the full exact difference. A local rerun of the calculation on the audited captures reproduced every value.
+
+| Policy | Net vs valid wrong | Net vs capped | Net vs malformed | Total net exact |
+|---|---:|---:|---:|---:|
+| Format-only | +5 | +8 | +8 | +21 |
+| GRPO seed 1 | +18 | +6 | −1 | +23 |
+| GRPO seed 2 | +6 | +3 | −1 | +8 |
+| Fully shuffled | −6 | +5 | −9 | −10 |
+| Within-usable shuffle | −12 | −3 | −4 | −19 |
+
+Format-only and seed 1 reached similar totals in different places. Most of format-only's gain came from base responses that were capped or malformed. Most of seed 1's gain came from base answers that were parseable but wrong. Both shuffle controls lost exact answers that base had answered correctly. These are descriptive paired counts from one fit per arm.
+
+[Training runner](../tools/rlaif/p1_controls_train.py) · [Audit](../tools/rlaif/p1_controls_audit.py) · [Tests](../tests/rlaif/test_p1_controls.py) · [Transition figure](figures/transitions.png)
+
+## Native decoding sensitivity
+
+All the P1 comparisons above use the reserved decoder: if the model is still reasoning at token 2,816, it inserts the closing marker and leaves 256 tokens for the final answer. Two post-hoc diagnostics replayed the same prompts and seeds without that intervention, keeping the 3,072-token cap.
+
+- **768 native draws:** base, seed 1 and the within-usable shuffle, on all 128 control-panel problems with two draws each.
+- **128 native draws:** format-only, on the first 64 problems, two draws each. The native base and seed 1 draws for those positions were reused from the first diagnostic.
+
+**Every native draw hit the cap, so none produced a usable answer.** Reserved decoding on the same positions gave 636 of 768 usable answers in the first diagnostic. The seed 1 − base gap went from +8.98 points reserved to zero native (change −8.98 [−17.58, −0.39]). On the 64-problem subset, reserved exact counts were 74 for base, 79 for seed 1 and 83 for format-only, against zero for all three native.
+
+Each native trace matched its reserved trace token for token up to token 2,816 or an earlier end of sequence. A draw that finished before the split would therefore have finished natively too. Since every native draw capped, no evaluated draw finished within 2,816 tokens, and every usable reserved answer followed the injected close. Independent audits regraded the raw traces, confirmed cap flags from tokens and reproduced all estimates. These diagnostics establish that the reported gains require the reserved decoder at this budget. They say nothing about accuracy with a longer native budget, which was not tested.
+
+[Reserved and unreserved evaluation counts](figures/results.csv) · [Completion rates](figures/reservation.png)
+
+## P1 closeout: findings and limits
+
+### What the evidence supports
+
+1. **Under the reserved 3,072-token decoder, GRPO seed 1 modestly outscored the frozen base on three independent 128-problem panels.** No panel was used to select or tune the checkpoint.
+
+   | Panel | Base exact / 256 | Seed 1 exact / 256 | Seed 1 − base, pp [95% interval] |
+   |---|---:|---:|---:|
+   | P0 validation | 132 | 152 | +7.81 [−0.78, +16.02] |
+   | Exploratory follow-up | 124 | 159 | +13.67 [+5.47, +21.88] |
+   | Reward controls | 133 | 156 | +8.98 [+0.39, +17.58] |
+
+   Summed post hoc over the three panels, seed 1 had 78 more exact answers than base out of 768 draws (+10.2 points). This sum is descriptive and has no interval. P0's prespecified gate, a positive lower bound, was not met, and that decision stands. The 32-problem online panel (47/64 versus 31/64) was smaller and is not pooled.
+
+2. **The added benefit of correct labels over a format reward remains uncertain.** Format-only reached nearly the same total as seed 1 (154 versus 156), mainly by cutting capped responses from 27 to 7. Seed 1's gain over base was concentrated on parseable wrong answers, and it beat the within-usable shuffle by 20.4 points on mutually usable draws. Those two observations together suggest labels and format rewards work through different channels, but one fit per arm cannot separate them.
+
+3. **Gains are seed-dependent.** Seed 2 scored +9.38 points over base on the exploratory panel and +3.12 on the controls panel.
+
+4. **Single-panel control results were unstable.** The same frozen within-usable shuffle checkpoint led base by 24 exact answers on the exploratory panel and trailed by 19 on the controls panel. Pointwise intervals that condition on fixed checkpoints understate how much these comparisons can move between panels.
+
+5. **The gains depend on the reserved decoder.** Every native draw capped at 3,072 tokens for every policy tested.
+
+6. **PPO with a learned value baseline trailed GRPO** in the online comparison (28/64 versus 47/64) and on P0 (−10.55 [−18.75, −1.95]). Its critic did not beat a running constant (MSE 0.24915 versus 0.24884), so the comparison measures this critic configuration rather than value baselines in general.
+
+### Limits
+
+- One training run per arm for every control, and two GRPO seeds. Training variance is largely unmeasured.
+- Every P1 RL policy trained on the same pool of 96 problems with agreed teacher keys, and each evaluation panel came from the same ordinary problem generator. Structural and out-of-distribution generalization was not tested in the RL studies.
+- We chose to run the follow-up and control studies after P0 missed its criterion. They are exploratory, and the archived seed 1 and base have now been scored on several panels.
+- Contrasts are reported with pointwise intervals and no multiplicity adjustment.
+- Results apply to Qwen3-14B with rank-8 LoRA on attention projections, at a 3,072-token budget with the reserved decoder.
+
+### Study workflow
+
+Each confirmatory or exploratory stage froze its exclusion inventory, panel, sampling seeds and checkpoint identities by SHA-256 before evaluation. Policies were paired on identical prompts, seeds and GPU blocks. Every scheduled draw was scored, with malformed and capped answers counted as failures. A second grader and an independent bootstrap audit had to reproduce each score receipt.
+
+### Released adapter
+
+The approved RLAIF research adapter is the archived 12-update GRPO seed 1 checkpoint from the online comparison. All 96 teacher-agreed keys matched the exact references. Use the reserved decoder, since native decoding at 3,072 tokens produced no usable answers. It is a research artifact, not a general-purpose physics model. See the [pinned release and inference instructions](index.md#research-adapters).
 
 ## Public evidence
 
@@ -19,11 +201,15 @@ Held-out results use paired evaluation on problems disjoint from training, score
 
 The CSVs cover the later perturbation experiments. Earlier studies report their results in the tables and text below. The SHA-256 values identify the underlying records. Raw responses, private run logs and some historical training scripts are unavailable publicly. The aggregates let readers check rates and reproduce plots. Regrading individual answers or repeating the paired bootstrap requires the original per-problem data.
 
+## Historical studies
+
+The sections below record the earlier campaigns in the order they were run: reference-free judging, AI-generated answer keys for operator algebra, fermionic and bosonic GRPO, ToTTo, linear systems, P1 preference learning and the first P1 GRPO runs. They support the current study's design choices and the null results summarized in the [project report](index.md#benchmark-results). Numbers here use each study's own panels, budgets and scoring rules.
+
 ## 1. Reference-free judge qualification (history)
 
 The first plan used a frozen local judge to score each final answer without a reference. The judge received no reference solution, verifier outcome, or student reasoning. [Project reward protocol](../cmt_rl_project_plan.md#rlaif-reference-free-final-answer-judging)
 
-- **JQ2.** The judge returned 152 valid scores for 260 scheduled observations. The other 108 were truncated because the reasoning never terminated, and all eight tuning gates failed.
+- **Initial judge test.** The judge returned 152 valid scores for 260 scheduled observations. The other 108 were truncated because the reasoning never terminated, and all eight tuning gates failed.
 - **Capped development screen.** Qwen3.8-27B used 3,584 reasoning tokens within a 4,096-token total. All 30 observations across six groups returned scores. The screen missed the correct-class, equivalence and graded-partial gates.
 
 The acceptance partition was never opened. Reference-free graded judging was then replaced by AI-generated answer keys. The judge code remains in `src/cmt_rl/judge_*.py`.
@@ -36,7 +222,7 @@ Two local teachers, Gemma4-31B and Qwen3.8-27B, propose exact answers under a fr
 - **Bosonic reproduction.**
   - Both teachers solved the 27 unit operator words. Exact composition then gave 96 training keys.
   - Replaying the archived rank-8 and rank-32 RLVR training draws gave 0 reward mismatches in each, with 1,920 draws per rank. Positive rewards were 298 and 394, matching the archive.
-  - **[Held-out]** A live rank-8 RLAIF run of 120 updates scored 19/256 exact, against 8/256 for the a56 starting adapter. The difference is +4.30 points, case-bootstrap CI [−0.39, +10.16], sign-flip p = 0.25.
+  - **[Held-out]** A live rank-8 RLAIF run of 120 updates scored 19/256 exact, against 8/256 for the starting adapter with zero initial contribution. The difference is +4.30 points, case-bootstrap CI [−0.39, +10.16], sign-flip p = 0.25.
   - The archived RLVR rank-8 adapter scored 21/256. The reproduction minus the archive is −0.78 points, CI [−3.52, +1.17].
   - The recovered rewards matched on every archived draw. The holdout uses operator words already seen in training, which limits the scope of the reproduction.
 
@@ -95,7 +281,7 @@ The same cached 3,840-token base prefixes on eight training problems were contin
 
 ## 6. Completed 8,192-token fermionic GRPO run
 
-The rank-8, alpha-16 run started from the a56 initial policy and allowed up to 20 updates in 28 attempts. The decoder could generate 8,192 tokens and reserved 256 for the final answer. Each attempt sampled four groups of four completions. A group qualified when all its uncapped draws parsed and at least one parsed answer was correct and one was incorrect. An update required at least two qualified groups and used only qualified groups. Training masked the two injected closing tokens in the policy loss and KL. Rolling stops applied above 24 caps in four attempts or at five skips in seven attempts.
+The rank-8, alpha-16 run started from the initial policy with zero adapter contribution and allowed up to 20 updates in 28 attempts. The decoder could generate 8,192 tokens and reserved 256 for the final answer. Each attempt sampled four groups of four completions. A group qualified when all its uncapped draws parsed and at least one parsed answer was correct and one was incorrect. An update required at least two qualified groups and used only qualified groups. Training masked the two injected closing tokens in the policy loss and KL. Rolling stops applied above 24 caps in four attempts or at five skips in seven attempts.
 
 The smoke attempt took about 43 minutes and peaked at 46.9 GiB of reserved GPU memory. The adapter, optimizer state, and logits matched on reload. The December 4 interruption saved 10 verified updates and three rollout groups from attempt 11. The resumed run reached its planned cap of 20 updates in 21 attempts and sealed at `training/attempt-021/checkpoint`.
 
@@ -293,179 +479,6 @@ The paired bootstrap resampled problems 10,000 times with both checkpoints fixed
 At 3,072 tokens the base produced 108 usable answers versus 106 and 103. At 4,096 the corresponding counts were 110, 119 and 121, with 13, six and five truncated responses. The accuracy advantage over base remains uncertain.
 
 **Limits.** Base accuracy differed substantially between the reused development panel (34.4%) and the fresh panel (53.9%). Two fixed training seeds and no shuffled control at 3,072 limit what we can infer about seed variability and the contribution of mathematical supervision.
-
-## 13. P1 PPO feasibility
-
-The [offline value probe](../tools/rlaif/p1_ppo_value.py) uses 768 logged training draws from both evolving GRPO policies. A ridge regression predicts terminal reward from frozen base hidden states at the prompt and after 704, 1,408, 2,112 and 2,816 reasoning tokens. Six folds keep all eight draws for each problem together. We require both upper 95% bounds on the paired mean squared error differences to fall below zero before recommending a live smoke test.
-
-**The probe met the prespecified average error criteria.** Across 96 held-out problems (402 exact draws out of 768), mean squared error was 0.2427 versus 0.2497 for the training-fold mean (difference −0.0070, 95% interval −0.0107 to −0.0032) and 0.3171 for the other three draws (−0.0745, −0.0963 to −0.0525). Prediction error was lowest late in reasoning. At 704 and 1,408 tokens it exceeded the constant baseline. The reduction relative to the constant was only 2.8%. Averaging just three binary rewards gives a noisy comparison. This off-policy result supports a two-update test per arm. The probe measured prediction error only.
-
-### Online comparison at 3,072 tokens
-
-Both arms passed two smoke updates and restarted from base for 12 matched updates (48 problems, 192 rollouts each). The teachers supplied 96 agreed keys from 106 candidates. An exact full triple earned one, with zero for malformed or capped answers. The actor used the same clipped objective and filtered sampling probabilities in both arms. Injected closing tokens were masked. PPO subtracted a detached pre-action value estimate from terminal reward. GRPO standardized rewards within four draws per problem. PPO's pre-update mean squared error averaged 0.24915 versus 0.24884 for a running constant.
-
-On 32 fresh problems with two paired draws each, base scored 31/64 exact, PPO 28/64 and GRPO 47/64. The primary PPO minus GRPO contrast was −29.69 percentage points (95% paired problem bootstrap interval −46.88 to −12.50). GRPO led base by 25 points (+10.94 to +39.06). Parsed counts were 51, 47 and 59 respectively. These intervals condition on one training seed. The earlier 4,096-token shuffled controls used different reward eligibility and decoding. The earlier 3,072-token study used a different likelihood ratio.
-
-[Training](../tools/rlaif/p1_online_train.py) · [Evaluation](../tools/rlaif/p1_online_eval.py) · [Continuation](../tools/rlaif/p1_continue.py) · [Update statistics](figures/training.csv)
-
-<!-- Frozen study record. The P0 and follow-up readers hash the raw text between headings.
-### Replication protocol
-
-P0 and P1 below name study stages. Both use ordinary energy perturbation problems, the same 3,072-token decoder with 256 reserved for answering, and two paired draws per problem. Freeze exclusions, seeds and final checkpoint identities before evaluation. Keep the original holdout sealed. Resample whole problems 10,000 times with all draws and policies together for percentile 95% intervals. Score all scheduled draws, counting malformed and capped answers as failures.
-
-- **P0, checkpoint validation.** Exclude the 6,713 historical groups and the 32 online evaluation groups. Evaluate base, PPO and GRPO on 128 new groups. Advance only if the lower 95% bound for GRPO minus base full exact accuracy exceeds zero. PPO contrasts, exact e₂, parsing, truncation and correctness among mutually usable draws are secondary. Score once after all 768 draws.
-- **P1, conditional replication.** Start two fresh GRPO fits from base with the same 12-batch budget and safety checks. Use an independent order and sampling seed for seed 2. Reuse the original 12-update GRPO seed 1 checkpoint for evaluation. Match the shuffled arm to its archived prompt schedule and sampling seeds. Each policy generates its own on-policy draws. Uniformly permute binary rewards within each problem among parsed uncapped responses, keeping invalid rewards at zero and all four responses in the normalization. Record permutation seeds, changed labels, mixed groups, updates and tokens. This preserves the incentive to give usable answers. Uniform eligible labels provide no content contrast.
-- Evaluate base, both GRPO seeds and the shuffled adapter on a separate 128-group panel excluding P0 as well. Report seed 2 minus base for replication and seed 1 minus shuffled for content supervision, with pointwise paired intervals. For each contrast, a strictly positive lower bound supports the corresponding hypothesis. Treat the two intervals as separate exploratory results. Require both fits to complete and pass before evaluation. If grading audits disagree, withhold conclusions, report the discrepancy and reconcile against the saved draws before rescoring. Avoid checkpoint selection on either panel.
-
-### P0 results
-
-The frozen GRPO checkpoint scored 152/256 exact (59.4%), base 132/256 (51.6%) and PPO 125/256 (48.8%). GRPO minus base was +7.81 percentage points (95% paired interval −0.78 to +16.02). The lower bound fell below zero, so P1 training and evaluation did not start. The original holdout remains sealed.
-
-PPO minus base was −2.73 points [−11.72, +6.64] and PPO minus GRPO was −10.55 [−18.75, −1.95]. These secondary comparisons condition on the same single training seed. GRPO and base each capped 16 draws. They produced 215 and 221 usable answers respectively. Among the 182 draw positions usable for both, GRPO scored 134 exact and base 110. This subset depends on both models' outputs.
-
-An independent scoring audit reproduced the counts and intervals across all 768 draws. The local report and frozen receipts are under `artifacts/p1-replication-v1/`. [Runner](../tools/rlaif/p1_replication.py) · [Scoring](../tools/rlaif/p1_replication_eval.py) · [Conditional training](../tools/rlaif/p1_replication_train.py)
-
-### Exploratory follow-up
-
-On December 17, after seeing the P0 result, the user authorized both fits despite the missed advancement criterion. The P0 decision stands. The gain estimate warrants investigation, and the interval includes zero. Record the exception separately before training.
-
-Use the conditional replication design above, including a new 128-group panel disjoint from 6,873 prior groups. Draw the independent seed's 48 training problems from the 96-key pool and report overlap with the archived schedule. Compare seed 2 with base and archived seed 1 with the shuffled control. Also report seed 1 versus base on this panel as a secondary check. Keep panels separate. All contrasts are exploratory. A difference compatible with zero leaves the mechanism unresolved. Finish with an audit and report before deciding on further work.
-
-## End of frozen study record -->
-
-### Replication protocol
-
-We fixed the checkpoints, sampling seeds and excluded problems before evaluation. We drew two responses per problem with 256 of the 3,072 tokens reserved for answering. The paired bootstrap resampled whole problems 10,000 times, keeping all policies and draws together. Incorrect, capped and malformed answers all counted as failures. [Protocol and evaluation code](../tools/rlaif/p1_replication.py)
-
-### P0 results
-
-The prespecified validation stage (P0) tested the same checkpoints on 128 fresh problems after excluding 6,713 historical groups and the 32 initial evaluation groups. GRPO scored 152/256 (59.4%), base 132/256 (51.6%) and PPO 125/256 (48.8%). The GRPO gain over base was 7.81 percentage points (95% paired interval −0.78 to +16.02).
-
-**The validation criterion was missed.** The lower confidence bound had to exceed zero to proceed under the original plan. The conditional runs stopped at this decision. The original holdout was never scored.
-
-PPO minus base was −2.73 points [−11.72, +6.64] and PPO minus GRPO was −10.55 [−18.75, −1.95]. These secondary comparisons condition on one training seed. GRPO and base each reached the cap 16 times. They produced 215 and 221 usable answers respectively. Of the 182 paired attempts where both answers were usable, GRPO got 134 right and base 110. This subset depends on both models’ outputs.
-
-An independent scoring audit reproduced the counts and intervals across all 768 draws. [Validation counts](figures/results.csv) · [Paired differences](figures/contrasts.csv) · [Scoring](../tools/rlaif/p1_replication_eval.py)
-
-### Exploratory follow-up
-
-After seeing the validation result, we made a separate decision to run two exploratory fits. The original decision stands. We trained a second GRPO seed and a control that shuffled rewards among usable answers to each problem. The control retained zero reward for invalid answers and used the seed-1 prompt schedule. Each policy sampled its own responses.
-
-We tested both fits, the original seed and base on 128 further problems excluding 6,873 earlier groups. We compared the second seed with base and the original seed with the shuffle. The original seed versus base was a secondary contrast. No follow-up comparison changes the prespecified conclusion. [Follow-up design](../tools/rlaif/p1_exploratory.py)
-
-## Exploratory results
-
-Both new fits completed 12 updates. Seed 2 shared 29 of 48 training groups with seed 1. The shuffled run reproduced the archived first batch before training and changed 46 of 192 binary labels across the run. The control preserves incentives for parsed, uncapped answers.
-
-On 128 new problems with two paired draws each, base scored 124/256, seed 1 scored 159/256, seed 2 scored 148/256 and shuffled scored 148/256. Seed 2 led base by 9.38 percentage points (95% paired interval +1.17 to +17.58). The secondary seed 1 gain over base was 13.67 points (+5.47 to +21.88). The matched seed 1 gain over shuffled was 4.30 points (−3.52 to +12.11). The contribution of correct mathematical labels remains uncertain. The intervals condition on these checkpoints and reflect variation across problems. All 1,024 draws passed independent scoring audit. The original holdout remains sealed.
-
-[Exploratory runner](../tools/rlaif/p1_exploratory.py) · [Tests](../tests/rlaif/test_p1_exploratory.py) · [Paired differences](figures/contrasts.csv)
-
-The within-usable shuffle changed 46 reward labels, close to the 48.17 expected under independent uniform permutations of those groups. In the 31 groups with both correct and wrong usable answers, 42 of 65 positive rewards landed on correct draws, against 40.9 expected by chance. The permutation therefore removed the within-problem association between reward and correctness among usable answers. Unusable answers kept zero reward, so the control still rewarded completing a parseable answer. A later panel did not reproduce this control's apparent gain over base (see below).
-
-## Format and shuffle controls
-
-After the exploratory follow-up we added two reward controls. Both replayed archived seed 1's 12 scheduled batches, prompts and sampling seeds from the frozen base, with the same 3,072-token decoder and optimizer gates. Each fit reproduced the full archived first batch before its first update.
-
-- **Format-only** rewarded any parsed, uncapped answer regardless of correctness. It changed 51 labels relative to exact rewards. Attempt 13 had all 16 rewards equal to one, so AdamW skipped that batch and the fit made 11 updates.
-- **Fully shuffled** permuted the exact binary rewards uniformly across all four responses of each problem, including unusable ones. It moved 72 labels, placing 12 positive rewards on malformed responses and four on capped responses. It made 12 updates.
-
-Peak post-update reference KL was 0.00145 for format-only and 0.00130 for fully shuffled. An endpoint audit checked every reward vector, permutation, action mask and checkpoint lineage.
-
-### Six-policy evaluation
-
-A new panel of 128 ordinary problems excluded all 7,001 earlier groups. All six policies were paired on the same prompts, sampling seeds and GPU blocks with two draws per problem. All 1,536 draws were scored, with malformed and capped answers counted as failures. An independent audit reproduced every count and interval. The two primary exploratory contrasts were format-only minus base and fully shuffled minus base.
-
-| Policy | Full exact / 256 | Exact e₂ / 256 | Parsed uncapped / 256 | Capped |
-|---|---:|---:|---:|---:|
-| Frozen base | 133 | 135 | 213 | 27 |
-| Format-only | 154 | 156 | 227 | 7 |
-| Fully shuffled | 123 | 129 | 212 | 18 |
-| GRPO seed 1 | 156 | 159 | 216 | 24 |
-| GRPO seed 2 | 141 | 143 | 211 | 23 |
-| Within-usable shuffle | 114 | 117 | 207 | 24 |
-
-| Contrast | Role | Full exact, pp [95% interval] | Exact on mutually usable draws, pp [95% interval] |
-|---|---|---:|---:|
-| Format-only − base | Primary | +8.20 [+0.78, +15.62] | +2.63 [−5.52, +10.94] (190 draws) |
-| Fully shuffled − base | Primary | −3.91 [−12.50, +4.30] | −3.39 [−12.99, +6.11] (177) |
-| Seed 1 − base | Secondary | +8.98 [+0.39, +17.58] | +10.06 [+0.60, +19.30] (179) |
-| Seed 2 − base | Secondary | +3.12 [−4.69, +11.33] | +3.31 [−5.91, +12.37] (181) |
-| Seed 1 − format-only | Secondary | +0.78 [−7.42, +8.98] | +4.71 [−4.30, +13.71] (191) |
-| Seed 1 − within-usable shuffle | Secondary | +16.41 [+8.20, +24.61] | +20.44 [+11.17, +29.67] (181) |
-| Within-usable − format-only | Secondary | −15.62 [−23.83, −7.42] | −12.97 [−21.83, −3.85] (185) |
-| Within-usable − fully shuffled | Secondary | −3.52 [−11.72, +4.69] | −0.58 [−9.88, +8.77] (172) |
-
-Intervals use 10,000 paired whole-problem bootstrap resamples and are pointwise, conditional on the fixed checkpoints. The mutually usable subset depends on both policies' outputs, so it describes where gains occur rather than isolating a mechanism.
-
-### Paired response transitions
-
-For each draw position, a post-hoc breakdown compared each policy's outcome with base's. The table gives exact answers gained from each base failure type minus exact answers lost to it, so each row sums to the full exact difference. A local rerun of the calculation on the audited captures reproduced every value.
-
-| Policy | Net vs valid wrong | Net vs capped | Net vs malformed | Total net exact |
-|---|---:|---:|---:|---:|
-| Format-only | +5 | +8 | +8 | +21 |
-| GRPO seed 1 | +18 | +6 | −1 | +23 |
-| GRPO seed 2 | +6 | +3 | −1 | +8 |
-| Fully shuffled | −6 | +5 | −9 | −10 |
-| Within-usable shuffle | −12 | −3 | −4 | −19 |
-
-Format-only and seed 1 reached similar totals in different places. Most of format-only's gain came from base responses that were capped or malformed. Most of seed 1's gain came from base answers that were parseable but wrong. Both shuffle controls lost exact answers that base had answered correctly. These are descriptive paired counts from one fit per arm.
-
-[Training runner](../tools/rlaif/p1_controls_train.py) · [Audit](../tools/rlaif/p1_controls_audit.py) · [Tests](../tests/rlaif/test_p1_controls.py) · [Transition figure](figures/transitions.png)
-
-## Native decoding sensitivity
-
-All the P1 comparisons above use the reserved decoder: if the model is still reasoning at token 2,816, it inserts the closing marker and leaves 256 tokens for the final answer. Two post-hoc diagnostics replayed the same prompts and seeds without that intervention, keeping the 3,072-token cap.
-
-- **768 native draws:** base, seed 1 and the within-usable shuffle, on all 128 control-panel problems with two draws each.
-- **128 native draws:** format-only, on the first 64 problems, two draws each. The native base and seed 1 draws for those positions were reused from the first diagnostic.
-
-**Every native draw hit the cap, so none produced a usable answer.** Reserved decoding on the same positions gave 636 of 768 usable answers in the first diagnostic. The seed 1 − base gap went from +8.98 points reserved to zero native (change −8.98 [−17.58, −0.39]). On the 64-problem subset, reserved exact counts were 74 for base, 79 for seed 1 and 83 for format-only, against zero for all three native.
-
-Each native trace matched its reserved trace token for token up to token 2,816 or an earlier end of sequence. A draw that finished before the split would therefore have finished natively too. Since every native draw capped, no evaluated draw finished within 2,816 tokens, and every usable reserved answer followed the injected close. Independent audits regraded the raw traces, confirmed cap flags from tokens and reproduced all estimates. These diagnostics establish that the reported gains require the reserved decoder at this budget. They say nothing about accuracy with a longer native budget, which was not tested.
-
-[Reserved and unreserved evaluation counts](figures/results.csv) · [Completion rates](figures/reservation.png)
-
-## P1 closeout: findings and limits
-
-### What the evidence supports
-
-1. **Under the reserved 3,072-token decoder, GRPO seed 1 modestly outscored the frozen base on three independent 128-problem panels.** No panel was used to select or tune the checkpoint.
-
-   | Panel | Base exact / 256 | Seed 1 exact / 256 | Seed 1 − base, pp [95% interval] |
-   |---|---:|---:|---:|
-   | P0 validation | 132 | 152 | +7.81 [−0.78, +16.02] |
-   | Exploratory follow-up | 124 | 159 | +13.67 [+5.47, +21.88] |
-   | Reward controls | 133 | 156 | +8.98 [+0.39, +17.58] |
-
-   Summed post hoc over the three panels, seed 1 had 78 more exact answers than base out of 768 draws (+10.2 points). This sum is descriptive and has no interval. P0's prespecified gate, a positive lower bound, was not met, and that decision stands. The 32-problem online panel (47/64 versus 31/64) was smaller and is not pooled.
-
-2. **The added benefit of correct labels over a format reward remains uncertain.** Format-only reached nearly the same total as seed 1 (154 versus 156), mainly by cutting capped responses from 27 to 7. Seed 1's gain over base was concentrated on parseable wrong answers, and it beat the within-usable shuffle by 20.4 points on mutually usable draws. Those two observations together suggest labels and format rewards work through different channels, but one fit per arm cannot separate them.
-
-3. **Gains are seed-dependent.** Seed 2 scored +9.38 points over base on the exploratory panel and +3.12 on the controls panel.
-
-4. **Single-panel control results were unstable.** The same frozen within-usable shuffle checkpoint led base by 24 exact answers on the exploratory panel and trailed by 19 on the controls panel. Pointwise intervals that condition on fixed checkpoints understate how much these comparisons can move between panels.
-
-5. **The gains depend on the reserved decoder.** Every native draw capped at 3,072 tokens for every policy tested.
-
-6. **PPO with a learned value baseline trailed GRPO** in the online comparison (28/64 versus 47/64) and on P0 (−10.55 [−18.75, −1.95]). Its critic did not beat a running constant (MSE 0.24915 versus 0.24884), so the comparison measures this critic configuration rather than value baselines in general.
-
-### Limits
-
-- One training run per arm for every control, and two GRPO seeds. Training variance is largely unmeasured.
-- Every P1 RL policy trained on the same pool of 96 problems with agreed teacher keys, and each evaluation panel came from the same ordinary problem generator. Structural and out-of-distribution generalization was not tested in the RL studies.
-- We chose to run the follow-up and control studies after P0 missed its criterion. They are exploratory, and the archived seed 1 and base have now been scored on several panels.
-- Contrasts are reported with pointwise intervals and no multiplicity adjustment.
-- Results apply to Qwen3-14B with rank-8 LoRA on attention projections, at a 3,072-token budget with the reserved decoder.
-
-### Study workflow
-
-Each confirmatory or exploratory stage froze its exclusion inventory, panel, sampling seeds and checkpoint identities by SHA-256 before evaluation. Policies were paired on identical prompts, seeds and GPU blocks. Every scheduled draw was scored, with malformed and capped answers counted as failures. A second grader and an independent bootstrap audit had to reproduce each score receipt.
-
-### Released adapter
-
-The approved RLAIF research adapter is the archived 12-update GRPO seed 1 checkpoint from the online comparison. All 96 teacher-agreed keys matched the exact references. Use the reserved decoder, since native decoding at 3,072 tokens produced no usable answers. It is a research artifact, not a general-purpose physics model. See the [pinned release and inference instructions](index.md#research-adapters).
 
 ## Reproduction and dependencies
 

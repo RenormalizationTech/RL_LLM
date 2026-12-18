@@ -10,14 +10,19 @@ header a{color:white;text-decoration:none;font-size:15px}
 .brand{display:flex;align-items:center;gap:12px;font-weight:650;font-size:21px}
 .brand span{color:#93efd1;font:italic 38px/1 Georgia,serif}
 .layout{display:grid;grid-template-columns:224px minmax(0,840px);gap:7%;padding:52px 0}
-aside{font-size:15px;position:sticky;top:24px;align-self:start;max-height:94vh;overflow:auto}
-aside a{color:#385359;text-decoration:none;display:block;padding:6px 12px}
+aside,.menu{font-size:15px;}
+aside{position:sticky;top:24px;align-self:start;max-height:94vh;overflow:auto}
+aside a,.menu a{color:#385359;text-decoration:none;display:block;padding:4px 12px}
+nav strong{display:block;color:var(--sea);font-size:12px;font-weight:650;letter-spacing:.09em;text-transform:uppercase;margin:0 12px 4px}
+nav div+div{margin-top:16px}
+.menu{display:none}
+.menu summary{padding:13px 0;cursor:pointer;color:var(--sea);font-weight:600}
 nav a[aria-current]{border-left:3px solid var(--sea);background:#dfefea;font-weight:650;color:var(--sea)}
 .toc{border-top:1px solid var(--rule);margin-top:25px;padding-top:24px;font-size:14px;line-height:1.45}
 .toc strong{display:block;margin:0 12px 10px}
 main{min-width:0;overflow-wrap:anywhere}
 h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.1;letter-spacing:-.035em}
-h1{font-size:clamp(32px,3.7vw,50px);margin:0 0 18px}
+h1{text-wrap:balance;font-size:clamp(32px,3.7vw,50px);margin:0 0 18px}
 h1+p{font:clamp(18px,1.55vw,20px)/1.55 Georgia,serif;color:#35555c}
 h2{font-size:clamp(25px,2.4vw,34px);border-top:1px solid var(--rule);padding-top:25px;margin:38px 0 16px}
 h3{font-size:clamp(20px,1.8vw,22px);margin:32px 0 8px;line-height:1.25}
@@ -35,11 +40,16 @@ code{font-size:.88em}
 footer{border-top:1px solid var(--rule);margin-top:56px;font-size:15px}
 @media(max-width:850px){
 .layout{display:block;padding-top:0}
-aside{position:static;max-height:none;margin-bottom:28px}
-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));font-size:14px;padding:12px 0;border-bottom:1px solid var(--rule)}
-.toc{display:none}
+aside{display:none}
+.menu{display:block;border-bottom:1px solid var(--rule);margin-bottom:22px}
+.menu[open]{padding-bottom:14px}
+nav div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));font-size:14px}
+nav strong{grid-column:1/-1;margin-left:8px}
+.toc{margin-top:14px;padding-top:14px}
 body{font-size:16px}
 td,th{padding:9px}
+th{white-space:normal}
+table{font-size:14px}
 }
 .equation{overflow-x:auto;background:white;padding:18px 20px;border-left:3px solid var(--sea);margin:22px 0;font-size:1.16em}
 .equation math{min-width:max-content;margin:0 auto}
@@ -49,3 +59,7 @@ article p code{overflow-wrap:anywhere}
 nav a{padding:5px 8px}
 .equation{font-size:1.04em;padding:14px 10px}
 }
+article img{cursor:zoom-in}
+article p:has(>a>img)+p>em:only-child{display:block;line-height:1.55}
+.scroll:focus-visible,.equation:focus-visible,a:focus-visible{outline:2px solid var(--sea)}
+h2,h3{scroll-margin-top:16px}

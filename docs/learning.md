@@ -52,7 +52,7 @@ Intermediate prose receives no partial credit. A valid answer can therefore refl
 
 ### RLAIF · reinforcement learning from AI feedback
 
-We first tested a frozen model as a judge with no reference solution. It returned only 152 valid scores in 260 scheduled observations. Even after reserving answer space, the judge missed qualification criteria. We changed its role from grading each response to preparing answer keys before training. [Judge qualification](rlaif.md#1-reference-free-judge-qualification-history)
+In [reinforcement learning from AI feedback](https://arxiv.org/abs/2309.00267), a model supplies feedback for training another model. We first tested a frozen model as a judge with no reference solution. It returned only 152 valid scores in 260 scheduled observations. Even after reserving answer space, the judge missed qualification criteria. We changed its role from grading each response to preparing answer keys before training. [Judge qualification](rlaif.md#1-reference-free-judge-qualification-history)
 
 For the later energy-perturbation study we used two existing frozen models locally through Ollama, Gemma 4 31B (gemma4:31b) and Qwen3.8 27B (qwen3.8:27b-q4_K_M). We designed a worksheet and agreement procedure for them.
 
