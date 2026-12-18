@@ -1,6 +1,6 @@
 # Reinforcement learning for condensed-matter physics
 
-How much of a language model’s gain in physics accuracy comes from finishing more answers? We tested Qwen3-14B on generated problems in energy perturbation theory, Schrieffer–Wolff transformations and bosonic normal ordering.
+How much of a model’s gain in physics accuracy comes from finishing more answers? We tested Qwen3-14B on generated problems in energy perturbation theory, Schrieffer–Wolff transformations and bosonic normal ordering.
 
 **[Read the illustrated report](https://renormalizationtech.github.io/RL_LLM/)** · [Theory](https://renormalizationtech.github.io/RL_LLM/theory.html) · [Physics and verifiers](https://renormalizationtech.github.io/RL_LLM/physics.html#how-we-verify-the-reference-answers) · [Benchmarks](https://renormalizationtech.github.io/RL_LLM/benchmarks.html)
 
@@ -9,7 +9,7 @@ We independently check reference answers using characteristic polynomials and bl
 ## Main findings
 
 - **Accuracy.** On 128 new perturbation problems with two attempts each, group relative policy optimization (GRPO, seed 1) gained 7.81 percentage points over the base model. The paired 95% interval (−0.78 to +16.02) included zero, missing our prespecified validation criterion.
-- **Correctness versus completion.** In a separate [exploratory comparison](https://renormalizationtech.github.io/RL_LLM/#two-paths-to-similar-scores), exact rewards (seed 1) and format-only rewards gave similar scores. Most gains with exact rewards came from correcting complete but wrong answers. Format training mainly reduced incomplete or malformed answers.
+- **Correctness versus completion.** In a separate [exploratory comparison](https://renormalizationtech.github.io/RL_LLM/#two-paths-to-similar-scores), exact rewards (seed 1) and format-only rewards gave similar scores. Correcting complete but wrong answers accounted for 18 of 23 net gains under exact rewards. Format training mainly reduced incomplete or malformed answers.
 - **Answer budget.** Without space reserved for the final answer, all 896 responses in a [3,072-token replay](https://renormalizationtech.github.io/RL_LLM/benchmarks.html#reasoning-needs-an-answer-budget) hit the limit.
 
 ![Exploratory accuracy differences with paired 95% intervals. GRPO seed 1 led format-only training by 0.78 percentage points, with an interval from −7.42 to +8.98.](docs/figures/effects.png)
@@ -18,7 +18,7 @@ We independently check reference answers using characteristic polynomials and bl
 
 ## Released adapters
 
-Both low-rank adapters (LoRA) require [Qwen3-14B](https://huggingface.co/Qwen/Qwen3-14B/tree/40c069824f4251a91eefaf281ebe4c544efd3e18). The model cards include GPU examples. Each task has 256 attempts per model. Neither gain reached statistical significance at 5%.
+Both low-rank adapters (LoRA) require [Qwen3-14B](https://huggingface.co/Qwen/Qwen3-14B/tree/40c069824f4251a91eefaf281ebe4c544efd3e18). The model cards include GPU examples. Each task has 256 attempts per model. Neither comparison established a statistically significant improvement at the 5% level.
 
 | Task | Hugging Face adapter · weights | Base → adapter | Benchmark decoding |
 |---|---|---|---|
@@ -27,11 +27,11 @@ Both low-rank adapters (LoRA) require [Qwen3-14B](https://huggingface.co/Qwen/Qw
 
 For [AI feedback (RLAIF)](https://renormalizationtech.github.io/RL_LLM/rlaif.html), two teachers selected problems by agreeing on answers that we checked against exact references. For [verifiable rewards (RLVR)](https://renormalizationtech.github.io/RL_LLM/rlvr_experiments.html), the verifier compared the parsed polynomial with the checked reference.
 
-On a [separate test of unfamiliar bosonic structures](https://renormalizationtech.github.io/RL_LLM/rlaif.html#7-bosonic-multi-seed-campaign-and-audited-key-closeout), every policy tested scored 0/320.
+On a [separate test of unfamiliar bosonic structures](https://renormalizationtech.github.io/RL_LLM/rlaif.html#7-bosonic-training-across-multiple-seeds), every policy tested scored 0/320.
 
-## Run the CPU checks
+## Run the physics and verifier tests
 
-On Linux x86-64 with Python 3.13, run from the repository root. The [locked environment](requirements/LOCKS.md) needs no GPU or model downloads.
+Test reference calculations, independent symbolic checks, answer parsing and rewards on CPU without downloading models. Run from the repository root on Linux x86-64 with Python 3.13 and [locked dependencies](requirements/LOCKS.md).
 
 ```bash
 python3.13 -m venv .venv

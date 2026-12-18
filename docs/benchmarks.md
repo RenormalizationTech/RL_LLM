@@ -18,7 +18,7 @@ How often does a model generate a complete, mathematically correct answer? Each 
 | [Shared SFT pilot](sft_multifamily.md#5-independent-paired-comparison) | Normal ordering, 8 problems × 1, reserved 4,096 | 0/8 | 5/8 |
 | [Same SFT adapter](sft_multifamily.md#5-independent-paired-comparison) | Schrieffer–Wolff, 8 × 1, reserved 4,096 | 0/8 | 0/8 |
 | [RLVR rank comparison](rlvr_experiments.md#final-rank-comparison) | Normal ordering, 32 × 8, direct 4,096 | 8/256 | Rank 8 scored 21/256, rank 32 scored 31/256 |
-| [Scaled DPO](rlaif.md#11-p1-dpo-closeout) | Ordinary P1, 32 × 2, reserved 4,096 | 48/64 | Two seeds scored 45/64 and 44/64 |
+| [Scaled DPO](rlaif.md#11-p1-dpo-results-and-limitations) | Ordinary P1, 32 × 2, reserved 4,096 | 48/64 | Two seeds scored 45/64 and 44/64 |
 | [Initial online comparison](rlaif.md#online-comparison-at-3072-tokens) | P1, 32 × 2, reserved 3,072 | 31/64 | PPO 28/64, GRPO 47/64 |
 | [Prespecified validation](rlaif.md#p0-results) | Fresh P1, 128 × 2, reserved 3,072 | 132/256 | PPO 125/256, GRPO 152/256 |
 | [Exploratory controls](rlaif.md#six-policy-evaluation) | Fresh P1, 128 × 2, reserved 3,072 | 133/256 | GRPO 156/256, format only 154/256 |
@@ -83,8 +83,8 @@ Each adapter trained for 120 updates. The comparison used eight draws on each of
 - **A large early gain shrank on fresh problems.** In a separate [fixed-budget GRPO pilot](rlaif.md#p1-fixed-budget-grpo-pilot-at-3072-tokens), two seeds averaged a 28.1-point gain on development problems. The fresh-panel gain was 1.2 points (95% interval −10.9 to +12.5). These were different fits from the later online study.
 - **Lower orders improved more than complete matrices.** In a [fresh supervised diagnostic](sft_multifamily.md#6-frozen-adapter-diagnostic-with-thinking-disabled), correct zeroth- and first-order Schrieffer–Wolff matrices rose from 2 and 0 out of 16 to 12 and 14. Neither model produced a correct second-order matrix.
 - **Learning preferences did not ensure correct generation.** Three [longer DPO fits](rlaif.md#final-answer-dpo-convergence-follow-up) ranked every training pair correctly. Their generated answers scored 75, 70 and 80 out of 96 against 73 for base. The intervals for all three comparisons with shuffled preferences included zero.
-- **Operator transfer remained difficult.** The [fermionic adapter](rlaif.md#6-completed-8192-token-fermionic-grpo-run) scored 94/192 versus 103/192 at 8,192 tokens. On a separate [bosonic structural test](rlaif.md#7-bosonic-multi-seed-campaign-and-audited-key-closeout), all policies scored 0/320.
-- **Scoring rules mattered outside physics too.** On [table correction](rlaif.md#9-totto-factual-correction), DPO scored 172/200 versus 173/200 for base. On [linear systems](rlaif.md#10-linear-system-dpo-closeout) both DPO seeds scored 0/768 under strict short-answer scoring. Longer generations often ended in a correct vector, but the original strict score remained zero.
+- **Operator transfer remained difficult.** The [fermionic adapter](rlaif.md#6-completed-8192-token-fermionic-grpo-run) scored 94/192 versus 103/192 at 8,192 tokens. On a separate [bosonic structural test](rlaif.md#7-bosonic-training-across-multiple-seeds), all policies scored 0/320.
+- **Scoring rules mattered outside physics too.** On [table correction](rlaif.md#9-totto-factual-correction), DPO scored 172/200 versus 173/200 for base. On [linear systems](rlaif.md#10-linear-system-dpo-results-and-limitations) both DPO seeds scored 0/768 under strict short-answer scoring. Longer generations often ended in a correct vector, but the original strict score remained zero.
 
 These experiments cover one base model and a small number of training seeds. Paired intervals quantify variation across sampled problems for fixed checkpoints. They do not measure how much a fresh training run would vary. The public aggregates support figure regeneration. Some training data and historical runners remain private.
 
@@ -99,7 +99,7 @@ Both low-rank (LoRA) adapters require [Qwen3-14B](https://huggingface.co/Qwen/Qw
 
 ## Reproduce the figures
 
-Download the [exact counts](figures/results.csv), [paired comparisons](figures/contrasts.csv) and [training statistics](figures/training.csv). Each row includes a SHA-256 reference to its source receipt. The rank and token-budget plots use published historical tables. The transition plot reads the [paired counts](rlaif.md#paired-response-transitions). Run these commands from the repository root in a Python 3.13 environment.
+Download the [exact counts](figures/results.csv), [paired comparisons](figures/contrasts.csv) and [training statistics](figures/training.csv). Each row includes a SHA-256 reference to its source record. The rank and token-budget plots use published historical tables. The transition plot reads the [paired counts](rlaif.md#paired-response-transitions). Run these commands from the repository root in a Python 3.13 environment.
 
 ```bash
 python -m pip install matplotlib==3.10.8

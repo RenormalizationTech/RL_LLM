@@ -77,6 +77,6 @@ The matched online runs took 12 updates with low-rank adapters, a clipped object
 
 If training improves a transferable rule, gains should persist when we change the structure of the problem and compare under the same decoding conditions. Changing numerical parameters tests one level of generalization. Requiring a different pattern of virtual transitions or an unfamiliar operator word is a stronger test.
 
-The perturbation controls were exploratory. The exact-reward model led format-only training by 0.78 percentage points with a paired 95% interval from −7.42 to +8.98. A separate [bosonic structural test](rlaif.md#7-bosonic-multi-seed-campaign-and-audited-key-closeout) yielded zero exact answers in 320 attempts for every policy. These results leave open how much training improved transferable physics knowledge.
+The perturbation controls were exploratory. The exact-reward model led format-only training by 0.78 percentage points with a paired 95% interval from −7.42 to +8.98. A separate [bosonic structural test](rlaif.md#7-bosonic-training-across-multiple-seeds) yielded zero exact answers in 320 attempts for every policy. These results leave open how much training improved transferable physics knowledge.
 
 [Explore the physics problems](physics.md) · [Inspect the optimization methods](learning.md) · [Read the experimental results](index.md#benchmark-results)

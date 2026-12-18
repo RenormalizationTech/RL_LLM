@@ -61,7 +61,7 @@ The final diagnostic used 32 fresh groups, eight for each of the four ordinary s
 
 **Normal ordering.** Of the 16 invalid base responses, the adapter converted three to exact and nine to parseable answers with incorrect coefficients. Four stayed invalid. The base supplied no parseable algebra baseline. With one sampled answer per group, the accuracy counts describe this diagnostic.
 
-**SFT disposition.** The shared rank-8 recipe improved answer formatting and lower-order SW matrices. Exact second-order SW remains unsolved in both evaluated modes. This completes the scoped SFT studies. The adopted P1 reserved-answer inference policy and separate RLVR decision are recorded in the project plan. [Current plan](../cmt_rl_project_plan.md#12-current-plan)
+**Conclusions from supervised fine-tuning.** The shared rank-8 recipe improved answer formatting and lower-order SW matrices. Exact second-order SW remains unsolved in both evaluated modes. This completes the scoped SFT studies. The adopted P1 reserved-answer inference policy and separate RLVR decision are recorded in the project plan. [Current plan](../cmt_rl_project_plan.md#12-current-plan)
 
 ## Reproduce locally
 

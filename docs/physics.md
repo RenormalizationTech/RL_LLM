@@ -88,7 +88,7 @@ For a simple root, each new energy coefficient enters the residual multiplied by
 
 **What we sampled.** The [candidate generator](../src/cmt_rl/dataset_pool.py) uses two to four levels, rational energies between −8 and 8 and rational real and imaginary perturbation components between −3 and 3. Input denominators are at most four. The target gap is at least ½ in the chosen energy unit. We vary the target and permute basis indices.
 
-The later online evaluations used a narrower set of four-level problems. The target was the lowest or highest level and at least one coupling had a nonzero imaginary part. Interior targets and exact cancellations were separate challenges in the [preference study](rlaif.md#11-p1-dpo-closeout).
+The later online evaluations used a narrower set of four-level problems. The target was the lowest or highest level and at least one coupling had a nonzero imaginary part. Interior targets and exact cancellations were separate challenges in the [preference study](rlaif.md#11-p1-dpo-results-and-limitations).
 
 [Reference calculation](../src/cmt_verifier/perturbation.py) · [Independent determinant check](../src/cmt_verifier/p1_oracle.py)
 
@@ -160,6 +160,6 @@ We use n = 4, 5, 6, 7 and 8. Even four consecutive annihilations stay above or a
 
 A fresh prompt can describe an old calculation. For instance, permuting a basis changes the written matrix but leaves the target energy shift unchanged. We group related cases using [task-specific descriptors](../src/cmt_rl/dataset_keys.py) and exclude previously used groups when constructing fresh panels. The final six-policy comparison excluded 7,001 earlier groups before selecting 128 new problems.
 
-A group split protects against the equivalences encoded in those descriptors. It can still leave familiar operator words in new combinations. The [bosonic transfer test](rlaif.md#7-bosonic-multi-seed-campaign-and-audited-key-closeout) illustrates why that distinction matters. Every policy scored 0/320 on its structural panel despite some success on ordinary examples.
+A group split protects against the equivalences encoded in those descriptors. It can still leave familiar operator words in new combinations. The [bosonic transfer test](rlaif.md#7-bosonic-training-across-multiple-seeds) illustrates why that distinction matters. Every policy scored 0/320 on its structural panel despite some success on ordinary examples.
 
 [Continue to the theoretical overview](theory.md) · [Learning and rewards](learning.md) · [Return to the benchmark results](index.md#benchmark-results)

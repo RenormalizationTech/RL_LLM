@@ -11,7 +11,7 @@ We compared **group relative policy optimization (GRPO)**, which ranks performan
 - **The gains depend on the decoder.** With 256 of the 3,072 tokens reserved for the answer, most responses were usable. Without that reservation, all 896 attempts in the decoding check reached the cap. [Native decoding](#native-decoding-sensitivity)
 - **PPO trailed GRPO** by 10.55 points on the validation panel (−18.75 to −1.95). Its learned value estimate did no better than a running average. [Online comparison](#online-comparison-at-3072-tokens)
 
-**What "AI feedback" means for the released adapter.** Two frozen teachers solved each problem separately, exchanged worksheets and revised once. Their agreement admitted 96 of 106 candidate problems. All 96 keys matched the independently computed coefficients, and the training code graded the student against these exact references, using 48 problems in the released run. Teacher agreement therefore selected the problems. No AI judge scored the student. [Reward construction](learning.md#how-the-reward-was-constructed) · [P1 closeout](#p1-closeout-findings-and-limits)
+**What "AI feedback" means for the released adapter.** Two frozen teachers solved each problem separately, exchanged worksheets and revised once. Their agreement admitted 96 of 106 candidate problems. All 96 keys matched the independently computed coefficients, and the training code graded the student against these exact references, using 48 problems in the released run. Teacher agreement therefore selected the problems. No AI judge scored the student. [Reward construction](learning.md#how-the-reward-was-constructed) · [P1 findings and limitations](#p1-findings-and-limitations)
 
 **Terms.** *Held-out* results use paired evaluation on problems disjoint from training, scored by the exact verifier. *Development screens* guided method choices and are not held out. *Within-training diagnostics* describe rollouts on the training pool. A *usable* answer parsed and finished within the token cap, whether or not it was correct. *Format-only* rewarded every usable answer. A *shuffle* control permuted rewards within each problem to remove their link to correctness.
 
@@ -19,13 +19,13 @@ The study numbers below follow the original experimental sequence. We present th
 
 ## 13. P1 PPO feasibility
 
-The [offline value probe](../tools/rlaif/p1_ppo_value.py) uses 768 logged training draws from both evolving GRPO policies. A ridge regression predicts terminal reward from frozen base hidden states at the prompt and after 704, 1,408, 2,112 and 2,816 reasoning tokens. Six folds keep all eight draws for each problem together. We require both upper 95% bounds on the paired mean squared error differences to fall below zero before recommending a live smoke test.
+The [offline value probe](../tools/rlaif/p1_ppo_value.py) uses 768 logged training draws from both evolving GRPO policies. A ridge regression predicts terminal reward from frozen base hidden states at the prompt and after 704, 1,408, 2,112 and 2,816 reasoning tokens. Six folds keep all eight draws for each problem together. We require both upper 95% bounds on the paired mean squared error differences to fall below zero before recommending a preliminary feasibility test.
 
 **The probe met the prespecified average error criteria.** Across 96 held-out problems (402 exact draws out of 768), mean squared error was 0.2427 versus 0.2497 for the training-fold mean (difference −0.0070, 95% interval −0.0107 to −0.0032) and 0.3171 for the other three draws (−0.0745, −0.0963 to −0.0525). Prediction error was lowest late in reasoning. At 704 and 1,408 tokens it exceeded the constant baseline. The reduction relative to the constant was only 2.8%. Averaging just three binary rewards gives a noisy comparison. This off-policy result supports a two-update test per arm. The probe measured prediction error only.
 
 ### Online comparison at 3,072 tokens
 
-Both arms passed two smoke updates and restarted from base for 12 matched updates (48 problems, 192 rollouts each). The teachers supplied 96 agreed keys from 106 candidates. An exact full triple earned one, with zero for malformed or capped answers. The actor used the same clipped objective and filtered sampling probabilities in both arms. Injected closing tokens were masked. PPO subtracted a detached pre-action value estimate from terminal reward. GRPO standardized rewards within four draws per problem. PPO's pre-update mean squared error averaged 0.24915 versus 0.24884 for a running constant.
+After a two-update feasibility test, both methods restarted from the base model for 12 matched updates (48 problems, 192 rollouts each). The teachers supplied 96 agreed keys from 106 candidates. An exact full triple earned one, with zero for malformed or capped answers. The actor used the same clipped objective and filtered sampling probabilities in both arms. Injected closing tokens were masked. PPO subtracted a detached pre-action value estimate from terminal reward. GRPO standardized rewards within four draws per problem. PPO's pre-update mean squared error averaged 0.24915 versus 0.24884 for a running constant.
 
 On 32 fresh problems with two paired draws each, base scored 31/64 exact, PPO 28/64 and GRPO 47/64. The primary PPO minus GRPO contrast was −29.69 percentage points (95% paired problem bootstrap interval −46.88 to −12.50). GRPO led base by 25 points (+10.94 to +39.06). Parsed counts were 51, 47 and 59 respectively. These intervals condition on one training seed. The earlier 4,096-token shuffled controls used different reward eligibility and decoding. The earlier 3,072-token study used a different likelihood ratio.
 
@@ -139,7 +139,9 @@ Format-only and seed 1 reached similar totals in different places. Most of forma
 
 ## Native decoding sensitivity
 
-All the P1 comparisons above use the reserved decoder: if the model is still reasoning at token 2,816, it inserts the closing marker and leaves 256 tokens for the final answer. Two post-hoc diagnostics replayed the same prompts and seeds without that intervention, keeping the 3,072-token cap.
+The P1 comparisons above reserve 256 of the 3,072 tokens for the answer. If reasoning is still open after 2,816 tokens, the decoder inserts a two-token closing sequence. That leaves up to 254 tokens, including the end-of-sequence token. If reasoning has already closed, the model can use all 256 remaining tokens. An end-of-sequence token stops generation immediately.
+
+Two post-hoc diagnostics replayed the same prompts and seeds without that intervention, keeping the 3,072-token cap.
 
 - **768 native draws:** base, seed 1 and the within-usable shuffle, on all 128 control-panel problems with two draws each.
 - **128 native draws:** format-only, on the first 64 problems, two draws each. The native base and seed 1 draws for those positions were reused from the first diagnostic.
@@ -150,7 +152,9 @@ Each native trace matched its reserved trace token for token up to token 2,816 o
 
 [Reserved and unreserved evaluation counts](figures/results.csv) · [Completion rates](figures/reservation.png)
 
-## P1 closeout: findings and limits
+<a id="p1-closeout-findings-and-limits"></a>
+
+## P1 findings and limitations
 
 ### What the evidence supports
 
@@ -188,7 +192,7 @@ Each confirmatory or exploratory stage froze its exclusion inventory, panel, sam
 
 ### Released adapter
 
-The approved RLAIF research adapter is the archived 12-update GRPO seed 1 checkpoint from the online comparison. All 96 teacher-agreed keys matched the exact references. Use the reserved decoder, since native decoding at 3,072 tokens produced no usable answers. It is a research artifact, not a general-purpose physics model. See the [pinned release and inference instructions](index.md#research-adapters).
+The released RLAIF adapter is the 12-update GRPO seed 1 checkpoint from the online comparison. All 96 teacher-agreed keys matched the exact references. Use the reserved decoder, since native decoding at 3,072 tokens produced no usable answers. We evaluated this adapter on a narrow family of perturbation problems. See the [pinned release and inference instructions](index.md#research-adapters).
 
 ## Public evidence
 
@@ -203,7 +207,7 @@ The CSVs cover the later perturbation experiments. Earlier studies report their 
 
 ## Historical studies
 
-The sections below record the earlier campaigns in the order they were run: reference-free judging, AI-generated answer keys for operator algebra, fermionic and bosonic GRPO, ToTTo, linear systems, P1 preference learning and the first P1 GRPO runs. They support the current study's design choices and the null results summarized in the [project report](index.md#benchmark-results). Numbers here use each study's own panels, budgets and scoring rules.
+The sections below record the earlier studies in the order they were run: reference-free judging, AI-generated answer keys for operator algebra, fermionic and bosonic GRPO, ToTTo, linear systems, P1 preference learning and the first P1 GRPO runs. They support the current study's design choices and the null results summarized in the [project report](index.md#benchmark-results). Numbers here use each study's own panels, budgets and scoring rules.
 
 ## 1. Reference-free judge qualification (history)
 
@@ -218,7 +222,7 @@ The acceptance partition was never opened. Reference-free graded judging was the
 
 Two local teachers, Gemma4-31B and Qwen3.8-27B, propose exact answers under a frozen agreement and abstention rule. An incorrect admitted key fails the offline audit for the entire release. During GRPO, a parsed student answer earns binary reward by matching the frozen key.
 
-- **Canonical smoke test.** Linear systems of four equations, 22 training and 6 holdout problems, keys cross-checked with Cramer's rule. After 4 verified updates, held-out exact went from 3/12 to 4/12. This is operational evidence only.
+- **Preliminary feasibility test.** Linear systems of four equations, 22 training and 6 holdout problems, keys cross-checked with Cramer's rule. After 4 verified updates, held-out exact went from 3/12 to 4/12. This is operational evidence only.
 - **Bosonic reproduction.**
   - Both teachers solved the 27 unit operator words. Exact composition then gave 96 training keys.
   - Replaying the archived rank-8 and rank-32 RLVR training draws gave 0 reward mismatches in each, with 1,920 draws per rank. Positive rewards were 298 and 394, matching the archive.
@@ -283,7 +287,7 @@ The same cached 3,840-token base prefixes on eight training problems were contin
 
 The rank-8, alpha-16 run started from the initial policy with zero adapter contribution and allowed up to 20 updates in 28 attempts. The decoder could generate 8,192 tokens and reserved 256 for the final answer. Each attempt sampled four groups of four completions. A group qualified when all its uncapped draws parsed and at least one parsed answer was correct and one was incorrect. An update required at least two qualified groups and used only qualified groups. Training masked the two injected closing tokens in the policy loss and KL. Rolling stops applied above 24 caps in four attempts or at five skips in seven attempts.
 
-The smoke attempt took about 43 minutes and peaked at 46.9 GiB of reserved GPU memory. The adapter, optimizer state, and logits matched on reload. The December 4 interruption saved 10 verified updates and three rollout groups from attempt 11. The resumed run reached its planned cap of 20 updates in 21 attempts and sealed at `training/attempt-021/checkpoint`.
+The preliminary feasibility test took about 43 minutes and peaked at 46.9 GiB of reserved GPU memory. The adapter, optimizer state, and logits matched on reload. The December 4 interruption saved 10 verified updates and three rollout groups from attempt 11. The resumed run reached its planned cap of 20 updates in 21 attempts and sealed at `training/attempt-021/checkpoint`.
 
 | Training measurement | Attempts 1–10 |
 |---|---:|
@@ -296,7 +300,9 @@ The smoke attempt took about 43 minutes and peaked at 46.9 GiB of reserved GPU m
 
 The completed paired evaluation used the same 8,192-token decoder for both policies on 48 problems with four draws each. The adapter scored 94/192 exact and the starting policy scored 103/192, a change of −4.69 percentage points with a 95% case-bootstrap interval of [−14.06, +4.17] points. Eight of the nine fewer correct answers came from the new-operator cohort.
 
-## 7. Bosonic multi-seed campaign and audited-key closeout
+<a id="7-bosonic-multi-seed-campaign-and-audited-key-closeout"></a>
+
+## 7. Bosonic training across multiple seeds
 
 Five rank-8 runs completed 120 updates each on the same 96 training problems. A shared single-GPU runner used a matched verifier and audited-key pair at seed A, a matched audited-key and format-only pair at seed B, and an independent audited-key run at seed C. The two exact scorers agreed on all 9,600 saved training draws. The direct-decoding holdout used eight draws per problem with 60 ordinary and 40 structural problems.
 
@@ -309,7 +315,7 @@ Five rank-8 runs completed 120 updates each on the same 96 training problems. A 
 | Format-only, seed B | 12/480 | 452/480 | 0/320 |
 | Audited keys, seed C | 20/480 | 388/480 | 0/320 |
 
-Mean ordinary exact accuracy across the three key seeds rose from 1.25% to 4.10%, a gain of 2.85 percentage points with a 95% case-bootstrap interval of [−0.49, +7.29] points. The matched correctness-versus-format gain was 0.625 points with an interval of [−0.42, +2.29]. The structural cohort covers four unseen operator-word types. [Campaign runner](../tools/rlaif/bosonic_seed_campaign.py)
+Mean ordinary exact accuracy across the three key seeds rose from 1.25% to 4.10%, a gain of 2.85 percentage points with a 95% case-bootstrap interval of [−0.49, +7.29] points. The matched correctness-versus-format gain was 0.625 points with an interval of [−0.42, +2.29]. The structural cohort covers four unseen operator-word types. [Training script](../tools/rlaif/bosonic_seed_campaign.py)
 
 Audited-key student training is closed for these bosonic and fermionic tasks. Reward parity is established on the audited draws. Evidence for an ordinary algebra gain beyond formatting remains inconclusive, and the structural panel showed no exact transfer. The completed fermionic run also supplied no evidence of a held-out improvement.
 
@@ -335,9 +341,11 @@ The student uses a table to fix one date or number in a human-written sentence w
 
 These screens ended before optimizer updates. **DPO** used alternatives built solely from public table values. Gemma selected the preferences, and the independent scorer confirmed all 124 released pairs. A single-seed rank-8 pilot used the same 96 pairs and 24 updates in each fit, with half the labels flipped in the control. On 100 separate pages with two draws each, exact correction was **173/200 base, 172/200 DPO, and 173/200 shuffled**. DPO changed one answer from base. All three policies scored 40/48 on the swapped-table diagnostic.
 
-In a post-hoc comparison of fixed alternatives, base already favored the correct sentence on 98/100 cases. DPO increased the mean correct-versus-wrong log-probability margin by 0.70 nats (shuffled, 0.04), with 98/100 favored in every arm. Of the 27 base generation misses, 10 copied the draft, 13 failed formatting or preservation, and four substituted another wrong value. Training on actual student errors is the next hypothesis and requires a fresh holdout for confirmation. The 20-hour campaign remained gated.
+In a post-hoc comparison of fixed alternatives, base already favored the correct sentence on 98/100 cases. DPO increased the mean correct-versus-wrong log-probability margin by 0.70 nats (shuffled, 0.04), with 98/100 favored in every arm. Of the 27 base generation misses, 10 copied the draft, 13 failed formatting or preservation, and four substituted another wrong value. Training on actual student errors is the next hypothesis and requires a fresh holdout for confirmation. We did not run the proposed 20-hour study.
 
-## 10. Linear-system DPO closeout
+<a id="10-linear-system-dpo-closeout"></a>
+
+## 10. Linear-system DPO results and limitations
 
 The student corrects one specified coordinate of a proposed four-component solution. Qwen3.8-27B labeled candidates by substituting them into the four public equations. Exact substitution independently confirmed all 704 complete preferences used in the offline fit. The corresponding live cohorts returned 93.0–96.2% of scheduled verdicts and missed the 98% availability gate. The separately recorded offline run used the complete pairs, four pairs per update, rank 8, and 176 updates per fit at each of two seeds. The matching control flipped half the labels.
 
@@ -365,7 +373,9 @@ In a post-hoc diagnostic, each of 48 held-out pairs contained the exact vector a
 
 The pooled terminal-vector gain was 74.0 percentage points against base (95% paired case-bootstrap interval [68.5, 79.4]) and 73.9 against shuffled controls ([68.4, 79.3]). The two DPO arms averaged about 609 and 634 generated tokens. The longer cap exposed a numerical gain on this indicated-coordinate repair task, and the vector-only response requirement still failed. The replay and terminal extraction were designed after inspecting the original holdout, so future confirmation requires fresh problems and a prespecified output rule.
 
-## 11. P1 DPO closeout
+<a id="11-p1-dpo-closeout"></a>
+
+## 11. P1 DPO results and limitations
 
 P1 generation used the [reserved-answer policy](p1_reserved_inference.md).
 
@@ -383,7 +393,7 @@ The scaled study sampled three base responses per problem on 128 new ordinary P1
 | DPO, seed 961211 | 44/64 | 44/64 | 58/64 | 3/64 | 13/16 | 13/16 |
 | Shuffled, seed 961211 | 50/64 | 51/64 | 60/64 | 4/64 | 10/16 | 7/16 |
 
-The ordinary full-exact gain from the pilot did not repeat. Pooled DPO minus shuffled was −6.25 percentage points for full exact and exact e₂, with paired case-bootstrap intervals of [−16.4, +3.9] points. Full exact versus base was −5.5 points [−16.4, +5.5]. Both structural panels favored DPO over their shuffled controls. Comparisons against base were uncertain on eight groups per structure. The scaled study closes this offline DPO campaign at the tested settings.
+The ordinary full-exact gain from the pilot did not repeat. Pooled DPO minus shuffled was −6.25 percentage points for full exact and exact e₂, with paired case-bootstrap intervals of [−16.4, +3.9] points. Full exact versus base was −5.5 points [−16.4, +5.5]. Both structural panels favored DPO over their shuffled controls. Comparisons against base were uncertain on eight groups per structure. This was the final offline DPO comparison at these settings.
 
 ### Final-answer DPO convergence follow-up
 

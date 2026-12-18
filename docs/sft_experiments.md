@@ -23,7 +23,7 @@ The CMPhysBench audit screened all 520 prompts for related groups and identified
 
 One synthetic CPU LoRA update verified assistant-only masking, the loss calculation, and exact adapter and logit reload. The subsequent Qwen3-14B rank-8 check took 16 updates on audited CMPhysBench training-only examples and reproduced adapter output on fresh reload. The public reference scorer's coverage led to project-generated examples for exact evaluation. [CPU preflight](../tools/sft_cpu_preflight.py)
 
-The closeout locally re-verified the source audit and seed-0 split against the pinned files byte-for-byte; those machine-specific commands are preserved in the [archival replay appendix](../tools/report/historical-replay.md#public-sft-data-audit-and-split-verification).
+We verified the source audit and seed-0 split against the pinned files byte for byte. The machine-specific commands are in the [archival replay appendix](../tools/report/historical-replay.md#public-sft-data-audit-and-split-verification).
 
 ## 2. Compare LoRA ranks on independently verified P1
 

@@ -57,7 +57,7 @@ In [reinforcement learning from AI feedback](https://arxiv.org/abs/2309.00267), 
 For the later energy-perturbation study we used two existing frozen models locally through Ollama, Gemma 4 31B (gemma4:31b) and Qwen3.8 27B (qwen3.8:27b-q4_K_M). We designed a worksheet and agreement procedure for them.
 
 1. **Solve separately.** Each teacher sees the problem and computes the coefficients and intermediate contributions without seeing a reference answer.
-2. **Exchange and revise.** Each teacher can inspect its own and its peer’s worksheet and revise once. The final votes share information. On a separate 32-problem teacher audit, correct agreements increased from 27 to 29. The original target was 31. [Teacher pilot](rlaif.md#11-p1-dpo-closeout)
+2. **Exchange and revise.** Each teacher can inspect its own and its peer’s worksheet and revise once. The final votes share information. On a separate 32-problem teacher audit, correct agreements increased from 27 to 29. The original target was 31. [Teacher pilot](rlaif.md#11-p1-dpo-results-and-limitations)
 3. **Require agreement.** Only matching rational triples enter the candidate key set. Agreement admitted 96 of 106 candidates for the online study.
 4. **Check every admitted key.** A separate calculation produced the exact coefficients for all 96. Every key matched. The released seed-1 run used 48 of these problems.
 5. **Score sampled responses.** The training code compared each parsed triple to the exact reference. A complete match before the cap earned 1. Wrong, malformed and capped answers earned 0.
