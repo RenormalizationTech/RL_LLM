@@ -1,8 +1,8 @@
 # RLAIF studies
 
-**Status: closed.** This page records the AI-feedback branch of an exploratory reinforcement learning study on exact physics answers. All planned experiments are finished and no further runs are scheduled. The [P1 closeout](#p1-closeout-findings-and-limits) summarizes what the evidence supports. The [project report](index.md) presents the cross-study overview and figures. The original P1 holdout was never evaluated and remains sealed.
+How reliably can a model supply feedback for another model? These studies moved from direct judging to preparing answer keys. The [project report](index.md) summarizes results across tasks. The [methods guide](learning.md) explains the training objectives.
 
-**Terminology.** In the later P1 studies, "RLAIF" means GRPO trained against answer keys that two frozen local teacher models agreed on, graded by exact match. No judge scored student answers during those runs. Sections 1 and 9 describe the earlier reference-free judge work.
+**How to interpret the released RLAIF adapter.** In the online P1 study, two frozen teachers solved each problem separately, exchanged worksheets and revised once. Their agreement admitted 96 of 106 candidates. All 96 keys matched the independently computed coefficients. The training code used these exact references to grade the student, with 48 problems in the released run. Teacher agreement selected the problems. No AI judge scored the student during this run. [Reward construction](learning.md#how-the-reward-was-constructed) · [P1 findings](#p1-closeout-findings-and-limits)
 
 Earlier studies cover [physics](#2-ai-generated-answer-keys), [ToTTo](#9-totto-factual-correction), [linear systems](#10-linear-system-dpo-closeout) and [P1 DPO](#11-p1-dpo-closeout). The December 4 snapshot predates the completed physics runs. Paths under `artifacts/` refer to private local files.
 
@@ -413,7 +413,7 @@ The local reports are `artifacts/p1-deployment-v1/REPORT.md` and `artifacts/p1-f
 
    Summed post hoc over the three panels, seed 1 had 78 more exact answers than base out of 768 draws (+10.2 points). This sum is descriptive and has no interval. P0's prespecified gate, a positive lower bound, was not met, and that decision stands. The 32-problem online panel (47/64 versus 31/64) was smaller and is not pooled.
 
-2. **The contribution of correct teacher labels is not established.** Format-only reached the same total as seed 1 (154 versus 156), mainly by cutting capped responses from 27 to 7. Seed 1's gain over base was concentrated on parseable wrong answers, and it beat the within-usable shuffle by 20.4 points on mutually usable draws. Those two observations together suggest labels and format rewards work through different channels, but one fit per arm cannot separate them.
+2. **The added benefit of correct labels over a format reward remains uncertain.** Format-only reached nearly the same total as seed 1 (154 versus 156), mainly by cutting capped responses from 27 to 7. Seed 1's gain over base was concentrated on parseable wrong answers, and it beat the within-usable shuffle by 20.4 points on mutually usable draws. Those two observations together suggest labels and format rewards work through different channels, but one fit per arm cannot separate them.
 
 3. **Gains are seed-dependent.** Seed 2 scored +9.38 points over base on the exploratory panel and +3.12 on the controls panel.
 
@@ -437,7 +437,7 @@ Each confirmatory or exploratory stage froze its exclusion inventory, panel, sam
 
 ### Released adapter
 
-The approved RLAIF research adapter is the archived 12-update GRPO seed 1 checkpoint from the online comparison. It is labeled as trained on teacher-agreed answer keys and should be used with the reserved decoder, since native decoding at 3,072 tokens produced no usable answers. It is a research artifact, not a general-purpose physics model. See the [pinned release and inference instructions](index.md#research-adapters).
+The approved RLAIF research adapter is the archived 12-update GRPO seed 1 checkpoint from the online comparison. All 96 teacher-agreed keys matched the exact references. Use the reserved decoder, since native decoding at 3,072 tokens produced no usable answers. It is a research artifact, not a general-purpose physics model. See the [pinned release and inference instructions](index.md#research-adapters).
 
 ## Reproduction and dependencies
 

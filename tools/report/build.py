@@ -7,12 +7,15 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 import markdown
+from latex2mathml.converter import convert
 
 DOCS = Path("docs")
 OUT = Path("build/pages")
 REPO = "https://github.com/RenormalizationTech/RL_LLM"
 PAGES = {
     "index": "Report",
+    "physics": "Physics and data",
+    "learning": "Learning and rewards",
     "sft_experiments": "Supervised learning",
     "sft_multifamily": "Shared adapter",
     "rlvr_experiments": "Verifiable rewards",
@@ -38,11 +41,26 @@ def link(match):
 
 def render(stem):
     source = (DOCS / f"{stem}.md").read_text()
+    # Keep TeX intact in GitHub Markdown and render MathML without browser scripts.
+    equations = []
+
+    def placeholder(match):
+        equations.append(convert(match.group(1).strip(), display="block"))
+        return f"REPORTMATH{len(equations)}END"
+
+    source = re.sub(r"(?ms)^\$\$\n(.+?)^\$\$$", placeholder, source)
     converter = markdown.Markdown(
         extensions=["tables", "fenced_code", "toc", "sane_lists"],
         extension_configs={"toc": {"separator": "-"}},
     )
     body = converter.convert(source)
+    for i, equation in enumerate(equations, start=1):
+        body = body.replace(
+            f"<p>REPORTMATH{i}END</p>",
+            f'<div class="equation" tabindex="0">{equation}</div>',
+        )
+    if "REPORTMATH" in body:
+        raise ValueError(f"{stem}: display equations need their own paragraph")
     body = re.sub(r'href="([^"]+)"', link, body)
     body = body.replace("<table>", '<div class="scroll" tabindex="0"><table>').replace(
         "</table>", "</table></div>"

@@ -22,7 +22,7 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.13'
-      - run: python -m pip install Markdown==3.10
+      - run: python -m pip install Markdown==3.10 latex2mathml==3.78.1
       - run: python tools/report/build.py
       - uses: actions/upload-pages-artifact@v3
         with:

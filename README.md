@@ -20,11 +20,11 @@ On 128 fresh perturbation problems with two draws each, **GRPO seed 1 solved 156
 
 ## Research adapters
 
-Both LoRA adapters require [Qwen3-14B](https://huggingface.co/Qwen/Qwen3-14B/tree/40c069824f4251a91eefaf281ebe4c544efd3e18). Each model card includes a standalone inference example. Set `ADAPTER_REVISION` to the full commit below.
+Both LoRA adapters require [Qwen3-14B](https://huggingface.co/Qwen/Qwen3-14B/tree/40c069824f4251a91eefaf281ebe4c544efd3e18). Each model card includes a standalone inference example. The examples pin the original weight revisions shown below.
 
 - [RLVR](https://huggingface.co/RenormalizationTech/Qwen3-14B-CMT-RLVR) · Rank 32 trained for 120 updates on bosonic normal ordering with verifier rewards.
   [`3a1692bfbd5ecf4096ff17db498d6f7304dda814`](https://huggingface.co/RenormalizationTech/Qwen3-14B-CMT-RLVR/tree/3a1692bfbd5ecf4096ff17db498d6f7304dda814)
-- [RLAIF](https://huggingface.co/RenormalizationTech/Qwen3-14B-CMT-RLAIF) · Rank 8 trained for 12 GRPO updates on perturbation problems with teacher-agreed keys (seed 1). Use reserved decoding for the reported setting.
+- [RLAIF](https://huggingface.co/RenormalizationTech/Qwen3-14B-CMT-RLAIF) · Rank 8 trained for 12 GRPO updates on perturbation problems selected by teacher agreement and checked against exact references (seed 1). Use reserved decoding for the reported setting.
   [`bbb78bc8a167dec51cf1d9d6144c336babc9809a`](https://huggingface.co/RenormalizationTech/Qwen3-14B-CMT-RLAIF/tree/bbb78bc8a167dec51cf1d9d6144c336babc9809a)
 
 ## Run the CPU checks
@@ -54,12 +54,13 @@ The online P1 runners also depend on archived training modules and receipts. In 
 From the repository root in a separate Python 3.13 environment, run the following commands and open `build/pages/index.html`. The build checks internal links. [Figure regeneration](docs/index.md#reproduce-the-figures) uses the public aggregate data.
 
 ```bash
-python -m pip install Markdown==3.10
+python -m pip install Markdown==3.10 latex2mathml==3.78.1
 python tools/report/build.py
 ```
 
 ## Research guide
 
+- [Physics problems and data sources](docs/physics.md) · [Learning objectives and reward construction](docs/learning.md)
 - [Research design and benchmarks](cmt_rl_project_plan.md)
 - [Supervised fine-tuning](docs/sft_experiments.md) and [two-family comparison](docs/sft_multifamily.md)
 - [Reinforcement learning with verifiable rewards](docs/rlvr_experiments.md)
