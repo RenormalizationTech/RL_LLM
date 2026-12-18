@@ -2,6 +2,8 @@
 
 Can the commutation relation of a single bosonic mode supply a training signal? We used reinforcement learning with verifiable rewards (RLVR) to train two Qwen3-14B adapters. The rank-32 adapter produced 31 exact polynomials in 256 attempts versus eight for the starting policy. With one run per rank, the effect of adapter rank remains uncertain.
 
+The [independent ladder-operator check](physics.md#why-five-number-states-suffice) establishes the reference polynomial. The [reward examples](learning.md#how-the-reward-was-constructed) show how a missing contraction changes the score.
+
 ## Final rank comparison
 
 Ranks 8 and 32 each ran 120 optimizer updates over five passes through the same 96 ordinary normal-ordering problems. Each update used four problems and four rollouts per problem. Both runs started with a zero LoRA contribution, targeted the same attention projections, used LoRA alpha divided by rank equal to 2, and shared the problem schedule and rollout seeds. The rank-32 initialization used its own fixed seed. The sampler used temperature 0.6, top-k 20 and top-p 0.95. The optimizer standardized binary verifier rewards within each problem and used a KL penalty. Its clipped likelihood ratio used temperature-scaled full-vocabulary probabilities without correcting for top-k and top-p filtering. [Reward examples and update equations](learning.md#the-shared-policy-update)

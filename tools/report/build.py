@@ -19,7 +19,7 @@ GROUPS = {
         "benchmarks": "Benchmarks and data",
     },
     "Methods": {
-        "physics": "Physics and data sources",
+        "physics": "Physics, data and verifiers",
         "learning": "Learning and rewards",
     },
     "Studies": {
@@ -29,7 +29,7 @@ GROUPS = {
         "rlaif": "AI feedback",
         "p1_reserved_inference": "Answer budgets",
     },
-    "Resources": {"references": "Citations and sources"},
+    "Resources": {"references": "References"},
 }
 PAGES = {key: name for group in GROUPS.values() for key, name in group.items()}
 ASSETS = Path(__file__).parent

@@ -33,7 +33,7 @@ The last two methods sample new answers from the current model. **RLVR and RLAIF
 
 ### RLVR · reinforcement learning with verifiable rewards
 
-For [bosonic normal ordering](physics.md#bosonic-normal-ordering), the input specifies the weighted operator words. The model must place the polynomial in a final JSON block. The verifier parses that block into powers of the creation and annihilation operators and exact rational coefficients. It checks the entire polynomial against the commutator calculation.
+For [bosonic normal ordering](physics.md#bosonic-normal-ordering), the input specifies the weighted operator words. The model must place the polynomial in a final JSON block. The verifier parses that block into powers of the creation and annihilation operators and exact rational coefficients. It compares the entire polynomial with the reference obtained from the commutation relation. During dataset construction we [check the reference independently by acting on five number states](physics.md#why-five-number-states-suffice).
 
 For example, normal ordering the word below produces two terms.
 
@@ -48,7 +48,7 @@ $$
 | Only the first monomial | Missing contraction | 0 |
 | Invalid final block | No usable answer | 0 |
 
-Intermediate prose receives no partial credit. A valid answer can therefore reflect better formatting, better algebra or both. We report parse rates alongside exact counts in the [rank comparison](rlvr_experiments.md#final-rank-comparison).
+The [reward function](../src/cmt_rl/rewards.py) scores the final answer alone. A verifier failure leaves the reward unavailable. Intermediate prose receives no partial credit. A valid answer can therefore reflect better formatting, better algebra or both. We report parse rates alongside exact counts in the [rank comparison](rlvr_experiments.md#final-rank-comparison).
 
 ### RLAIF · reinforcement learning from AI feedback
 

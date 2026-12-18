@@ -60,7 +60,7 @@ python tools/report/build.py
 
 ## Research guide
 
-[Benchmark comparisons](docs/benchmarks.md) · [Project contributions and suggested citation](docs/references.md)
+[Benchmark comparisons](docs/benchmarks.md) · [References](docs/references.md)
 
 - [Physics problems and data sources](docs/physics.md) · [Theoretical overview](docs/theory.md) · [Learning objectives and reward construction](docs/learning.md)
 - [Research design and benchmarks](cmt_rl_project_plan.md)
