@@ -4,9 +4,20 @@ How reliably can a model supply feedback for another model? These studies moved 
 
 **How to interpret the released RLAIF adapter.** In the online P1 study, two frozen teachers solved each problem separately, exchanged worksheets and revised once. Their agreement admitted 96 of 106 candidates. All 96 keys matched the independently computed coefficients. The training code used these exact references to grade the student, with 48 problems in the released run. Teacher agreement selected the problems. No AI judge scored the student during this run. [Reward construction](learning.md#how-the-reward-was-constructed) · [P1 findings](#p1-closeout-findings-and-limits)
 
-Earlier studies cover [physics](#2-ai-generated-answer-keys), [ToTTo](#9-totto-factual-correction), [linear systems](#10-linear-system-dpo-closeout) and [P1 DPO](#11-p1-dpo-closeout). The December 4 snapshot predates the completed physics runs. Paths under `artifacts/` refer to private local files.
+For the released adapter, start with the [online comparison](#online-comparison-at-3072-tokens), [validation](#p0-results) and [reward controls](#format-and-shuffle-controls). Earlier experiments cover [operator algebra](#2-ai-generated-answer-keys), [ToTTo](#9-totto-factual-correction), [linear systems](#10-linear-system-dpo-closeout) and [perturbation theory with preference pairs](#11-p1-dpo-closeout).
 
 Held-out results use paired evaluation on problems disjoint from training, scored by the exact verifier. Development screens guide method selection. Within-training diagnostics measure rollout behavior on the training pool.
+
+## Public evidence
+
+| File | What readers can check |
+|---|---|
+| [Evaluation counts](figures/results.csv) | Recalculate exact, usable and capped rates by policy for the online comparison, validation, follow-up, controls and decoding checks. |
+| [Paired differences](figures/contrasts.csv) | Inspect reported accuracy differences and interval endpoints in percentage points. |
+| [Training statistics](figures/training.csv) | Compare mixed groups and the reference penalty over 12 updates for each online training arm. |
+| [Figure code](../tools/report/figures.py) | Regenerate the [report figures](index.md#reproduce-the-figures) from published aggregates and historical tables. |
+
+The CSVs cover the later perturbation experiments. Earlier studies report their results in the tables and text below. The SHA-256 values identify the underlying records. Raw responses, private run logs and some historical training scripts are unavailable publicly. The aggregates let readers check rates and reproduce plots. Regrading individual answers or repeating the paired bootstrap requires the original per-problem data.
 
 ## 1. Reference-free judge qualification (history)
 
@@ -29,7 +40,6 @@ Two local teachers, Gemma4-31B and Qwen3.8-27B, propose exact answers under a fr
   - The archived RLVR rank-8 adapter scored 21/256. The reproduction minus the archive is −0.78 points, CI [−3.52, +1.17].
   - The recovered rewards matched on every archived draw. The holdout uses operator words already seen in training, which limits the scope of the reproduction.
 
-  Local evidence is in `artifacts/rlaif-rlvr-reproduction-word-v1/`.
 - **Fermionic teacher rules.** The target is a scalar coefficient of a normal-ordered expression on three fermionic modes. Qualification required at least 26/32 correct keys, zero wrong keys, and at least 22/24 sign probes explicitly rejected.
 
   | Rule | Result |
@@ -50,13 +60,11 @@ Two local teachers, Gemma4-31B and Qwen3.8-27B, propose exact answers under a fr
   - The base scored 25/384 and the adapter scored 29/384, a gain of 1.04 points with CI [−2.08, +4.17] and p = 0.316.
   - Inconclusive. Most training groups were all-wrong.
 
-  Local evidence is in `artifacts/rlaif-fermionic-adapter-24-v1/`.
 - **[Development] Supervised warm starts** (24 problems × 4 draws, direct mode). None passed its gate.
   - The base scored 8/96, the two-family SFT adapter scored 3/96, and the CMPhysBench SFT adapter scored 0/96 with 87 zero answers.
   - Targeted SFT used 36 examples, rank 8, and one pass. It scored 3/96, with zero answers down from 48 to 23.
 
-  Local evidence is in `artifacts/rlaif-fermionic-warmstart-12h-v1/`.
-- **[Development] Transfer from the bosonic RLVR rank-32 adapter.** Both the adapter and base scored 3/128, with three paired gains and three losses. Local evidence is in `artifacts/rlaif-fermionic-transfer-dev-v1/`.
+- **[Development] Transfer from the bosonic RLVR rank-32 adapter.** Both the adapter and base scored 3/128, with three paired gains and three losses.
 - **[Development] Reserved thinking.** The decoder used 4,096 total tokens and closed an open reasoning block at token 3,840.
   - The base scored 31/96 exact on the development set, with 27 caps.
   - Forcing a final answer onto the 27 capped draws produced 26 parses and 0 correct answers.
@@ -64,29 +72,26 @@ Two local teachers, Gemma4-31B and Qwen3.8-27B, propose exact answers under a fr
   - An occupation-state prompt scored 5/128 and failed every gate.
   - The comparison used the base student with different decoding settings.
 
-  Local evidence is in `artifacts/rlaif-fermionic-warmstart-12h-v1/reasoning-development/`, `artifacts/rlaif-fermionic-final-prefill-diagnostic-v1/` and `artifacts/rlaif-fermionic-method-12h-v1/`.
 
 ## 4. Reserved-thinking GRPO at 4,096 tokens
 
 The common settings were rank 8, alpha 16, four groups of four sampled completions per attempt, a 256-token answer reserve, zero reward on capped draws, and a KL ceiling of 0.1.
 
-- **[Held-out, operational] Pilot.** 4/4 updates committed in 83.6 min. On 24 of the original 48 holdout problems × 4 draws, the base scored 35/96 and the adapter scored 34/96, with CI [−15.6, +14.6] points. The base capped 31 draws and the adapter capped 34. Those 24 problems are now development data. Local evidence is in `artifacts/rlaif-fermionic-reserved-grpo-v1/` and `artifacts/rlaif-fermionic-reserved-grpo-eval-v1/`.
+- **[Held-out, operational] Pilot.** 4/4 updates committed in 83.6 min. On 24 of the original 48 holdout problems × 4 draws, the base scored 35/96 and the adapter scored 34/96, with CI [−15.6, +14.6] points. The base capped 31 draws and the adapter capped 34. Those 24 problems are now development data.
 - **[Within-training] 18-hour run.** It stopped after 2 attempts with 0 updates. The batches had 9/16 and 12/16 caps, and the frozen rule stopped the run after two consecutive batches over 8/16.
   - The **answer-tail test** used the same 32 cached prefixes. Extending the answer reserve to 512 recovered one correct answer among the 21 original caps. Prefilling `<final>` recovered zero correct answers.
   - In the **fresh-seed resample**, the same eight problems capped 21/32 again. Eight other training problems capped 12/32.
 
     The repeat suggests that problem mix contributed to the opening cap rate in this small screen.
 
-  Local evidence is in `artifacts/rlaif-fermionic-reserved-grpo-18h-v1/`.
 - **[Within-training] Balanced-order run.** 7 updates committed over 12 attempts in 4 h 54 min. It stopped under the rolling-skip rule (at least 5 skips in 7 attempts), with final checkpoint attempt-010. The held-out panel stayed sealed, because 7 is below the minimum of 12 updates.
   - 73/192 draws capped, and four mixed-correctness groups were discarded across three batches that failed only the cap gate.
   - KL after each update was about 8×10⁻⁴.
 
-  Local evidence is in `artifacts/rlaif-fermionic-reserved-grpo-balanced-v1/training/`.
 
 ## 5. Longer reasoning budget (inference only, within-training)
 
-The same cached 3,840-token base prefixes on eight training problems were continued to an 8,192-token total, with 256 reserved and a forced close at 7,936. Exact answers rose from 11/32 to 23/32, caps fell from 14/32 to 2/32, and 10 previously capped answers became correct. Six problems improved and two tied. The diagnostic took 39 minutes. Half the problems came from a known high-cap group, so the effect size applies to this sample. Local evidence is in `artifacts/rlaif-fermionic-reserved-grpo-balanced-v1/reasoning-diagnostic/`.
+The same cached 3,840-token base prefixes on eight training problems were continued to an 8,192-token total, with 256 reserved and a forced close at 7,936. Exact answers rose from 11/32 to 23/32, caps fell from 14/32 to 2/32, and 10 previously capped answers became correct. Six problems improved and two tied. The diagnostic took 39 minutes. Half the problems came from a known high-cap group, so the effect size applies to this sample.
 
 ## 6. Completed 8,192-token fermionic GRPO run
 
@@ -178,7 +183,7 @@ The pooled terminal-vector gain was 74.0 percentage points against base (95% pai
 
 P1 generation used the [reserved-answer policy](p1_reserved_inference.md).
 
-Qwen3.8-27B and Gemma4-31B independently solved each public four-level perturbation problem, exchanged worksheets, and revised once. They admitted a rational triple only on exact agreement. On the fresh 32-problem teacher audit, correct agreements rose from 27 to 29 after revision, with zero wrong admissions. The user accepted 29 as sufficient coverage for the pilot after seeing the audit. The original 31-of-32 threshold and its result remain in the receipt. Model agreement supplied the training keys. The exact verifier scored teacher qualification and final evaluation.
+Qwen3.8-27B and Gemma4-31B independently solved each public four-level perturbation problem, exchanged worksheets, and revised once. They admitted a rational triple only on exact agreement. On the fresh 32-problem teacher audit, correct agreements rose from 27 to 29 after revision, with zero wrong admissions. After reviewing the audit, we proceeded with the pilot despite missing the original 31-of-32 threshold. Model agreement supplied the training keys. The exact verifier scored teacher qualification and final evaluation.
 
 The 12-pair, three-update pilot scored 21/24 exact, versus 18/24 for base and 17/24 for shuffled labels. In a separate 16-pair development check disjoint from that fit and evaluation, the pilot DPO adapter increased the correct-minus-wrong content log-probability margin by 0.242 nats against shuffled, with increases on 10 pairs. All three models ranked the correct answer first on 6/16 pairs.
 
@@ -301,8 +306,9 @@ Both arms passed two smoke updates and restarted from base for 12 matched update
 
 On 32 fresh problems with two paired draws each, base scored 31/64 exact, PPO 28/64 and GRPO 47/64. The primary PPO minus GRPO contrast was −29.69 percentage points (95% paired problem bootstrap interval −46.88 to −12.50). GRPO led base by 25 points (+10.94 to +39.06). Parsed counts were 51, 47 and 59 respectively. These intervals condition on one training seed. The earlier 4,096-token shuffled controls used different reward eligibility and decoding. The earlier 3,072-token study used a different likelihood ratio.
 
-[Training](../tools/rlaif/p1_online_train.py) · [Evaluation](../tools/rlaif/p1_online_eval.py) · [Continuation](../tools/rlaif/p1_continue.py). Local evidence lives in `artifacts/ppo-overnight-20261216/REPORT.md`.
+[Training](../tools/rlaif/p1_online_train.py) · [Evaluation](../tools/rlaif/p1_online_eval.py) · [Continuation](../tools/rlaif/p1_continue.py) · [Update statistics](figures/training.csv)
 
+<!-- Frozen study record. The P0 and follow-up readers hash the raw text between headings.
 ### Replication protocol
 
 P0 and P1 below name study stages. Both use ordinary energy perturbation problems, the same 3,072-token decoder with 256 reserved for answering, and two paired draws per problem. Freeze exclusions, seeds and final checkpoint identities before evaluation. Keep the original holdout sealed. Resample whole problems 10,000 times with all draws and policies together for percentile 95% intervals. Score all scheduled draws, counting malformed and capped answers as failures.
@@ -325,19 +331,41 @@ On December 17, after seeing the P0 result, the user authorized both fits despit
 
 Use the conditional replication design above, including a new 128-group panel disjoint from 6,873 prior groups. Draw the independent seed's 48 training problems from the 96-key pool and report overlap with the archived schedule. Compare seed 2 with base and archived seed 1 with the shuffled control. Also report seed 1 versus base on this panel as a secondary check. Keep panels separate. All contrasts are exploratory. A difference compatible with zero leaves the mechanism unresolved. Finish with an audit and report before deciding on further work.
 
+## End of frozen study record -->
+
+### Replication protocol
+
+We fixed the checkpoints, sampling seeds and excluded problems before evaluation. We drew two responses per problem with 256 of the 3,072 tokens reserved for answering. The paired bootstrap resampled whole problems 10,000 times, keeping all policies and draws together. Incorrect, capped and malformed answers all counted as failures. [Protocol and evaluation code](../tools/rlaif/p1_replication.py)
+
+### P0 results
+
+The prespecified validation stage (P0) tested the same checkpoints on 128 fresh problems after excluding 6,713 historical groups and the 32 initial evaluation groups. GRPO scored 152/256 (59.4%), base 132/256 (51.6%) and PPO 125/256 (48.8%). The GRPO gain over base was 7.81 percentage points (95% paired interval −0.78 to +16.02).
+
+**The validation criterion was missed.** The lower confidence bound had to exceed zero to proceed under the original plan. The conditional runs stopped at this decision. The original holdout was never scored.
+
+PPO minus base was −2.73 points [−11.72, +6.64] and PPO minus GRPO was −10.55 [−18.75, −1.95]. These secondary comparisons condition on one training seed. GRPO and base each reached the cap 16 times. They produced 215 and 221 usable answers respectively. Of the 182 paired attempts where both answers were usable, GRPO got 134 right and base 110. This subset depends on both models’ outputs.
+
+An independent scoring audit reproduced the counts and intervals across all 768 draws. [Validation counts](figures/results.csv) · [Paired differences](figures/contrasts.csv) · [Scoring](../tools/rlaif/p1_replication_eval.py)
+
+### Exploratory follow-up
+
+After seeing the validation result, we made a separate decision to run two exploratory fits. The original decision stands. We trained a second GRPO seed and a control that shuffled rewards among usable answers to each problem. The control retained zero reward for invalid answers and used the seed-1 prompt schedule. Each policy sampled its own responses.
+
+We tested both fits, the original seed and base on 128 further problems excluding 6,873 earlier groups. We compared the second seed with base and the original seed with the shuffle. The original seed versus base was a secondary contrast. No follow-up comparison changes the prespecified conclusion. [Follow-up design](../tools/rlaif/p1_exploratory.py)
+
 ## Exploratory results
 
 Both new fits completed 12 updates. Seed 2 shared 29 of 48 training groups with seed 1. The shuffled run reproduced the archived first batch before training and changed 46 of 192 binary labels across the run. The control preserves incentives for parsed, uncapped answers.
 
 On 128 new problems with two paired draws each, base scored 124/256, seed 1 scored 159/256, seed 2 scored 148/256 and shuffled scored 148/256. Seed 2 led base by 9.38 percentage points (95% paired interval +1.17 to +17.58). The secondary seed 1 gain over base was 13.67 points (+5.47 to +21.88). The matched seed 1 gain over shuffled was 4.30 points (−3.52 to +12.11). The contribution of correct mathematical labels remains uncertain. The intervals condition on these checkpoints and reflect variation across problems. All 1,024 draws passed independent scoring audit. The original holdout remains sealed.
 
-[Exploratory runner](../tools/rlaif/p1_exploratory.py) · [Tests](../tests/rlaif/test_p1_exploratory.py). The local report is `artifacts/p1-exploratory-v1/REPORT.md`.
+[Exploratory runner](../tools/rlaif/p1_exploratory.py) · [Tests](../tests/rlaif/test_p1_exploratory.py) · [Paired differences](figures/contrasts.csv)
 
 The within-usable shuffle changed 46 reward labels, close to the 48.17 expected under independent uniform permutations of those groups. In the 31 groups with both correct and wrong usable answers, 42 of 65 positive rewards landed on correct draws, against 40.9 expected by chance. The permutation therefore removed the within-problem association between reward and correctness among usable answers. Unusable answers kept zero reward, so the control still rewarded completing a parseable answer. A later panel did not reproduce this control's apparent gain over base (see below).
 
 ## Format and shuffle controls
 
-On December 17 the user authorized two further reward controls. Both replayed archived seed 1's 12 scheduled batches, prompts and sampling seeds from the frozen base, with the same 3,072-token decoder and optimizer gates. Each fit reproduced the full archived first batch before its first update.
+After the exploratory follow-up we added two reward controls. Both replayed archived seed 1's 12 scheduled batches, prompts and sampling seeds from the frozen base, with the same 3,072-token decoder and optimizer gates. Each fit reproduced the full archived first batch before its first update.
 
 - **Format-only** rewarded any parsed, uncapped answer regardless of correctness. It changed 51 labels relative to exact rewards. Attempt 13 had all 16 rewards equal to one, so AdamW skipped that batch and the fit made 11 updates.
 - **Fully shuffled** permuted the exact binary rewards uniformly across all four responses of each problem, including unusable ones. It moved 72 labels, placing 12 positive rewards on malformed responses and four on capped responses. It made 12 updates.
@@ -384,7 +412,7 @@ For each draw position, a post-hoc breakdown compared each policy's outcome with
 
 Format-only and seed 1 reached similar totals in different places. Most of format-only's gain came from base responses that were capped or malformed. Most of seed 1's gain came from base answers that were parseable but wrong. Both shuffle controls lost exact answers that base had answered correctly. These are descriptive paired counts from one fit per arm.
 
-[Training runner](../tools/rlaif/p1_controls_train.py) · [Audit](../tools/rlaif/p1_controls_audit.py) · [Tests](../tests/rlaif/test_p1_controls.py). The local report and transition script are under `artifacts/p1-controls-v1/`.
+[Training runner](../tools/rlaif/p1_controls_train.py) · [Audit](../tools/rlaif/p1_controls_audit.py) · [Tests](../tests/rlaif/test_p1_controls.py) · [Transition figure](figures/transitions.png)
 
 ## Native decoding sensitivity
 
@@ -397,7 +425,7 @@ All the P1 comparisons above use the reserved decoder: if the model is still rea
 
 Each native trace matched its reserved trace token for token up to token 2,816 or an earlier end of sequence. A draw that finished before the split would therefore have finished natively too. Since every native draw capped, no evaluated draw finished within 2,816 tokens, and every usable reserved answer followed the injected close. Independent audits regraded the raw traces, confirmed cap flags from tokens and reproduced all estimates. These diagnostics establish that the reported gains require the reserved decoder at this budget. They say nothing about accuracy with a longer native budget, which was not tested.
 
-The local reports are `artifacts/p1-deployment-v1/REPORT.md` and `artifacts/p1-format-native-v1/REPORT.md`.
+[Reserved and unreserved evaluation counts](figures/results.csv) · [Completion rates](figures/reservation.png)
 
 ## P1 closeout: findings and limits
 
@@ -427,13 +455,13 @@ The local reports are `artifacts/p1-deployment-v1/REPORT.md` and `artifacts/p1-f
 
 - One training run per arm for every control, and two GRPO seeds. Training variance is largely unmeasured.
 - Every P1 RL policy trained on the same pool of 96 problems with agreed teacher keys, and each evaluation panel came from the same ordinary problem generator. Structural and out-of-distribution generalization was not tested in the RL studies.
-- The follow-up and control studies were authorized after P0 missed its gate. They are exploratory, and the archived seed 1 and base have now been scored on several panels.
+- We chose to run the follow-up and control studies after P0 missed its criterion. They are exploratory, and the archived seed 1 and base have now been scored on several panels.
 - Contrasts are reported with pointwise intervals and no multiplicity adjustment.
 - Results apply to Qwen3-14B with rank-8 LoRA on attention projections, at a 3,072-token budget with the reserved decoder.
 
 ### Study workflow
 
-Each confirmatory or exploratory stage froze its exclusion inventory, panel, sampling seeds and checkpoint identities by SHA-256 before evaluation. Policies were paired on identical prompts, seeds and GPU blocks. Every scheduled draw was scored, with malformed and capped answers counted as failures. A second grader and an independent bootstrap audit had to reproduce each score receipt. Deviations from a gate, such as continuing after P0, were recorded as separate decision receipts before any new training. A project manager agent coordinated the work, a worker agent implemented it and a scientific advisor agent reviewed designs and conclusions, while the user made scope and release decisions.
+Each confirmatory or exploratory stage froze its exclusion inventory, panel, sampling seeds and checkpoint identities by SHA-256 before evaluation. Policies were paired on identical prompts, seeds and GPU blocks. Every scheduled draw was scored, with malformed and capped answers counted as failures. A second grader and an independent bootstrap audit had to reproduce each score receipt.
 
 ### Released adapter
 
@@ -456,9 +484,4 @@ The approved RLAIF research adapter is the archived 12-update GRPO seed 1 checkp
   | P1 online PPO and GRPO | [`p1_online.py`](../tools/rlaif/p1_online.py), [`p1_online_rollout.py`](../tools/rlaif/p1_online_rollout.py), [`p1_online_train.py`](../tools/rlaif/p1_online_train.py), [`p1_online_eval.py`](../tools/rlaif/p1_online_eval.py), [`p1_continue.py`](../tools/rlaif/p1_continue.py) |
   | P1 validation, follow-up and controls | [`p1_replication.py`](../tools/rlaif/p1_replication.py), [`p1_replication_eval.py`](../tools/rlaif/p1_replication_eval.py), [`p1_replication_train.py`](../tools/rlaif/p1_replication_train.py), [`p1_exploratory.py`](../tools/rlaif/p1_exploratory.py), [`p1_controls.py`](../tools/rlaif/p1_controls.py), [`p1_controls_train.py`](../tools/rlaif/p1_controls_train.py), [`p1_controls_audit.py`](../tools/rlaif/p1_controls_audit.py) |
 
-- **Tests.** Run `python -m pytest tests/rlaif` in the development environment. The transport tests use a mock loopback server. Use an environment with PyTorch for the native optimizer and checkpoint tests.
-- **P1 evidence.** The [budget generator](../tools/rlaif/p1_budget_generate.py) and [value probe](../tools/rlaif/p1_ppo_value.py) require private inputs under `artifacts/rlaif-p1-qualification-v1/ensemble-v1/`. The fixed-budget trainer, fresh evaluation and curve scripts remain in `grpo-fixed3072-v1/`, `grpo-fresh-v1/` and `grpo-curve-v1/` there. The local receipts contain the hashes behind the reported scores. The bosonic campaign verifies the exact bytes of its runner before replay.
-- **Later P1 evidence.** The online comparison, P0, exploratory follow-up, reward controls and native decoding diagnostics are under `artifacts/ppo-overnight-20261216/`, `artifacts/p1-replication-v1/`, `artifacts/p1-exploratory-v1/`, `artifacts/p1-controls-v1/`, `artifacts/p1-deployment-v1/` and `artifacts/p1-format-native-v1/`. Each holds its frozen plan, score receipt and independent audit. The audited score receipts have SHA-256 `e3abe573…` (controls), `f8db9e8e…` (768 native draws) and `368d323e…` (128 native draws).
-- **Archived inputs.** Historical runs need the ignored model and private runtime inputs, plus the local evidence at the original paths and hashes recorded in their plans. The 8,192-token evaluation uses [`fermionic_reserved_grpo_long_eval.py`](../tools/rlaif/fermionic_reserved_grpo_long_eval.py) and the same decoder as training. The checksum manifest at `artifacts/releases/rlaif-development-archive-v1/archive-manifest.json` maps the archived exploratory files back to their original paths.
-- **ToTTo replay.** The DPO evaluator takes `score artifacts/rlaif-totto-correction-dpo-v1 artifacts/rlaif-totto-correction-v1` in the training environment. Restore old lookup diagnostics and the unused GRPO smoke runner by original path from `artifacts/releases/rlaif-totto-exploratory-archive-v1/archive-manifest.json` if needed.
-- **Linear-system replay.** The one-off repair dataset builder and original receipt remain local. Run `python -m tools.rlaif.linear_rlaif_campaign_eval compare` with the absolute paths to `artifacts/rlaif-linear-located-v1` and its `offline-recovery-v1` directory. The local run root retains `run-offline-recovery.py` and `diagnostics/score-heldout-pairs.py`. The archive manifest at `artifacts/releases/rlaif-linear-exploratory-archive-v1/archive-manifest.json` indexes the superseded scripts and scratch logs by original path and hash.
+- **Tests.** The [installation guide](../README.md#run-the-cpu-checks) gives the CPU checks and a separate command for the focused P1 tests. Some integration tests need training dependencies and archived inputs.

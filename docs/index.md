@@ -1,6 +1,8 @@
 # Reinforcement learning for condensed-matter physics
 
-When Qwen3-14B gets more physics problems right after training, how much does it gain from better calculations and how much from finishing its answers?
+How can we tell whether reinforcement learning helps a language model apply physics to a new problem? We study calculations whose answers can be checked exactly, from virtual energy shifts to the operator algebra of a single bosonic mode.
+
+Reinforcement learning changes which solutions a model is likely to produce by rewarding the outcomes of its own attempts. For Qwen3-14B, a successful attempt requires both a correct calculation and a complete answer. We vary what earns a reward to separate these contributions. The [theoretical overview](theory.md) develops this idea through a statistical ensemble of possible solutions.
 
 ## One virtual transition
 

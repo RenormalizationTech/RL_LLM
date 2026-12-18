@@ -15,6 +15,7 @@ REPO = "https://github.com/RenormalizationTech/RL_LLM"
 PAGES = {
     "index": "Report",
     "physics": "Physics and data",
+    "theory": "Theory",
     "learning": "Learning and rewards",
     "sft_experiments": "Supervised learning",
     "sft_multifamily": "Shared adapter",
@@ -41,6 +42,8 @@ def link(match):
 
 def render(stem):
     source = (DOCS / f"{stem}.md").read_text()
+    # The archived protocol is read verbatim by the original experiment validators.
+    source = re.sub(r"(?s)<!-- Frozen study record\..*?-->", "", source)
     # Keep TeX intact in GitHub Markdown and render MathML without browser scripts.
     equations = []
 

@@ -31,8 +31,7 @@ Rank 32 gained 10 exact answers over rank 8 across four problems. In the three p
 
 - The shared LoRA runtime, optimizer, and checkpoint code lives in `tools/student_rl14b/`. The exact rewards come from the verifier in `src/cmt_verifier/`. [Runtime](../tools/student_rl14b/) · [Verifier](../src/cmt_verifier/)
 - The native 16-update and reserved-rollout pilots, holdout and mode comparison, and rank study each have their own entry point. Their focused CPU tests live alongside the other project tests. [Native pilot](../tools/student_rlvr16/train.py) · [Reserved pilot](../tools/student_rlvr_reserved/runner.py) · [Holdout](../tools/student_rlvr_holdout/runner.py) · [Direct answer](../tools/student_rlvr_direct/runner.py) · [Rank study](../tools/student_rlvr_rank/runner.py) · [Rank tests](../tests/test_student_rlvr_rank.py)
-- The repository includes code, tests and study summaries. Restore historical receipts to `results/reviews/` and private run bundles to `artifacts/` for replay. Preserve both internal holdout exclusions in future training.
-- To reproduce a frozen GPU run, restore the private run bundle, the pinned runtime receipts, and the model cache. Then use the handoff with the corresponding training environment. The final rank handoff is `artifacts/student14b-rlvr16/rank-cpu.PVkAbjIQ/HANDOFF.md`. The original runtime receipts for this release are archived at `artifacts/releases/rlvr-private-runtime-inputs-v1/`, with hashes and paths for restoration.
+- [Released rank-32 adapter and example](https://huggingface.co/RenormalizationTech/Qwen3-14B-CMT-RLVR) · [Checkpoint lineage and base hashes](https://huggingface.co/RenormalizationTech/Qwen3-14B-CMT-RLVR/blob/3a1692bfbd5ecf4096ff17db498d6f7304dda814/provenance.json). The public model can be loaded for inference. Repeating the historical training and scoring requires private run records and the original evaluation prompts.
 
 ## CPU tests
 
@@ -42,4 +41,4 @@ Use a Python environment with the training dependencies and pytest. Run the rank
 CUDA_VISIBLE_DEVICES='' PYTHONPATH="$PWD/src:$PWD" python -m pytest -q tests/test_student_rlvr_rank.py
 ```
 
-The archived judge supervisor and CPU recovery suites are private. They use the [pinned development environment](../requirements/LOCKS.md) and archived fixtures under `artifacts/judge-fixtures/s2d/` and `artifacts/t9-cpu-recovery/`. Restore the archived tools and tests alongside those bundles before replay.
+The [pinned development environment](../requirements/LOCKS.md) supports the public CPU checks. Historical recovery and judge tests also used private fixtures.

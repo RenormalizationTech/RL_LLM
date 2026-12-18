@@ -60,7 +60,7 @@ python tools/report/build.py
 
 ## Research guide
 
-- [Physics problems and data sources](docs/physics.md) · [Learning objectives and reward construction](docs/learning.md)
+- [Physics problems and data sources](docs/physics.md) · [Theoretical overview](docs/theory.md) · [Learning objectives and reward construction](docs/learning.md)
 - [Research design and benchmarks](cmt_rl_project_plan.md)
 - [Supervised fine-tuning](docs/sft_experiments.md) and [two-family comparison](docs/sft_multifamily.md)
 - [Reinforcement learning with verifiable rewards](docs/rlvr_experiments.md)

@@ -91,4 +91,4 @@ A fresh prompt can describe an old calculation. For instance, permuting a basis 
 
 A group split protects against the equivalences encoded in those descriptors. It can still leave familiar operator words in new combinations. The [bosonic transfer test](rlaif.md#7-bosonic-multi-seed-campaign-and-audited-key-closeout) illustrates why that distinction matters. Every policy scored 0/320 on its structural panel despite some success on ordinary examples.
 
-[Continue to learning and rewards](learning.md) · [Return to the benchmark results](index.md#benchmark-results)
+[Continue to the theoretical overview](theory.md) · [Learning and rewards](learning.md) · [Return to the benchmark results](index.md#benchmark-results)

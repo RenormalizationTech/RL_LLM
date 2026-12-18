@@ -63,6 +63,8 @@ The final diagnostic used 32 fresh groups, eight for each of the four ordinary s
 
 ## Reproduce locally
 
+These commands document the original workflow for readers with access to the private manifests and checkpoints. The local directories below are working paths. The public repository includes the dataset builder and evaluation code.
+
 Use the pinned local snapshot at revision `40c069824f4251a91eefaf281ebe4c544efd3e18`, the project training environment and the legacy production content manifest. Set `SNAPSHOT` to the snapshot directory and `GPU` to the idle project GPU UUID. Choose a fresh private artifact directory. The builder writes a SHA-256 manifest before inference. The evaluator saves token evidence locally for exact grading replay.
 
 ```bash

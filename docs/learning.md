@@ -2,6 +2,8 @@
 
 Suppose a model computes the right denominator but loses a minus sign. A worked solution shows it every step. A preference pair indicates which of two answers is better. An exact reward tells it only whether the final answer passed. These signals support different training experiments.
 
+The [theoretical overview](theory.md) asks how a reward redistributes probability among solutions. Here we describe the practical updates used to change a finite set of model parameters.
+
 ## What changes during training
 
 We start with [Qwen3-14B](https://huggingface.co/Qwen/Qwen3-14B/tree/40c069824f4251a91eefaf281ebe4c544efd3e18). Given a problem x and the tokens already written, the model assigns a probability to the next token. We call this distribution the **policy**. Multiplying the conditional probabilities gives the probability of an entire response y.
@@ -83,6 +85,8 @@ $$
 $$
 L_{\mathrm{DPO}}=-\log\sigma\left(\beta\left[s_\theta(y^+)-s_\theta(y^-)\right]\right)
 $$
+
+The connection to the [Gibbs distribution](theory.md#a-variational-principle) is direct. At the ideal optimum the log probability ratio equals the reward divided by τ minus the log partition function. Taking a difference for two responses to the same problem cancels the partition function. Under a logistic preference model, fitting that difference gives the DPO loss above.
 
 Here σ is the logistic function. Raising the preferred answer’s relative score reduces the loss. In the scaled P1 experiment we used β = 0.1 and 64 pairs. We scored standardized final blocks after the reasoning close. The loss compares supplied answers, so it can improve even when the probability of independently generating a complete correct answer stays low. In the [longer follow-up](rlaif.md#final-answer-dpo-convergence-follow-up), all three fits ranked all 64 training pairs correctly while generation gains remained uncertain.
 
